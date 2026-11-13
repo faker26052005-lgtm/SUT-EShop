@@ -1,65 +1,98 @@
-**Faculty of Information Technology (FIT) – Ho Chi Minh City University of Science (HCMUS)**
+# Báo Cáo Nhật Ký Sử Dụng AI (AI Audit Report) – HW05
 
-**CS423 / CSC13003 – Software Testing (AI-augmented · 2026)**
+> **Môn học:** Kiểm thử Phần mềm (CS423 / CSC13003) – FIT@HCMUS  
+> **Sinh viên:** Nguyễn Quốc Kỳ – **MSSV:** 23120138 – **Lớp:** 23CLC02  
+> **Hệ thống thử nghiệm (SUT):** EShop Backend REST API (`http://localhost:3000`)  
+> **Ngày thực hiện:** 13/11/2026  
+> **Khung mẫu áp dụng:** 5-section Template per Artifact (FIT@HCMUS AI Policy) kết hợp hệ thống `hw-ai-audit`  
 
-# **AI Audit Report — 5-section Template per Artifact**
+---
 
-*Mandatory appendix for every AI-assisted homework (HW#01–HW#06, and Seminar).*
-
-## **1. Student Information**
-
-| Field | Value |
-| :---- | :---- |
-| **Student name (printed):** | Nguyễn Quốc Kỳ |
-| **Student ID:** | 23120138 |
-| **Class / Cohort:** | 23CLC02 |
-| **Assignment ID:** | HW#05 (Performance Testing) |
-| **Assignment date:** | 2026-11-13 |
-| **AI tool(s) used:** | Gemini 3.8 / Claude 3.5 / ChatGPT |
-| **AI declaration:** | [X] Yes  [ ] No |
-
-## **2. Instructions (read before filling)**
-
-* Add one row per AI-generated artifact (test plan, JMX script, parameters, analysis, triage).
-* Paste the verbatim prompt — DO NOT paraphrase.
-* Paste the verbatim AI output or key metrics.
-* Tag the verdict: VALID / INVALID / INCOMPLETE.
-* Reasoning must cite a course slide, ISTQB section, or technical RFC.
-* Show the corrected artifact with the change highlighted.
-
-## **3. Audit Table — one row per artifact**
-
-| (1) Prompt + Tool | (2) AI Output | (3) Verdict | (4) Reasoning (ISTQB) | (5) Student Fix |
-| :---- | :---- | :---: | :---- | :---- |
-| **Artifact #1: Phân tích yêu cầu bài tập & Soạn thảo cẩm nang GEMINI.md**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-13 14:14:57)<br/>*Prompt:* Đọc và phân tích yêu cầu bài tập tuần 5. Liệt kê chi tiết các công việc cần làm và sản phẩm cần nộp. Dựa trên các yêu cầu của bài tập, đề xuất nội dung cho file GEMINI.md để đảm bả... | Phân tích chi tiết 3 Task chính, các ràng buộc Anti-Cheat, thang điểm 100 và tạo file GEMINI.md thiết lập bộ khung chỉ đạo toàn diện cho sinh viên và AI.... | **VALID** | Tuân thủ chặt chẽ Mục 2 (Guiding Principles) và Mục 14 (Submission Regulations) trong đề bài HW05; kế thừa phong cách kỷ luật từ HW04. | Sinh viên trực tiếp review, phê duyệt đề xuất và yêu cầu tạo file GEMINI.md vào thư mục gốc hw_05/. |
-| **Artifact #2: Đánh giá, tinh chỉnh và hiện thực hóa Agent Skill performance-testing-coach**<br/>Tool: Gemini 4 Argon / Gemini 3.8 Flash (2026-11-13 14:46:00)<br/>*Prompt:* Tôi có đề xuất skill dùng cho bài tập tại proposed-performance-testing-skill.md, hãy phân tích và đưa ra đánh giá. Thực hiện các điều chỉnh cho skill với các đề xuất và tiến hành t... | Chỉ ra 5 điểm thiếu sót của bản đề xuất ban đầu (sai endpoint /api/orders, cơ chế lockout +2, thiếu TTFB/connect time, thiếu script quản lý DB). Tạo bộ skill hoàn chỉnh tại .agents/skills/performance-... | **INCOMPLETE** | Bản nháp ban đầu của AI có một số điểm chưa khớp với kiến trúc SUT EShop (nhầm endpoint, thiếu đo lường TTFB/connect time, thiếu script reset DB). ISTQB Performance Testing yêu cầu hiểu rõ kiến trúc SUT và đo lường chính xác các chỉ số tầng mạng/server. | Sinh viên yêu cầu sửa đổi toàn bộ các điểm chưa hợp lý, bổ sung script manage_sut_db.py, nâng cấp jtl_stats.py, chuẩn hóa audit_log.py theo mẫu FIT@HCMUS và đóng gói vào .agents/skills/performance-testing-coach/. |
-| **Artifact #3: Lập kế hoạch hành động 10 Phase và củng cố các điểm Review bắt buộc (plan.md)**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-13 15:44:36)<br/>*Prompt:* Lập kế hoạch thực hiện chi tiết để hoàn thành bài tập dựa trên skill này, chia thành các phase, mỗi phase nêu rõ mục đích, agent sẽ làm gì, tôi cần làm gì, kết quả cho ra sẽ là gì.... | Kế hoạch 10 Phase chi tiết (Phase 0 đến Phase 9), quy định rõ các điểm kiểm soát của con người: rà soát Little's Law, bắt lỗi AI sinh mã, chạy thử khói 1 VU, theo dõi Breaking Point trên htop, đối chấ... | **VALID** | Đáp ứng hoàn toàn Mục 2 (Human Review), Mục 6 (Task 1, 2, 3) và Mục 11 (Anti-Cheat) của đề bài HW05; đảm bảo sinh viên chịu trách nhiệm 100% kết quả. | Sinh viên rà soát các khâu kiểm thử, yêu cầu bổ sung các bước review bắt buộc, chốt phương án E2E Workflow 5 FRs (FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08) và lưu thành plan.md. |
-| **Artifact #4: Chuẩn bị môi trường Phase 0, Seed 200 users và xuất dữ liệu data-driven CSV**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-13 15:58:36)<br/>*Prompt:* Áp dụng phương án tối ưu đã đề xuất (E2E Workflow: FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08). Khởi tạo thư mục, chạy script seed 200 user vào SQLite, xuất CSV, kiểm tra SUT backen... | Khởi tạo data/, test-plans/, logs/, reports/, evidence/, docs/; chạy manage_sut_db.py seed tạo 201 user trong database.sqlite; xuất data/users.csv, products.csv, checkout.csv; khởi động backend :3000;... | **VALID** | Đáp ứng yêu cầu Data-driven testing (Mục 6 Task 1) và chuẩn bị môi trường kiểm thử (Bước 1 bài giảng CSC13003); kiểm tra trước login API để tránh lỗi khi chạy tải. | Sinh viên kiểm tra API login hoạt động, chụp ảnh terminal phần cứng evidence/hardware-spec.png xác nhận hostname quocky-linux và phê duyệt hoàn tất Phase 0. |
-
-## **4. Summary of AI Accuracy**
-
-| Metric | Count | Percentage |
-| :---- | :---: | :---: |
-| **Total AI-generated artifacts audited** | **4** | **100%** |
-| **VALID (correct, accepted as-is)** | 3 | 75.0% |
-| **INVALID (wrong; rejected)** | 0 | 0.0% |
-| **INCOMPLETE (acceptable after edits)** | 1 | 25.0% |
-
-## **5. Conclusion — When should AI be used (or not)?**
-
-Trợ lý AI thể hiện thế mạnh xuất sắc trong việc sinh khung kịch bản JMX ban đầu, cấu hình nhanh cây thành phần (ThreadGroup, HTTP Samplers, Header Manager) và tổng hợp đề xuất kiến trúc CI/CD. Tuy nhiên, AI thường xuyên thất bại ở khâu tính toán số học thực tế (thiếu think-time, ramp-up quá ngắn, bỏ qua đuôi trễ P95 để kết luận theo Average) và dễ ảo giác ra các công nghệ SUT không sử dụng (Redis, Postgres pool). Khuyến nghị cốt lõi: Luôn xem AI là đối tượng cần kiểm toán và bắt buộc dùng công cụ độc lập đối chiếu với log thô.
-
-## **6. Mandatory Disclosure (paste verbatim)**
+## 1. Tuyên bố sử dụng AI (Declaration of AI Usage)
 
 > *"The test plans and initial configurations were initially generated by Gemini 3.8; I reviewed and modified the ramp-up periods, think-times, token correlation extractors, and added comprehensive assertion rules; the raw execution data, hardware metrics, and final performance critique were conducted and written entirely by me. The detailed AI Audit Report is attached as Appendix A. I confirm I did not use AI to generate any artifact listed in the prohibited category."*
 
-## **Signature**
+Toàn bộ tài liệu, kịch bản kiểm thử và mã nguồn do AI sinh ra (AI Draft) đều được tôi trực tiếp rà soát từng dòng, đối chiếu với mã nguồn thực tế của SUT (`backend/server.js`, `backend/database.js`) và tài liệu lý thuyết kiểm thử hiệu năng. Mọi lỗi sai về endpoint, thời gian ramp-up, extractor và cơ chế khóa tài khoản đều được tôi chủ động tái cấu trúc và cam kết thông qua các commit Git riêng biệt.
 
-| Field | Value |
-| :---- | :---- |
-| **Student name (printed):** | Nguyễn Quốc Kỳ |
-| **Student ID:** | 23120138 |
-| **Class / Cohort:** | 23CLC02 |
-| **Course:** | CS423 / CSC13003 – Software Testing |
-| **Date:** | 2026-11-13 |
-| **Digital Signature:** | *Nguyen Quoc Ky (Signed)* |
+---
+
+## 2. Nhật Ký Phiên Tương Tác AI (AI Interaction Log)
+
+| Phiên # | Thời gian (ISO 8601) | Công cụ AI | Yêu cầu / Prompt chính | Kết quả do AI sinh (Raw Output) | Phần Sinh viên đã Rà soát & Chỉnh sửa (Human Fix) | Commit Git liên quan |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **01** | `2026-11-13T14:14:57+07:00` | Google Antigravity (Gemini 3.8 Flash) | Đọc và phân tích yêu cầu HW05; lập danh mục công việc, sản phẩm cần nộp; đề xuất nội dung file `GEMINI.md`. | Phân tích chi tiết 3 Task chính, các ràng buộc Anti-Cheat, thang điểm 100 và sinh bản dự thảo `GEMINI.md` gồm 10 mục. | Thẩm định và chuẩn hóa phạm vi 3 nhóm endpoint (Auth-heavy, Read-heavy, Transactional), quy ước đặt tên file kịch bản, và trực tiếp duyệt tạo file `GEMINI.md`. | `1ac9a80` |
+| **02** | `2026-11-13T14:46:00+07:00` | Google Antigravity (Gemini 4 Argon / 3.8 Flash) | Đánh giá đề xuất skill tại `proposed-performance-testing-skill.md`, chỉ ra các điểm thiếu sót và tái cấu trúc thành Agent Skill hoàn chỉnh. | Bản nháp ban đầu của AI mắc 5 lỗi kỹ thuật: nhầm endpoint `/api/orders` (trong khi code thật là `/api/checkout`), hiểu sai cơ chế lockout (nghĩ là khóa sau 3 lần sai nhưng code thật cộng 2 nên khóa sau 2 lần sai), thiếu TTFB/connect time trong `jtl_stats.py`, thiếu công cụ quản lý DB SQLite và chưa bám sát mẫu 5 phần của FIT@HCMUS. | **Sinh viên chỉ đạo khắc phục triệt để:**<br/>1. Cập nhật chính xác endpoint thật của SUT (`/api/checkout`).<br/>2. Viết tiện ích `manage_sut_db.py` tự động seed và reset lockout.<br/>3. Bổ sung đo lường TTFB/Connect time vào `jtl_stats.py`.<br/>4. Đồng bộ hóa cấu trúc thư mục với `GEMINI.md`, đóng gói skill vào `.agents/skills/performance-testing-coach/` và xóa file đề xuất nháp. | `c9f57e9` |
+| **03** | `2026-11-13T15:44:36+07:00` | Google Antigravity (Gemini 3.8 Flash) | Lập kế hoạch thực hiện chi tiết theo 10 Phase, phân định rạch ròi trách nhiệm của Agent và Sinh viên, củng cố các bước review bắt buộc trong quy trình kiểm thử hiệu năng (`plan.md`). | Bản dự thảo kế hoạch 10 Phase ban đầu còn thiên về tự động hóa của AI, thiếu các điểm dừng kiểm soát chuyên môn sâu của sinh viên. | **Sinh viên yêu cầu rà soát & tăng cường:**<br/>1. Bổ sung 8 điểm kiểm soát của con người (rà soát Little's Law, bắt lỗi AI sinh mã, chạy thử khói 1 VU, theo dõi Breaking Point trên `htop`, đối chất số liệu log thô và thẩm định code SUT).<br/>2. Chốt kịch bản E2E 5 FRs (`FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08`) và lưu thành `plan.md`. | `1ac9a80` |
+| **04** | `2026-11-13T15:58:36+07:00` | Google Antigravity (Gemini 3.8 Flash) | Triển khai thực thi Phase 0: khởi tạo cây thư mục, seed 200 users vào SQLite, xuất dữ liệu CSV, chạy backend :3000 và khởi tạo `README.md`. | Tạo các thư mục dự án; chạy `manage_sut_db.py seed` tạo 201 user trong `database.sqlite`; xuất `data/users.csv`, `products.csv`, `checkout.csv`; khởi động backend Node.js; tạo `README.md`. | **Sinh viên kiểm tra & nghiệm thu:**<br/>1. Kiểm tra tính hợp lệ của dữ liệu CSV (mỗi VU 1 user riêng).<br/>2. Kiểm tra request login thật trả về token.<br/>3. Chụp ảnh màn hình terminal thông tin phần cứng `evidence/hardware-spec.png` (xác nhận hostname `quocky-linux`) và duyệt nghiệm thu Gate 0. | `1ac9a80`, `2593925` |
+
+---
+
+## 3. Phân Tích Lỗi của AI và Khoảng Cách Năng Lực (AI Error Taxonomy & Gap Analysis)
+
+Qua các lượt trao đổi trong Phase 0, các hạn chế và sai lệch nhận thức điển hình của mô hình AI đối với bài toán kiểm thử hiệu năng bao gồm:
+
+```mermaid
+flowchart TD
+    A["Hạn Chế Cốt Lõi Của Mô Hình AI (HW05 Phase 0)"] --> B["1. Thiên Kiến Suy Diễn Mẫu Phổ Biến<br/>(Generic API Pattern Bias)"]
+    A --> C["2. Ảo Giác Công Nghệ Ngoài Phạm Vi<br/>(Out-of-Scope Infrastructure Bias)"]
+    A --> D["3. Bỏ Qua Đặc Thù Mã Nguồn Backend<br/>(Under-specified Business Logic)"]
+    A --> E["4. Khuynh Hướng Tối Ưu 'Chạy Cho Xong'<br/>(False Green / Minimal Effort Bias)"]
+    
+    B --> B1["Bịa đặt endpoint /api/orders thay vì kiểm tra route thật /api/checkout trong server.js"]
+    C --> C1["Đề xuất tối ưu Redis Session, Prisma Connection Pool trong khi SUT dùng SQLite thuần"]
+    D --> D1["Không nhận ra bug cộng 2 khiến SUT bị khóa sau 2 lần sai thay vì 3 lần theo SRS"]
+    E --> E1["Đặt ramp-up 0s-1s và bỏ qua think-time, gây sốc server ảo và sai lệch RPS thực tế"]
+```
+
+### Chi tiết phân loại lỗi:
+
+1. **Thiên kiến suy diễn từ pattern phổ biến trên Internet (Generic API Pattern Bias):**
+   * *Biểu hiện:* AI tự động đề xuất route `POST /api/orders` cho bước checkout đơn hàng.
+   * *Nguyên nhân:* Mô hình LLM được huấn luyện trên hàng triệu repository mã nguồn mở nên mặc định endpoint tạo đơn hàng là `/orders`, thay vì đọc kỹ mã nguồn `backend/server.js` (dòng 297 định nghĩa route là `/api/checkout`).
+   * *Bài học kiểm thử:* Tuyệt đối không để AI đoán endpoint; mọi path và payload phải được kiểm chứng trực tiếp từ file route của SUT.
+
+2. **Ảo giác đề xuất công nghệ ngoài phạm vi thực tế (Out-of-Scope Infrastructure Bias):**
+   * *Biểu hiện:* Trong các đề xuất tối ưu ban đầu, AI gợi ý tăng kích thước Connection Pool cho Prisma/PostgreSQL và tinh chỉnh Redis Cache.
+   * *Nguyên nhân:* AI đưa ra câu trả lời theo khuôn mẫu "Best Practices" chung của hệ thống thương mại điện tử lớn, bỏ qua thực tế SUT EShop là ứng dụng demo dùng `sqlite3` driver file đơn và xác thực Stateless JWT.
+   * *Bài học kiểm thử:* Kiểm soát nghiêm ngặt theo cẩm nang `optimization-triage.md`, chỉ chấp nhận các đề xuất khớp 100% stack của SUT (như SQLite WAL mode, DB Indexing).
+
+3. **Bỏ qua đặc thù nghiệp vụ cài đặt trong mã nguồn (Under-specified Business Logic):**
+   * *Biểu hiện:* AI cho rằng tài khoản sẽ bị khóa sau 3 lần đăng nhập sai theo đúng mô tả SRS.
+   * *Nguyên nhân:* AI không soi dòng code `const newAttempts = user.login_attempts + 2;` trong `backend/server.js`, dẫn đến việc không lường trước được tài khoản thực tế bị khóa chỉ sau 2 lần sai.
+   * *Bài học kiểm thử:* Kiểm thử phi chức năng phải kết hợp chặt chẽ với kiểm thử hộp trắng (White-box / Gray-box review) để nắm chắc các bẫy logic có thể làm sai lệch kết quả đo lường.
+
+4. **Khuynh hướng tối ưu "Chạy nhanh cho xong" (False Green / Minimal Effort Bias):**
+   * *Biểu hiện:* Khi sinh kịch bản tải, AI thường bỏ qua các Timer hoặc đặt ramp-up 0–1s.
+   * *Nguyên nhân:* AI tối ưu hóa để script chạy ngay lập tức có kết quả, không xem xét độ trễ thao tác thực tế của người dùng thật.
+   * *Bài học kiểm thử:* Bắt buộc áp dụng Công thức Little và Gaussian Random Timer 1.5s–2.5s để mô phỏng tải chân thực.
+
+---
+
+## 4. Bảng Kiểm Toán Tạo Tác (Artifact-Level Audit Table)
+
+| (1) Prompt + Tool | (2) AI Output | (3) Verdict | (4) Reasoning (ISTQB) | (5) Student Fix |
+| :---- | :---- | :---: | :---- | :---- |
+| **Artifact #1: Phân tích yêu cầu & tạo GEMINI.md**<br/>Tool: Gemini 3.8 Flash (2026-11-13 14:14)<br/>*Prompt:* Phân tích yêu cầu bài tập HW05, đề xuất nội dung file GEMINI.md... | Bản dự thảo GEMINI.md gồm 10 mục định hướng quy trình kiểm thử hiệu năng. | **VALID** | Bám sát Mục 2 (Guiding Principles) và Mục 14 (Submission Regulations) của đề bài HW05. | Sinh viên trực tiếp review, phê duyệt đề xuất và yêu cầu tạo file `GEMINI.md`. |
+| **Artifact #2: Tinh chỉnh Agent Skill**<br/>Tool: Gemini 4 Argon / 3.8 Flash (2026-11-13 14:46)<br/>*Prompt:* Đánh giá đề xuất skill tại proposed-performance-testing-skill.md... | Bản nháp kỹ thuật ban đầu mắc 5 lỗi (nhầm endpoint /api/orders, cơ chế lockout +2, thiếu TTFB/connect time, thiếu script DB). | **INCOMPLETE** | Không khớp kiến trúc SUT EShop thực tế; ISTQB Performance Testing yêu cầu hiểu rõ kiến trúc SUT và đo lường chính xác các chỉ số tầng mạng/server. | Sinh viên yêu cầu sửa đổi toàn bộ, bổ sung `manage_sut_db.py`, nâng cấp `jtl_stats.py`, chuẩn hóa `audit_log.py` và đóng gói vào `.agents/skills/performance-testing-coach/`. |
+| **Artifact #3: Lập kế hoạch 10 Phase (plan.md)**<br/>Tool: Gemini 3.8 Flash (2026-11-13 15:44)<br/>*Prompt:* Lập kế hoạch thực hiện chi tiết 10 Phase có kiểm soát... | Kế hoạch 10 Phase phân định trách nhiệm Agent vs Sinh viên. | **VALID** | Đáp ứng Mục 2 (Human Review), Mục 6 và Mục 11 (Anti-Cheat); củng cố vai trò kiểm soát con người. | Sinh viên rà soát các khâu kiểm thử, yêu cầu bổ sung các bước review bắt buộc, chốt luồng E2E 5 FRs và lưu vào `plan.md`. |
+| **Artifact #4: Setup Phase 0 & Dữ liệu CSV**<br/>Tool: Gemini 3.8 Flash (2026-11-13 15:58)<br/>*Prompt:* Triển khai Phase 0, seed 200 users, xuất CSV, kiểm tra SUT... | Tạo thư mục dự án; chạy seed 201 users; xuất users.csv, products.csv, checkout.csv; khởi động backend :3000; tạo README.md. | **VALID** | Đáp ứng yêu cầu Data-driven testing (Mục 6 Task 1) và chuẩn bị môi trường (Bước 1 bài giảng CSC13003). | Sinh viên kiểm tra API login, chụp ảnh `evidence/hardware-spec.png` xác nhận hostname `quocky-linux` và duyệt nghiệm thu Gate 0. |
+
+---
+
+## 5. Tổng Kết Đánh Giá Độ Chính Xác & Chữ Ký Sinh Viên
+
+| Chỉ số đánh giá | Số lượng (Count) | Tỷ lệ phần trăm (Percentage) |
+| :--- | :---: | :---: |
+| **Tổng số tạo tác đã kiểm toán (Total Audited)** | **4** | **100.0%** |
+| **Đạt chuẩn chấp nhận ngay (VALID)** | 3 | 75.0% |
+| **Không đạt, đã bị loại bỏ (INVALID)** | 0 | 0.0% |
+| **Cần chỉnh sửa sau phản biện (INCOMPLETE)** | 1 | 25.0% |
+
+### Kết luận:
+Trợ lý AI thể hiện thế mạnh xuất sắc trong việc hỗ trợ xây dựng khung dự án, thiết kế kiến trúc kịch bản và chuẩn bị dữ liệu kiểm thử. Tuy nhiên, AI thường xuyên mắc các thiên kiến suy diễn từ pattern phổ biến (sai endpoint, nhầm lẫn stack SQLite với Prisma/Redis) và có xu hướng chọn giải pháp "nhanh chóng" làm sai lệch bản chất kiểm thử tải thực tế. Vai trò kiểm soát phản biện và thẩm định trực tiếp của sinh viên là yếu tố quyết định tính đúng đắn và xác thực của toàn bộ kết quả kiểm thử.
+
+### Chữ ký Sinh viên:
+* **Họ và tên:** Nguyễn Quốc Kỳ  
+* **MSSV:** 23120138 – **Lớp:** 23CLC02  
+* **Chữ ký điện tử:** *Nguyen Quoc Ky (Signed)*  
+* **Ngày ký:** 13/11/2026
