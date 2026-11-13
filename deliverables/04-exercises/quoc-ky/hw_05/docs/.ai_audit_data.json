@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "Nguyễn Quốc Kỳ",
+    "student_id": "23120138",
+    "class_cohort": "23CLC02",
+    "assignment_id": "HW#05 (Performance Testing)",
+    "course": "CS423 / CSC13003 – Software Testing",
+    "instructor": "Dr. Lam Quang Vu / Dr. Tran Duy Hoang / MSc. Tran Thi Bich Hanh"
+  },
+  "interactions": [
+    {
+      "task": "Phân tích yêu cầu bài tập & Soạn thảo cẩm nang GEMINI.md",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-13 14:14:57",
+      "prompt": "Đọc và phân tích yêu cầu bài tập tuần 5. Liệt kê chi tiết các công việc cần làm và sản phẩm cần nộp. Dựa trên các yêu cầu của bài tập, đề xuất nội dung cho file GEMINI.md để đảm bảo tuân thủ trong suốt quá trình làm bài. Tạo file GEMINI.md.",
+      "output": "Phân tích chi tiết 3 Task chính, các ràng buộc Anti-Cheat, thang điểm 100 và tạo file GEMINI.md thiết lập bộ khung chỉ đạo toàn diện cho sinh viên và AI.",
+      "verdict": "VALID",
+      "reasoning": "Tuân thủ chặt chẽ Mục 2 (Guiding Principles) và Mục 14 (Submission Regulations) trong đề bài HW05; kế thừa phong cách kỷ luật từ HW04.",
+      "student_fix": "Sinh viên trực tiếp review, phê duyệt đề xuất và yêu cầu tạo file GEMINI.md vào thư mục gốc hw_05/."
+    },
+    {
+      "task": "Đánh giá, tinh chỉnh và hiện thực hóa Agent Skill performance-testing-coach",
+      "tool": "Gemini 4 Argon / Gemini 3.8 Flash",
+      "timestamp": "2026-11-13 14:46:00",
+      "prompt": "Tôi có đề xuất skill dùng cho bài tập tại proposed-performance-testing-skill.md, hãy phân tích và đưa ra đánh giá. Thực hiện các điều chỉnh cho skill với các đề xuất và tiến hành tạo skill trong .agents/ sau khi hoàn thành remove proposed skill ban đầu.",
+      "output": "Chỉ ra 5 điểm thiếu sót của bản đề xuất ban đầu (sai endpoint /api/orders, cơ chế lockout +2, thiếu TTFB/connect time, thiếu script quản lý DB). Tạo bộ skill hoàn chỉnh tại .agents/skills/performance-testing-coach/ và xóa file đề xuất nháp.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Bản nháp ban đầu của AI có một số điểm chưa khớp với kiến trúc SUT EShop (nhầm endpoint, thiếu đo lường TTFB/connect time, thiếu script reset DB). ISTQB Performance Testing yêu cầu hiểu rõ kiến trúc SUT và đo lường chính xác các chỉ số tầng mạng/server.",
+      "student_fix": "Sinh viên yêu cầu sửa đổi toàn bộ các điểm chưa hợp lý, bổ sung script manage_sut_db.py, nâng cấp jtl_stats.py, chuẩn hóa audit_log.py theo mẫu FIT@HCMUS và đóng gói vào .agents/skills/performance-testing-coach/."
+    },
+    {
+      "task": "Lập kế hoạch hành động 10 Phase và củng cố các điểm Review bắt buộc (plan.md)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-13 15:44:36",
+      "prompt": "Lập kế hoạch thực hiện chi tiết để hoàn thành bài tập dựa trên skill này, chia thành các phase, mỗi phase nêu rõ mục đích, agent sẽ làm gì, tôi cần làm gì, kết quả cho ra sẽ là gì. Rà soát lại với yêu cầu của bài tập với các hành động của tôi cần làm ở từng phase, tránh bỏ sót các bước review bắt buộc.",
+      "output": "Kế hoạch 10 Phase chi tiết (Phase 0 đến Phase 9), quy định rõ các điểm kiểm soát của con người: rà soát Little's Law, bắt lỗi AI sinh mã, chạy thử khói 1 VU, theo dõi Breaking Point trên htop, đối chất số liệu log thô và thẩm định mã nguồn SUT.",
+      "verdict": "VALID",
+      "reasoning": "Đáp ứng hoàn toàn Mục 2 (Human Review), Mục 6 (Task 1, 2, 3) và Mục 11 (Anti-Cheat) của đề bài HW05; đảm bảo sinh viên chịu trách nhiệm 100% kết quả.",
+      "student_fix": "Sinh viên rà soát các khâu kiểm thử, yêu cầu bổ sung các bước review bắt buộc, chốt phương án E2E Workflow 5 FRs (FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08) và lưu thành plan.md."
+    },
+    {
+      "task": "Chuẩn bị môi trường Phase 0, Seed 200 users và xuất dữ liệu data-driven CSV",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-13 15:58:36",
+      "prompt": "Áp dụng phương án tối ưu đã đề xuất (E2E Workflow: FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08). Khởi tạo thư mục, chạy script seed 200 user vào SQLite, xuất CSV, kiểm tra SUT backend và tạo README.md.",
+      "output": "Khởi tạo data/, test-plans/, logs/, reports/, evidence/, docs/; chạy manage_sut_db.py seed tạo 201 user trong database.sqlite; xuất data/users.csv, products.csv, checkout.csv; khởi động backend :3000; tạo README.md.",
+      "verdict": "VALID",
+      "reasoning": "Đáp ứng yêu cầu Data-driven testing (Mục 6 Task 1) và chuẩn bị môi trường kiểm thử (Bước 1 bài giảng CSC13003); kiểm tra trước login API để tránh lỗi khi chạy tải.",
+      "student_fix": "Sinh viên kiểm tra API login hoạt động, chụp ảnh terminal phần cứng evidence/hardware-spec.png xác nhận hostname quocky-linux và phê duyệt hoàn tất Phase 0."
+    }
+  ]
+}
