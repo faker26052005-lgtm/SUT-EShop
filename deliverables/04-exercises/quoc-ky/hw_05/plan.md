@@ -14,12 +14,19 @@
 
 Căn cứ theo mục 2, mục 6 và mục 11 của đề bài [`materials/hw05.md`](materials/hw05.md), bài tập HW05 áp dụng chiến lược **AI-First có sự kiểm soát và chịu trách nhiệm 100% của sinh viên (Human Review)**. Mọi kết quả đo lường, kịch bản kiểm thử và phân tích số liệu không được coi là hoàn tất nếu thiếu các bước thẩm định, phản biện và xác thực trực tiếp từ sinh viên.
 
-### 1. Nguyên tắc Reviewer Gatekeeper Protocol
+### 1. Nguyên tắc Reviewer Gatekeeper Protocol (5 Quy Tắc Vi Mô)
 1. **Kiểm soát từng Phase độc lập (Phase-by-Phase Gate):** Tiến trình thực hiện bắt buộc chia thành 10 Phase tuần tự. AI tuyệt đối không tự ý gộp nhiều Phase. Kết thúc mỗi Phase, AI phải dừng lại để sinh viên nghiệm thu mới được chuyển bước.
-2. **Quy tắc "Hỏi trước khi Áp dụng" (Ask-Before-Apply):** AI phải giải thích dự định kỹ thuật và hỏi ý kiến sinh viên trước khi tạo mới/sửa đổi file hoặc chạy các lệnh thực thi hệ thống.
-3. **Chống bịa đặt số liệu (Zero Hallucination with Ground Truth):**
-   * Toàn bộ số liệu báo cáo bắt buộc phải trích xuất từ file log `.jtl` thật (qua `scripts/jtl_stats.py`) và tài nguyên phần cứng đo đạc thực tế (qua `scripts/monitor_resources.py` và `htop`).
-   * Sinh viên trực tiếp phản biện các ngộ nhận và ảo giác của AI thông qua công cụ đối chất `scripts/jtl_compare.py`.
+2. **Duyệt Đề cương trước khi Tạo Tạo tác (Pre-Artifact Outline Approval):** Trước khi tạo mới hoặc sửa đổi bất kỳ file nào (tài liệu `.md`, kịch bản `.jmx`, script `.py`, dữ liệu `.csv`), AI **bắt buộc phải trình bày Dàn ý (Outline) hoặc nội dung dự kiến** cho Reviewer duyệt. Chỉ tạo file sau khi Reviewer đồng ý.
+3. **Kiểm duyệt Commit Git trước khi Thực hiện (Pre-Commit Review Protocol):**
+   - **Tuyệt đối cấm commit trước rồi mới thông báo.**
+   - Trước mỗi commit, AI phải:
+     a) Liệt kê danh sách các file dự kiến stage (`git status`).
+     b) Đề xuất commit message chuẩn Conventional Commits (tiếng Anh, câu mệnh lệnh, $\le 72$ ký tự).
+     c) Chờ Reviewer duyệt và chỉ chạy lệnh `git commit` sau khi nhận được sự đồng ý.
+4. **Phê duyệt Lệnh Thực thi Hệ thống (Pre-Execution Approval):** Trước khi chạy lệnh shell làm thay đổi trạng thái (chạy JMeter CLI, reset DB, mở khóa tài khoản, chạy script phân tích), AI phải trình bày câu lệnh CLI chính xác và giải thích mục đích để Reviewer phê duyệt.
+5. **Chống bịa đặt số liệu (Zero Hallucination with Ground Truth):**
+   - Toàn bộ số liệu báo cáo bắt buộc phải trích xuất từ file log `.jtl` thật (qua `scripts/jtl_stats.py`) và tài nguyên phần cứng đo đạc thực tế (qua `scripts/monitor_resources.py` và `htop`).
+   - Sinh viên trực tiếp phản biện các ngộ nhận và ảo giác của AI thông qua công cụ đối chất `scripts/jtl_compare.py`.
 
 ### 2. Các Ràng buộc Chống Gian lận Bắt buộc (Anti-Cheat Constraints)
 * **Quy ước tên file kịch bản:** Bắt buộc tuân thủ `<MSSV>_{ScenarioType}_{YYYYMMDD}.jmx` (Ví dụ: `23120138_Load_20261113.jmx`).

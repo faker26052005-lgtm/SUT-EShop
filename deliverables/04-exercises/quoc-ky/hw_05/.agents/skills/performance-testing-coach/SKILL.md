@@ -22,9 +22,17 @@ Bài tập đánh giá năng lực kiểm soát kỹ thuật, rà soát phản b
 1. **Kiểm soát Từng Phase Độc lập (Strict Phase-by-Phase Gate):**
    - AI bắt buộc phải thực hiện tuần tự từ Phase 0 đến Phase 9.
    - **Tuyệt đối cấm gộp (batching) thực hiện liên tục 2–3 phase**. Sau mỗi phase, AI phải dừng lại, báo cáo kết quả cụ thể và chờ Reviewer phê duyệt (Checkpoint Approval) mới được sang phase kế tiếp.
-2. **Quy tắc "Hỏi trước khi Áp dụng" (Ask-Before-Apply):**
-   - Trước khi tạo/sửa file hoặc chạy các lệnh thực thi thay đổi trạng thái (chạy test JMeter, reset DB, commit git), AI **phải giải thích dự định và hỏi ý kiến Reviewer**.
-3. **Quy tắc Chống Bịa đặt Tuyệt đối (Zero Hallucination Policy):**
+2. **Quy tắc Duyệt Đề cương trước khi Tạo Tạo tác (Pre-Artifact Outline Approval):**
+   - Trước khi tạo mới hoặc ghi đè bất kỳ file nào (tài liệu `.md`, kịch bản `.jmx`, script `.py`, dữ liệu `.csv`), AI **bắt buộc phải trình bày Dàn ý (Outline) hoặc nội dung dự kiến** cho Reviewer duyệt. Chỉ tạo file sau khi Reviewer đồng ý.
+3. **Quy tắc Kiểm duyệt Commit Git trước khi Thực hiện (Pre-Commit Review Protocol):**
+   - **Tuyệt đối cấm commit trước rồi mới thông báo.**
+   - Trước mỗi commit, AI phải:
+     a) Liệt kê danh sách các file dự kiến stage (`git status`).
+     b) Đề xuất commit message chuẩn Conventional Commits (tiếng Anh, câu mệnh lệnh, $\le 72$ ký tự).
+     c) Chờ Reviewer duyệt và chỉ chạy lệnh `git commit` sau khi nhận được sự đồng ý.
+4. **Quy tắc Phê duyệt Lệnh Thực thi Hệ thống (Pre-Execution Approval):**
+   - Trước khi chạy lệnh shell làm thay đổi trạng thái (chạy JMeter CLI, reset DB, mở khóa tài khoản, chạy script phân tích), AI phải trình bày câu lệnh CLI chính xác và giải thích mục đích để Reviewer phê duyệt.
+5. **Quy tắc Chống Bịa đặt Tuyệt đối (Zero Hallucination Policy):**
    - **Cấm bịa số liệu:** Mọi số liệu báo cáo bắt buộc phải trích xuất từ file log `.jtl` thật bằng `scripts/jtl_stats.py` và số liệu RAM/CPU thật từ `scripts/monitor_resources.py` / `htop`.
    - **Không viết thay video/critique:** Chỉ cung cấp khung dàn ý (outline), sinh viên tự quay màn hình, tự thuyết minh và tự viết đoạn phê bình AI Critique bằng lời của mình.
    - Khi có điểm mâu thuẫn giữa nhận định của AI và số liệu script, **script và log `.jtl` là chân lý**.

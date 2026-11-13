@@ -17,7 +17,7 @@
 Thiết kế một kịch bản **End-to-End (E2E) Workflow** duy nhất đi xuyên suốt cả 3 nhóm endpoint, không được trùng lặp luồng với các thành viên khác trong nhóm seminar:
 1. **Auth-heavy:** Đăng nhập (`POST /api/login`), lưu ý xử lý cơ chế khóa tài khoản sau 3 lần thất bại (*Account Lockout*).
 2. **Read-heavy:** Duyệt danh mục/tìm kiếm sản phẩm (`GET /api/products`), xem chi tiết sản phẩm (`GET /api/products/:id`).
-3. **Transactional:** Thêm sản phẩm vào giỏ (`POST /api/cart`), thực hiện đặt hàng / thanh toán (`POST /api/orders`).
+3. **Transactional:** Thêm sản phẩm vào giỏ (`POST /api/cart`), thực hiện đặt hàng / thanh toán (`POST /api/checkout`).
 
 *Kịch bản mô phỏng Virtual User:* Đăng nhập tài khoản hợp lệ $\rightarrow$ Tìm kiếm / Xem chi tiết sản phẩm $\rightarrow$ Thêm vào giỏ hàng $\rightarrow$ Tiến hành Checkout tạo đơn hàng.
 
@@ -30,6 +30,24 @@ Thiết kế một kịch bản **End-to-End (E2E) Workflow** duy nhất đi xuy
   - Cấm can thiệp hoặc làm giả số liệu hiệu năng, file log `.jtl`, thư mục báo cáo HTML hoặc ảnh chụp tài nguyên.
   - Toàn bộ kết quả phải được trích xuất từ lần chạy thật trên môi trường máy cá nhân.
 - **Hành vi SUT:** Khi có kết quả fail hoặc phản hồi lạ, phải đối chiếu mã nguồn backend và database trước khi quy kết là bug hoặc bottleneck.
+
+### 🛡️ Quy chế Kiểm soát Thao tác của Reviewer (Reviewer Gatekeeper Protocol)
+Nhằm đảm bảo tính xác thực, minh bạch và tuân thủ tuyệt đối quy định "Human-in-the-loop", AI và Sinh viên bắt buộc thực thi 5 quy tắc vi mô sau:
+1. **Phê duyệt Đề cương Tạo tác trước khi Tạo file (Pre-Artifact Outline Approval):**
+   - Trước khi tạo mới hoặc ghi đè bất kỳ file tạo tác nào (tài liệu `.md`, kịch bản `.jmx`, script `.py`, dữ liệu `.csv`), AI **bắt buộc phải trình bày Dàn ý (Outline) hoặc nội dung dự kiến** cho Reviewer duyệt.
+   - Chỉ khi Reviewer xác nhận đồng ý hoặc yêu cầu chỉnh sửa xong, AI mới được phép ghi file vào đĩa.
+2. **Kiểm duyệt Commit Git trước khi Thực hiện (Pre-Commit Review Protocol):**
+   - **Tuyệt đối cấm commit trước rồi mới thông báo.**
+   - Trước mỗi commit, AI phải:
+     a) Liệt kê danh sách các file dự kiến stage (`git status`).
+     b) Đề xuất commit message chuẩn Conventional Commits (tiếng Anh, câu mệnh lệnh, $\le 72$ ký tự).
+     c) Chờ Reviewer duyệt và chỉ chạy lệnh `git commit` sau khi nhận được sự đồng ý.
+3. **Phê duyệt Lệnh Thực thi Hệ thống (Pre-Execution Approval):**
+   - Trước khi thực thi bất kỳ lệnh shell làm thay đổi trạng thái (chạy JMeter CLI, reset DB, mở khóa tài khoản, chạy script phân tích), AI phải trình bày câu lệnh CLI chính xác và giải thích mục đích để Reviewer phê duyệt.
+4. **Quyền Phản biện & Bắt buộc Dẫn chứng (Critical Disagreement & Citation):**
+   - Reviewer có toàn quyền chất vấn và từ chối các đề xuất của AI nếu phát hiện tính toán sai lệch (Little's Law), suy diễn sai (nhầm endpoint, nhầm metric) hoặc nuốt lỗi. Mọi lập luận phản biện phải được đối chiếu với slide bài giảng CSC13003, ISTQB, RFC hoặc mã nguồn SUT.
+5. **Nghiệm thu Chốt Cổng Phase (Strict Phase Gate Sign-off):**
+   - Tuyệt đối cấm AI tự động nhảy sang phase kế tiếp. Kết thúc mỗi phase, AI phải dừng lại, báo cáo kết quả và chỉ bước sang phase mới khi Reviewer chính thức ra lệnh nghiệm thu Gate.
 
 ---
 
