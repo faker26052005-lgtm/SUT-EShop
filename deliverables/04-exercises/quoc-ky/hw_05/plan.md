@@ -51,6 +51,21 @@ flowchart TD
     P8 --> P9["Phase 9: Video Demo, Đóng gói Zip & Nộp bài"]
 ```
 
+### 📊 Bảng Theo Dõi Tiến Độ & Chốt Cổng Nghiệm Thu (Phase Progress & Gate Sign-off Board)
+
+| Phase | Nội dung công việc chính | Trạng thái | Cổng nghiệm thu (Gate) | Commit Hash / Minh chứng |
+| :---: | :--- | :---: | :---: | :--- |
+| **0** | Khởi tạo cấu trúc, dữ liệu CSV (200 users), seed DB, ảnh phần cứng | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `1ac9a80`, `af0ad33`, `a3824dc`, `8b0da73` |
+| **1** | Thiết kế thông số tải (Little's Law), SLA, 3 Listeners độc lập | `PENDING` ⏳ | Chờ bắt đầu & duyệt thông số | Sẵn sàng mở cổng khi Reviewer yêu cầu |
+| **2** | Sinh bản thảo kịch bản JMeter `.jmx` (AI Draft) | `PENDING` ⏳ | Chưa mở cổng | Dự kiến commit bản nháp JMX |
+| **3** | Human Review, sửa lỗi AI, chạy Smoke test 1 VU xác thực luồng | `PENDING` ⏳ | Bắt buộc Reviewer duyệt | Chạy `validate_jmx.py` & Smoke pass |
+| **4** | Thực thi Load / Stress / Spike Tests (Task 1) & chụp ảnh `htop` | `PENDING` ⏳ | Chốt số liệu Task 1 | Raw logs `.jtl`, HTML reports, ảnh `htop` |
+| **5** | Kiểm thử Ngâm Endurance Test (10–15p) đo ngưỡng bền & rò rỉ RAM | `PENDING` ⏳ | Chốt ngưỡng bền | Log Endurance, biểu đồ tài nguyên RSS |
+| **6** | Phân tích AI & Săn lỗi hiểu sai (Misinterpretation Hunt - Task 2) | `PENDING` ⏳ | Đối chất $\ge 3$ lỗi | Script `jtl_compare.py`, đối chiếu log thô |
+| **7** | Thẩm định tối ưu (Feasible vs Hallucinated) & Báo bug SUT (Task 2) | `PENDING` ⏳ | Duyệt danh sách bug | `docs/bug-report.md`, ảnh `evidence/bugs/` |
+| **8** | Đề xuất Continuous Performance Testing & Trade-offs (Task 3 - G9.6)| `PENDING` ⏳ | Duyệt sơ đồ CI/CD | Sơ đồ Mermaid, bài luận Trade-offs |
+| **9** | Video Demo chính chủ, Skill Demo, xuất PDF, đóng gói nộp bài | `PENDING` ⏳ | Nghiệm thu toàn bài | `23120138_HW05_AI_Performance_100.zip` |
+
 ---
 
 ## III. Chi tiết Kế hoạch Hành động Từng Phase (Chi tiết Trách nhiệm Sinh viên)
