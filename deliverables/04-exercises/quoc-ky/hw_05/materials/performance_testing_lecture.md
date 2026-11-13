@@ -1,0 +1,126 @@
+# Performance Testing
+**Course:** Software Testing (CSC13003)  
+**Institution:** fit@hcmus - Department of Software Engineering  
+
+---
+
+## Table of Contents
+1. [What is Performance Testing?](#what-is-performance-testing)
+2. [Why to do Performance Testing?](#why-to-do-performance-testing)
+3. [Types of Performance Testing](#types-of-performance-testing)
+4. [How to do Performance Testing?](#how-to-do-performance-testing)
+
+---
+
+## 1. What is Performance Testing?
+
+Performance testing is a type of non-functional testing that ensures software applications perform properly under their expected workload.
+
+### Goals and Focus
+* **The main goal is:**
+  * **Not** to find bugs.
+  * To eliminate performance bottlenecks.
+* **The focus is on:**
+  * **Speed:** Whether the application responds quickly.
+  * **Scalability:** The maximum user load the application can handle.
+  * **Stability:** If the application is stable under varying loads.
+
+### Common Performance Problems
+* **Long load time:** Long initial time to start an application.
+* **Poor response time:** Delayed output response to an input.
+* **Poor scalability:** Does not support a large enough number of users.
+* **Bottlenecks:** Obstacles that degrade overall system performance.
+
+### Example Performance Test Cases
+* Verify response time is not more than 4 secs when 1000 users access the website simultaneously.
+* Verify response time of the Application Under Load is within an acceptable range when the network connectivity is slow.
+* Check the maximum number of users that the application can handle before it crashes.
+* Check database execution time when 500 records are read/written simultaneously.
+* Check CPU and memory usage of the application and the database server under peak load conditions.
+* Verify the response time of the application under low, normal, moderate, and heavy load conditions.
+
+### Performance Testing Metrics
+1. **CPU utilization:** Percentage of CPU capacity utilized.
+2. **Memory utilization:** Utilization of the primary memory.
+3. **Response times:** Time between sending a request and receiving a response.
+4. **Average load time:** Time to complete the loading process.
+5. **Throughput:** The number of transactions that can be handled in a second.
+6. **Average latency / Wait time:** The time spent by a request in a queue before getting processed.
+7. **Bandwidth:** The volume of data transferred per second.
+8. **Requests per second:** The number of requests handled per second.
+9. **Error rate:** The percentage of requests resulting in errors.
+10. **Transactions Passed/Failed:** The percentage of passed/failed transactions.
+
+---
+
+## 2. Why to do Performance Testing?
+
+Performance issues can cause significant financial and reputational damage to a business. 
+
+* Most users click away after 8 seconds of delay.
+* $4.4 billion business revenue loss due to poor web applications performance.
+* Aberdeen found that inadequate performance could impact revenue by up to 9%.
+* Business performance begins to suffer at 5.1 seconds of delay in response times of web applications and 3.9 for critical applications.
+* **Real-world Examples:**
+  * Only a 5-minute downtime of Google.com (19-Aug-13) is estimated to cost the search giant as much as $545,000.
+  * It's estimated that companies lost sales worth $1100 per second due to a recent Amazon Web Service Outage.
+
+### The Cost of a 1-Second Delay
+A **1 SECOND DELAY** in page load time equals:
+* **7%** Loss in conversation/conversions.
+* **11%** Fewer page views.
+* **16%** Decrease in customer satisfaction.
+
+*In dollar terms, this means that if your site typically earns $100,000 a day, this year you could lose $2.5 MILLIONS in sales.*
+
+### Benefits of Performance Testing
+* Help ensure the software meets the expected levels of service.
+* Provide a positive user experience.
+* Highlight improvements relative to speed, stability, and scalability.
+* Avoid the consequences of untested software, which might suffer from different types of problems that lead to a damaged brand reputation.
+
+---
+
+## 3. Types of Performance Testing
+
+| Testing Type | Description |
+| :--- | :--- |
+| **Load testing** | Checks the product's ability to perform under anticipated user loads. The objective is to identify performance congestion before the software product is launched in the market. |
+| **Endurance testing** | Performed to ensure the software can handle the expected load over a long period of time. |
+| **Stress testing** | Involves testing a product under extreme workloads to see whether it handles high traffic or not. The objective is to identify the breaking point of a software product. |
+| **Volume testing** | Large number of data is saved in a database and the overall software system's behavior is observed. The objective is to check product's performance under varying database volumes. |
+| **Spike testing** | Tests the product's reaction to sudden large spikes in the load generated by users. |
+| **Scalability testing** | Software application's effectiveness is determined in scaling up to support an increase in user load. It helps in planning capacity addition to your software system. |
+
+---
+
+## 4. How to do Performance Testing?
+
+A standard 7-step process is followed to execute performance testing effectively:
+
+### Step 1 - Identify test environment
+* Identify the testing environment and know what testing tools are available at your disposal.
+* Understand the details of all the hardware, software, and different network configurations ahead of time.
+
+### Step 2 - Determine performance criteria
+* Identify the general performance metrics.
+* Identify the performance success criteria.
+
+### Step 3 - Plan and design
+* Identify key scenarios by considering user variability and test data.
+* Plan performance.
+* Simulate a variety of use cases.
+* Outline what metrics will be gathered.
+
+### Step 4 - Configure test environment
+* Arrange all the necessary testing tools and monitoring resources.
+
+### Step 5 - Implement test design
+* Design performance tests according to performance criteria and metrics.
+
+### Step 6 - Run tests
+* Execute and monitor the performance tests.
+
+### Step 7 - Analyze and retest
+* Analyze the finding and fine-tune the test again to see an increase or decrease in performance.
+* Run the tests again using the same or different parameters.
