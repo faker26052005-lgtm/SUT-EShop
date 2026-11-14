@@ -47,6 +47,156 @@
       "verdict": "VALID",
       "reasoning": "Đáp ứng yêu cầu Data-driven testing (Mục 6 Task 1) và chuẩn bị môi trường kiểm thử (Bước 1 bài giảng CSC13003); kiểm tra trước login API để tránh lỗi khi chạy tải.",
       "student_fix": "Sinh viên kiểm tra API login hoạt động, chụp ảnh terminal phần cứng evidence/hardware-spec.png xác nhận hostname quocky-linux và phê duyệt hoàn tất Phase 0."
+    },
+    {
+      "task": "Rà soát thông số phần cứng & phân biệt RAM/Swap từ hardware-spec (Bước 1.1 - P1.1)",
+      "tool": "Gemini 4 Hydrogen / Gemini 3.8 Flash",
+      "timestamp": "2026-11-14 07:35:31",
+      "prompt": "Hãy rà soát lại thông tin RAM trong kết quả P1. Hiện tại, kết quả ghi: RAM: 14.75 GiB, Swap: 4.00 GiB. Hãy kiểm tra hardware-spec.png để xác định 14.75 GiB là Total RAM hay Available RAM. Yêu cầu: Phân biệt Total RAM, Used RAM, Available RAM và Swap. Không tự suy luận hoặc thay đổi giá trị nếu ảnh không cung cấp đủ thông tin. Đề xuất cách ghi thông số RAM phù hợp trong báo cáo Performance Testing.",
+      "output": "Xác nhận 14.75 GiB là Total RAM, Used RAM là 10.45 GiB (71%), Available RAM là 4.4 GiB (theo free -h), Swap 4.00 GiB (Used 1.31 GiB). Đề xuất cách ghi: Total RAM: 14.75 GiB (Used 10.45 GiB / Available 4.4 GiB); Swap: 4.00 GiB (Used 1.31 GiB).",
+      "verdict": "INVALID",
+      "reasoning": "Nguyên tắc đo lường tài nguyên kiểm thử: Cần phân biệt rõ Total RAM với Available RAM thực tế (4.4 GiB) để xác định dung lượng bộ nhớ khả dụng cho tiến trình JMeter JVM và Node.js khi chạy đồng thời (co-located). AI ban đầu đọc nhầm Total RAM thành bộ nhớ chung và bỏ qua Available RAM.",
+      "student_fix": "Sinh viên đối chiếu trực tiếp lệnh free -h và fastfetch trên ảnh evidence/hardware-spec.png, yêu cầu tách bạch rõ ràng Total RAM, Used RAM, Available RAM và Swap trong bảng cấu hình phần cứng của báo cáo docs/main-report.md."
+    },
+    {
+      "task": "Kiểm chứng kiến trúc SQLite & Concurrency từ mã nguồn SUT EShop (Bước 1.1 - P1.2)",
+      "tool": "Gemini 4 Hydrogen / Gemini 3.8 Flash",
+      "timestamp": "2026-11-14 07:47:53",
+      "prompt": "Hãy kiểm tra mã nguồn SUT để xác định: 1. SQLite driver/package đang sử dụng. 2. Journal mode hiện tại (DELETE, WAL hoặc mode khác). 3. busy_timeout có được cấu hình không và giá trị thực tế. 4. Những endpoint nào trong E2E workflow thực sự thực hiện INSERT/UPDATE/DELETE. Chỉ báo cáo kết quả có bằng chứng từ mã nguồn hoặc cấu hình. Không tự suy luận khi không tìm thấy thông tin.",
+      "output": "Driver sqlite3@^6.0.1 (resolved 6.0.1); PRAGMA journal_mode = delete; busy_timeout chưa cấu hình trong mã nguồn, chưa xác minh runtime; chỉ POST /api/login (UPDATE users) và POST /api/checkout (INSERT orders) thực hiện ghi CSDL; POST /api/cart chỉ cập nhật biến RAM userCarts; GET products chỉ đọc SELECT.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB Architecture Analysis: Phải phân biệt rõ concurrent readers (cho phép đọc đồng thời) và single-writer concurrency limitation của SQLite. Nguy cơ SQLITE_BUSY chỉ phát sinh khi tranh chấp khóa ghi vượt quá busy_timeout, không phải mọi request ghi đều gây lỗi. AI ban đầu chỉ nhận định cảm tính mà không kiểm tra cấu hình mã nguồn.",
+      "student_fix": "Sinh viên yêu cầu quét trực tiếp package.json, database.js, server.js và database.sqlite; hiệu chỉnh bảng môi trường chỉ rõ single-writer concurrency limitation và bóc tách chính xác các endpoint có thao tác ghi SQLite."
+    },
+    {
+      "task": "Chiến lược quản lý tài khoản (Lockout) & Xác minh dữ liệu CSV (Bước 1.1 - P1.3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 07:55:40",
+      "prompt": "Hãy rà soát chiến lược quản lý tài khoản và dữ liệu kiểm thử trong kết quả P1. Yêu cầu: 1. Đề xuất chiến lược sử dụng tài khoản riêng biệt cho từng Virtual User. 2. Làm rõ cách tránh login sai và tránh sử dụng tài khoản đang bị khóa. 3. Phân biệt việc reset lockout giữa các lần chạy với việc quản lý tài khoản trong cùng một lần chạy. 4. Xác định những thông tin về CSV cần xác minh trước khi test. 5. Không khẳng định 200 users hoặc tính hợp lệ của Product ID nếu chưa có bằng chứng từ dữ liệu thực tế.",
+      "output": "Đề xuất chiến lược cấp phát 1-1 qua CSV Data Set Config (Recycle on EOF = False); phân biệt Inter-test cleanup (reset DB) vs Intra-test orchestration; xác minh thực tế data/users.csv có 201 user hợp lệ, 5 products (ID 1-5 khớp bảng products) và 5 checkout data.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Test Data Management (ISTQB): Để tránh cascade lockout và giảm thiểu tranh chấp khóa ghi SQLite trên cùng một dòng user, mỗi Virtual User bắt buộc phải được cấp phát một tài khoản độc lập duy nhất; số VU không được vượt quá số tài khoản khả dụng trong CSV. AI ban đầu tự khẳng định 200 users khi chưa đối chiếu file thật.",
+      "student_fix": "Sinh viên kiểm tra đối chiếu thực tế wc -l data/*.csv và database.sqlite; yêu cầu thiết lập quy trình quản lý tài khoản 2 cấp độ (Inter-test cleanup qua manage_sut_db.py unlock và Intra-test orchestration qua CSV Data Set Config) và cập nhật Mục 1.2 của báo cáo."
+    },
+    {
+      "task": "Chuẩn hóa định nghĩa Error Rate & Phân cấp lỗi theo ISTQB / RFC 9110 (Bước 1.1 - P1.4)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 07:57:50",
+      "prompt": "Hãy rà soát định nghĩa Error Rate trong kết quả P1. Yêu cầu: 1. Phân biệt expected functional responses và unexpected errors. 2. Giải thích vì sao không nên mặc định tất cả HTTP 4xx đều là lỗi. 3. Phân biệt lỗi nghiệp vụ, lỗi ứng dụng và lỗi kết nối/timeout. 4. Đề xuất cách xác định Error Rate dựa trên expected outcome của từng HTTP sampler. 5. Làm rõ cách xử lý HTTP 403 do Account Lockout trong quá trình kiểm thử. Đề xuất định nghĩa Error Rate phù hợp để sử dụng trong Performance Testing với JMeter.",
+      "output": "Phân biệt 3 cấp độ lỗi (Nghiệp vụ vs Ứng dụng/SQLite Lock vs Hạ tầng kết nối/Timeout); định nghĩa Error Rate theo tỷ lệ Failed Assertions trên tổng samples; quy định HTTP 403 trong kịch bản Happy Path là Unexpected Error và bắt buộc tính vào Error Rate để kích hoạt vi phạm SLA.",
+      "verdict": "INVALID",
+      "reasoning": "ISTQB Performance Testing & RFC 9110: Nhóm mã 4xx là Client Error, trong kiểm thử phủ định có thể là kết quả mong đợi; không thể mặc định mọi 4xx đều là lỗi hiệu năng. Error Rate trong JMeter phải dựa trên Expected Outcome và các bộ kiểm tra Response Assertions. AI ban đầu đã đồng nhất mọi 4xx thành lỗi.",
+      "student_fix": "Sinh viên yêu cầu định nghĩa lại Error Rate theo công thức chuẩn hóa dựa trên Failed Assertions (Status Code = 200 và JSON Body contract), phân loại 3 cấp độ lỗi và đưa vào Mục 2.1.3 của main-report.md."
+    },
+    {
+      "task": "Chuẩn hóa khái niệm Thông lượng (Throughput) & Đo lường chu trình E2E (Bước 1.1 - P1.5)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:01:27",
+      "prompt": "Hãy rà soát cách sử dụng chỉ số Throughput (RPS) trong kết quả P1. Workflow E2E dự kiến gồm 5 HTTP requests: login, products, products/:id, cart, checkout. Yêu cầu: 1. Phân biệt Request Throughput (requests/sec) và E2E Iteration Throughput (iterations/sec). 2. Giải thích mối quan hệ giữa hai chỉ số khi một iteration gồm nhiều HTTP requests. 3. Làm rõ sự khác biệt giữa Target RPS và Actual RPS. 4. Đề xuất cách ghi nhận throughput trong JMeter để tránh nhầm lẫn giữa số request và số workflow hoàn thành. 5. Không giả định mọi iteration đều tạo ra đúng 5 requests thành công nếu workflow có thể dừng giữa chừng.",
+      "output": "Phân biệt Request Throughput (req/s) và E2E Iteration Throughput (it/s hoặc tx/s); chỉ ra mối quan hệ bất đẳng thức khi chu trình dừng ở bước k < 5; phân biệt Target vs Actual Throughput và hiện tượng Throughput Saturation; đề xuất giải pháp bọc 5 samplers trong Transaction Controller (Generate parent sample = true).",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Little's Law & Transaction Analysis: Việc quy đổi cào bằng Total Requests / 5 là ngộ nhận nguy hiểm khi có request bị lỗi giữa chừng (thiếu token hoặc crash). Cần dùng Transaction Controller để đo lường chính xác thông lượng của toàn bộ chu trình hoàn chỉnh. AI ban đầu đã dùng RPS chung chung.",
+      "student_fix": "Sinh viên yêu cầu bóc tách rõ bảng phân loại thông lượng, mối quan hệ toán học và cảnh báo chống ngộ nhận; quy định chuẩn kỹ thuật dùng Transaction Controller parent sample trong JMeter và cập nhật vào Mục 2.1.2 của báo cáo."
+    },
+    {
+      "task": "Xây dựng hệ thống tiêu chí thành công đa tầng (SLA, Breaking Point, Recovery, Soak) (Bước 1.1 - P1.6)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:05:08",
+      "prompt": "Rà soát toàn diện Resource Utilization và Success Criteria của 4 kịch bản (Load, Stress, Spike, Endurance). Yêu cầu: Phân tầng CPU Node.js vs System; đánh giá RSS theo xu hướng dốc (Trend & Slope) thay vì RAM cố định; phân biệt Target SLA vs Warning Threshold ở Load Test; phân biệt Degradation Threshold, Sustainable Throughput và Breaking Point 4 điều kiện ở Stress Test; bổ sung Recovery Time <= 60s ở Spike Test; phân biệt Test Duration 10-15m vs Monitoring Window 60s ở Endurance Test.",
+      "output": "Hệ thống tiêu chí đa tầng: Load Test có Hard SLA vs Warning Threshold, HTTP 5xx = 0%, CPU < 75%, delta RSS <= 15%; Stress Test có hệ điều kiện Breaking Point 4 dấu hiệu và tiêu chí sống sót tiến trình; Spike Test có Recovery Time <= 60s (cần xác nhận) qua 3 trụ cột; Endurance Test phân biệt Test Duration 10-15m vs Monitoring Window 60s, nhận diện Memory Leak do biến userCarts theo độ dốc d(RSS)/dt > 0, trần an toàn Available RAM >= 1.0 GiB.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Node.js V8 Runtime & Performance SLA Engineering: Event Loop là đơn luồng nên khi chạm 100% là nghẽn dù CPU hệ thống thấp; V8 GC tạo dạng răng cưa tự nhiên; Stress Test không bị ràng buộc SLA Load Test mà để tìm điểm gãy; Endurance Test đòi hỏi thời lượng ngâm đủ dài 10-15 phút để bộc lộ lỗi rò rỉ bộ nhớ. AI ban đầu đưa tiêu chí cảm tính và nhầm lẫn mốc 60s.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo chuẩn hóa, bổ sung các công thức định lượng (Drift Rate, Degradation Rate, Breaking Point Conditions) và hoàn thiện toàn bộ các bảng tiêu chí chi tiết a, b, c, d, e trong Mục 2.1 của main-report.md."
+    },
+    {
+      "task": "Xác minh API Contract & Luồng E2E đối chiếu mã nguồn SUT (Bước 1.2 - Prompt 2.1)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:32:39",
+      "prompt": "Rà soát lại thiết kế E2E Workflow bằng cách đối chiếu trực tiếp mã nguồn SUT cho 5 endpoint (login, products, products/:id, cart, checkout): HTTP method, URL, headers, auth, body, response, thao tác DB/RAM, điều kiện thất bại. Kiểm tra xem POST /api/cart có thực sự tạo trạng thái được POST /api/checkout sử dụng không, checkout có lấy dữ liệu từ cart hay chỉ dùng total_amount từ client.",
+      "output": "Xác minh chính xác 100% API contract từ server.js; phát hiện kiến trúc quan trọng: POST /api/cart (lưu RAM userCarts) và POST /api/checkout (nhận total_amount từ client và insert CSDL) bị tách rời hoàn toàn (decoupled); GET /api/products/:id trả về HTTP 200 với body rỗng {} khi không tìm thấy thay vì 404.",
+      "verdict": "VALID",
+      "reasoning": "Source Code Verification & API Contract Testing: Trực tiếp đối chiếu mã nguồn backend để phát hiện điểm dị biệt kiến trúc của SUT EShop trước khi thiết kế kịch bản test.",
+      "student_fix": "Sinh viên xác nhận đồng ý với phát hiện kiến trúc; giữ nguyên luồng 5 bước để mô phỏng chính xác hành trình người dùng mua hàng thực tế, đồng thời quy định client phải gửi dữ liệu checkout độc lập từ file checkout.csv."
+    },
+    {
+      "task": "Tinh chỉnh phân loại Endpoint & Bản chất thao tác kỹ thuật (Bước 1.2 - Prompt 2.1 Refinement)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:59:32",
+      "prompt": "Rà soát và điều chỉnh: phân biệt rõ Business Classification theo HW05 và Technical Classification thực tế cho POST /api/cart (không đồng nhất In-Memory Stateful Operation với Database Transaction); không tự kết luận POST /api/login là CPU-bound chỉ vì jwt.sign(); phân biệt Database Write Operation với Business Transaction ở POST /api/checkout.",
+      "output": "Bóc tách bảng phân loại 2 tầng: login là Database Read/Write + Lightweight JWT Signing (không gắn nhãn cảm tính CPU-bound); cart là Stateful In-Memory Operation (RAM-only), không có tính chất ACID; checkout là Single-statement Database Write Operation (Autocommit INSERT), không có explicit transaction.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Software Architecture & Database Transactions: Thuật toán HMAC-SHA256 ký JWT diễn ra trong vài chục micro-giây không thể xem là nút thắt CPU-bound; cart chỉ là thao tác đột biến RAM không có ACID; checkout là câu lệnh autocommit INSERT đơn lẻ, không có khối transaction tường minh (BEGIN ... COMMIT).",
+      "student_fix": "Sinh viên yêu cầu bóc tách rõ bảng 2 tầng (Phân loại nghiệp vụ HW05 vs Bản chất kỹ thuật SUT); chuẩn hóa login thành DB Read/Write + Lightweight JWT Signing, cart thành Stateful In-Memory Operation (RAM-only), và checkout thành Single-statement Database Write Operation."
+    },
+    {
+      "task": "Kiểm chứng cấu hình SQLite & Phân định rủi ro hiệu năng (Bước 1.2 - Prompt 2.1 Refinement)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:00:51",
+      "prompt": "Kiểm tra trực tiếp database.js và code liên quan để xác minh: Journal mode, WAL configuration, busy_timeout, explicit transaction handling, retry mechanism. Không kết luận chắc chắn xảy ra SQLITE_BUSY nếu chưa có bằng chứng; phân biệt giới hạn kiến trúc SQLite và rủi ro thực tế của SUT.",
+      "output": "Xác minh từ database.js và server.js: journal_mode delete mặc định, không bật WAL, busy_timeout chưa cấu hình trong code, không có explicit transaction, không có cơ chế retry; phân định rủi ro có bằng chứng (single-writer lock, lack of retry) vs rủi ro cần đo tải thực tế (nguy cơ SQLITE_BUSY).",
+      "verdict": "INVALID",
+      "reasoning": "Empirical Performance Testing: Driver sqlite3 trong Node.js quản lý hàng đợi truy vấn nội bộ qua libuv. Việc có phát sinh lỗi SQLITE_BUSY hay không phụ thuộc vào tải thực tế và độ dài giữ khóa ghi; không được suy diễn lý thuyết thành lỗi chắc chắn khi chưa chạy tải thực nghiệm (Zero Hallucination Policy).",
+      "student_fix": "Sinh viên yêu cầu quét toàn bộ mã nguồn xác minh: journal_mode: delete, không bật WAL, không cấu hình busy_timeout trong code, không có retry; phân định rạch ròi rủi ro có bằng chứng mã nguồn (khóa ghi single-writer, thiếu retry) vs rủi ro cần kiểm chứng bằng số liệu chạy test thực tế (SQLITE_BUSY)."
+    },
+    {
+      "task": "Chuẩn hóa hệ thống API Response Assertions (Bước 1.2 - Prompt 2.1 Refinement)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:02:14",
+      "prompt": "Điều chỉnh đề xuất Assertion theo hướng kiểm tra nội dung và cấu trúc response: Login (token tồn tại và không rỗng), Products (response là JSON array), Product Detail (ID trả về khớp product_id yêu cầu), Cart (message chính xác), Checkout (orderId tồn tại và > 0).",
+      "output": "Bảng thiết lập assertions chuẩn hóa: Login assert $.token exists và not empty; Products assert root element là JSON array $[*]; Product detail assert $.id == ${product_id} (loại trừ trường hợp trả {} rỗng với mã 200); Cart assert message 'Added to cart'; Checkout assert message 'Checkout successful' và $.orderId > 0.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB Test Design & Robust Verification: Phải sử dụng JSON Path Assertions để kiểm tra cấu trúc dữ liệu ($.token, $[0].id, $.id == ${product_id}, $.orderId > 0) nhằm loại trừ triệt để trường hợp server trả về HTTP 200 nhưng nội dung rỗng hoặc sai lệch.",
+      "student_fix": "Sinh viên thiết lập bảng Assertions chuẩn hóa cho cả 5 endpoint: kiểm tra JSON Path, giá trị trường và kiểu dữ liệu, ngăn ngừa hoàn toàn các trường hợp pass ảo trong JMeter và đưa vào Mục 2.2.5 của báo cáo docs/main-report.md."
+    },
+    {
+      "task": "Cấu hình CSV Data Set Config & Tính nhất quán dữ liệu (Data Coherence) (Bước 1.2 - Prompt 2.2.1)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:05:00",
+      "prompt": "Rà soát CSV Data Allocation: users.csv (làm rõ sự khác biệt giữa cấp phát 1 dòng/read và gắn cố định 1 VU - 1 account; đề xuất Thread-Affinity Binding); products.csv và checkout.csv (xử lý nguy cơ lệch giá, đề xuất total_amount = ${price}); CSV Header (bật Ignore first line = True do có header; Allow quoted data = True cho địa chỉ có dấu phẩy).",
+      "output": "Khẳng định Sharing mode = All threads tự động gán cố định 1-1 cho từng thread; đề xuất total_amount đọc ngẫu nhiên độc lập từ checkout.csv; quên cấu hình Ignore first line khiến dòng đầu đọc nhầm tên cột thành payload.",
+      "verdict": "INVALID",
+      "reasoning": "JMeter Data-driven Testing & RFC 4180: Trong JMeter, Sharing mode = All threads chỉ cấp phát độc quyền từng dòng cho mỗi lượt đọc (iteration-level), không khóa cố định user cho một VU qua nhiều vòng lặp; file CSV có header ở dòng 1 nên nếu không bật Ignore first line = True, dòng đầu tiên sẽ gửi chuỗi 'email'/'password' gây lỗi HTTP 401 giả tạo; trường shipping_address có dấu phẩy bắt buộc bật Allow quoted data = True.",
+      "student_fix": "Sinh viên đối chiếu cấu trúc thực tế data/*.csv, quy định bật Ignore first line = True và Allow quoted data = True; đề xuất kỹ thuật gán user theo ${__threadNum} cho các bài test lặp dài; gán trực tiếp total_amount = ${price} từ products.csv để bảo toàn tính nhất quán nghiệp vụ và cập nhật Mục 2.2.6 docs/main-report.md."
+    },
+    {
+      "task": "Thiết kế Tương quan JWT & Cổng an toàn (JWT Correlation & Safety Gate via If Controller) (Bước 1.2 - Prompt 2.2.2)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:07:00",
+      "prompt": "Rà soát JWT Correlation & Safety Gate: JSON Extractor ($.token, TOKEN_NOT_FOUND, thread-scoped); điều chỉnh Safety Gate vì Response Assertion chỉ đánh dấu request thất bại sau khi gửi, không tự động chặn các sampler tiếp theo; đề xuất If Controller chặn Cart và Checkout khi Login fail, phân tích ảnh hưởng đến parent sample của Transaction Controller.",
+      "output": "Đề xuất dùng Response Assertion để dừng test khi Login fail hoặc để Cart/Checkout tự chạy rồi hứng HTTP 401; chưa phân tích tác động làm loãng tỷ lệ lỗi thứ cấp (cascading failures).",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB Test Flow Control & Error Isolation: Response Assertion chỉ kiểm tra kết quả sau khi request đã phát đi. Nếu Login thất bại mà vẫn gửi tiếp Cart và Checkout, hệ thống sẽ phát sinh hàng loạt lỗi giả 401/403 thứ cấp, làm sai lệch phân tích nguyên nhân gốc rễ. Cần dùng If Controller để cô lập lỗi nhưng vẫn bảo đảm parent sample bị đánh dấu FAILED.",
+      "student_fix": "Sinh viên thiết kế If Controller bọc ngoài POST /api/cart và POST /api/checkout với điều kiện \"${token}\" != \"TOKEN_NOT_FOUND\" && \"${token}\" != \"\"; bảo đảm nếu Login fail thì 2 sampler sau được bỏ qua an toàn trong khi Parent Sample của Transaction Controller vẫn ghi nhận kết quả FAILED chính xác (Mục 2.2.7 docs/main-report.md)."
+    },
+    {
+      "task": "Quản trị Phiên (Stateless JWT vs Cookie) & Cấu hình Transaction Controller (Bước 1.2 - Prompt 2.2.3 & 2.2.4)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:09:00",
+      "prompt": "Rà soát Cookie/Header Manager (xác nhận SUT stateless JWT, loại bỏ HTTP Cookie Manager, giữ Global Header Manager); cấu hình Transaction Controller (Generate parent sample = true, Include duration of timer = false); phân biệt Transaction Response Time vs User Journey Time; đề xuất bài kiểm tra khói 1 VU.",
+      "output": "Đề xuất thêm HTTP Cookie Manager để lưu session; tính cả timer vào parent sample làm sai lệch số liệu đo lường thời gian phản hồi máy chủ; chưa phân biệt độ trễ giao dịch với thời gian hành trình người dùng.",
+      "verdict": "INVALID",
+      "reasoning": "JMeter Architecture & RFC 7519: SUT EShop là REST API phi trạng thái thuần túy (Stateless JWT qua Header), hoàn toàn không dùng Cookie, việc thêm HTTP Cookie Manager là thừa thãi; tham số Include duration of timer = true sẽ cộng dồn think-time vào Transaction Response Time, vi phạm nguyên tắc đo lường độ trễ máy chủ thuần túy của HW05.",
+      "student_fix": "Sinh viên loại bỏ hoàn toàn HTTP Cookie Manager; cấu hình Include duration of timer and pre-post processors = false trong Transaction Controller; phân định rạch ròi giữa Transaction Response Time (thời gian server xử lý) và User Journey Time (kèm think-time); đề xuất kế hoạch Smoke Test 1 VU để nghiệm thu luồng (Mục 2.2.8 docs/main-report.md)."
+    },
+    {
+      "task": "Tính toán Tham số Tải theo Định luật Little & Phân bổ 3 Listeners độc lập (Bước 1.3 - Prompt P3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:14:00",
+      "prompt": "Áp dụng định luật Little để tính toán thông số tải (Load, Stress, Spike, Endurance): N = X * R, think-time Gaussian Timer, ramp-up, steady duration, phân bổ 3 listeners riêng biệt (Summary Report, Aggregate Report, View Results in Table) và quy chuẩn đặt tên file <MSSV>_{ScenarioType}_{YYYYMMDD}.",
+      "output": "Tính toán chính xác chu trình E2E: R = 8.2s (T_resp = 0.15s, T_think = 8.0s), 1 VU tạo ra 0.122 tx/s (0.61 req/s); thiết lập Load Test 30 VU (18.3 req/s), Stress Test bậc thang 20-200 VU (12.2-122 req/s), Spike Test 10-120 VU (73.2 req/s), Endurance Test 30 VU ngâm 10 phút (600s); phân bổ 3 Listeners độc quyền: Summary Report, Aggregate Report, View Results in Table.",
+      "verdict": "VALID",
+      "reasoning": "Little's Law & Queueing Theory: Ứng dụng chính xác công thức N = X * R với think-time thực tế 1.5s–2.5s (Gaussian Random Timer); phân bổ 3 loại Listener hoàn toàn khác biệt thỏa mãn quy định Mục 6 Task 1; tuân thủ quy ước đặt tên file <MSSV>_{ScenarioType}_{YYYYMMDD} và chế độ Non-GUI CLI.",
+      "student_fix": "Sinh viên thẩm định lại toàn bộ các công thức tính toán, đối chiếu với giới hạn 201 tài khoản trong CSDL để đảm bảo không bị cạn kiệt user, phê duyệt ma trận tham số và cập nhật Mục 2.3 của báo cáo docs/main-report.md."
+    },
+    {
+      "task": "Phản biện & Chuẩn hóa Toàn diện Tham số Tải Bước 1.3 (Review Vòng 2 - Bước 1.3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:20:00",
+      "prompt": "Thực hiện một vòng review độc lập, phản biện và điều chỉnh thiết kế hiện tại Bước 1.3: Audit Little's Law (phân biệt Request Throughput vs E2E Throughput, phân tích độ nhạy, gắn nhãn T_response là giả định); Audit Think-time (phân tích Gaussian có 31.7% ngoại lai, đề xuất Uniform Random Timer 1500+1000ms đảm bảo 100% khoảng 1.5-2.5s, xác nhận đúng 4 timers); Review Load (giữ Ramp-up 60s); Review Stress (5 bậc tải, 4 tiêu chí Breaking Point, không mặc định 5xx là SQLite lock); Review Spike (Recovery Time định lượng đo lường được, Listener Response Time Graph); Review Endurance (lấy tải từ mức ổn định tối đa đạt SLA, bóc tách 4 chỉ số RAM Node.js V8, giới hạn soak 10-15m); lập bảng Gap Analysis.",
+      "output": "Bảng đối chiếu toàn diện 8 mục: phân biệt toán học X_req = 5 * X_E2E; gắn nhãn T_resp = 150ms là Assumption; thay thế Gaussian bằng Uniform Random Timer để đảm bảo 100% dải 1.5-2.5s qua đúng 4 timers; giữ Ramp-up 60s cho Load test; bổ sung 4 điều kiện Breaking Point và tiêu chí Safety Abort; định nghĩa định lượng Delta T_recovery <= 60s; đổi Listener Spike sang Response Time Graph; phân định rạch ròi 4 chỉ số V8 (rss, heapTotal, heapUsed, external) và giới hạn Gross Leak của test 10 phút.",
+      "verdict": "VALID",
+      "reasoning": "Nguyên tắc Zero Hallucination, ISTQB Performance Testing & Queueing Theory: Bóc tách rạch ròi giữa giả định lý thuyết, phép tính toán học và đo lường thực tế; loại bỏ hoàn toàn các ngộ nhận cào bằng Throughput và khắc phục nhược điểm đuôi trễ của Gaussian Timer.",
+      "student_fix": "Sinh viên trực tiếp phản biện và yêu cầu chuẩn hóa toàn bộ các thông số: chuyển Timer sang Uniform 1500+1000ms, giữ Ramp-up 60s, đổi Listener Spike sang Response Time Graph, lập bảng Gap Analysis và kế hoạch Smoke Test 1 VU trong Mục 2.3 của docs/main-report.md."
     }
   ]
 }

@@ -1,0 +1,653 @@
+# Báo cáo Kiểm thử Hiệu năng (HW05) – SUT EShop
+
+- **Môn học:** Kiểm thử Phần mềm (CS423 / CSC13003) – FIT@HCMUS
+- **Sinh viên:** Nguyễn Quốc Kỳ
+- **MSSV:** `23120138` – **Lớp:** `23CLC02`
+- **Hệ thống thử nghiệm (SUT):** EShop Backend REST API (`http://localhost:3000`)
+- **Video Demo Kiểm thử:** `[Đang cập nhật]`
+- **Video Demo Agent Skill:** `[Đang cập nhật]`
+- **Repository:** `[Đang cập nhật]`
+
+---
+
+## 1. Môi trường Kiểm thử & Dữ liệu nền
+
+### 1.1. Cấu hình Phần cứng & Dịch vụ SUT
+
+| Thành phần | Thông số / Giá trị thực tế | Mục đích xác nhận |
+|---|---|---|
+| **Hostname** | `quocky-linux` | Đảm bảo khớp với hostname đã nộp ở HW02 và HW04. |
+| **Hệ điều hành** | Ubuntu 26.04.1 LTS x86_64 (Kernel `7.0.0-42-generic`) | Xác nhận môi trường Linux hỗ trợ JMeter CLI & `htop`. |
+| **CPU** | 12th Gen Intel Core i5-12450H (12 luồng, max 4.40 GHz) | Giới hạn khả năng chạy đồng thời cả SUT (Node.js) và JMeter trên cùng máy (*co-located*). |
+| **RAM & Swap** | **Total RAM:** `14.75 GiB` (Used: `10.45 GiB`, Available: `4.4 GiB` theo `free -h`); **Swap:** `4.00 GiB` (Used: `1.31 GiB`) | Xác định tổng bộ nhớ phần cứng và phần RAM thực tế còn khả dụng cho JMeter JVM + Node.js khi chạy tải. |
+| **SUT Backend API** | `http://localhost:3000` (Node.js Express) | Đảm bảo service đang lắng nghe, phản hồi ổn định trước khi bơm tải. |
+| **Database** | SQLite3 (`sqlite3@^6.0.1`, resolved `6.0.1`; file `backend/database.sqlite`; `journal_mode: delete`; `busy_timeout`: chưa cấu hình trong mã nguồn, chưa xác minh giá trị runtime) | Hỗ trợ nhiều *concurrent readers* (`GET /api/products`, `GET /api/products/:id`) nhưng chịu *single-writer concurrency limitation* (chỉ 01 transaction ghi tại một thời điểm trên cùng DB; chỉ `POST /api/login` chạy `UPDATE users` và `POST /api/checkout` chạy `INSERT orders`, còn `POST /api/cart` chỉ cập nhật biến RAM `userCarts`). Khi nhiều VU ghi đồng thời, tranh chấp khóa không được giải quyết trong thời gian chờ cho phép có thể phát sinh rủi ro `SQLITE_BUSY`. |
+| **Account Lockout** | Cơ chế SUT: Khóa 180s sau 2 lần đăng nhập sai (HTTP 403). Quản lý: (1) *Inter-test cleanup:* Reset trạng thái DB (`manage_sut_db.py unlock`) trước mỗi lần chạy test; (2) *Intra-test:* Cấp phát tài khoản độc lập cho từng VU qua JMeter CSV Data Set Config (`Recycle on EOF = False`) để tránh lỗi khóa dây chuyền (*cascade lockout*) và giảm xung đột ghi. |
+| **Dữ liệu nền (CSV)** | Đã đối chiếu thực tế: `data/users.csv` (201 tài khoản hợp lệ, đủ cho tối đa 201 VU độc lập; khớp bảng `users`), `data/products.csv` (5 sản phẩm, ID 1–5 khớp bảng `products`), `data/checkout.csv` (5 bộ địa chỉ/tổng tiền mẫu). Nguyên tắc: Số VU của kịch bản không được vượt quá số tài khoản khả dụng trong CSV. |
+
+- Minh chứng cấu hình phần cứng: [hardware-spec.png](../evidence/hardware-spec.png)
+
+### 1.2. Dữ liệu Kiểm thử Động (CSV) & Quy trình Quản lý Tài khoản
+
+Để đảm bảo tính chân thực của kịch bản và tránh xung đột dữ liệu khi chạy đồng thời nhiều Virtual Users (VU), chiến lược quản trị dữ liệu được thiết lập như sau:
+
+1. **Chiến lược Phân bổ Tài khoản Riêng biệt (One-to-One User Allocation):**
+   - Tránh rủi ro khóa dây chuyền (*cascade lockout*), xung đột khóa ghi SQLite trên cùng một dòng `users`, và xung đột mảng giỏ hàng trong bộ nhớ RAM (`userCarts[userId]`).
+   - Cấu hình JMeter `CSV Data Set Config`: `Sharing mode: All threads`, `Recycle on EOF: False` (không tái sử dụng tài khoản), `Stop thread on EOF: True`.
+2. **Quy trình Quản lý Tài khoản Hai Cấp độ:**
+   - *Inter-test Cleanup (Dọn dẹp giữa các lần chạy):* Thực thi lệnh reset trạng thái CSDL (`python scripts/manage_sut_db.py unlock` hoặc SQL `UPDATE users SET login_attempts = 0, locked_until = NULL`) trước mỗi đợt chạy test để đảm bảo môi trường ở trạng thái sạch ban đầu (*clean state*).
+   - *Intra-test Orchestration (Điều phối trong phiên chạy):* Cấp phát mỗi VU một cặp credentials độc lập từ file CSV, ngăn chặn tuyệt đối tình trạng tranh chấp tài khoản giữa các thread.
+3. **Kết quả Đối chiếu Dữ liệu Thực tế Trước Kiểm thử:**
+   - `data/users.csv`: Có **201 tài khoản hợp lệ** (202 dòng tính cả header), khớp hoàn toàn với 201/202 tài khoản lưu trong bảng `users` của `database.sqlite` (1 tài khoản admin dùng cho mục đích quản trị). Kịch bản kiểm thử cam kết không thiết lập số VU vượt quá 201.
+   - `data/products.csv`: Có **5 sản phẩm** (ID 1 đến 5), khớp chính xác với 5 bản ghi thực tế trong bảng `products` của CSDL.
+   - `data/checkout.csv`: Có **5 bộ dữ liệu** địa chỉ giao hàng và tổng tiền mẫu phục vụ kịch bản thanh toán.
+
+---
+
+## 2. Thiết kế Kịch bản & Tiêu chí Thành công
+
+### 2.1. Chỉ số Đo lường Cốt lõi & Tiêu chí Thành công (SLA)
+
+#### 2.1.1. Thời gian Phản hồi & Kiểm soát Đuôi trễ (Response Time & P95)
+- **Định nghĩa:** Thời gian từ lúc JMeter gửi byte đầu tiên của request cho đến khi nhận được byte cuối cùng của response từ server (tính bằng milli-giây - ms).
+- **Phân vị theo dõi:** Theo dõi P50 (Median), P90, P95, P99.
+- **Trọng tâm P95:** Chuẩn mực kiểm thử hiệu năng thương mại điện tử đặt trọng tâm vào phân vị **95th Percentile (P95)** để kiểm soát đuôi trễ (*long-tail latency*). Giá trị trung bình (*Average*) thường che giấu các request bị nghẽn do bị kéo lại bởi các request siêu nhanh (`GET /api/products`), trong khi P95 đảm bảo 95% giao dịch của người dùng thực tế được phản hồi trong khoảng thời gian chấp nhận được.
+
+#### 2.1.2. Phân tích Chuyên sâu về Thông lượng (Throughput)
+Thông lượng đo lường năng lực xử lý giao dịch của hệ thống trên đơn vị thời gian. Trong kịch bản E2E gồm 5 HTTP requests (`POST /api/login`, `GET /api/products`, `GET /api/products/:id`, `POST /api/cart`, `POST /api/checkout`), thông lượng được chuẩn hóa thành hai cấp độ:
+
+1. **Phân biệt Request Throughput và E2E Iteration Throughput:**
+
+| Tiêu chí | Request Throughput | E2E Iteration Throughput |
+|---|---|---|
+| **Tên gọi chuẩn** | Thông lượng yêu cầu HTTP | Thông lượng chu trình nghiệp vụ E2E |
+| **Đơn vị tính** | `requests/sec` (req/s hoặc RPS) | `iterations/sec` (it/s hoặc TPS - transactions/sec) |
+| **Ý nghĩa** | Tổng số yêu cầu HTTP đơn lẻ được xử lý trên mỗi giây (tính riêng từng endpoint hoặc cộng dồn toàn test plan). | Số chu trình người dùng hoàn chỉnh (đầy đủ cả 5 bước từ Login đến Checkout thành công) được xử lý trên mỗi giây. |
+
+2. **Mối quan hệ Toán học & Rủi ro Ngắt quãng Chu trình ($k < 5$):**
+   - *Trong điều kiện lý thuyết (100% thành công):*
+     $$\text{Request Throughput (req/s)} = \text{Iteration Throughput (it/s)} \times 5$$
+   - *Trong điều kiện kiểm thử thực tế:* Một chu trình có thể bị đứt gãy giữa chừng (ví dụ: login lỗi 401/403 khiến các bước sau không có token để thực hiện, hoặc bước checkout bị lỗi `SQLITE_BUSY` 500/timeout). Khi một chu trình dừng ở bước thứ $k < 5$, nó vẫn đóng góp $k$ requests vào *Request Throughput* nhưng đóng góp **0** vào *Iteration Throughput hoàn thành*.
+   - *Quy tắc chống ngộ nhận:* Tuyệt đối không quy đổi cào bằng `Iteration Throughput = Total Requests / 5`. Con số này chỉ phản ánh số iteration lý thuyết tối đa, không phản ánh số đơn hàng thực tế hoàn thành.
+
+3. **Phân biệt Target Throughput và Actual Throughput:**
+   - *Target Throughput (Thông lượng Mục tiêu):* Mức thông lượng kỳ vọng thiết kế dựa trên mô hình tải (Little's Law, Ramp-up, Think-time).
+   - *Actual Throughput (Thông lượng Thực tế):* Mức thông lượng máy chủ thực sự phản hồi thành công trích xuất từ file log thô `.jtl`.
+   - *Hiện tượng bão hòa (Throughput Saturation):* Khi tải tăng vượt quá năng lực xử lý (CPU chạm trần hoặc nghẽn khóa ghi SQLite), Actual Throughput sẽ đạt đỉnh và đi ngang hoặc suy giảm, tạo ra khoảng cách chênh lệch lớn so với Target Throughput.
+
+4. **Phương pháp Đo lường Chuẩn trong JMeter:**
+   - Để đo lường chính xác E2E Iteration Throughput, kịch bản bọc toàn bộ 5 HTTP Samplers trong một **Transaction Controller** (đặt tên: `TX_E2E_Order_Workflow`) với tùy chọn:
+     $$\text{Generate parent sample = true}$$
+   - JMeter sẽ sinh một mẫu ghi nhận riêng cho `TX_E2E_Order_Workflow`, chỉ tính là Thành công khi **toàn bộ 5 samplers thành phần đều pass**. Tỷ lệ Throughput của controller này chính là *E2E Iteration Throughput*, tách biệt hoàn toàn với *Total Request Throughput*.
+
+#### 2.1.3. Cơ chế Đánh giá Tỷ lệ Lỗi (Error Rate & Response Assertions)
+- **Định nghĩa chuẩn hóa:**
+  $$\mathbf{Error\ Rate\ (\%)} = \frac{\mathbf{N_{Failed\ Samples}}}{\mathbf{N_{Total\ Samples}}} \times 100\%$$
+- **Phân biệt 3 cấp độ lỗi:**
+  - *Lỗi nghiệp vụ (Business Errors - thường là HTTP 4xx):* Vi phạm dữ liệu hoặc điều kiện domain (400 Bad Request, 401 Invalid Credentials). Trong trường hợp kiểm thử phủ định, đây có thể là phản hồi kỳ vọng.
+  - *Lỗi ứng dụng / máy chủ (Application Errors - HTTP 5xx):* Lỗi ngoại lệ chưa bắt hoặc xung đột nội bộ hệ thống (`SQLITE_BUSY: database is locked`, 500 Internal Server Error).
+  - *Lỗi kết nối / hạ tầng / timeout (Network Failures):* Lỗi không thể kết nối hoặc đứt gãy đường truyền (`Connection refused`, `SocketTimeoutException`).
+- **Xác định lỗi theo Expected Outcome & Assertions:** Mẫu chỉ bị coi là lỗi khi gặp sự cố mạng hoặc không thỏa mãn **Response Assertions** (HTTP Status Code = 200 và Response Body chứa trường bắt buộc như `token`, `orderId`).
+- **Xử lý mã HTTP 403 (Account Lockout):** Do kịch bản E2E sử dụng tài khoản hợp lệ (Happy Path), bất kỳ phản hồi `HTTP 403` nào xuất hiện đều là lỗi ngoài kỳ vọng (*Unexpected Error*) do đụng độ tài khoản hoặc chưa reset DB; do đó **bắt buộc bị tính vào Error Rate** để kích hoạt vi phạm SLA.
+
+#### 2.1.4. Giám sát Tài nguyên Phần cứng (Resource Utilization)
+Để đánh giá chính xác sức chịu tải và loại trừ sai số do chạy kiểm thử trên cùng một máy (*co-located*), tài nguyên phần cứng được giám sát đa tầng:
+
+1. **Phân tầng Giám sát CPU:**
+   - *Node.js Process CPU (%):* Đo lường riêng tiến trình backend. Do Node.js vận hành trên Event Loop đơn luồng, ngưỡng bão hòa của luồng JavaScript chính là $\approx 100\%$ (tương đương $\approx 8.3\%$ của CPU 12 luồng). Khi CPU tiến trình chạm 90–100%, hệ thống đối mặt nguy cơ nghẽn trễ dù CPU toàn hệ thống còn rất thấp.
+   - *System CPU & JMeter Java CPU (%):* Giám sát mức tiêu thụ tổng và tiến trình Java sinh tải của JMeter để nhận diện hiện tượng tranh chấp CPU (*CPU contention*). Tổng CPU hệ thống duy trì dưới **$80\%$** để đảm bảo máy phát tải không gây trễ ảo (*client-side skew*).
+
+2. **Đo lường Bộ nhớ qua RSS & Phân tích Xu hướng (Memory Trend Analysis):**
+   - *Node.js RSS (Resident Set Size - MB):* Theo dõi bộ nhớ thực tế cấp cho Node.js, tách biệt hoàn toàn với bộ đệm đĩa (`buff/cache`) của Linux.
+   - *Quy tắc đánh giá:* Không áp đặt tiêu chí "RAM không được tăng" (do cơ chế gom rác V8 GC tạo dao động răng cưa tự nhiên). Thay vào đó, đánh giá dựa trên **xu hướng đường biểu diễn (Trend & Slope)**: ở giai đoạn tải ổn định (steady-state), RSS phải đạt trạng thái cân bằng (*plateau*). Nếu RSS tăng tuyến tính liên tục ($d(RSS)/dt > 0$) và không giải phóng sau phiên test ($\Delta RSS = RSS_{post} - RSS_{pre}$ dôi dư lớn), hệ thống bị xác định có rò rỉ bộ nhớ (*Memory Leak*).
+   - *Trần an toàn hệ thống:* Bộ nhớ `Available RAM` toàn hệ thống không giảm dưới 1.0 GiB và không phát sinh tráo đổi Swap liên tục (*no swap thrashing*).
+
+3. **Thu thập Chỉ số 3 Giai đoạn:** Đối chiếu dữ liệu tại 3 mốc: *Pre-test (Baseline)* $\rightarrow$ *During-test (Steady/Peak)* $\rightarrow$ *Post-test (Recovery/Cooldown)* thông qua `htop` và script `scripts/monitor_resources.py`.
+
+#### 2.1.5. Bảng Tiêu chí Thành công (SLA / Pass-Fail Criteria)
+
+##### a) Bảng Tiêu chí Tổng quan các Kịch bản
+
+| Kịch bản | Response Time (P95) | Error Rate | Throughput & Tài nguyên | Tiêu chí Thành công (Pass/Fail SLA) |
+|---|---|---|---|---|
+| **Load Test** | $< 2000\text{ ms}$ ($2.0\text{ s}$) | $< 1.0\%$ (Zero-Tolerance: 0% lỗi `5xx`) | CPU Node.js $< 75\%$; System CPU $< 75\%$; RSS ổn định ($\Delta RSS \le 15\%$, drift $< 1\text{ MB/phút}$). | Hệ thống vận hành ổn định trong suốt thời gian steady-state, xử lý trơn tru tải dự kiến mà không phát sinh lỗi 403 hay `SQLITE_BUSY`. |
+| **Stress Test** | Theo dõi ngưỡng gãy $> 5000\text{ ms}$ | Theo dõi ngưỡng gãy $> 5.0\%$ | Ghi nhận Max RPS; quan sát điểm nghẽn Event Loop Node.js và tranh chấp khóa SQLite. | **Xác định chính xác Breaking Point** (ngưỡng tải xuất hiện lỗi trễ/5xx) và tiến trình Node.js **không bị crash vĩnh viễn** sau bài test. |
+| **Spike Test** | Phục hồi về $< 2000\text{ ms}$ sau xung tải | Phục hồi về $< 1.0\%$ ở pha cooldown | Chấp nhận tăng vọt CPU/trễ trong 60s đỉnh xung; CPU và RAM phải hạ nhiệt rõ rệt ở pha cooldown. | Hệ thống thể hiện khả năng **tự phục hồi hoàn toàn** (*self-recovery*) về trạng thái bình thường sau cú sốc tải mà không cần restart server thủ công. |
+| **Endurance Test** | $< 2000\text{ ms}$, không bị trượt tăng dần theo thời gian | $< 1.0\%$ | Giám sát độ dốc RSS theo cửa sổ 60s; xác định Max Stable RPS; Available RAM $\ge 1.0\text{ GiB}$. | Duy trì hiệu năng ổn định trong 10–15 phút (*no performance degradation*); định lượng chính xác tốc độ tăng trưởng RSS nếu có rò rỉ bộ nhớ từ biến `userCarts`. |
+
+##### b) Chi tiết Tiêu chí Nghiệm thu Kịch bản Load Test (Target SLA vs. Warning Threshold)
+
+Nhằm đảm bảo đánh giá khoa học và phát hiện sớm các nguy cơ suy thoái hiệu năng, tiêu chí Load Test được phân định thành hai cấp độ ranh giới:
+
+| Chỉ số Đo lường | Target SLA (Pass/Fail Hard Gate) | Warning Threshold (Cảnh báo Sớm) | Ghi chú Kỹ thuật |
+|---|---|---|---|
+| **Response Time (P95)** | **$< 2000\text{ ms}$** | $1500\text{ ms} \le \text{P95} < 2000\text{ ms}$ | Giữ nguyên ngưỡng 2.0s chuẩn trải nghiệm người dùng; cảnh báo sớm nếu vượt 1.5s. |
+| **Total Error Rate** | **$< 1.0\%$** | $0.5\% \le \text{Error Rate} < 1.0\%$ | Tỷ lệ failed samples (dựa trên Response Assertions) trên tổng requests. |
+| **HTTP 5xx Rate** | **$= 0.0\%$ (Zero-Tolerance)** | $> 0$ request (lập tức kích hoạt Fail) | Bắt buộc 0% lỗi 500 / `SQLITE_BUSY` ở mức tải thông thường. |
+| **Node.js Process CPU** | **$< 75\%$** | $65\% \le \text{CPU} < 75\%$ | Áp dụng trên luồng chính; đảm bảo Event Loop còn $\ge 25\%$ năng lực dự phòng. |
+| **System Total CPU** | **$< 75\%$** | $65\% \le \text{System CPU} < 75\%$ | Áp dụng toàn hệ thống; đảm bảo JMeter không tranh chấp CPU làm méo số liệu đo. |
+| **Node.js Memory (RSS)** | - $\Delta RSS \le 15\%$ sau cooldown<br/>- Drift rate $< 1.0\text{ MB/phút}$ | - $10\% < \Delta RSS \le 15\%$<br/>- Drift rate $0.5 - 1.0\text{ MB/phút}$ | Đánh giá qua xu hướng bình nguyên (*plateau*) và độ dôi dư sau phiên test, không áp đặt RAM cố định. |
+| **Available RAM Hệ thống** | **$\ge 1.0\text{ GiB}$** (No swap thrashing) | $1.0\text{ GiB} \le \text{Available} < 1.5\text{ GiB}$ | Ngăn ngừa rủi ro Linux kích hoạt cơ chế `OOM Killer`. |
+
+##### c) Chi tiết Tiêu chí Đánh giá Kịch bản Stress Test (Breaking Point Criteria)
+
+Stress Test được thiết kế nhằm ép hệ thống vượt qua giới hạn danh định để xác định ngưỡng sụp đổ, do đó **không bị ràng buộc bởi các tiêu chí SLA thông thường của Load Test** mà tập trung vào việc định lượng chính xác điểm gãy và kiểm chứng khả năng tự phục hồi của tiến trình:
+
+1. **Phân biệt 3 Khái niệm Trọng tâm:**
+   - *Degradation Threshold (Ngưỡng Suy thoái):* Mức tải bắt đầu vi phạm SLA danh định ($\text{P95} \ge 2000\text{ ms}$ hoặc $\text{Error Rate} \ge 1.0\%$), phản ánh thời điểm dịch vụ bắt đầu bị chậm nhưng chưa sập.
+   - *Maximum Sustainable Throughput (Thông lượng Bền vững Tối đa):* Mức RPS cao nhất mà hệ thống duy trì liên tục và ổn định trong một bậc tải ($\ge 2$ phút) mà không phát sinh tích lũy hàng đợi và không có lỗi 5xx. Tách biệt hoàn toàn với *Maximum Observed Throughput (Peak Throughput)* vốn chỉ là con số đỉnh tức thời nhờ bộ đệm socket mà không thể duy trì dài hạn.
+   - *Breaking Point (Điểm Gãy / Ngưỡng Tới hạn):* Mức tải cực hạn mà tại đó hệ thống mất hoàn toàn khả năng đáp ứng chấp nhận được.
+
+2. **Điều kiện Định lượng Xác định Breaking Point (Verifiable Breaking Point Condition):**
+   Một bậc tải tăng dần (Step) được xác định chính thức là Breaking Point khi trích xuất từ log `.jtl` và monitoring thỏa mãn **ít nhất một trong các điều kiện sau**:
+   $$\mathbf{Breaking\ Point\ Condition} \iff \begin{cases} 
+   \text{Error Rate (tại bậc tải)} \ge 5.0\% \\ 
+   \text{hoặc } \text{P95 Response Time} \ge 5000\text{ ms} \\ 
+   \text{hoặc } \text{Xuất hiện lỗi } \texttt{SQLITE\_BUSY} \text{ hoặc Connection Refused } \ge 1.0\% \\ 
+   \text{hoặc } \text{Actual Throughput suy giảm } \ge 20\% \text{ so với bậc liền trước dù số VU tăng} 
+   \end{cases}$$
+
+3. **Bảng Tiêu chí Nghiệm thu Bài Stress Test:**
+
+| Tiêu chí Đánh giá | Điều kiện Nhận diện Kỹ thuật | Phương pháp Kiểm chứng Thực tế |
+|---|---|---|
+| **Degradation Threshold** | P95 $\ge 2000\text{ ms}$ hoặc Error Rate $\ge 1.0\%$ | Trích xuất thời điểm bắt đầu vượt ngưỡng SLA thông thường từ log `.jtl`. |
+| **Breaking Point (Điểm Gãy)** | Thỏa mãn một trong 4 điều kiện định lượng ở trên. | Trích xuất phân vị P95, mã lỗi HTTP/Java exception từ file `.jtl` thô theo từng bậc tăng tải. |
+| **Max Sustainable Throughput** | Mức RPS cao nhất duy trì ổn định $\ge 2$ phút mà Error Rate $< 1.0\%$ và P95 $< 2000\text{ ms}$. | Phân tích qua script `scripts/jtl_stats.py` với cửa sổ trượt theo từng bậc tải. |
+| **Tiêu chí Thành công (Pass Gate)** | 1. Xác định chính xác số VU và RPS tại Breaking Point.<br/>2. Định vị rõ nguyên nhân nghẽn (Event Loop bão hòa hay tranh chấp SQLite Lock).<br/>3. Tiến trình Node.js **không bị crash vĩnh viễn** sau khi dừng tải cực hạn. | Kiểm tra trạng thái tiến trình `node` qua `ps aux` / `htop` và khả năng phản hồi request sau test. |
+
+##### d) Chi tiết Tiêu chí Đánh giá Kịch bản Spike Test (Self-Recovery Criteria)
+
+Spike Test được thiết kế nhằm đo lường khả năng chống sốc và năng lực tự phục hồi (*self-healing*) của hệ thống sau một đợt xung tải đột biến, chấp nhận sự suy giảm hiệu năng tạm thời trong thời gian diễn ra xung tải nhưng bắt buộc phải tự ổn định trở lại:
+
+1. **Phân biệt Các Khái niệm Tải & Thời gian:**
+   - *Baseline Load (Mức Tải Nền):* Mức tải danh định thấp trước và sau xung tải để duy trì lưu lượng nền ổn định (số VU cụ thể xác lập ở Bước 1.3).
+   - *Spike Load (Mức Tải Đột biến):* Mức tải đỉnh tăng vọt trong vài giây nhằm ép hệ thống vào trạng thái sốc lưu lượng cực hạn.
+   - *Spike Duration (Thời gian Duy trì Xung):* Khoảng thời gian kịch bản JMeter giữ nguyên mức tải đỉnh (dự kiến 60 giây) – đây là tham số do kịch bản chủ động áp đặt.
+   - *Recovery Time (Thời gian Tự phục hồi):* Khoảng thời gian tính từ lúc bắt đầu hạ tải về Baseline cho đến khi tất cả các chỉ số (P95, Error Rate, Throughput) phục hồi về ngưỡng an toàn – đây là chỉ số đo lường thụ động năng lực của hệ thống.
+
+2. **Tiêu chuẩn Nhận diện Hệ thống Đã Phục hồi Hoàn toàn (Fully Recovered):**
+   Hệ thống được xác nhận đã tự phục hồi tại thời điểm $T_{recovered}$ trong pha Cooldown khi thỏa mãn đồng thời 3 điều kiện:
+   - *P95 Response Time:* Hạ nhiệt về $< 2000\text{ ms}$ (không còn đuôi trễ).
+   - *Error Rate:* Hạ về $< 1.0\%$ và tuyệt đối $0\%$ lỗi `5xx` / `SQLITE_BUSY`.
+   - *Throughput & Queue Drain:* Actual Throughput ổn định khớp với Target Baseline Throughput; hàng đợi TCP backlog và Event Loop được giải phóng trọn vẹn, CPU/RAM hạ nhiệt tương ứng với mức tải nền.
+
+3. **Bảng Tiêu chí Nghiệm thu Bài Spike Test:**
+
+| Tiêu chí Đánh giá | Trạng thái trong Đỉnh Spike (Spike Duration) | Tiêu chí ở Pha Phục hồi (Cooldown Phase) | Ghi chú Phương pháp Luận |
+|---|---|---|---|
+| **Response Time (P95)** | Chấp nhận tăng vọt ($> 5000\text{ ms}$) | **$< 2000\text{ ms}$** | Sau khi xả tải, độ trễ bắt buộc phải hạ nhiệt về dưới ngưỡng SLA chuẩn. |
+| **Error Rate** | Chấp nhận lỗi cục bộ tạm thời do nghẽn hàng đợi | **$< 1.0\%$** (và **0% lỗi 5xx**) | Khi tải rút về mức nền, không được tồn đọng lỗi kết nối hay lỗi `SQLITE_BUSY`. |
+| **Throughput** | Theo dõi khả năng chịu nén của server | Ổn định khớp với Target Baseline Throughput | Toàn bộ hàng đợi TCP backlog và Event Loop được giải phóng trọn vẹn. |
+| **Recovery Time** | Không áp dụng | **$\le 60\text{ giây}$** *(Ngưỡng đề xuất ban đầu – Cần xác nhận lại qua thực nghiệm)* | Tính từ thời điểm bắt đầu hạ tải đến khi 3 chỉ số trên đồng thời đạt chuẩn. |
+| **Tiến trình Server** | Không được crash vĩnh viễn | CPU/RAM hạ nhiệt về mức tải nền | Đảm bảo server không rơi vào trạng thái treo (hang/deadlock) đòi hỏi restart thủ công. |
+
+##### e) Chi tiết Tiêu chí Đánh giá Kịch bản Endurance / Soak Test (Ngưỡng bền & Memory Leak)
+
+Endurance Test được thiết kế để ngâm tải liên tục trong **10 đến 15 phút** ở mức tải ổn định (dự kiến bằng 60–70% ngưỡng gãy từ Stress Test) nhằm xác định ngưỡng bền và phát hiện rò rỉ tài nguyên dài hạn:
+
+1. **Phân biệt Thời lượng Chạy và Chu kỳ Lấy mẫu:**
+   - *Test Duration (Thời lượng chạy test):* Duy trì tải liên tục trong **10–15 phút (600–900 giây)**.
+   - *Monitoring Interval (Cửa sổ lấy mẫu):* Đo đạc tài nguyên và gom nhóm phân tích độ trễ/thông lượng theo từng **cửa sổ trượt 60 giây**. Việc theo dõi mỗi 60s chỉ là độ phân giải dữ liệu, không phải thời gian chạy test.
+
+2. **Tiêu chuẩn Định lượng Đánh giá Rò rỉ Bộ nhớ & Suy thoái Hiệu năng:**
+   - *Nhận diện Memory Leak:* RSS tăng tuyến tính liên tục qua các cửa sổ 60s với độ dốc dương ($d(RSS)/dt > 0$), đáy răng cưa GC chu kỳ sau cao hơn chu kỳ trước, và không thu hồi sau cooldown. (Đối chiếu rò rỉ thực tế do biến toàn cục `userCarts` không dọn dẹp sau checkout).
+   - *Đánh giá Suy thoái Hiệu năng (Degradation):* So sánh giữa 1/3 thời lượng đầu và 1/3 thời lượng cuối; mức trượt tăng P95 không vượt quá $15\%$, thông lượng không suy giảm quá $5\%$.
+   - *Trần An toàn Tài nguyên (Memory Ceiling):* Không áp đặt con số RAM tuyệt đối cảm tính; trần an toàn phần cứng yêu cầu `Available RAM` toàn hệ thống $\ge 1.0\text{ GiB}$ và không phát sinh tráo đổi Swap liên tục (*no swap thrashing*).
+
+3. **Bảng Tiêu chí Nghiệm thu Bài Endurance Test:**
+
+| Chỉ số Đo lường | Tiêu chí Ổn định (Pass SLA) | Dấu hiệu Cảnh báo / Thất bại | Phương pháp Đo lường Thực tế |
+|---|---|---|---|
+| **Response Time (P95)** | **$< 2000\text{ ms}$** xuyên suốt phiên test | P95 ở 1/3 thời lượng cuối trượt tăng $> 15\%$ so với giai đoạn đầu. | Trích xuất phân vị P95 theo cửa sổ 60s qua `scripts/jtl_stats.py --window 60`. |
+| **Error Rate** | **$< 1.0\%$** (và **0% lỗi 5xx**) | Error Rate dồn ứ tăng dần về cuối test hoặc xuất hiện `SQLITE_BUSY`. | Trích xuất tỷ lệ lỗi theo cửa sổ 60s từ log `.jtl` thô. |
+| **Throughput Stability** | Độ suy giảm thông lượng $\le 5\%$ | Throughput sụt giảm rõ rệt ở nửa sau phiên test do dồn ứ hàng đợi. | So sánh Actual Throughput giữa giai đoạn đầu và giai đoạn cuối bài test. |
+| **Node.js RSS Trend** | Đạt trạng thái bình nguyên (*plateau*); đáy răng cưa GC ổn định | RSS dốc lên tuyến tính liên tục ($d(RSS)/dt > 0$), dôi dư sau cooldown lớn. | Giám sát qua `scripts/monitor_resources.py`, phân tích độ dốc đường hồi quy RSS. |
+| **Available RAM Hệ thống** | **$\ge 1.0\text{ GiB}$** (Không phát sinh swap thrashing) | Available RAM $< 1.0\text{ GiB}$ hoặc kích hoạt Linux OOM Killer. | Ghi nhận tài nguyên hệ thống qua `free -m` và `monitor_resources.py`. |
+| **Maximum Stable RPS** | Ghi nhận mức RPS duy trì bền vững trong toàn bộ 10–15 phút. | Không thể duy trì thông lượng ổn định mà bị trôi dạt hiệu năng. | Xác lập làm giá trị ngưỡng bền danh định của hệ thống SUT EShop. |
+
+### 2.2. Luồng End-to-End (E2E) Workflow & Hợp đồng API (Endpoint Contract)
+
+#### 2.2.1. Thiết kế Luồng Nghiệp vụ Người dùng (User Journey)
+Kịch bản kiểm thử mô phỏng một hành trình người dùng hoàn chỉnh (Virtual User) từ lúc xác thực vào hệ thống đến khi đặt hàng thành công qua chuỗi 5 HTTP Samplers tuần tự:
+
+```mermaid
+flowchart LR
+    S1["1. POST /api/login<br/>(Auth-heavy)"] -->|Trích xuất $.token| S2["2. GET /api/products<br/>(Read-heavy)"]
+    S2 --> S3["3. GET /api/products/:id<br/>(Read-heavy)"]
+    S3 -->|Bearer ${token}| S4["4. POST /api/cart<br/>(Transactional nghiệp vụ)"]
+    S4 -->|Bearer ${token}| S5["5. POST /api/checkout<br/>(Transactional nghiệp vụ)"]
+```
+
+*Đặc thù kiến trúc SUT phát hiện từ mã nguồn:*
+- Thao tác thêm vào giỏ (`POST /api/cart`) và thanh toán (`POST /api/checkout`) hoàn toàn độc lập (*decoupled*). `POST /api/cart` chỉ đẩy dữ liệu vào biến RAM `userCarts[userId]`, trong khi `POST /api/checkout` nhận trực tiếp `total_amount` và `shipping_address` từ request body của client và ghi vào bảng `orders` mà không đọc hay xóa dữ liệu trong `userCarts`.
+- Do đó, kịch bản kiểm thử cung cấp dữ liệu thanh toán độc lập qua file `checkout.csv`, đồng thời giữ nguyên luồng 5 bước để mô phỏng chính xác hành vi người dùng và bao phủ trọn vẹn cả 3 nhóm chức năng của đề bài HW05.
+
+#### 2.2.2. Bảng Hợp đồng API (Endpoint Contract) Đã Xác Minh từ Mã Nguồn
+
+| Endpoint & Method | Yêu cầu Headers & Auth | Request Body (Payload) | Response Kỳ vọng (Success) | Điều kiện & Mã Thất bại (Failure) | Thao tác DB / RAM Thực tế | Dẫn chứng Mã nguồn (`server.js`) |
+|---|---|---|---|---|---|---|
+| **`POST /api/login`** | `Content-Type: application/json`<br/>*Không cần token (Public)* | JSON: `{ email, password }` | HTTP `200`<br/>`{ message, token, user }` | - Sai email: HTTP `401`<br/>- Sai password: HTTP `401`<br/>- Bị khóa: HTTP `403`<br/>- Lỗi DB: HTTP `500` | - `SELECT * FROM users`<br/>- `UPDATE users SET login_attempts=0` (khi đúng) hoặc tăng `+2` (khi sai)<br/>- Ký `jwt.sign` trong RAM | Dòng 32–65 |
+| **`GET /api/products`** | *Public (Không cần Auth)* | Không có body (có query `?search=...` tùy chọn) | HTTP `200`<br/>Mảng JSON: `[...]` | - Lỗi DB: HTTP `500` trả về dạng HTML: `<h1>Database Error</h1>` | - `SELECT * FROM products`<br/>(Hỗ trợ concurrent readers) | Dòng 141–157 |
+| **`GET /api/products/:id`** | *Public (Không cần Auth)* | Không có body.<br/>Path param `:id` | HTTP `200`<br/>Object JSON: `{ id, name, price, ... }` | - Không tìm thấy ID: **Vẫn trả về HTTP `200` với body rỗng `{}`** | - `SELECT * FROM products WHERE id=?`<br/>- Ép kiểu `price` sang String nếu ID chẵn | Dòng 159–165 |
+| **`POST /api/cart`** | `Authorization: Bearer <token>`<br/>`Content-Type: application/json` | JSON bất kỳ (code không validate schema, kịch bản gửi `{ productId, quantity }`) | HTTP `200`<br/>`{ message: "Added to cart" }` | - Thiếu token: HTTP `401`<br/>- Token sai/hết hạn: HTTP `403` | **HOÀN TOÀN KHÔNG CHẠM DATABASE.**<br/>Chỉ thực hiện `userCarts[userId].push(req.body)` vào biến RAM toàn cục | Dòng 290–295<br/>(Khai báo `userCarts` ở dòng 14) |
+| **`POST /api/checkout`** | `Authorization: Bearer <token>`<br/>`Content-Type: application/json` | JSON: `{ total_amount, shipping_address }` | HTTP `200`<br/>`{ message, orderId }` | - Thiếu token: HTTP `401`<br/>- Token sai/hết hạn: HTTP `403`<br/>- Lỗi DB ghi: HTTP `500` | - `INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, 'pending', ?)`<br/>(Ghi SQLite đơn luồng) | Dòng 297–309 |
+
+#### 2.2.3. Bảng Phân loại Endpoint (Endpoint Classification)
+
+Phân định rạch ròi giữa phân loại nghiệp vụ theo đề bài HW05 và bản chất vận hành kỹ thuật thực tế:
+
+| Endpoint & Method | Phân loại Nghiệp vụ (HW05) | Phân loại Kỹ thuật Thực tế trên SUT | Thao tác Xử lý Cụ thể & Bản chất Kỹ thuật |
+|---|---|---|---|
+| **`POST /api/login`** | **Auth-heavy** | **Database Read/Write + Lightweight JWT Signing** | - DB Read: `SELECT * FROM users WHERE email=?`<br/>- DB Write: `UPDATE users SET login_attempts...`<br/>- Ký JWT: `jwt.sign()` (HMAC-SHA256, chạy đồng bộ trong microseconds; không gắn nhãn cảm tính là CPU-bound). |
+| **`GET /api/products`** | **Read-heavy** | **Read-only Database Query** | `SELECT * FROM products` (Hỗ trợ concurrent readers qua khóa chia sẻ `SHARED`). |
+| **`GET /api/products/:id`** | **Read-heavy** | **Point Query + In-Memory Type Cast** | `SELECT * WHERE id=?` $\rightarrow$ Ép kiểu `price` sang String nếu ID chẵn trong RAM. Trả HTTP 200 `{}` khi không tìm thấy. |
+| **`POST /api/cart`** | **Transactional** *(nghiệp vụ)* | **Stateful In-Memory Operation (RAM-only)** | `userCarts[userId].push(req.body)` trên biến toàn cục trong RAM. **Không có bất kỳ thao tác CSDL nào và không có tính chất ACID.** Rủi ro rò rỉ bộ nhớ. |
+| **`POST /api/checkout`** | **Transactional** *(nghiệp vụ)* | **Single-statement Database Write Operation (Autocommit)** | Thực thi một câu lệnh đơn lẻ: `INSERT INTO orders ...`. **Không có explicit database transaction** (`BEGIN ... COMMIT`). |
+
+#### 2.2.4. Đánh giá Cấu hình & Rủi ro Hiệu năng SQLite
+
+Đối chiếu trực tiếp mã nguồn `backend/database.js` và `backend/server.js`:
+- **Hiện trạng Kỹ thuật Xác minh (Fact-Checked):**
+  - *Journal Mode:* Mặc định `DELETE` (Rollback Journal). Không có cấu hình `PRAGMA journal_mode = WAL;`.
+  - *WAL Mode:* Không được kích hoạt.
+  - *busy_timeout:* Không được cấu hình trong mã nguồn (dựa vào mặc định của driver).
+  - *Explicit Transaction:* Không sử dụng (tất cả là câu lệnh autocommit đơn lẻ).
+  - *Retry Mechanism:* Hoàn toàn không có (gặp lỗi `err` là lập tức trả về HTTP 500).
+- **Phân định Rủi ro Kỹ thuật:**
+  - *Rủi ro có bằng chứng:* Giới hạn single-writer (khóa `EXCLUSIVE` của SQLite chặn các writer khác khi chạy `UPDATE` ở login và `INSERT` ở checkout); thiếu cơ chế retry ở tầng ứng dụng làm tăng tỷ lệ lỗi khi có xung đột.
+  - *Rủi ro cần đo lường thực nghiệm:* Nguy cơ phát sinh lỗi `SQLITE_BUSY` phụ thuộc vào tốc độ I/O đĩa và cơ chế xếp hàng của `libuv`; không tự khẳng định lỗi sẽ chắc chắn xảy ra nếu chưa chạy tải thực tế.
+
+#### 2.2.5. Hệ thống Bộ Kiểm Tra Đáp Ứng (API Response & JSON Path Assertions)
+
+Mỗi HTTP Sampler được thiết lập bộ kiểm tra nghiêm ngặt kết hợp giữa HTTP Status Code và cấu trúc dữ liệu JSON nhằm loại trừ triệt để sai số đo lường:
+
+| Sampler HTTP | HTTP Code Assertion | JSON Path Assertion (Cấu trúc & Dữ liệu) | Mục đích Kỹ thuật & Loại trừ Sai số |
+|---|:---:|---|---|
+| **`POST /api/login`** | `200` | 1. `$.token` **exists** VÀ **is not empty**<br/>2. `$.message` == `Login successful` | Đảm bảo JWT token được tạo ra thực sự có giá trị, loại trừ trường hợp trả về 200 nhưng token rỗng/null. |
+| **`GET /api/products`** | `200` | 1. Root element là một **JSON Array** (`$[*]`)<br/>2. Phần tử đầu tiên có trường `id`: `$[0].id` **exists** | Đảm bảo server trả về danh sách sản phẩm thật, loại trừ trường hợp DB lỗi trả về HTML `<h1>Database Error</h1>`. |
+| **`GET /api/products/:id`** | `200` | `$.id` == `${product_id}` | Bắt buộc ID trả về phải khớp với ID yêu cầu. **Loại trừ trường hợp server trả về `{}` rỗng với HTTP 200 khi ID không tồn tại** (`server.js` dòng 161). |
+| **`POST /api/cart`** | `200` | `$.message` == `Added to cart` | Xác nhận chính xác message phản hồi từ dòng 294 `server.js`. |
+| **`POST /api/checkout`** | `200` | 1. `$.message` == `Checkout successful`<br/>2. `$.orderId` **exists** VÀ là số nguyên dương (`> 0`) | Xác nhận bản ghi đơn hàng đã được chèn thành công vào bảng `orders` của CSDL và trả về `this.lastID` hợp lệ (dòng 306). |
+
+#### 2.2.6. Cấu hình Dữ liệu Kiểm thử Động (Data-driven CSV Data Set Config)
+Để đảm bảo dữ liệu đầu vào vận hành trơn tru và nhất quán trên toàn bộ các Virtual Users:
+
+1. **Bảng Tham số Cấu hình 3 File CSV trong JMeter:**
+
+| Thuộc tính Cấu hình | `users.csv` (Đăng nhập) | `products.csv` (Sản phẩm) | `checkout.csv` (Giao hàng) |
+|---|---|---|---|
+| **Filename** | `data/users.csv` | `data/products.csv` | `data/checkout.csv` |
+| **File encoding** | `UTF-8` | `UTF-8` | `UTF-8` |
+| **Variable Names** | `email,password` | `product_id,product_name,price` | `shipping_address` |
+| **Ignore first line?** | **`True`** *(Bắt buộc do file có dòng header)* | **`True`** *(Bắt buộc)* | **`True`** *(Bắt buộc)* |
+| **Delimiter** | `,` | `,` | `,` |
+| **Allow quoted data?** | `True` | `True` | **`True`** *(Bắt buộc vì địa chỉ có dấu phẩy)* |
+| **Recycle on EOF?** | `False` (cho bài test $\le 201$ iterations) | `True` | `True` |
+| **Stop thread on EOF?** | `True` | `False` | `False` |
+| **Sharing mode** | `All threads` | `All threads` | `All threads` |
+
+2. **Cơ chế Cấp phát Tài khoản: Iteration-level vs. Thread-Affinity Binding:**
+   - Trong JMeter, `Sharing mode = All threads` chỉ cấp phát độc quyền từng dòng CSV cho mỗi lượt đọc (*iteration-level unique read*), không tự động khóa cố định user cho một VU nếu VU lặp nhiều vòng.
+   - Đối với các kịch bản chạy dài (Endurance test 10–15 phút với hàng nghìn iterations), để tránh cạn kiệt 201 users, kịch bản áp dụng kỹ thuật gán cố định theo số thứ tự thread (**Thread-Affinity Binding** qua hàm `${__threadNum}`): Mỗi VU $i$ dùng cố định User $i$. Do các request trong cùng 1 thread luôn chạy tuần tự, giải pháp này triệt tiêu hoàn toàn nguy cơ 2 VU dùng chung tài khoản đồng thời.
+
+3. **Tính Nhất quán Ngữ nghĩa Dữ liệu (Data Coherence):**
+   - Thay vì đọc `total_amount` ngẫu nhiên từ `checkout.csv` gây lệch pha so với sản phẩm được chọn, kịch bản gán trực tiếp:
+     $$\mathbf{total\_amount = \$\{price\}}$$
+     được trích xuất từ `products.csv` ở bước xem chi tiết. `checkout.csv` chỉ cung cấp `shipping_address`. Điều này đảm bảo tính logic nghiệp vụ chặt chẽ mà không làm thay đổi API contract của SUT.
+
+#### 2.2.7. Cơ chế Tương quan Dữ liệu Động (JWT Correlation) & Kiểm soát Luồng (Safety Gate)
+SUT EShop là kiến trúc REST API phi trạng thái (**Stateless Authentication**), token xác thực bắt buộc phải được bóc tách và truyền tự động qua các bước:
+
+1. **Trích xuất Token qua JSON Extractor:**
+   - Đặt làm phần tử con của `POST /api/login`.
+   - `Name of created variable`: `token`
+   - `JSON Path Expression`: `$.token`
+   - `Match Numbers`: `1`
+   - `Default Value`: `TOKEN_NOT_FOUND`
+   - Vòng đời biến: `${token}` có phạm vi cục bộ theo từng luồng (**Thread-scoped**), hoàn toàn độc lập giữa các Virtual Users.
+
+2. **Ủy quyền Tự động qua HTTP Header Manager:**
+   - Khai báo header: `Authorization: Bearer ${token}` cho các sampler cần xác thực (`POST /api/cart` và `POST /api/checkout`).
+
+3. **Cơ chế Kiểm soát Luồng Chủ động (Safety Gate via If Controller):**
+   - Để ngăn chặn việc client gửi token rác/rỗng khi Login thất bại gây ra hàng loạt lỗi 401/403 thứ cấp (*cascading failures*), 2 sampler `POST /api/cart` và `POST /api/checkout` được bọc bên trong một **If Controller**:
+     - *Điều kiện thực thi:* `"${token}" != "TOKEN_NOT_FOUND" && "${token}" != ""`
+     - *Evaluate for all children:* `False`
+   - *Tác động đến Transaction Controller:* Nếu Login fail, If Controller sẽ bỏ qua 2 sampler sau. Parent sample của Transaction Controller vẫn nhận kết quả **FAILED** (do Login fail) nhưng không phát sinh lỗi giả trên Cart và Checkout, phản ánh đúng nguyên nhân gốc rễ của sự cố.
+
+#### 2.2.8. Kiến trúc Transaction Controller & Quản trị Phiên (Session/Cookie Management)
+1. **Quản trị Phiên (Session & Cookie):**
+   - Mã nguồn SUT xác thực thuần túy bằng JWT stateless trong Header, không dùng `cookie-parser` hay session cookie. Kịch bản **không sử dụng HTTP Cookie Manager**, giúp cây Test Plan tinh gọn và loại bỏ các xử lý header không cần thiết.
+   - Cấu hình **Global HTTP Header Manager**: `Content-Type: application/json`, `Accept: application/json`.
+
+2. **Cấu hình Transaction Controller (`TX_E2E_Order_Workflow`):**
+   - `Generate parent sample = true`: Gom 5 samplers thành 1 chu trình nghiệp vụ duy nhất.
+   - `Include duration of timer and pre-post processors = false`: Đảm bảo **Transaction Response Time** chỉ đo tổng thời gian xử lý thực tế của server (loại trừ hoàn toàn think-time).
+   - *Phân biệt khái niệm:*
+     - *Transaction Response Time:* Tổng thời gian phản hồi của các sampler con thực thi.
+     - *User Journey Time:* Tổng thời gian thực tế người dùng trải qua (Transaction Response Time + Think-times).
+     - *E2E Transaction Throughput:* Số lượng chu trình hoàn thành thành công trên mỗi giây.
+
+3. **Kế hoạch Kiểm chứng Thực nghiệm (Smoke Test Verification):**
+   Trước khi bơm tải lớn, chạy thử nghiệm khói 1 VU (1 Thread, 1 Loop) để xác minh:
+   - *Happy Path:* Parent sample `TX_E2E_Order_Workflow` ghi nhận status `true`, duration không bị cộng timer.
+   - *Negative Path (Sai mật khẩu):* Login báo lỗi, If Controller bỏ qua Cart và Checkout, Parent sample ghi nhận status `false` chính xác.
+
+### 2.3. Tính toán Tham số Tải (Little's Law) & Phân bổ Listener
+
+#### 2.3.1. Cơ sở Toán học Định luật Little (Little's Law) & Phân định Throughput
+
+Để thiết kế các thông số tải một cách khoa học và chặt chẽ, kịch bản kiểm thử áp dụng **Định luật Little** trong mô hình tải đóng (*Closed Workload Model* với số lượng Virtual Users $N$ cố định lặp lại chu trình):
+
+$$N = X_{\text{E2E}} \times R$$
+
+Trong đó:
+- $N$: Concurrency Level – Số lượng người dùng ảo đồng thời (*Virtual Users / Threads*).
+- $X_{\text{E2E}}$: **E2E Transaction Throughput** – Số chu trình người dùng hoàn chỉnh hoàn tất thành công trên mỗi giây (đơn vị: $\text{iterations/s}$ hoặc $\text{tx/s}$).
+- $R$: **User Journey Cycle Time (Residence Time)** – Tổng thời gian một Virtual User trải qua trong một chu trình mua sắm hoàn chỉnh (đơn vị: giây $\text{s}$):
+  $$R = T_{\text{cycle}} = T_{\text{response}} + T_{\text{think}}$$
+
+##### a) Phân định Toán học Bắt buộc: Request Throughput vs. E2E Transaction Throughput
+Chu trình E2E gồm **5 HTTP Samplers tuần tự** ($k = 5$):
+1. `POST /api/login` $\rightarrow$ 2. `GET /api/products` $\rightarrow$ 3. `GET /api/products/:id` $\rightarrow$ 4. `POST /api/cart` $\rightarrow$ 5. `POST /api/checkout`.
+
+Mối quan hệ chuyển đổi thông lượng:
+$$X_{\text{request}} = 5 \times X_{\text{E2E}} = \frac{5 \times N}{T_{\text{cycle}}}$$
+
+> [!CAUTION]
+> **Nguyên tắc Phòng ngừa Sai số Toán học:** Tuyệt đối không được đưa trực tiếp $X_{\text{request}}$ vào công thức $N = X \times R$ với $R = T_{\text{cycle}}$. Nếu nhầm lẫn giữa Request Throughput và Transaction Throughput, số lượng thread tính ra sẽ bị phóng đại gấp 5 lần so với thực tế ($N_{\text{sai}} = 5 \times N_{\text{thực}}$).
+
+##### b) Bóc tách Các Thành phần Thời gian trong Chu trình
+1. **Tổng Think-time trong 1 Iteration ($T_{\text{think}}$):**
+   - Giữa 5 HTTP requests tuần tự có chính xác **4 khoảng nghỉ (intervals)**:
+     - Nghỉ 1: Sau Login, trước Browse Products.
+     - Nghỉ 2: Sau Browse Products, trước View Product Detail.
+     - Nghỉ 3: Sau View Detail, trước Add to Cart.
+     - Nghỉ 4: Sau Add to Cart, trước Checkout.
+   - Với thời gian nghỉ kỳ vọng trung bình $\bar{t}_{\text{interval}} = 2.0\text{ s}$ ($2000\text{ ms}$):
+     $$T_{\text{think}} = 4 \times 2.0\text{ s} = \mathbf{8.0\text{ s}} \quad (8000\text{ ms})$$
+2. **Tổng HTTP Response Time ($T_{\text{response}}$) – Xác nhận Hiện trạng Giả định:**
+   - Con số $T_{\text{response}} \approx 150\text{ ms}$ ($5 \times 30\text{ ms}$) là **GIẢ ĐỊNH BASELINE (ASSUMPTION)** cho trạng thái máy chủ hoạt động bình thường, **chưa phải là kết quả đo đạc thực nghiệm**. Giá trị này bắt buộc phải được kiểm chứng lại qua bài Smoke Test 1 VU:
+     $$T_{\text{response, assumed}} = \sum_{i=1}^{5} t_{i} \approx 5 \times 30\text{ ms} = 150\text{ ms} = \mathbf{0.150\text{ s}}$$
+3. **Tổng Thời gian Chu trình Giả định ($T_{\text{cycle}}$):**
+   $$T_{\text{cycle, assumed}} = 0.150\text{ s} + 8.0\text{ s} = \mathbf{8.150\text{ s}}$$
+
+##### c) Năng lực Sản sinh Thông lượng Lý thuyết của 1 VU ($N = 1$)
+- **E2E Transaction Throughput:** $X_{\text{E2E, 1VU}} = \frac{1}{8.150\text{ s}} \approx \mathbf{0.1227\text{ it/s}}$
+- **Request Throughput:** $X_{\text{req, 1VU}} = 5 \times 0.1227 \approx \mathbf{0.6135\text{ req/s}}$
+
+##### d) Bảng Tính Thông lượng Lý thuyết theo các Mức VU (Dựa trên Giả định $T_{\text{resp}} = 150\text{ ms}$)
+
+| Số Virtual Users ($N$) | E2E Throughput ($X_{\text{E2E}}$) | Request Throughput ($X_{\text{req}}$) | Request/phút | Chu trình E2E/phút | Tỷ lệ User Pool ($/201$) |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **10 VU** *(Baseline)* | $1.23\text{ it/s}$ | **$6.13\text{ req/s}$** | $368\text{ req/min}$ | $73.6\text{ it/min}$ | $5.0\%$ |
+| **30 VU** *(Load Test)* | $3.68\text{ it/s}$ | **$18.40\text{ req/s}$** | $1,104\text{ req/min}$ | $220.8\text{ it/min}$ | $14.9\%$ |
+| **40 VU** | $4.91\text{ it/s}$ | **$24.54\text{ req/s}$** | $1,472\text{ req/min}$ | $294.4\text{ it/min}$ | $19.9\%$ |
+| **50 VU** *(Stress Bậc 2)* | $6.13\text{ it/s}$ | **$30.67\text{ req/s}$** | $1,840\text{ req/min}$ | $368.0\text{ it/min}$ | $24.9\%$ |
+| **100 VU** *(Stress Bậc 3)* | $12.27\text{ it/s}$ | **$61.35\text{ req/s}$** | $3,681\text{ req/min}$ | $736.2\text{ it/min}$ | $49.8\%$ |
+| **120 VU** *(Spike Peak)* | $14.72\text{ it/s}$ | **$73.62\text{ req/s}$** | $4,417\text{ req/min}$ | $883.4\text{ it/min}$ | $59.7\%$ |
+| **150 VU** *(Stress Bậc 4)* | $18.40\text{ it/s}$ | **$92.02\text{ req/s}$** | $5,521\text{ req/min}$ | $1,104.3\text{ it/min}$ | $74.6\%$ |
+| **200 VU** *(Stress Bậc 5)* | $24.54\text{ it/s}$ | **$122.70\text{ req/s}$** | $7,362\text{ req/min}$ | $1,472.4\text{ it/min}$ | $99.5\%$ |
+
+##### e) Phân tích Độ nhạy khi Máy chủ Suy thoái ($T_{\text{response}}$ tăng)
+Trong mô hình tải đóng, khi máy chủ bị nghẽn (độ trễ tăng), tổng thời gian chu trình $T_{\text{cycle}}$ sẽ phình to ra, làm cho **Thông lượng Thực tế (Actual Throughput) tự động sụt giảm**:
+
+| Trạng thái Máy chủ | $T_{\text{response}}$ tổng | $T_{\text{cycle}}$ thực tế | $X_{\text{1VU}}$ ($\text{it/s}$) | $X_{\text{req}}$ tại 30 VU | Mức suy giảm thông lượng |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Healthy Baseline** *(Giả định)* | $150\text{ ms}$ ($0.15\text{ s}$) | $8.15\text{ s}$ | $0.1227$ | **$18.40\text{ req/s}$** | $0.0\%$ (Mốc tham chiếu) |
+| **Tải Vừa (Mild Queue)** | $500\text{ ms}$ ($0.50\text{ s}$) | $8.50\text{ s}$ | $0.1176$ | **$17.65\text{ req/s}$** | Giảm $4.1\%$ |
+| **Cảnh báo SLA (Warning)** | $2,000\text{ ms}$ ($2.00\text{ s}$) | $10.00\text{ s}$ | $0.1000$ | **$15.00\text{ req/s}$** | Giảm $18.5\%$ |
+| **Nghẽn Nặng (Severe Queue)** | $5,000\text{ ms}$ ($5.00\text{ s}$) | $13.00\text{ s}$ | $0.0769$ | **$11.54\text{ req/s}$** | Giảm $37.3\%$ |
+| **Điểm Gãy (Breaking Point)** | $10,000\text{ ms}$ ($10.0\text{ s}$) | $18.00\text{ s}$ | $0.0556$ | **$8.33\text{ req/s}$** | Giảm $54.7\%$ |
+
+> [!IMPORTANT]
+> **Nhận định Cốt lõi:** Throughput tính theo Định luật Little ở trên là **Throughput Mục tiêu Lý thuyết (Target / Capacity Upper Bound)** trong điều kiện server phản hồi nhanh. Khi test thực tế, nếu Actual Throughput đo được thấp hơn bảng trên, nguyên nhân trực tiếp là do máy chủ bị dồn ứ hàng đợi làm kéo dài $T_{\text{response}}$, chứ không phải kịch bản JMeter sinh thiếu tải.
+
+---
+
+#### 2.3.2. Đánh giá Cấu hình Think-time: Gaussian vs. Uniform Random Timer
+
+##### a) Phân tích Bản chất Xác suất Thống kê của Gaussian Random Timer
+Trong Apache JMeter, **Gaussian Random Timer** tính toán độ trễ theo phân phối chuẩn:
+$$\text{delay} = |\mathcal{N}(0, 1) \times \text{Deviation} + \text{Constant Delay Offset}|$$
+Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
+- Theo quy tắc $3\sigma$ của phân phối Gauss:
+  - $\approx 68.27\%$ giá trị rơi vào khoảng $[\mu - \sigma, \mu + \sigma] = [1500, 2500]\text{ ms}$.
+  - $\approx 95.45\%$ giá trị rơi vào khoảng $[\mu - 2\sigma, \mu + 2\sigma] = [1000, 3000]\text{ ms}$.
+  - $\approx 99.73\%$ giá trị rơi vào khoảng $[\mu - 3\sigma, \mu + 3\sigma] = [500, 3500]\text{ ms}$.
+- **Hạn chế kỹ thuật:** Có tới **$\approx 31.73\%$ số mẫu** sẽ rơi ra ngoài khoảng $1.5 - 2.5\text{ giây}$. Có mẫu rơi xuống $500\text{ ms}$ (người dùng click quá nhanh) hoặc vọt lên $> 3.5\text{ giây}$.
+
+##### b) Lựa chọn Uniform Random Timer để Đảm bảo 100% Giới hạn
+- **Uniform Random Timer:**
+  - Công thức: $\text{delay} = \text{Constant Delay Offset} + \text{rand()} \times \text{Random Delay Maximum}$.
+  - Cấu hình chuẩn hóa:
+    - `Constant Delay Offset`: **`1500 ms`**
+    - `Random Delay Maximum`: **`1000 ms`**
+  - Phân phối kết quả: **$100\%$ mẫu** được đảm bảo chặt chẽ nằm trong khoảng $[1500, 2500]\text{ ms}$ ($1.5 - 2.5\text{ s}$).
+  - Giá trị kỳ vọng toán học: $\bar{t} = 1500 + \frac{1000}{2} = 2000\text{ ms} = \mathbf{2.0\text{ s}}$.
+- **Vị trí và Số lượng Timer:** Đặt chính xác **4 Timer** làm phần tử con (child elements) của Sampler 2 (`GET /api/products`), Sampler 3 (`GET /api/products/:id`), Sampler 4 (`POST /api/cart`), và Sampler 5 (`POST /api/checkout`). Không đặt timer ở Sampler 1 (Login) và không đặt ở cấp Thread Group để bảo đảm không phát sinh timer thứ 5 ngoài ý muốn.
+
+---
+
+#### 2.3.3. Thiết kế Định lượng Tham số Tải cho Từng Kịch bản Kiểm thử
+
+##### a) Kịch bản 1: Load Test (Kiểm tra tải danh định & Nghiệm thu SLA)
+- **Mục tiêu:** Đo lường độ trễ (P95 $< 1000\text{ ms}$) và thông lượng của hệ thống dưới mức tải hoạt động thông thường dự kiến; xác nhận hệ thống đạt tiêu chuẩn SLA không có lỗi ($0\%$ HTTP 5xx).
+- **Số Virtual Users ($N$):** **$30\text{ VU}$** (Threads).
+  - *Target E2E Throughput:* $X_{\text{E2E}} \approx 3.68\text{ tx/s}$.
+  - *Target Request Throughput:* $X_{\text{req}} \approx 18.40\text{ req/s}$.
+  - *Độ an toàn dữ liệu:* Mức tải 30 VU chỉ tiêu thụ $14.9\%$ tổng số 201 tài khoản sẵn có, bảo đảm tuyệt đối không bao giờ chạm ngưỡng cạn kiệt user hoặc tranh chấp tài khoản.
+- **Ramp-up Time:** **$60\text{ giây}$** (Tốc độ $0.5\text{ VU/s}$).
+  - *Cơ sở kỹ thuật:* Giữ thời gian ramp-up 60s để OS TCP stack, Event Loop của Node.js và SQLite Page Cache được khởi động êm ái, triệt tiêu hoàn toàn hiện tượng sốc tải ảo (*thundering herd*).
+- **Steady State Duration:** **$180\text{ giây}$** (3 phút ngâm tải danh định ổn định để thu thập mẫu thống kê có độ tin cậy cao).
+- **Ramp-down Time:** **$10\text{ giây}$**.
+- **Tổng thời gian chạy:** $60\text{ s} + 180\text{ s} + 10\text{ s} = \mathbf{250\text{ giây}}$ ($\approx 4.17\text{ phút}$).
+- **Think-time:** Uniform Random Timer ($1500\text{ ms} + [0 - 1000]\text{ ms}$).
+- **Listener độc quyền theo HW05:** **Summary Report** (Listener #1).
+- **Tên file kịch bản:** `test-plans/23120138_Load_20261114.jmx`.
+- **File log thô:** `logs/23120138_Load_20261114.jtl`.
+- **Thư mục báo cáo HTML:** `reports/load-html/`.
+
+##### b) Kịch bản 2: Stress Test (Tải bậc thang tìm Breaking Point)
+- **Mục tiêu:** Ép tải vượt quá giới hạn thiết kế theo mô hình bậc thang tăng dần (*Stepping Load*) nhằm xác định chính xác **Breaking Point** và phân loại cơ chế gây nghẽn.
+- **Mô hình Tải Bậc thang (5 Bậc):**
+  - *Bậc 1:* **$20\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 12.3\text{ req/s}$ (Baseline Load).
+  - *Bậc 2:* **$50\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 30.7\text{ req/s}$ (Moderate Load).
+  - *Bậc 3:* **$100\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 61.4\text{ req/s}$ (Heavy Load).
+  - *Bậc 4:* **$150\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 92.0\text{ req/s}$ (Stress Load).
+  - *Bậc 5:* **$200\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 122.7\text{ req/s}$ (Extreme Limit – chạm trần 201 user).
+- **Ramp-up giữa các bậc:** **$10\text{ giây}$** mỗi bậc (tốc độ gia tải từ $3$ đến $5\text{ VU/s}$).
+- **Tổng thời gian chạy:** $5 \times 60\text{ s} + 5 \times 10\text{ s} = \mathbf{350\text{ giây}}$ ($\approx 5.83\text{ phút}$).
+- **Hệ thống Tiêu chí Đánh giá Tầng bậc:**
+  1. *SLA Violation:* Khi P95 $\ge 2000\text{ ms}$ hoặc Error Rate $\ge 1.0\%$.
+  2. *Performance Degradation (Suy thoái):* Khi P95 tăng dốc phi tuyến tính ($> 1500\text{ ms}$) và Actual Throughput đạt trạng thái bão hòa (*Throughput Plateau*), không tăng tỷ lệ thuận với số VU.
+  3. *Breaking Point (Điểm Gãy Hệ thống):* Thỏa mãn $\ge 1$ trong 4 dấu hiệu:
+     - Error Rate vượt quá $5.0\%$ duy trì liên tục $\ge 30\text{ giây}$.
+     - Bắt đầu xuất hiện lỗi phản hồi máy chủ HTTP $5\text{xx}$.
+     - Độ trễ P95 bùng nổ vượt quá $5000\text{ ms}$.
+     - Actual Throughput sụt giảm dốc $> 30\%$ dù số VU vẫn tăng.
+  4. *Safety Abort Criteria (Điều kiện Dừng Test Khẩn cấp):* Dừng kịch bản ngay lập tức nếu Error Rate $\ge 50\%$, hoặc tiến trình Node.js bị crash (`exit code != 0`), hoặc Available RAM máy chủ giảm xuống dưới $500\text{ MiB}$.
+- **Lưu ý Kỹ thuật về Mã lỗi HTTP 5xx:** Không quy kết mặc định mọi lỗi 5xx đều do SQLite lock; lỗi có thể do unhandled exception trong Node.js, tràn file descriptors (`EMFILE`), hoặc Event Loop starvation. Bắt buộc đối chiếu log backend của Node.js để kết luận.
+- **Listener độc quyền theo HW05:** **Aggregate Report** (Listener #2).
+- **Tên file kịch bản:** `test-plans/23120138_Stress_20261114.jmx`.
+- **File log thô:** `logs/23120138_Stress_20261114.jtl`.
+- **Thư mục báo cáo HTML:** `reports/stress-html/`.
+
+##### c) Kịch bản 3: Spike Test (Xung tải đột biến & Năng lực Tự phục hồi)
+- **Mục tiêu:** Kiểm tra khả năng hấp thụ sốc tải đột ngột (mô phỏng Flash Sale) và năng lực tự phục hồi (*self-healing*) của máy chủ sau khi xung tải kết thúc.
+- **Quy trình 5 Pha Tải Chi tiết:**
+  - *Pha 1 (Pre-spike Baseline):* Duy trì **$10\text{ VU}$** trong **$60\text{ giây}$** ($X_{\text{req}} \approx 6.13\text{ req/s}$) để xác lập baseline ổn định.
+  - *Pha 2 (Spike Surge):* Bơm vọt từ $10\text{ VU} \rightarrow \mathbf{120\text{ VU}}$ trong **$10\text{ giây}$** ($11\text{ VU/s}$).
+  - *Pha 3 (Spike Hold):* Giữ nguyên đỉnh **$120\text{ VU}$** trong **$60\text{ giây}$** ($X_{\text{req}} \approx 73.62\text{ req/s}$) để tạo áp lực dồn ứ hàng đợi.
+  - *Pha 4 (Spike Drop):* Giảm đột ngột từ $120\text{ VU} \rightarrow \mathbf{10\text{ VU}}$ trong **$5\text{ giây}$**.
+  - *Pha 5 (Post-spike Cooldown):* Duy trì tải nền **$10\text{ VU}$** trong **$120\text{ giây}$** để theo dõi phục hồi.
+  - *Tổng thời gian chạy:** $60 + 10 + 60 + 5 + 120 = \mathbf{255\text{ giây}}$ ($4.25\text{ phút}$).
+- **Định nghĩa Định lượng về Recovery Time:**
+  - *Thời điểm bắt đầu xả tải ($T_{\text{drop}}$):* Giây thứ $130$ của kịch bản test.
+  - *Thời điểm phục hồi hoàn toàn ($T_{\text{recovered}}$):* Thời điểm đầu tiên trong Pha 5 mà hệ thống thỏa mãn đồng thời cả 3 điều kiện trong cửa sổ trượt $10\text{ giây}$:
+    1. P95 Response Time hạ nhiệt bền vững về **$< 2000\text{ ms}$**.
+    2. Error Rate hạ về **$0.0\%$** (không còn lỗi $5\text{xx}$ hoặc rớt kết nối).
+    3. Actual Throughput ổn định khớp với Baseline Throughput ($\approx 6.13\text{ req/s} \pm 10\%$).
+  - **Chỉ số Đo lường:**
+    $$\mathbf{\Delta T_{\text{recovery}} = T_{\text{recovered}} - T_{\text{drop}}}$$
+    - Tiêu chí đạt (Pass SLA): $\mathbf{\Delta T_{\text{recovery}} \le 60\text{ giây}}$.
+- **Listener độc quyền theo HW05:** **Response Time Graph** (Listener #3 – trực quan hóa đồ thị biến thiên độ trễ theo trục thời gian thực trước, trong và sau spike).
+- **Tên file kịch bản:** `test-plans/23120138_Spike_20261114.jmx`.
+- **File log thô:** `logs/23120138_Spike_20261114.jtl`.
+- **Thư mục báo cáo HTML:** `reports/spike-html/`.
+
+##### d) Kịch bản 4: Endurance / Soak Test (Ngâm tải dài hạn & Kiểm chứng Rò rỉ Bộ nhớ)
+- **Mức tải Duy trì:**
+  - **Nguyên tắc:** Mức tải Endurance phải lấy từ **Mức tải ổn định tối đa còn đáp ứng SLA (Maximum Sustainable Throughput)** được kiểm chứng từ Stress Test, **tuyệt đối không áp dụng cơ học $60 - 70\%$ số VU tại Breaking Point**.
+  - *Mức tải dự kiến trước thực nghiệm:* Tạm tính $N = 30\text{ VU}$ (tương đương mức Load Test an toàn). Con số chính thức sẽ được chốt sau khi chạy Stress Test thực tế.
+- **Thời lượng & Chu kỳ Lấy mẫu:**
+  - *Thời lượng ngâm test (Duration):* **$600\text{ giây}$ (10 phút)** – tuân thủ nghiêm ngặt khung 10–15 phút của HW05.
+  - *Chu kỳ lấy mẫu tài nguyên (Sampling Interval):* Đo đạc CPU/RAM mỗi **$60\text{ giây}$**.
+  - *Ramp-up / Ramp-down:* Ramp-up $60\text{ s}$, Ramp-down $10\text{ s}$. Tổng thời gian chạy: **$670\text{ giây}$** ($\approx 11.17\text{ phút}$).
+- **Bóc tách 4 Chỉ số Bộ nhớ Node.js V8 (qua script `monitor_resources.py`):**
+  1. `rss` (Resident Set Size): Tổng RAM vật lý tiến trình Node.js chiếm dụng.
+  2. `heapTotal`: Tổng dung lượng bộ nhớ heap V8 đã xin cấp phát từ hệ điều hành.
+  3. `heapUsed`: Dung lượng heap thực tế đang chứa data (đối tượng mảng `userCarts` bị rò rỉ sẽ làm tăng trực tiếp chỉ số này).
+  4. `external`: Bộ nhớ C++ bindings gắn với V8 (buffers, C++ SQLite driver).
+- **Phân định Rạch ròi Tài nguyên Hệ thống:** Tách biệt hoàn toàn CPU/RAM của **JMeter JVM Load Generator** và CPU/RAM của **Node.js SUT Backend**. Không lấy RAM tiêu thụ chung của hệ điều hành để kết luận về Node.js.
+- **Giới hạn Kỹ thuật của Bài Test 10–15 phút:**
+  - Thời lượng 10–15 phút trong môi trường học thuật là bài **Kiểm thử ngâm ngắn hạn (Short-term Soak Test)**. Nó chỉ đủ để phát hiện các **rò rỉ bộ nhớ nghiêm trọng (Gross Memory Leaks)** như biến toàn cục tích tụ dữ liệu sau mỗi request mà không có giới hạn.
+  - Không thể dùng bài test 10 phút để khẳng định 100% hệ thống không bị rò rỉ vi mô (Slow/Subtle Leaks kéo dài hàng ngày/tuần).
+- **Tên file kịch bản:** `test-plans/23120138_Endurance_20261114.jmx`.
+- **File log thô:** `logs/23120138_Endurance_20261114.jtl`.
+- **Thư mục báo cáo HTML:** `reports/endurance-html/`.
+
+---
+
+#### 2.3.4. Ma trận Phân bổ 3 Loại Listener Độc lập & Bảng Tham số Kịch bản
+
+Để thỏa mãn yêu cầu bắt buộc của Mục 6 Task 1 đề bài HW05 (*"3 kịch bản phải dùng 3 loại Listener khác nhau, không lặp lại"*), ma trận phân bổ listener và thông số kỹ thuật được chốt như sau:
+
+| Thuộc tính Kịch bản | Kịch bản 1: Load Test | Kịch bản 2: Stress Test | Kịch bản 3: Spike Test | Kịch bản 4: Endurance Test |
+|---|---|---|---|---|
+| **Mục đích Trọng tâm** | Nghiệm thu SLA dưới tải danh định | Tìm Breaking Point & Cơ chế lỗi | Đo khả năng chống sốc & Tự phục hồi | Đo ngưỡng bền & Rò rỉ bộ nhớ dài hạn |
+| **Loại Listener Độc quyền** | **Summary Report** *(Listener #1)* | **Aggregate Report** *(Listener #2)* | **Response Time Graph** *(Listener #3)* | Summary Report / Backend Listener |
+| **Mục đích của Listener** | Báo cáo nhanh Throughput, Avg, Min, Max toàn bài | Báo cáo chi tiết các phân vị trễ (P90, P95, P99, Error %) | Xem chi tiết diễn biến từng request theo trục thời gian spike | Theo dõi sự ổn định thông lượng qua thời gian ngâm 10 phút |
+| **Virtual Users ($N$)** | $30\text{ VU}$ cố định | $20 \rightarrow 50 \rightarrow 100 \rightarrow 150 \rightarrow 200\text{ VU}$ | Baseline: $10\text{ VU}$<br/>Peak: $120\text{ VU}$ | $30\text{ VU}$ cố định |
+| **Mô hình Tải (Profile)** | Steady Load (Tải ổn định) | Stepping Load (Tải bậc thang) | Flash Spike (Xung bùng nổ) | Soak / Continuous Load (Tải ngâm) |
+| **Ramp-up Time** | **$60\text{ s}$** | $10\text{ s}$ mỗi bậc ($50\text{ s}$ tổng) | $10\text{ s}$ (Spike in) / $5\text{ s}$ (Spike out) | **$60\text{ s}$** |
+| **Thời gian Tải Đỉnh** | $180\text{ s}$ (3 phút) | $60\text{ s}$ mỗi bậc ($300\text{ s}$ tổng) | $60\text{ s}$ tại đỉnh $120\text{ VU}$ | **$600\text{ s}$ (10 phút)** |
+| **Target Throughput** | $\approx 18.4\text{ req/s}$ | $\approx 12.3 \rightarrow 122.7\text{ req/s}$ | $\approx 6.1 \rightarrow 73.6\text{ req/s}$ | $\approx 18.4\text{ req/s}$ |
+| **Think-time Timer** | Uniform ($1500 + [0-1000]\text{ ms}$) | Uniform ($1500 + [0-1000]\text{ ms}$) | Uniform ($1500 + [0-1000]\text{ ms}$) | Uniform ($1500 + [0-1000]\text{ ms}$) |
+| **Tổng Thời gian Chạy** | **$250\text{ s}$** ($\sim 4.2\text{ phút}$) | **$350\text{ s}$** ($\sim 5.8\text{ phút}$) | **$255\text{ s}$** ($\sim 4.3\text{ phút}$) | **$670\text{ s}$** ($\sim 11.2\text{ phút}$) |
+| **Quy ước Tên File JMX** | `23120138_Load_20261114.jmx` | `23120138_Stress_20261114.jmx` | `23120138_Spike_20261114.jmx` | `23120138_Endurance_20261114.jmx` |
+| **File Log Kết quả (.jtl)** | `23120138_Load_20261114.jtl` | `23120138_Stress_20261114.jtl` | `23120138_Spike_20261114.jtl` | `23120138_Endurance_20261114.jtl` |
+| **Thư mục Báo cáo HTML** | `reports/load-html/` | `reports/stress-html/` | `reports/spike-html/` | `reports/endurance-html/` |
+
+---
+
+#### 2.3.5. Chuẩn hóa Quy trình Thực thi Non-GUI CLI Mode & Kiểm soát Sai số Đo lường
+
+##### a) Nguyên tắc Cốt lõi: Cấm Chạy Load Test bằng JMeter GUI
+Chạy kiểm thử hiệu năng thông qua giao diện đồ họa (GUI Mode) là lỗi phổ biến nhất trong thực hành kiểm thử:
+- GUI của JMeter tiêu tốn một lượng tài nguyên RAM và CPU rất lớn để vẽ đồ họa (Swing components), xử lý bảng và vẽ biểu đồ thời gian thực.
+- Do JMeter và SUT EShop chạy trên cùng một máy (*co-located test environment*), việc JMeter GUI chiếm dụng CPU/RAM sẽ trực tiếp gây nghẽn tiến trình Node.js, dẫn đến việc đo đạc sai lệch hoàn toàn (*measurement distortion / observer effect*).
+- Bộ nhớ JVM GUI dễ rơi vào trạng thái GC Full (Stop-the-world), làm đóng băng luồng gửi request và sinh ra các chỉ số trễ P95 ảo.
+- **Giải pháp bắt buộc:** Toàn bộ các phiên test chính thức thu thập số liệu phải chạy ở chế độ dòng lệnh (**Non-GUI CLI Mode**): `jmeter -n -t ...`. Engine JMeter sẽ tự động tắt việc render giao diện của các Listener trong file `.jmx`, ghi tuần tự ra file `.jtl` và sinh HTML dashboard sau khi hoàn tất.
+
+##### b) Cú pháp Lệnh Thực thi Chuẩn cho Toàn bộ Kịch bản
+
+1. **Thực thi Load Test:**
+   ```bash
+   jmeter -n -t test-plans/23120138_Load_20261114.jmx \
+          -l logs/23120138_Load_20261114.jtl \
+          -e -o reports/load-html/
+   ```
+
+2. **Thực thi Stress Test:**
+   ```bash
+   jmeter -n -t test-plans/23120138_Stress_20261114.jmx \
+          -l logs/23120138_Stress_20261114.jtl \
+          -e -o reports/stress-html/
+   ```
+
+3. **Thực thi Spike Test:**
+   ```bash
+   jmeter -n -t test-plans/23120138_Spike_20261114.jmx \
+          -l logs/23120138_Spike_20261114.jtl \
+          -e -o reports/spike-html/
+   ```
+
+4. **Thực thi Endurance Test:**
+   ```bash
+   jmeter -n -t test-plans/23120138_Endurance_20261114.jmx \
+          -l logs/23120138_Endurance_20261114.jtl \
+          -e -o reports/endurance-html/
+   ```
+
+*Giải thích các cờ lệnh chuẩn:*
+- `-n`: Bật chế độ Non-GUI.
+- `-t`: Đường dẫn đến file kịch bản kiểm thử `.jmx`.
+- `-l`: Đường dẫn lưu trữ file log thô `.jtl` (chứa toàn bộ metrics từng sample).
+- `-e`: Tự động kích hoạt bộ sinh báo cáo HTML sau khi hoàn tất phiên test.
+- `-o`: Thư mục xuất Dashboard Báo cáo HTML trực quan.
+
+---
+
+#### 2.3.6. Bảng Gap Analysis & Kế hoạch Đo đạc Thực nghiệm (Smoke 1 VU)
+
+##### a) Bảng Đối Chiếu Soát Xét Thiết Kế (Gap Analysis)
+
+| Hạng mục Soát xét | Thiết kế Ban đầu (Trước Review) | Thiết kế Điều chỉnh (Sau Review) | Nguyên nhân & Căn cứ Kỹ thuật |
+|---|---|---|---|
+| **Công thức Throughput** | Đồng nhất Request Throughput với Throughput chu trình | Phân biệt $X_{\text{E2E}}$ và $X_{\text{req}} = 5 \times X_{\text{E2E}}$ | Tránh lỗi toán học phóng đại 5 lần số thread khi dùng Little's Law. |
+| **Phân loại $T_{\text{response}}$** | Coi $100 - 200\text{ ms}$ là số liệu mặc định | Gắn nhãn rõ ràng là **Giả định Baseline (Assumption)** | Nguyên tắc Zero Hallucination: Chưa chạy thực nghiệm thì không được coi là sự thật. |
+| **Cấu hình Timer** | Gaussian Random ($2000 \pm 500\text{ ms}$) | **Uniform Random Timer** ($1500 + [0 - 1000]\text{ ms}$) | Gaussian có $\approx 31.7\%$ mẫu vọt ra ngoài khoảng $1.5 - 2.5\text{ s}$; Uniform bảo đảm $100\%$ tuân thủ. |
+| **Số lượng Timer** | Đề cập chung chung trong chu trình | **Chính xác 4 Timers** đặt dưới Sampler 2, 3, 4, 5 | Giữa 5 HTTP requests chỉ có đúng 4 khoảng nghỉ. |
+| **Ramp-up Load Test** | Rút xuống $30\text{ giây}$ | **Giữ nguyên $60\text{ giây}$** | Tốc độ $0.5\text{ VU/s}$ giúp OS và Node.js khởi động êm ái, tránh thundering herd. |
+| **Listener Spike Test** | Gợi ý View Results in Table | **Response Time Graph** | Trực quan hóa biến thiên độ trễ theo thời gian thực của Spike test. |
+| **Tải Endurance Test** | Mặc định lấy $60 - 70\%$ Breaking Point | Lấy từ **Tải ổn định tối đa đáp ứng SLA** | Tránh suy diễn cảm tính khi chưa thực hiện Stress Test để xác định Breaking Point. |
+| **Giới hạn Ngâm Tải** | Kết luận chắc chắn về Memory Leak | Tuyên bố rõ: **10 phút chỉ phát hiện Gross Memory Leaks** | Trung thực về giới hạn kỹ thuật của bài test ngắn hạn trong môi trường học thuật. |
+| **Chẩn đoán Lỗi 5xx** | Quy kết mặc định do SQLite Lock | Phân loại đa nguyên nhân (Exception, Starvation, SQLite) | Đối chiếu log thực tế của Node.js, không kết luận phiến diện. |
+
+##### b) Danh mục Giả định Bắt buộc Xác minh bằng Smoke Test 1 VU
+Trước khi nghiệm thu toàn bộ kết quả, các thông số sau bắt buộc phải được đo đạc qua kịch bản kiểm tra khói 1 VU (1 Thread, 1 Loop):
+1. **$t_1$ đến $t_5$ thực tế:** Đo thời gian đáp ứng của từng sampler ở điều kiện $N=1$ không có tải tranh chấp để xác lập $T_{\text{response}}$ thực nghiệm.
+2. **$T_{\text{cycle}}$ thực tế:** Tổng thời gian thực thi của 1 vòng đời người dùng trên phần cứng máy cá nhân.
+3. **Transaction Controller Duration:** Xác nhận parent sample `TX_E2E_Order_Workflow` không bị cộng dồn thời gian timer (`Include duration of timer = false`).
+4. **Safety Gate Verification:** Thử nghiệm trường hợp cố tình sai mật khẩu để bảo đảm If Controller ngắt Cart/Checkout an toàn và Parent Sample báo Fail chuẩn xác.
+
+---
+
+## 3. Quá trình Review, Thực thi & Kết quả Kiểm thử
+
+### 3.1. Human Review & Sửa lỗi Kịch bản AI sinh
+`[Chưa thực hiện – Phase 3]`
+
+### 3.2. Kết quả Load Test
+`[Chưa thực hiện – Phase 4]`
+
+### 3.3. Kết quả Stress Test (Breaking Point)
+`[Chưa thực hiện – Phase 4]`
+
+### 3.4. Kết quả Spike Test (Self-Recovery)
+`[Chưa thực hiện – Phase 4]`
+
+### 3.5. Kết quả Endurance / Soak Test (Ngưỡng bền & Memory Leak)
+`[Chưa thực hiện – Phase 5]`
+
+---
+
+## 4. Phân tích Log bằng AI & Săn lỗi Hiểu sai (Task 2)
+`[Chưa thực hiện – Phase 6]`
+
+---
+
+## 5. Thẩm định Đề xuất Tối ưu & Báo cáo Lỗi SUT
+`[Chưa thực hiện – Phase 7]`
+
+---
+
+## 6. Đề xuất Continuous Performance Testing (Task 3)
+`[Chưa thực hiện – Phase 8]`
+
+---
+
+## 7. Phê bình AI (AI Critique) & Kết luận
+`[Chưa thực hiện – Phase 9]`
