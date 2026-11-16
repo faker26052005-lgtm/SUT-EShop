@@ -699,22 +699,63 @@ Dưới đây là bảng đối chiếu độc lập 6 lỗi thiết kế phổ 
 ---
 
 #### 3.1.3. Phân tích Độ bao phủ & Điểm mù của Công cụ Kiểm tra `validate_jmx.py`
-Công cụ tự động [.agents/skills/performance-testing-coach/scripts/validate_jmx.py](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/.agents/skills/performance-testing-coach/scripts/validate_jmx.py) được xây dựng để quét nhanh các ràng buộc kỹ thuật tĩnh. Tuy nhiên, qua quá trình kiểm toán mã nguồn script, sinh viên xác định rõ ranh giới giữa kiểm tra tự động và rà soát con người theo 3 tầng xác minh:
 
-| Tiêu chí Đánh giá | Điều kiện Script `validate_jmx.py` Kiểm tra | Trạng thái Thực tế trên 3 File JMX | Tầng Phương pháp Xác minh | Giới hạn & Điểm mù của Script (Cần Con người Rà soát) |
-| :--- | :--- | :--- | :---: | :--- |
-| **Quy ước Tên File** | Regex `^23120138_(Load\|Stress\|Spike\|Endurance)_(\d{8})\.jmx$` | Cả 3 file đều khớp MSSV `23120138` và ngày `20261114`. | **PASS do Script** | Script chỉ đọc chuỗi tên file, không kiểm tra xem nội dung bên trong có đúng loại workload không. |
-| **Cú pháp XML (Well-formed)** | `ET.fromstring(content)` không ném cú pháp lỗi | Cả 3 file đều là XML hợp lệ, parse thành công. | **PASS do Script** | Không kiểm tra tính hợp lệ về mặt ngữ nghĩa JMeter DTD/XSD. |
-| **Sự hiện diện CSV, Samplers, Listeners** | `samplers > 0`, `csv_sets > 0`, có Listener hợp lệ | Đủ 5 samplers, 3 CSV Data Sets và 1 Listener riêng biệt. | **PASS do Script** | **Điểm mù lớn:** Script chỉ kiểm tra sự **tồn tại** của thẻ `CSVDataSet`. Nó **KHÔNG kiểm tra** `ignoreFirstLine`, `quotedData`, `recycle`, hay file CSV có tồn tại trên đĩa không! |
-| **Kiểm tra Hardcoded Bearer Token** | Không khớp regex `Bearer\s+ey[A-Za-z0-9_\-.]+` | Cả 3 file đều dùng `Bearer ${token}`. | **PASS do Script** | Script chỉ kiểm tra vắng mặt chuỗi tĩnh. Nó **KHÔNG kiểm tra** biến `${token}` có thực sự được trích xuất từ login hay không. |
-| **Số lượng Assertions vs Samplers** | `len(assertions) >= len(samplers)` | Mỗi file có 10 assertions cho 5 samplers (2 assertions/sampler). | **PASS do Script** | **Điểm mù nghiêm trọng:** Script chỉ đếm số lượng thẻ (`len`). Một kịch bản có 5 assertions rỗng hoặc chỉ assert mã 200 vẫn được script báo PASS 100%! |
-| **Think-time & Extractor Tồn tại** | Có ít nhất 1 thẻ thuộc `VALID_TIMERS` và `VALID_EXTRACTORS` | Cả 3 file đều có 4 Timers và 1 Extractor. | **PASS do Script** | Script chỉ kiểm tra sự tồn tại trong cây XML. Nó **HOÀN TOÀN KHÔNG kiểm tra Scoping** (Child vs Sibling) và **KHÔNG kiểm tra giá trị delay** (100ms hay 2000ms). |
-| **Tính Độc Lập 3 Listeners (Task 1)** | Tập hợp `listeners` giữa các cặp file không giao nhau | Load: *Summary Report*<br/>Stress: *Aggregate Report*<br/>Spike: *Response Time Graph*. Giao nhau = $\emptyset$. | **PASS do Script** | Đảm bảo tuân thủ 100% quy định Listener riêng biệt của đề bài. |
-| **API Contract & HTTP Methods** | *Script không có dòng code nào kiểm tra phương thức HTTP* | Đọc XML thủ công: Sampler 1, 4, 5 là `POST`; Sampler 2, 3 là `GET`. Endpoints khớp 100% route của `server.js`. | **PASS bằng Đọc JMX Thủ công** | Phải đối chiếu từng thẻ `HTTPSampler.method` và `HTTPSampler.path` với mã nguồn backend. |
-| **Sự Liên kết Token (JWT Correlation)** | *Script không có dòng code nào kiểm tra correlation* | Đọc XML thủ công: `JSONPostProcessor` trích xuất `$.token` vào `${token}`, HeaderManager nạp `Authorization: Bearer ${token}`. | **PASS bằng Đọc JMX Thủ công** | Cần kiểm tra thủ công sự trùng khớp giữa biến extractor và biến header. |
-| **Điều kiện Safety Gate (If Controller)** | *Script không có dòng code nào kiểm tra If Controller* | Đọc XML thủ công: Thẻ `<IfController>` có condition `"${token}" != "TOKEN_NOT_FOUND" && "${token}" != ""`. | **PASS bằng Đọc JMX Thủ công** | Cần đọc trực tiếp biểu thức điều kiện để tránh lỗi cú pháp Javascript/JEXL. |
-| **Scoping Timer Chi tiết** | *Script không có dòng code nào kiểm tra quan hệ cây XML* | Đọc XML thủ công: 4 Uniform Timers nằm trong `hashTree` con của Sampler 2, 3, 4, 5. Delay 1500ms, Range 1000ms. | **PASS bằng Đọc JMX Thủ công** | Phải kiểm tra cấu trúc cha-con trong XML để bảo đảm không bị nhân thời gian chờ. |
-| **Cơ chế Khóa Tài khoản & Concurrency** | *Script tĩnh không thể kiểm tra trạng thái lúc chạy* | Dữ liệu DB có cơ chế khóa sau 2 lần sai; kịch bản cấp phát user độc lập qua `CSVDataSet`. | **Cần Runtime Testing mới Xác nhận được** | Chỉ khi chạy tải thật mới quan sát được hành vi khóa tài khoản và tranh chấp khóa ghi SQLite. |
+Công cụ tự động [.agents/skills/performance-testing-coach/scripts/validate_jmx.py](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/.agents/skills/performance-testing-coach/scripts/validate_jmx.py) được xây dựng nhằm hỗ trợ quét nhanh các ràng buộc hình thức. Tuy nhiên, qua quá trình thẩm định kỹ thuật và đối chiếu mã nguồn script, sinh viên nhấn mạnh một nguyên tắc cốt lõi: **Tuyệt đối không được đồng nhất kết quả "PASS 100%" của bộ kiểm tra tĩnh (Static Validator) với chất lượng thực thi lúc chạy (Runtime Quality) của kịch bản kiểm thử.**
+
+##### 1. Phân biệt Cú pháp XML Hợp lệ (Well-formed XML) vs Kịch bản Thực thi Đúng trong JMeter (Executable JMX)
+- **Cú pháp XML Hợp lệ (Well-formed XML):** Script `validate_jmx.py` chỉ sử dụng thư viện chuẩn của Python `xml.etree.ElementTree` để gọi `ET.fromstring(content)`. Thao tác này thuần túy kiểm tra xem file có mở/đóng thẻ đúng cách, đúng mã hóa UTF-8 và escape các ký tự đặc biệt (`&amp;`, `&quot;`) hay không.
+- **Kịch bản Thực thi Đúng trong JMeter (Executable JMX):** Việc file XML parse thành công hoàn toàn không đồng nghĩa với việc JMeter Engine có thể nạp và thực thi được kịch bản:
+  - Nếu kịch bản sử dụng các component của bên thứ ba (như `UltimateThreadGroup`), file XML vẫn là *well-formed* nhưng JMeter trên môi trường máy cá nhân hoặc runner CI/CD sẽ lập tức crash với lỗi `java.lang.ClassNotFoundException`.
+  - Nếu các thẻ `<hashTree>` bị lồng sai cấp trong cây phân cấp DOM của JMeter, các phần tử cấu hình (HeaderManager, CSVDataSet) sẽ bị ngắt kết nối khỏi ThreadGroup cha mà parser XML thông thường không thể nhận biết.
+
+##### 2. Cơ chế Phân loại: Lỗi Chặn (Fatal Errors) vs Cảnh báo Không chặn (Non-blocking Warnings)
+Soi trực tiếp vào cấu trúc điều kiện của `validate_jmx.py`, script phân tách rạch ròi hai cấp độ:
+- **Nhóm Tiêu chí Gây FAIL Tuyệt đối (`errors.append`, khiến Script báo FAIL, Exit Code 1):**
+  1. Sai quy ước đặt tên file: Không khớp regex `^23120138_(Load|Stress|Spike|Endurance)_(\d{8})\.jmx$` hoặc chuỗi ngày không hợp lệ.
+  2. Lỗi cú pháp XML không parse được.
+  3. Hoàn toàn không có thẻ HTTP Sampler (`not samplers`).
+  4. Hoàn toàn không có thẻ CSV Data Set (`not csv_sets`).
+  5. Hoàn toàn không tìm thấy Listener báo cáo hợp lệ (`not listeners`).
+  6. Phát hiện Hardcoded Bearer Token (chuỗi `Bearer ey...`).
+  7. Trùng lặp Listener báo cáo giữa 3 kịch bản Load, Stress, Spike (`overlap > 0`).
+- **Nhóm Tiêu chí Chỉ Gây WARNING (Cảnh báo Không chặn, Script VẪN BÁO PASS 100%, Exit Code 0):**
+  1. *Thiếu Assertions:* Số lượng Assertion ít hơn số Sampler (`len(assertions) < len(samplers)`).
+  2. *Thiếu Think-time:* Hoàn toàn không có bất kỳ Timer nào trong file (`not timers`).
+  3. *Thiếu Bộ trích xuất:* Hoàn toàn không có Extractor nào (`not extractors`).
+  4. *Ramp-up quá ngắn:* Kịch bản Load/Stress có $>10$ threads nhưng `ramp_time <= 1s`.
+  5. *Thiếu nhóm Endpoint:* Không tìm thấy chuỗi route trong danh mục kiểm tra.
+- **Rủi ro kỹ thuật:** Một kịch bản sinh ra dù **hoàn toàn thiếu Timer (bắn phá server liên tục), thiếu JSON Extractor (gây lỗi 401 hàng loạt), và có ramp-up 0s** thì `validate_jmx.py` vẫn chỉ in ra dòng cảnh báo vàng và kết luận cuối cùng **vẫn hiển thị dòng chữ xanh: `KẾT QUẢ: HỢP LỆ VÀ SẴN SÀNG THỰC THI (PASS 100%)`**. Do đó, kết quả "PASS 100%" nếu không có sự rà soát của con người là một chỉ số cực kỳ nguy hiểm.
+
+##### 3. Sự Thật về Kiểm tra Endpoint: Substring Search vs Toàn vẹn API Contract
+Kiểm tra mã nguồn dòng 131–145 của `validate_jmx.py`:
+```python
+paths = [x.text for x in root.iter() if x.tag == "stringProp" and x.get("name") == "HTTPSampler.path" and x.text]
+has_auth = any("/api/login" in p for p in paths)
+has_read = any("/api/products" in p for p in paths)
+has_trans = any(("/api/cart" in p or "/api/checkout" in p) for p in paths)
+```
+- **Script chỉ tìm kiếm chuỗi con (Substring Matching):** Script chỉ duyệt xem chuỗi `"/api/login"`, `"/api/products"` có xuất hiện ở bất kỳ sampler nào không.
+- **Không kiểm tra trọn vẹn E2E Workflow:** Tiêu chí Transactional chỉ kiểm tra điều kiện HOẶC (`/api/cart` **OR** `/api/checkout`). Nếu một kịch bản chỉ gọi thêm vào giỏ mà hoàn toàn bỏ qua bước Checkout, script vẫn xem là đủ điều kiện!
+- **Hoàn toàn bỏ qua API Contract:** Script không kiểm tra HTTP Method (GET vs POST), không kiểm tra đường dẫn có param động `${product_id}` hay không, và không kiểm tra cấu trúc payload request body.
+
+##### 4. Bảng Ma Trận Đối Chiếu Độ Bao Phủ theo 3 Tầng Xác Minh (Validator Coverage Matrix)
+Dưới đây là bảng phân định ranh giới phương pháp luận kỹ thuật giữa: **Static Validation (Script tự động)**, **Manual Inspection (Con người soi XML/JMX)** và **Runtime Verification (Chạy thực nghiệm trên máy)**:
+
+| Tiêu chí Đánh giá Kỹ thuật | Điều kiện Script `validate_jmx.py` Kiểm tra | Cấp độ Đánh giá trong Script | Trạng thái Thực tế trên 3 File JMX | Tầng Phương pháp Xác minh | Giới hạn & Điểm mù (Bắt buộc Con người Rà soát) |
+| :--- | :--- | :---: | :--- | :---: | :--- |
+| **Quy ước Tên File** | Regex `^23120138_(Load\|Stress\|Spike\|Endurance)_(\d{8})\.jmx$` | **ERROR (Chặn)** | Cả 3 file đều khớp MSSV `23120138` và ngày `20261114`. | **PASS do Script** | Script chỉ đọc chuỗi tên file, không kiểm tra xem nội dung bên trong có đúng loại workload không. |
+| **Cú pháp XML Well-formed** | `ET.fromstring(content)` không ném lỗi cú pháp | **ERROR (Chặn)** | Cả 3 file đều là XML hợp lệ, parse thành công. | **PASS do Script** | **Điểm mù:** Chỉ kiểm tra cú pháp XML chuẩn; không kiểm tra tính tương thích ngữ nghĩa với bộ nạp JMeter Engine. |
+| **Sự hiện diện Samplers, CSV, Listeners** | `samplers > 0`, `csv_sets > 0`, có Listener hợp lệ | **ERROR (Chặn)** | Đủ 5 samplers, 3 CSV Data Sets và 1 Listener riêng biệt. | **PASS do Script** | **Điểm mù:** Chỉ đếm sự tồn tại của thẻ; hoàn toàn không đọc các thuộc tính `ignoreFirstLine`, `quotedData`, `recycle`. |
+| **Kiểm tra Hardcoded Bearer Token** | Không khớp regex `Bearer\s+ey[A-Za-z0-9_\-.]+` | **ERROR (Chặn)** | Cả 3 file đều dùng `Bearer ${token}`. | **PASS do Script** | Chỉ kiểm tra vắng mặt chuỗi tĩnh. Không kiểm tra biến `${token}` có thực sự được trích xuất từ login hay không. |
+| **Tính Độc Lập 3 Listeners (Task 1)** | Tập hợp `listeners` giữa các cặp file không giao nhau | **ERROR (Chặn)** | Load: *Summary Report*<br/>Stress: *Aggregate Report*<br/>Spike: *Response Time Graph*. Giao nhau = $\emptyset$. | **PASS do Script** | Đảm bảo tuân thủ 100% quy định Listener riêng biệt của đề bài HW05. |
+| **Số lượng Assertions vs Samplers** | `len(assertions) >= len(samplers)` | *WARNING (Không chặn)* | Mỗi file có 10 assertions cho 5 samplers (2 assertions/sampler). | **PASS do Script** | **Điểm mù nghiêm trọng:** Script chỉ đếm số lượng thẻ (`len`). Một kịch bản assert rỗng hoặc chỉ check HTTP 200 vẫn báo PASS 100%! |
+| **Think-time & Extractor Tồn tại** | Có ít nhất 1 thẻ thuộc `VALID_TIMERS` và `VALID_EXTRACTORS` | *WARNING (Không chặn)* | Cả 3 file đều có 4 Timers và 1 Extractor. | **PASS do Script** | **Điểm mù:** Script không kiểm tra Scoping (Timer nằm cấp cha hay con) và không kiểm tra giá trị delay (100ms hay 2000ms). |
+| **Bao phủ Nhóm Endpoints** | Tìm chuỗi con `/api/login`, `/api/products`, `/api/cart` hoặc `/api/checkout` | *WARNING (Không chặn)* | Đủ chuỗi con trong thuộc tính path. | **PASS do Script** | **Điểm mù:** Chỉ tìm kiếm chuỗi con; chấp nhận thiếu `/api/checkout` nếu đã có `/api/cart`; không kiểm tra HTTP Method. |
+| **Tính Toàn Vẹn API Contract & HTTP Method** | *Script không có dòng code nào kiểm tra phương thức HTTP* | *Không kiểm tra* | Đọc XML thủ công: Sampler 1, 4, 5 là `POST`; Sampler 2, 3 là `GET`. Endpoints khớp 100% route của `server.js`. | **PASS bằng Đọc JMX Thủ công** | Phải đối chiếu từng thẻ `HTTPSampler.method`, `HTTPSampler.path` và schema body với mã nguồn backend. |
+| **Sự Liên kết Token (JWT Correlation)** | *Script không có dòng code nào kiểm tra correlation* | *Không kiểm tra* | Đọc XML thủ công: `JSONPostProcessor` trích xuất `$.token` vào `${token}`, HeaderManager nạp `Authorization: Bearer ${token}`. | **PASS bằng Đọc JMX Thủ công** | Cần kiểm tra thủ công sự trùng khớp giữa biến extractor và biến Authorization Header. |
+| **Điều kiện Safety Gate (If Controller)** | *Script không có dòng code nào kiểm tra If Controller* | *Không kiểm tra* | Đọc XML thủ công: Thẻ `<IfController>` có condition `"${token}" != "TOKEN_NOT_FOUND" && "${token}" != ""`. | **PASS bằng Đọc JMX Thủ công** | Cần đọc trực tiếp biểu thức điều kiện để tránh lỗi cú pháp Javascript/JEXL lúc runtime. |
+| **Scoping Timer Chi tiết** | *Script không có dòng code nào kiểm tra quan hệ cây XML* | *Không kiểm tra* | Đọc XML thủ công: 4 Uniform Timers nằm trong `hashTree` con của Sampler 2, 3, 4, 5. Delay 1500ms, Range 1000ms. | **PASS bằng Đọc JMX Thủ công** | Phải kiểm tra cấu trúc lồng nhau trong XML để bảo đảm không bị nhân thời gian chờ 4 lần. |
+| **Xác thực Động lúc Chạy (Dynamic Behavior)** | *Script tĩnh hoàn toàn bất lực trước trạng thái runtime* | *Không thể kiểm tra* | SUT có cơ chế khóa sau 2 lần sai; SQLite đơn luồng ghi; giỏ hàng RAM; đơn hàng insert CSDL thật. | **Cần Runtime Testing mới Xác nhận được** | Bắt buộc phải chạy kịch bản thử khói 1 VU để đo đạc thực tế: token có được nhận, đơn hàng có thực sự ghi vào DB hay không. |
 
 ---
 

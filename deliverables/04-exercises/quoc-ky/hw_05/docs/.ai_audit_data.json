@@ -257,6 +257,16 @@
       "verdict": "VALID",
       "reasoning": "ISTQB Advanced Test Automation & Agentic AI Systems Architecture: Đánh giá nguyên nhân gốc rễ (Root Cause Analysis) đòi hỏi phân tầng trừu tượng chính xác; phân biệt rõ giữa mô hình nền tảng (Foundation Model LLM) và hệ thống tác nhân (Agentic System with Tool Integration). Việc Agent không gọi công cụ kiểm chứng là lỗi quy trình (workflow defect), không phải lỗi bất khả kháng của AI.",
       "student_fix": "Sinh viên trực tiếp chỉ đạo định hình lại toàn bộ cấu trúc nguyên nhân, chuẩn hóa khái niệm Pattern-based Inference, phân tách 2 tầng API Contract vs SUT Context và đưa giải pháp khắc phục bằng cách bổ sung Dry-run Verification Gate vào Agent Skill."
+    },
+    {
+      "task": "Hiệu chỉnh Kỹ thuật Ma trận Bao phủ và Phân tích Điểm mù Validator (Phase 3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:52:00",
+      "prompt": "3. Hiệu chỉnh các nhận định kỹ thuật trong Validator Coverage. Review lại phần B với các yêu cầu: Phân biệt well-formed XML với cấu hình JMX có thể thực thi đúng trong JMeter. Làm rõ các tiêu chí chỉ tạo WARNING nhưng không khiến validation FAIL. Xác minh validator có kiểm tra đầy đủ các endpoint bắt buộc hay chỉ kiểm tra sự tồn tại của chuỗi path. Giữ nguyên sự phân biệt giữa static validation, manual inspection và runtime verification. Đặc biệt, không được đồng nhất PASS 100% của validator với chất lượng runtime của kịch bản.",
+      "output": "Bản hiệu chỉnh toàn diện Section 3.1.3: (1) Phân biệt Well-formed XML vs Executable JMX (phát hiện rủi ro ClassNotFoundException và cấu trúc hashTree); (2) Bóc tách cơ chế Fatal Errors (FAIL code 1) vs Non-blocking Warnings (PASS code 0); (3) Vạch trần cơ chế Substring search (/api/cart OR /api/checkout) bỏ qua HTTP Method và E2E integrity; (4) Khẳng định nguyên tắc không đồng nhất PASS 100% static với runtime quality; (5) Cập nhật bảng Validator Coverage Matrix 3 tầng.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Technical Test Analyst & Static Analysis Verification: Phân tích tĩnh (Static Analysis) chỉ có thể phát hiện lỗi cú pháp và sự hiện diện của phần tử (presence), hoàn toàn mù trước tính toàn vẹn ngữ nghĩa (semantic integrity) và hành vi thực thi động (runtime behavior). Việc phân định rõ ràng giữa Fatal Error và Warning là nguyên tắc bất di bất dịch trong thiết kế Linter/Validator.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo bóc tách chi tiết mã nguồn validate_jmx.py, chỉ ra các cạm bẫy khi script cho PASS 100% dù thiếu timer/extractor, và thiết lập bảng phân định 3 tầng phương pháp xác minh."
     }
   ]
 }
