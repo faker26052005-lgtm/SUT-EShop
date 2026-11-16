@@ -267,6 +267,16 @@
       "verdict": "VALID",
       "reasoning": "ISTQB Advanced Technical Test Analyst & Static Analysis Verification: Phân tích tĩnh (Static Analysis) chỉ có thể phát hiện lỗi cú pháp và sự hiện diện của phần tử (presence), hoàn toàn mù trước tính toàn vẹn ngữ nghĩa (semantic integrity) và hành vi thực thi động (runtime behavior). Việc phân định rõ ràng giữa Fatal Error và Warning là nguyên tắc bất di bất dịch trong thiết kế Linter/Validator.",
       "student_fix": "Sinh viên trực tiếp chỉ đạo bóc tách chi tiết mã nguồn validate_jmx.py, chỉ ra các cạm bẫy khi script cho PASS 100% dù thiếu timer/extractor, và thiết lập bảng phân định 3 tầng phương pháp xác minh."
+    },
+    {
+      "task": "Hoàn thiện Kỹ thuật Smoke Test Readiness: Kiến trúc Độc lập, Kiểm chứng E2E, Xác minh CSDL có Định hướng và Phân tầng Logging (Phase 3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:57:00",
+      "prompt": "5. Hoàn thiện Smoke Test Readiness. Giữ nguyên kết luận rằng lệnh CLI cũ không đảm bảo 1 VU, 1 Loop nếu JMX hardcode cấu hình Thread Group. Hiệu chỉnh phương án Smoke Test theo các yêu cầu: A. Kịch bản độc lập (smoke_test_1vu.jmx, giữ nguyên E2E, không đổi 3 file chính, 1 thread 1 loop không scheduler, làm rõ CSV/biến). B. Kiểm chứng E2E (bằng chứng login token, JSON extractor, Authorization header ở cart và checkout, checkout trả orderId hợp lệ, order lưu database). C. Database verification (không dùng ORDER BY id DESC LIMIT 1, truy vấn bằng orderId từ response checkout, đối chiếu các trường schema). D. Logging (phân biệt JTL, View Results Tree, Debug Sampler, Request/Response headers/body, Database verification; không bật logging chi tiết trong bài Load/Stress).",
+      "output": "Bản thiết kế toàn diện 4 trụ cột: (A) Kịch bản độc lập smoke_test_1vu.jmx kế thừa 5 samplers, cấu hình CSV 1 dòng, tích hợp DebugSampler và Extractor OrderId; (B) Ma trận 6 mắt xích kiểm chứng E2E với JWT correlation và header verification; (C) Bác bỏ truy vấn ngây thơ, thiết lập phương pháp đối soát CSDL định danh theo orderId từ response; (D) Thiết lập chiến lược logging phân tầng 5 cấp và quy tắc cấm log chi tiết trong load/stress test.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Test Automation & Test Execution Protocol: Smoke test đòi hỏi tính tất định (determinism) và khả năng đối soát độc lập với tầng CSDL (Ground Truth Verification). Việc đối soát bằng orderId cụ thể triệt tiêu hoàn toàn rủi ro race condition và false positive. Phân tầng logging bảo vệ hiệu năng và ngăn ngừa méo mó dữ liệu đo lường I/O.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo nâng cấp toàn diện kịch bản smoke_test_1vu.jmx, bổ sung DebugSampler, trích xuất $.orderId, chuẩn hóa câu lệnh truy vấn CSDL theo tham số cụ thể và thiết lập quy tắc kiểm soát I/O logging trong Mục 3.1.4."
     }
   ]
 }

@@ -760,19 +760,56 @@ Dưới đây là bảng phân định ranh giới phương pháp luận kỹ th
 ---
 
 #### 3.1.4. Phân tích Kế hoạch & Kiến trúc Kịch bản Smoke Test 1 VU (Smoke Test Readiness)
-Trong quá trình thẩm tra đề xuất chạy Smoke Test, sinh viên phát hiện một cạm bẫy kỹ thuật nghiêm trọng trong việc sử dụng lệnh JMeter CLI:
+Trong quá trình thẩm tra đề xuất chạy Smoke Test, sinh viên phát hiện một cạm bẫy kỹ thuật nghiêm trọng trong việc sử dụng lệnh JMeter CLI và thiết lập lại toàn bộ phương án thực nghiệm theo 4 trụ cột chuẩn hóa:
+
+##### 1. Kịch bản Độc lập (Dedicated Smoke Test Harness: `smoke_test_1vu.jmx`)
 - **Phát hiện lỗi câu lệnh CLI dự kiến:** Lệnh `jmeter -n -t test-plans/23120138_Load_20261114.jmx -Jthreads=1 -Jrampup=1 -Jduration=15 -l logs/smoke.jtl` là **hoàn toàn vô hiệu**. Trong file JMX, các thuộc tính `num_threads=30`, `ramp_time=60`, `duration=240` và `loops=-1` đều được **hardcode cố định**, không sử dụng hàm đọc biến `${__P(...)}`. Nếu chạy lệnh này, JMeter sẽ bỏ qua các cờ `-J` và lập tức kích hoạt bài Load Test 30 VU chạy dồn dập trong 240 giây thay vì 1 VU chạy 1 vòng!
-- **Giải pháp Kiến trúc Độc lập:** Để bảo toàn nguyên vẹn kịch bản gốc `23120138_Load_20261114.jmx` (đáp ứng tiêu chí Anti-Cheat), sinh viên thiết lập một kịch bản kiểm thử khói chuyên dụng riêng biệt mang tên `test-plans/smoke_test_1vu.jmx` với các đặc tả:
+- **Giải pháp Kiến trúc Độc lập:** Để bảo toàn nguyên vẹn 3 kịch bản chính (`23120138_Load_*.jmx`, `*_Stress_*.jmx`, `*_Spike_*.jmx`) đáp ứng nghiêm ngặt tiêu chí Anti-Cheat, sinh viên thiết lập một kịch bản kiểm thử khói chuyên dụng riêng biệt mang tên `test-plans/smoke_test_1vu.jmx`:
   - `ThreadGroup.num_threads`: `1` (Chính xác 1 Virtual User).
-  - `ThreadGroup.ramp_time`: `0` (Kích hoạt tức thì).
-  - `LoopController.loops`: `1` (Dừng ngay sau 1 chu trình duy nhất).
+  - `ThreadGroup.ramp_time`: `0` (Kích hoạt tức thì, không ramp-up).
+  - `LoopController.loops`: `1` (Dừng ngay sau 1 chu trình E2E duy nhất).
   - `ThreadGroup.scheduler`: `false` (Không phụ thuộc bộ lập lịch thời gian).
-  - Tích hợp Listener *View Results Tree* (`ViewResultsFullVisualizer`) và cấu hình ghi nhận chi tiết dữ liệu để phục vụ kiểm tra toàn diện JWT correlation và mã đơn hàng `orderId`.
+- **Quy tắc Xử lý Dữ liệu CSV & Biến Môi trường:**
+  - `data/users.csv`: Dòng 1 là tiêu đề (được bỏ qua bởi `ignoreFirstLine="true"`), Dòng 2 chứa tài khoản kiểm thử hợp lệ `test@eshop.com,Test1234!`. Với cấu hình 1 Thread và 1 Loop, JMeter chỉ tiêu thụ duy nhất 1 dòng đầu tiên; thuộc tính `recycle="false"` và `stopThread="true"` bảo đảm không đọc lặp lại.
+  - `data/products.csv`: Đọc duy nhất dòng đầu tiên: `product_id=1`, `product_name="iPhone 13"`, `price=799`.
+  - `data/checkout.csv`: Đọc duy nhất dòng đầu tiên: `shipping_address="123 Nguyen Hue, Q1, HCMC"` với cờ `quotedData="true"` bảo toàn chuỗi có dấu phẩy.
+
+##### 2. Tiêu chuẩn Kiểm chứng Luồng E2E Toàn diện (E2E Verification Proofs)
+Kịch bản Smoke Test bắt buộc phải thu thập bằng chứng thực nghiệm không thể chối cãi cho toàn bộ 6 mắt xích của chu trình mua hàng:
+1. **`POST /api/login`:** Phải trả về mã HTTP `200 OK` và response body JSON chứa trường `token` dạng JWT (`eyJhbGciOi...`).
+2. **JSON Extractor Token:** Thẻ `JSONPostProcessor` trích xuất chính xác biểu thức `$.token` và gán vào biến nội tại `${token}` (khác giá trị mặc định `TOKEN_NOT_FOUND`).
+3. **Authorization Header của `POST /api/cart`:** Header Manager của Sampler 4 phải gửi chuỗi `Authorization: Bearer <token>` trùng khớp 100% với token vừa nhận từ Login.
+4. **Authorization Header của `POST /api/checkout`:** Header Manager của Sampler 5 phải gửi chuỗi `Authorization: Bearer <token>` hợp lệ để vượt qua middleware `authenticateToken`.
+5. **Checkout Response & Extractor OrderId:** Phản hồi của `POST /api/checkout` trả về HTTP `200 OK` kèm JSON `{"message":"Checkout successful","orderId":<id>}`. Kịch bản bổ sung `JSONPostProcessor` trích xuất `$.orderId` lưu vào biến `${extracted_order_id}`.
+6. **Lưu vết CSDL Thật:** Mã `orderId` phải được ghi nhận vĩnh viễn vào tệp tin SQLite `backend/database.sqlite`.
+
+##### 3. Quy trình Kiểm chứng CSDL Khách quan (Targeted Database Verification)
+- **Bác bỏ phương pháp truy vấn ngây thơ:** Tuyệt đối không sử dụng câu lệnh `SELECT ... ORDER BY id DESC LIMIT 1`. Đây là phương pháp ngộ nhận nguy hiểm vì nếu hệ thống có các tiến trình ghi song song hoặc các bản ghi cũ sót lại từ các đợt chạy trước, lệnh này có thể trả về một đơn hàng không thuộc về phiên kiểm thử hiện tại.
+- **Phương pháp Đối soát Trực tiếp (Targeted Query by OrderId):**
+  - Trích xuất trực tiếp giá trị `orderId` thực tế từ response body của bước Checkout.
+  - Thực thi câu lệnh truy vấn có tham số cụ thể:
+    `SELECT id, user_id, total_amount, status, shipping_address, created_at FROM orders WHERE id = ?` (với `id = orderId`).
+  - Đối chiếu toàn diện từng trường nghiệp vụ với lược đồ CSDL (`schema`):
+    - `orders.id` $\equiv$ `orderId` (Khớp mã trả về từ API).
+    - `orders.user_id` $\equiv$ `2` (Khớp ID của tài khoản `test@eshop.com` trong bảng `users`).
+    - `orders.total_amount` $\equiv$ `799` (Khớp đúng giá trị `${price}` của sản phẩm 1 từ `products.csv`).
+    - `orders.shipping_address` $\equiv$ `"123 Nguyen Hue, Q1, HCMC"` (Khớp đúng `${shipping_address}` từ `checkout.csv`).
+    - `orders.status` $\equiv$ `'pending'` (Khớp trạng thái mặc định do backend khởi tạo).
+    - `orders.created_at` khớp với mốc thời gian thực thi của bài test.
+
+##### 4. Chiến lược Phân tầng Logging & Kiểm soát Chi phí I/O (Tiered Logging Strategy)
+Nhằm bảo đảm tính xác thực của minh chứng mà không làm sai lệch số liệu hiệu năng, sinh viên phân định rạch ròi 5 cơ chế ghi nhận log:
+1. **JTL Thống kê (Metrics Log):** File log định dạng CSV thu gọn (`logs/*.jtl`), chỉ lưu các trường định lượng: thời gian gửi, latency, connect time, response code, kích thước bytes. Đây là file log chuẩn duy nhất được bật trong suốt quá trình chạy kiểm thử tải.
+2. **View Results Tree (`ViewResultsFullVisualizer`):** Listener giao diện đồ họa hiển thị trực quan toàn bộ Request/Response tabs, dùng để sinh viên soi từng header, token và body khi chạy thử khói trên GUI.
+3. **Debug Sampler (`DebugSampler`):** Được tích hợp vào cuối kịch bản `smoke_test_1vu.jmx` để dump toàn bộ danh sách biến nội tại (`${token}`, `${extracted_order_id}`, `${email}`, `${product_id}`) vào log nhằm chứng minh biến được lưu và truyền thông suốt trong bộ nhớ JVM của thread.
+4. **Chi tiết Header & Body (XML Detailed Capture):** Được cấu hình riêng biệt trong `smoke_test_1vu.jmx` (`responseData=true`, `requestHeaders=true`, `samplerData=true`, `xml=true`) nhằm mục đích lưu vết bằng chứng nghiệm thu khói.
+5. **Truy vấn CSDL Độc lập (Ground Truth Verification):** Truy vấn trực tiếp từ tiến trình Python/SQLite độc lập với JMeter, đóng vai trò là "chân lý thực tế" khách quan kiểm tra trạng thái lưu trữ của SUT.
+- **Quy tắc Kiểm soát Hiệu năng Bắt buộc:** Tuyệt đối **CẤM** bật chế độ ghi nhận chi tiết (Debug Sampler, Request/Response Data) trong các bài test hiệu năng chính (Load, Stress, Spike). Chi phí đọc/ghi ổ đĩa (Disk I/O) khổng lồ của việc ghi log chi tiết cho hàng ngàn request sẽ làm nghẽn Event Loop của JMeter, gây trễ ảo và làm méo mó hoàn toàn các chỉ số đo lường hiệu năng cốt lõi (P95, Throughput, Error Rate).
 
 **Danh mục Điều kiện Tiền đề Trước khi Thực thi Smoke Test:**
 1. **Tiến trình Backend:** Cần khởi động server Node.js tại `http://localhost:3000` (`backend/server.js`).
 2. **Dữ liệu Người dùng Khởi tạo:** Cần đảm bảo tài khoản kiểm thử đầu tiên `test@eshop.com` có trạng thái mở khóa (`login_attempts = 0, locked_until IS NULL`).
-3. **Xác minh Cơ sở Dữ liệu (DB Persistence Verification):** Bắt buộc phải truy vấn bảng `orders` của `backend/database.sqlite` trước và sau khi chạy để chứng minh `orderId` thực sự được ghi nhận vào ổ đĩa, chứng minh luồng transactional hoạt động trọn vẹn.
+3. **Xác minh Cơ sở Dữ liệu:** Bắt buộc đối soát bản ghi đơn hàng theo quy trình mục 3 nêu trên.
 
 ---
 
