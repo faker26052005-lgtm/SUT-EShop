@@ -232,7 +232,7 @@
             <hashTree/>
           </hashTree>
           <IfController guiclass="IfControllerPanel" testclass="IfController" testname="Safety Gate - Token Exists" enabled="true">
-            <stringProp name="IfController.condition">&quot;${token}&quot; != &quot;TOKEN_NOT_FOUND&quot; &amp;&amp; &quot;${token}&quot; != &quot;&quot;</stringProp>
+            <stringProp name="IfController.condition">${__groovy(vars.get(&apos;token&apos;) != null &amp;&amp; vars.get(&apos;token&apos;) != &apos;TOKEN_NOT_FOUND&apos; &amp;&amp; vars.get(&apos;token&apos;) != &apos;&apos;)}</stringProp>
             <boolProp name="IfController.evaluateAll">false</boolProp>
             <boolProp name="IfController.useExpression">true</boolProp>
           </IfController>

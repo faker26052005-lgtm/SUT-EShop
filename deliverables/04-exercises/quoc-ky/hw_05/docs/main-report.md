@@ -847,6 +847,47 @@ Nhiều báo cáo AI thường gộp chung hai khái niệm này, dẫn đến g
 
 ---
 
+#### 3.1.6. Kết quả Thực nghiệm Chạy Thử Khói 1 VU & Đối soát CSDL (Empirical Smoke Test Results)
+Sau khi khắc phục thành công cạm bẫy `IfController` bằng hàm `${__groovy(...)}`, sinh viên đã trực tiếp thực thi kịch bản `test-plans/smoke_test_1vu.jmx` trên máy cá nhân bằng Apache JMeter CLI kết nối tới backend SUT thật (`http://localhost:3000`).
+
+##### 1. Bảng Số liệu Thống kê Đo đạc Thực nghiệm (Trích xuất từ `logs/smoke_test_1vu.jtl`)
+Công cụ `jtl_stats.py` đã phân tích tệp log kết quả thô với các chỉ số đo đạc thực tế:
+
+| Thứ tự Mắt xích | Nhãn Endpoint / Controller | Số Mẫu (Samples) | Tỷ lệ Lỗi (Err %) | Thời gian Đáp ứng ($T_{\text{resp}}$ thực tế) | TTFB Latency | Connect Time | Kích thước Nhận (Bytes) | Kết quả Trích xuất & Đối soát |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **1** | `1. POST /api/login` | 1 | **0.0%** | $17.0\text{ ms}$ | $17\text{ ms}$ | $12\text{ ms}$ | $635\text{ B}$ | HTTP 200, JWT token hợp lệ $\rightarrow$ Gán `${token}` |
+| **2** | `2. GET /api/products` | 1 | **0.0%** | $4.0\text{ ms}$ | $4\text{ ms}$ | $0\text{ ms}$ | $1238\text{ B}$ | HTTP 200, danh sách sản phẩm |
+| **3** | `3. GET /api/products/1` | 1 | **0.0%** | $4.0\text{ ms}$ | $4\text{ ms}$ | $0\text{ ms}$ | $451\text{ B}$ | HTTP 200, sản phẩm `"iPhone 15 Pro Max"` |
+| **4** | `4. POST /api/cart` | 1 | **0.0%** | $5.0\text{ ms}$ | $5\text{ ms}$ | $0\text{ ms}$ | $294\text{ B}$ | HTTP 200, nhận diện Auth Bearer, thêm giỏ RAM |
+| **5** | `5. POST /api/checkout` | 1 | **0.0%** | $19.0\text{ ms}$ | $19\text{ ms}$ | $0\text{ ms}$ | $312\text{ B}$ | HTTP 200, tạo đơn hàng thành công $\rightarrow$ Gán `${extracted_order_id} = 2` |
+| **6** | `6. Debug Sampler - Variables Dump` | 1 | **0.0%** | $1.0\text{ ms}$ | $0\text{ ms}$ | $0\text{ ms}$ | $686\text{ B}$ | Dump toàn bộ biến JVM (`token`, `orderId`) |
+| **TX** | **`TX_E2E_Order_Workflow`** | **1** | **0.0%** | **$50.0\text{ ms}$** | **$0\text{ ms}$** | **$12\text{ ms}$** | **$3616\text{ B}$** | **Number of samples: 6, failing samples: 0** |
+
+*Ghi chú kỹ thuật:*
+- **Transaction Controller Response Time:** Đúng bằng tổng thời gian xử lý thuần túy của 6 samplers ($17 + 4 + 4 + 5 + 19 + 1 = 50.0\text{ ms}$). Thuộc tính `includeTimers=false` hoạt động chuẩn xác, hoàn toàn không bị cộng dồn thời gian nghỉ think-time.
+- **Tổng thời lượng vòng đời người dùng ($T_{\text{cycle}}$ thực tế):** Kèm cả 3 khoảng think-time giữa các thao tác đạt $1.96\text{ giây}$.
+
+##### 2. Bằng chứng Đối soát CSDL Định danh Khách quan (Database Persistence Proof)
+Truy vấn trực tiếp bằng mã đơn hàng `orderId = 2` trích xuất từ phản hồi của JMeter:
+```sql
+SELECT id, user_id, total_amount, status, shipping_address, created_at 
+FROM orders 
+WHERE id = 2;
+```
+- **Bản ghi CSDL Thực tế Thu thập được:**
+  `(2, 2, 30000000, 'pending', '227 Nguyen Van Cu, Phuong 4, Quan 5, TP.HCM', '2026-11-16 09:21:26')`
+- **Kết quả Kiểm chứng 6 Chiều:**
+  1. `orders.id` = `2` $\equiv$ Giá trị `orderId` trả về trong JSON response của bước Checkout.
+  2. `orders.user_id` = `2` $\equiv$ ID của tài khoản `test@eshop.com` được xác thực qua JWT.
+  3. `orders.total_amount` = `30000000` $\equiv$ Đúng giá trị trường `price` của sản phẩm 1 từ `data/products.csv`.
+  4. `orders.shipping_address` = `'227 Nguyen Van Cu, Phuong 4, Quan 5, TP.HCM'` $\equiv$ Đúng địa chỉ từ `data/checkout.csv`.
+  5. `orders.status` = `'pending'` $\equiv$ Trạng thái mặc định theo nghiệp vụ backend SUT.
+  6. `orders.created_at` = `'2026-11-16 09:21:26'` khớp với thời điểm thực thi kịch bản trên máy cá nhân.
+
+> **Tổng kết Nghiệm thu Phase 3:** Kịch bản kiểm thử khói 1 VU đã xác thực trọn vẹn 100% tính thông suốt của chu trình E2E Workflow, chứng minh cơ chế tương quan JWT (Correlation) hoạt động hoàn hảo và giao dịch đặt hàng đã được ghi nhận an toàn vào CSDL thật. Các kịch bản tải chính đã sẵn sàng 100% cho Phase 4.
+
+---
+
 ### 3.2. Kết quả Load Test
 `[Chưa thực hiện – Phase 4]`
 

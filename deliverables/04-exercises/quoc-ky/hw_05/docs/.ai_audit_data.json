@@ -277,6 +277,16 @@
       "verdict": "VALID",
       "reasoning": "ISTQB Advanced Test Automation & Test Execution Protocol: Smoke test đòi hỏi tính tất định (determinism) và khả năng đối soát độc lập với tầng CSDL (Ground Truth Verification). Việc đối soát bằng orderId cụ thể triệt tiêu hoàn toàn rủi ro race condition và false positive. Phân tầng logging bảo vệ hiệu năng và ngăn ngừa méo mó dữ liệu đo lường I/O.",
       "student_fix": "Sinh viên trực tiếp chỉ đạo nâng cấp toàn diện kịch bản smoke_test_1vu.jmx, bổ sung DebugSampler, trích xuất $.orderId, chuẩn hóa câu lệnh truy vấn CSDL theo tham số cụ thể và thiết lập quy tắc kiểm soát I/O logging trong Mục 3.1.4."
+    },
+    {
+      "task": "Thực thi Kiểm thử Khói 1 VU, Phát hiện Cạm bẫy IfController useExpression và Đối soát CSDL Định danh (Phase 3 Gate Sign-off)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 16:22:00",
+      "prompt": "Tôi vừa chạy smoke test và tạo ra file log. Kiểm tra xem có hành vi bất thường xảy ra không?... Thực hiện các chỉnh sửa với phương án khuyến nghị... Tôi đã chạy lại smoke test, hãy tiến hành kiểm tra logs.",
+      "output": "Báo cáo phân tích log 2 lần chạy: (1) Phát hiện cạm bẫy useExpression=true khiến IfController âm thầm bỏ qua Sampler 4 & 5 (Cart & Checkout), chỉ ghi 3 samples dù JMeter báo xanh 200; (2) Hiệu chỉnh đồng bộ cả 4 file JMX sang biểu thức Groovy __groovy(...); (3) Kiểm tra lần chạy lại: 6 samples trong transaction, 0 failing samples, thời gian đáp ứng 50.0ms; (4) Đối soát CSDL SQLite định danh: bản ghi Order ID 2 khớp 100% 6 trường schema (user_id=2, total_amount=30000000, shipping_address).",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Performance Test Execution & Failure Analysis: Giá trị cốt lõi của kiểm thử khói hộp xám (Smoke Test) là phát hiện sớm các lỗi cấu hình ngầm (silent skipping) trước khi chạy tải nặng. Việc phát hiện lỗi IfController useExpression và đối soát dữ liệu CSDL là minh chứng rõ ràng cho vai trò kiểm soát không thể thay thế của con người.",
+      "student_fix": "Sinh viên trực tiếp chạy kiểm thử trên terminal máy cá nhân, cùng AI phân tích tệp log thô để phát hiện cạm bẫy IfController, phê duyệt phương án sửa đổi bằng hàm Groovy chuẩn hóa và đối soát thành công bản ghi đơn hàng trong CSDL SQLite."
     }
   ]
 }
