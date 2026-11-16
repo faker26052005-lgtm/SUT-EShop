@@ -672,8 +672,102 @@ Trước khi nghiệm thu toàn bộ kết quả, các thông số sau bắt bu�
 
 ## 3. Quá trình Review, Thực thi & Kết quả Kiểm thử
 
-### 3.1. Human Review & Sửa lỗi Kịch bản AI sinh
-`[Chưa thực hiện – Phase 3]`
+### 3.1. Human Review, Bắt lỗi AI & Hiệu chỉnh Kịch bản Kiểm thử
+
+Quá trình kiểm soát và đánh giá kịch bản kiểm thử hiệu năng được thực hiện với tinh thần phản biện kỹ thuật cao nhất (Reviewer Gatekeeper Protocol), tuân thủ nguyên tắc Zero Hallucination: **mọi nhận định và số liệu phải bắt nguồn từ bằng chứng thực tế trên mã nguồn, tệp tin Git và runtime logs**.
+
+#### 3.1.1. Bối cảnh Kiểm toán & Truy vết Tạo tác (Artifact Traceability)
+Qua rà soát trực tiếp lịch sử commit Git (`git log -p`) và cơ sở dữ liệu kiểm toán AI (`docs/.ai_audit_data.json`), nhóm thực hiện ghi nhận một phát hiện cốt lõi mang tính bước ngoặt về tính truy vết:
+- Trong lịch sử Git của repository, commit `c0ddb48` (`test(plan): generate AI drafts for Load, Stress and Spike JMX plans`) là commit **đầu tiên và duy nhất** khởi tạo 3 file JMX trên đĩa (`23120138_Load_20261114.jmx`, `23120138_Stress_20261114.jmx`, `23120138_Spike_20261114.jmx`).
+- Do toàn bộ quá trình phản biện, chất vấn và thẩm định kỹ thuật giữa Sinh viên (Reviewer) và Trợ lý AI diễn ra chặt chẽ ngay từ Phase 1 và qua các vòng duyệt đề cương chi tiết (Artifact Outlines #2, #14, #15, #16, #20, #21, #22, #23), **phiên bản JMX được ghi vào đĩa ở commit `c0ddb48` đã tích hợp sẵn toàn bộ các hiệu chỉnh của sinh viên**.
+- Do đó, việc mô tả rằng *"AI đã ghi file JMX chứa lỗi lên đĩa rồi sinh viên sửa lại"* là **không đúng với lịch sử file thực tế trên Git**. Bản chất kỹ thuật chính xác là: **Sinh viên đã phát hiện và ngăn chặn thành công 6 cạm bẫy thiết kế nghiêm trọng của AI ngay trong giai đoạn tiền-sinh mã (Pre-generation design review)**, bảo vệ các file JMX không bị ô nhiễm bởi các lỗi tai hại trước khi lưu trữ vào repository.
+
+---
+
+#### 3.1.2. Ma trận Bằng chứng Human Review (Human Review Evidence Matrix)
+Dưới đây là bảng đối chiếu độc lập 6 lỗi thiết kế phổ biến mà AI thường mắc phải, tình trạng xác minh trên tạo tác thực tế và đánh giá tác động hiệu năng:
+
+| STT | Nhóm Lỗi Thiết kế của AI | Trạng thái Audit Thực tế | Bằng chứng từ JMX Khởi tạo (`c0ddb48`) | Bằng chứng từ JMX Hiện tại (Working Tree) | Hành vi Kỹ thuật & Rủi ro khi Chạy Tải Thực tế | Đánh giá Nhận định Ban đầu của AI | Mức độ Ảnh hưởng đến Độ Đúng đắn của Test |
+| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **Sai Endpoint Nghiệp vụ:** Dùng `/api/orders` thay vì `/api/checkout` | **Not Found** *(trong file JMX)*<br/>*(Xác nhận ở bản thảo đề xuất Artifact #2)* | `test-plans/23120138_Load_20261114.jmx` (dòng 306):<br/>`<stringProp name="HTTPSampler.path">/api/checkout</stringProp>` *(đã là `/api/checkout` ngay từ đầu)* | Giống hệt bản `c0ddb48` (dòng 306):<br/>`<stringProp name="HTTPSampler.path">/api/checkout</stringProp>` | SUT EShop (`server.js` dòng 297) chỉ mở route `POST /api/checkout`. Nếu gửi vào `/api/orders`, server trả về HTTP `404 Not Found`. 100% request transactional sẽ fail, bẻ gãy toàn bộ chu trình mua hàng E2E. | **Không chính xác về mặt file:** Không có file JMX nào từng chứa `/api/orders`. Lỗi này xuất hiện ở bản thảo skill ban đầu và đã bị sinh viên chặn đứng ở Bước 1.2. | **Cực kỳ nghiêm trọng (Critical):** Phá hủy hoàn toàn kết quả đo lường nhóm endpoint Transactional. |
+| **2** | **Thiếu Safety Gate:** Không dùng If Controller kiểm soát Cart & Checkout | **Not Found** *(trong file JMX)*<br/>*(Xác nhận ở bản thảo Step 1.2 - Artifact #16)* | `test-plans/23120138_Load_20261114.jmx` (dòng 234):<br/>`<IfController ... testname="Safety Gate - Token Exists">`<br/>`<stringProp name="IfController.condition">"${token}" != "TOKEN_NOT_FOUND" && "${token}" != ""</stringProp>` | Giống hệt bản `c0ddb48` (dòng 234):<br/>`<IfController ... testname="Safety Gate - Token Exists">` bọc ngoài Sampler 4 & 5. | Khi Login thất bại (do nghẽn CPU hoặc cạn user), nếu không có Safety Gate, JMeter vẫn gửi tiếp Cart/Checkout mà không có token, gây bão lỗi giả `401/403` thứ cấp, làm sai lệch phân tích Root Cause. | **Không chính xác về mặt file:** JMX trên Git đã có sẵn If Controller nhờ chỉ đạo bắt buộc của sinh viên tại Artifact #16. | **Cao (High):** Làm loãng tỷ lệ lỗi gốc, biến lỗi DB/Auth thành hàng ngàn lỗi phân quyền giả tạo. |
+| **3** | **Cấu hình CSV Data Set:** Thiếu `ignoreFirstLine`, `quotedData` | **Not Found** *(trong file JMX)*<br/>*(Xác nhận ở thảo luận Step 1.2 - Artifact #15)* | `test-plans/23120138_Load_20261114.jmx` (dòng 53, 55, 77, 79):<br/>`<boolProp name="ignoreFirstLine">true</boolProp>`<br/>`<boolProp name="quotedData">true</boolProp>` | Giống hệt bản `c0ddb48`: Cả 3 CSV config (Users, Products, Checkout) đều đã bật `ignoreFirstLine=true` và `quotedData=true`. | - Thiếu `ignoreFirstLine`: Vòng lặp đầu gửi chuỗi header `email="email"`, gây lỗi `401 Unauthorized` ngay giây đầu.<br/>- Thiếu `quotedData`: Địa chỉ `"123 Le Loi, Q1"` bị dấu phẩy chia cắt làm hỏng schema payload JSON. | **Không chính xác về mặt file:** Bản JMX trên Git không bị thiếu các cờ này vì sinh viên đã kiểm tra cấu trúc CSV thật trước khi tạo script. | **Cao (High):** Gây lỗi giả lập tức ở iteration đầu tiên và làm hỏng tính toàn vẹn của payload. |
+| **4** | **Ramp-up phi thực tế:** Ramp-up quá ngắn gây sốc server ảo | **Not Found** *(trong file JMX)* | `test-plans/23120138_Load_20261114.jmx` (dòng 91–92):<br/>`num_threads: 30`, `ramp_time: 60`<br/>`Stress`: mỗi bậc ramp 10s.<br/>`Spike`: Baseline ramp 5s, Burst ramp 10s. | Giống hệt bản `c0ddb48`: `TG_Load_30VU` có ramp-up chuẩn xác là $60\text{s}$ (tương ứng gia tốc $0.5\text{ VU/s}$). | Nếu `ramp_time = 0` hoặc `1s` cho 30–50 VU, hàng chục tiến trình ập vào trong 1 mili-giây, làm nghẽn Event Loop và khóa ghi SQLite ngay lập tức trước khi đạt trạng thái steady-state. | **Không chính xác về mặt file:** Không có file JMX nào có ramp 0s–1s cho Load Test. Con số $60\text{s}$ đã được chốt từ tính toán Định luật Little ở Phase 1. | **Trung bình - Cao (Medium-High):** Đo sai hoàn toàn thông lượng ổn định của hệ thống. |
+| **5** | **Assertion hời hợt:** Chỉ kiểm tra HTTP 200, bỏ qua nội dung phản hồi | **Not Found** *(trong file JMX)* | `test-plans/23120138_Load_20261114.jmx`:<br/>- Login: assert code 200 + chuỗi `"token"` & `"Login successful"`.<br/>- Products: assert code 200 + chuỗi `"id"`.<br/>- Detail: assert `"id":${product_id}`.<br/>- Cart: assert `"Added to cart"`.<br/>- Checkout: assert `"Checkout successful"` & `"orderId"`. | Giống hệt bản `c0ddb48`: Cả 5 samplers đều sở hữu 2 assertions (1 Response Code + 1 Response Data kiểm tra JSON body). | SUT EShop (`server.js` dòng 164) có đặc thù: `GET /api/products/:id` khi không tìm thấy sản phẩm vẫn trả HTTP `200 OK` kèm body rỗng `{}`. Nếu chỉ assert mã 200, kịch bản sẽ báo PASS ảo 100%. | **Không chính xác về mặt file:** JMX trên Git đã chứa đầy đủ Business Assertions cho cả 5 samplers nhờ sinh viên thiết lập quy chuẩn ở Artifact #14. | **Cực kỳ nghiêm trọng (Critical):** Gây ngộ nhận hệ thống chạy tốt dù backend trả về dữ liệu rác hoặc lỗi logic. |
+| **6** | **Timer đặt sai phạm vi (Scoping):** Think-time bị nhân lên ngoài dự kiến | **Not Found** *(trong file JMX)* | `test-plans/23120138_Load_20261114.jmx`:<br/>`UniformRandomTimer` nằm lồng bên trong thẻ `<hashTree>` của Sampler 2, 3, 4, 5 (Child Elements). Không có Timer nào đặt ở cấp ThreadGroup. | Giống hệt bản `c0ddb48`: 4 Timers là Child Elements của 4 Samplers, Sampler 1 (Login) không có timer. Tổng think-time chuẩn xác là $\approx 8.0\text{s}$. | Trong JMeter, Timer áp dụng cho mọi sampler cùng cấp và cấp con. 4 timers nếu đặt ngang hàng Controller sẽ khiến mỗi sampler bị delay 4 lần ($4 \times 2\text{s} = 8\text{s}$ mỗi sampler $\rightarrow$ tổng delay chu trình $40\text{s}$). | **Không chính xác về mặt file:** File JMX đã có cấu hình scoping chuẩn xác làm Child Element nhờ phiên audit chuyên sâu ở Artifact #20. | **Cao (High):** Làm sai lệch hoàn toàn tần suất phát tải, phá hủy công thức Định luật Little ($N = X \times R$). |
+
+---
+
+#### 3.1.3. Phân tích Độ bao phủ & Điểm mù của Công cụ Kiểm tra `validate_jmx.py`
+Công cụ tự động [.agents/skills/performance-testing-coach/scripts/validate_jmx.py](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/.agents/skills/performance-testing-coach/scripts/validate_jmx.py) được xây dựng để quét nhanh các ràng buộc kỹ thuật tĩnh. Tuy nhiên, qua quá trình kiểm toán mã nguồn script, sinh viên xác định rõ ranh giới giữa kiểm tra tự động và rà soát con người theo 3 tầng xác minh:
+
+| Tiêu chí Đánh giá | Điều kiện Script `validate_jmx.py` Kiểm tra | Trạng thái Thực tế trên 3 File JMX | Tầng Phương pháp Xác minh | Giới hạn & Điểm mù của Script (Cần Con người Rà soát) |
+| :--- | :--- | :--- | :---: | :--- |
+| **Quy ước Tên File** | Regex `^23120138_(Load\|Stress\|Spike\|Endurance)_(\d{8})\.jmx$` | Cả 3 file đều khớp MSSV `23120138` và ngày `20261114`. | **PASS do Script** | Script chỉ đọc chuỗi tên file, không kiểm tra xem nội dung bên trong có đúng loại workload không. |
+| **Cú pháp XML (Well-formed)** | `ET.fromstring(content)` không ném cú pháp lỗi | Cả 3 file đều là XML hợp lệ, parse thành công. | **PASS do Script** | Không kiểm tra tính hợp lệ về mặt ngữ nghĩa JMeter DTD/XSD. |
+| **Sự hiện diện CSV, Samplers, Listeners** | `samplers > 0`, `csv_sets > 0`, có Listener hợp lệ | Đủ 5 samplers, 3 CSV Data Sets và 1 Listener riêng biệt. | **PASS do Script** | **Điểm mù lớn:** Script chỉ kiểm tra sự **tồn tại** của thẻ `CSVDataSet`. Nó **KHÔNG kiểm tra** `ignoreFirstLine`, `quotedData`, `recycle`, hay file CSV có tồn tại trên đĩa không! |
+| **Kiểm tra Hardcoded Bearer Token** | Không khớp regex `Bearer\s+ey[A-Za-z0-9_\-.]+` | Cả 3 file đều dùng `Bearer ${token}`. | **PASS do Script** | Script chỉ kiểm tra vắng mặt chuỗi tĩnh. Nó **KHÔNG kiểm tra** biến `${token}` có thực sự được trích xuất từ login hay không. |
+| **Số lượng Assertions vs Samplers** | `len(assertions) >= len(samplers)` | Mỗi file có 10 assertions cho 5 samplers (2 assertions/sampler). | **PASS do Script** | **Điểm mù nghiêm trọng:** Script chỉ đếm số lượng thẻ (`len`). Một kịch bản có 5 assertions rỗng hoặc chỉ assert mã 200 vẫn được script báo PASS 100%! |
+| **Think-time & Extractor Tồn tại** | Có ít nhất 1 thẻ thuộc `VALID_TIMERS` và `VALID_EXTRACTORS` | Cả 3 file đều có 4 Timers và 1 Extractor. | **PASS do Script** | Script chỉ kiểm tra sự tồn tại trong cây XML. Nó **HOÀN TOÀN KHÔNG kiểm tra Scoping** (Child vs Sibling) và **KHÔNG kiểm tra giá trị delay** (100ms hay 2000ms). |
+| **Tính Độc Lập 3 Listeners (Task 1)** | Tập hợp `listeners` giữa các cặp file không giao nhau | Load: *Summary Report*<br/>Stress: *Aggregate Report*<br/>Spike: *Response Time Graph*. Giao nhau = $\emptyset$. | **PASS do Script** | Đảm bảo tuân thủ 100% quy định Listener riêng biệt của đề bài. |
+| **API Contract & HTTP Methods** | *Script không có dòng code nào kiểm tra phương thức HTTP* | Đọc XML thủ công: Sampler 1, 4, 5 là `POST`; Sampler 2, 3 là `GET`. Endpoints khớp 100% route của `server.js`. | **PASS bằng Đọc JMX Thủ công** | Phải đối chiếu từng thẻ `HTTPSampler.method` và `HTTPSampler.path` với mã nguồn backend. |
+| **Sự Liên kết Token (JWT Correlation)** | *Script không có dòng code nào kiểm tra correlation* | Đọc XML thủ công: `JSONPostProcessor` trích xuất `$.token` vào `${token}`, HeaderManager nạp `Authorization: Bearer ${token}`. | **PASS bằng Đọc JMX Thủ công** | Cần kiểm tra thủ công sự trùng khớp giữa biến extractor và biến header. |
+| **Điều kiện Safety Gate (If Controller)** | *Script không có dòng code nào kiểm tra If Controller* | Đọc XML thủ công: Thẻ `<IfController>` có condition `"${token}" != "TOKEN_NOT_FOUND" && "${token}" != ""`. | **PASS bằng Đọc JMX Thủ công** | Cần đọc trực tiếp biểu thức điều kiện để tránh lỗi cú pháp Javascript/JEXL. |
+| **Scoping Timer Chi tiết** | *Script không có dòng code nào kiểm tra quan hệ cây XML* | Đọc XML thủ công: 4 Uniform Timers nằm trong `hashTree` con của Sampler 2, 3, 4, 5. Delay 1500ms, Range 1000ms. | **PASS bằng Đọc JMX Thủ công** | Phải kiểm tra cấu trúc cha-con trong XML để bảo đảm không bị nhân thời gian chờ. |
+| **Cơ chế Khóa Tài khoản & Concurrency** | *Script tĩnh không thể kiểm tra trạng thái lúc chạy* | Dữ liệu DB có cơ chế khóa sau 2 lần sai; kịch bản cấp phát user độc lập qua `CSVDataSet`. | **Cần Runtime Testing mới Xác nhận được** | Chỉ khi chạy tải thật mới quan sát được hành vi khóa tài khoản và tranh chấp khóa ghi SQLite. |
+
+---
+
+#### 3.1.4. Phân tích Kế hoạch & Kiến trúc Kịch bản Smoke Test 1 VU (Smoke Test Readiness)
+Trong quá trình thẩm tra đề xuất chạy Smoke Test, sinh viên phát hiện một cạm bẫy kỹ thuật nghiêm trọng trong việc sử dụng lệnh JMeter CLI:
+- **Phát hiện lỗi câu lệnh CLI dự kiến:** Lệnh `jmeter -n -t test-plans/23120138_Load_20261114.jmx -Jthreads=1 -Jrampup=1 -Jduration=15 -l logs/smoke.jtl` là **hoàn toàn vô hiệu**. Trong file JMX, các thuộc tính `num_threads=30`, `ramp_time=60`, `duration=240` và `loops=-1` đều được **hardcode cố định**, không sử dụng hàm đọc biến `${__P(...)}`. Nếu chạy lệnh này, JMeter sẽ bỏ qua các cờ `-J` và lập tức kích hoạt bài Load Test 30 VU chạy dồn dập trong 240 giây thay vì 1 VU chạy 1 vòng!
+- **Giải pháp Kiến trúc Độc lập:** Để bảo toàn nguyên vẹn kịch bản gốc `23120138_Load_20261114.jmx` (đáp ứng tiêu chí Anti-Cheat), sinh viên thiết lập một kịch bản kiểm thử khói chuyên dụng riêng biệt mang tên `test-plans/smoke_test_1vu.jmx` với các đặc tả:
+  - `ThreadGroup.num_threads`: `1` (Chính xác 1 Virtual User).
+  - `ThreadGroup.ramp_time`: `0` (Kích hoạt tức thì).
+  - `LoopController.loops`: `1` (Dừng ngay sau 1 chu trình duy nhất).
+  - `ThreadGroup.scheduler`: `false` (Không phụ thuộc bộ lập lịch thời gian).
+  - Tích hợp Listener *View Results Tree* (`ViewResultsFullVisualizer`) và cấu hình ghi nhận chi tiết dữ liệu để phục vụ kiểm tra toàn diện JWT correlation và mã đơn hàng `orderId`.
+
+**Danh mục Điều kiện Tiền đề Trước khi Thực thi Smoke Test:**
+1. **Tiến trình Backend:** Cần khởi động server Node.js tại `http://localhost:3000` (`backend/server.js`).
+2. **Dữ liệu Người dùng Khởi tạo:** Cần đảm bảo tài khoản kiểm thử đầu tiên `test@eshop.com` có trạng thái mở khóa (`login_attempts = 0, locked_until IS NULL`).
+3. **Xác minh Cơ sở Dữ liệu (DB Persistence Verification):** Bắt buộc phải truy vấn bảng `orders` của `backend/database.sqlite` trước và sau khi chạy để chứng minh `orderId` thực sự được ghi nhận vào ổ đĩa, chứng minh luồng transactional hoạt động trọn vẹn.
+
+---
+
+#### 3.1.5. Phân tích Nguyên nhân Sâu xa (Refined Root Cause Analysis)
+Việc phân tích nguyên nhân gốc rễ của các sai sót trong quá trình AI hỗ trợ kiểm thử hiệu năng đòi hỏi một phương pháp luận khoa học, tránh việc quy chụp chung chung hoặc lạm dụng thuật ngữ máy móc. Qua quá trình audit độc lập của sinh viên, 4 nhóm nguyên nhân được phân định rạch ròi theo các tầng trừu tượng kỹ thuật:
+
+##### 1. Suy luận dựa trên Khuôn mẫu Phổ biến (Pattern-based Inference) thay vì "Training Bias"
+- **Bản chất kỹ thuật:** Khi người dùng yêu cầu thiết kế kịch bản kiểm thử hiệu năng cho một hệ thống thương mại điện tử (e-commerce) mà prompt ban đầu không cung cấp danh mục route tường minh, mô hình ngôn ngữ sẽ tự động kích hoạt cơ chế suy luận theo xác suất thống kê dựa trên các quy ước phổ biến nhất trong dữ liệu mã nguồn mở toàn cầu (Pattern-based Inference).
+- **Phân tích trường hợp route `/api/orders`:** Trong hầu hết các hướng dẫn chuẩn thiết kế RESTful API (như Shopify, WooCommerce, Magento hay các đồ án Node.js mẫu), thao tác hoàn tất mua hàng và thanh toán gần như luôn được định danh bằng tài nguyên số nhiều `POST /api/orders`. Việc LLM tự động điền `/api/orders` là một phép ngoại suy thống kê hợp lý (Probabilistic Convention Mapping) để lấp đầy khoảng trống thông tin, chứ không phải một "thiên kiến huấn luyện sai lệch" (Training Bias mang tính độc hại). Thuật ngữ chính xác phải là **Pattern-based Inference**, thể hiện việc AI lạm dụng quy ước thiết kế phổ biến khi thiếu dữ liệu đầu vào cụ thể.
+
+##### 2. Phân định Rạch ròi giữa "Missing API Contract" và "Lack of SUT Context"
+Nhiều báo cáo AI thường gộp chung hai khái niệm này, dẫn đến giải pháp khắc phục hời hợt. Cần bóc tách rõ ràng hai tầng thông tin:
+- **Tầng Giao diện Giao tiếp (Missing API Contract):**
+  - *Định nghĩa:* Là sự thiếu hụt các đặc tả kỹ thuật ở ranh giới giao tiếp client-server, bao gồm: URI endpoint chính xác (`POST /api/checkout`), phương thức HTTP (`POST`), cấu trúc lược đồ request body (`{"total_amount": ${price}, "shipping_address": "..."}`), các HTTP headers bắt buộc (`Authorization: Bearer <token>`, `Content-Type: application/json`), và các định dạng phản hồi chuẩn (`orderId > 0`).
+  - *Hậu quả nếu thiếu:* AI tự suy đoán payload (ví dụ gửi cart items vào checkout thay vì gửi `total_amount`), hoặc chỉ thiết lập các Assertion mã HTTP 200 hời hợt vì không biết cấu trúc JSON trả về để kiểm tra.
+- **Tầng Kiến trúc & Vận hành Ngầm (Lack of SUT Context):**
+  - *Định nghĩa:* Là sự thiếu hụt các tri thức chuyên sâu về đặc thù vận hành nội tại và các ràng buộc phi chức năng của hệ thống cụ thể:
+    1. *Cơ chế lưu trữ RAM-only:* Endpoint `POST /api/cart` hoàn toàn không chạm đến cơ sở dữ liệu mà chỉ đột biến biến toàn cục `userCarts[userId]` trong RAM Node.js (`server.js` dòng 14, 290–295). Điều này tạo ra thời gian phản hồi cực nhanh nhưng tiềm ẩn nguy cơ rò rỉ bộ nhớ (Memory Leak) khi chạy tải ngâm.
+    2. *Thuật toán khóa tài khoản phi chuẩn:* SUT tăng `login_attempts + 2` sau mỗi lần đăng nhập sai và khóa 180s khi đạt $\ge 3$ (nghĩa là chỉ cho phép tối đa 2 lần thử sai, khác với chuẩn phổ biến là 3 hay 5 lần).
+    3. *Nút thắt thắt cổ chai đơn luồng ghi của SQLite:* SQLite vận hành ở chế độ mặc định `PRAGMA journal_mode = delete` mà không bật WAL mode, thiếu cấu hình `busy_timeout` và cơ chế retry, khiến các request ghi (`/api/checkout` và `/api/login`) dễ dàng gây lỗi `SQLITE_BUSY: database is locked`.
+    4. *Dị biệt xử lý kiểu dữ liệu:* Endpoint `GET /api/products/:id` tự động ép kiểu `price` sang chuỗi (`String`) khi ID chẵn (`server.js` dòng 165), và trả về HTTP `200 OK` kèm body rỗng `{}` khi không tìm thấy sản phẩm (`server.js` dòng 164).
+  - *Hậu quả nếu thiếu:* Dù có đủ API Contract để gửi request thành công, việc thiếu SUT Context sẽ khiến kịch bản test thiết kế sai hoàn toàn mô hình tải (ví dụ dùng chung tài khoản làm sập hệ thống ngay lập tức vì lockout, hoặc ngộ nhận cart là I/O-bound).
+
+##### 3. Phân biệt Giới hạn Nội tại của LLM (LLM Inherent Limitations) vs Thiếu sót trong Quy trình Thiết kế Agent Skill (Agent Skill Workflow Deficiencies)
+Đây là điểm phân tích mang tính bước ngoặt về tư duy kiểm thử tự động với AI:
+- **Giới hạn Nội tại của Bản thân Mô hình LLM (LLM Inherent Limitations):**
+  - Bản thân một mô hình ngôn ngữ lớn (LLM thuần túy) là một bộ máy dự đoán token tiếp theo dựa trên xác suất (Autoregressive Next-Token Predictor). Nó không sở hữu môi trường runtime thực thi và không thể tự thực hiện thao tác chạy thử nghiệm (dry-run).
+  - Đặc biệt, mô hình thực thi của Apache JMeter mang tính trực giác ngược (Counter-intuitive Scoping Model): Một phần tử Timer khi đặt ngang hàng trong Controller sẽ được áp dụng trước **tất cả** các sampler trong cùng scope. Do các cấu trúc XML trong tài liệu đào tạo thường phẳng, LLM có xu hướng vô thức đặt Timer ngang hàng với Sampler, dẫn đến việc think-time bị nhân gấp 4 lần ngoài ý muốn.
+- **Thiếu sót trong Quy trình Thiết kế Agent Skill (Agent Skill Workflow Deficiencies):**
+  - **Tuyệt đối không được mô tả việc LLM thiếu JMeter Engine nội tại như một giới hạn bất khả kháng!** Trong kiến trúc Agentic AI hiện đại (Agent tích hợp Tool Use), Agent không hoạt động như một chatbot độc lập mà được trao quyền tương tác với hệ điều hành và công cụ ngoại vi.
+  - Một Agent Skill hoàn thiện hoàn toàn có khả năng:
+    1. Kích hoạt công cụ kiểm tra cú pháp và cấu trúc tĩnh (Static XML Linter / Validator) trước khi lưu file.
+    2. Tự động gọi lệnh `jmeter -n -t ...` ở chế độ headless dry-run với 1 VU để chạy thử kịch bản, tự thu thập file log XML và kiểm chứng xem có assertion nào bị fail hay token trích xuất có bị rỗng không (Self-Correction Loop).
+  - **Kết luận:** Việc các kịch bản nháp ban đầu của AI có nguy cơ mắc lỗi Scoping Timer, thiếu `quotedData` trong CSV, hay sinh ra câu lệnh CLI chứa cờ `-J` vô hiệu **không phải là lỗi không thể khắc phục của LLM**, mà là **thiếu sót trong quy trình thiết kế Agent Skill**: Quy trình ban đầu đã thiếu một bước *Dry-run Verification Gate* bằng công cụ JMeter Engine thật trước khi bàn giao kịch bản cho con người nghiệm thu. Khi sinh viên can thiệp bổ sung script `validate_jmx.py` và thiết lập kịch bản `smoke_test_1vu.jmx`, lỗ hổng quy trình này mới được bịt kín hoàn toàn.
+
+---
 
 ### 3.2. Kết quả Load Test
 `[Chưa thực hiện – Phase 4]`
