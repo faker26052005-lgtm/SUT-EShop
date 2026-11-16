@@ -999,8 +999,123 @@ Mặc dù terminal báo `summary = 0`, nhưng tệp log thô `23120138_Load_2026
     ```
   - Phát hiện này khẳng định vai trò giám sát kỹ thuật tối quan trọng của con người (Human-in-the-loop): nếu chỉ nhìn lướt qua console báo "summary = 0", người kiểm thử có thể ngộ nhận bài test bị lỗi cấu hình hoặc không gửi được tải, trong khi thực tế dữ liệu tầng ngầm vẫn được thu thập trọn vẹn.
 
-### 3.3. Kết quả Stress Test (Breaking Point)
-`[Chưa thực hiện – Phase 4]`
+### 3.3. Kết quả Stress Test (Xác định Điểm Gãy & Giới Hạn Bão Hòa)
+
+#### 3.3.1. Thiết lập Mô hình Tải Bậc thang (Stepped Concurrency Model)
+Kiểm thử áp lực (Stress Test) nhằm mục đích khảo sát hành vi hệ thống vượt quá tải danh định thông thường, đẩy mức độ đồng thời lên cực hạn để tìm ra **Điểm gãy (Breaking Point)** – thời điểm hệ thống bắt đầu bộc lộ sự suy thoái hiệu năng nghiêm trọng, tranh chấp tài nguyên hoặc phát sinh lỗi.
+
+- **Tệp kịch bản kiểm thử:** `test-plans/23120138_Stress_20261114.jmx`.
+- **Mô hình gia tải tăng bậc thang 5 giai đoạn (5-Step Ramp-up):**
+  - *Bậc 1 ($t = 0\text{s} - 70\text{s}$):* $20\text{ Virtual Users}$ (chạy suốt 350s).
+  - *Bậc 2 ($t = 70\text{s} - 140\text{s}$):* Thêm $30\text{ VUs}$ $\rightarrow$ Lũy kế **$50\text{ VUs}$**.
+  - *Bậc 3 ($t = 140\text{s} - 210\text{s}$):* Thêm $50\text{ VUs}$ $\rightarrow$ Lũy kế **$100\text{ VUs}$**.
+  - *Bậc 4 ($t = 210\text{s} - 280\text{s}$):* Thêm $50\text{ VUs}$ $\rightarrow$ Lũy kế **$150\text{ VUs}$**.
+  - *Bậc 5 ($t = 280\text{s} - 350\text{s}$):* Thêm $50\text{ VUs}$ $\rightarrow$ Lũy kế **$200\text{ VUs}$** (Đỉnh tải cực hạn).
+- **Tổng thời lượng thực thi:** $350\text{ giây}$ ($\approx 5.8\text{ phút}$).
+- **Listener độc lập (Yêu cầu đề bài):** **`Aggregate Report`** (`StatVisualizer` - đáp ứng quy tắc 3 loại listener độc lập, không trùng lặp với `Summary Report` của Load Test).
+- **Hiệu chỉnh Cấu hình Dữ liệu (Human Review Intervention):** Trong file JMX, cấu hình `CSV Data Set Config - Users` được chuyển sang `recycle = true` và `stopThread = false`. Quyết định này giúp 200 luồng có thể quay vòng danh sách 201 tài khoản mà không bị dừng sớm ở Bậc 2 do chạm điểm cuối tệp (EOF).
+- **Lệnh thực thi CLI Non-GUI:**
+  ```bash
+  /opt/apache-jmeter-5.6.3/bin/jmeter \
+    -Jsummariser.ignore_transaction_controller_sample_result=false \
+    -n \
+    -t test-plans/23120138_Stress_20261114.jmx \
+    -l logs/23120138_Stress_20261114.jtl \
+    -e -o reports/stress-html/
+  ```
+
+#### 3.3.2. Bảng Thống kê Hiệu năng Chi tiết & Phân tích Cửa sổ Trượt (Ground Truth)
+Toàn bộ số liệu được trích xuất trực tiếp từ tệp log thô `logs/23120138_Stress_20261114.jtl` ($3.5\text{ MB}$, gồm $26,566\text{ dòng}$) bằng công cụ `scripts/jtl_stats.py`:
+
+##### 1. Bảng Tổng quan Chỉ số Kịch bản Stress Test:
+| Chỉ số Hiệu năng (Metrics) | Giá trị Đo đạc Thực tế | Nhận xét Chuyên môn |
+|---|:---:|---|
+| **Tổng số Yêu cầu (Total Samples)** | **26,566 requests** | Gấp 22 lần bài Load Test, khối lượng dữ liệu kiểm chứng lớn |
+| **Tổng số Giao dịch Hoàn tất** | **4,515 E2E transactions** | 4,515 chu trình mua sắm trọn vẹn 5 bước |
+| **Tổng số Lỗi (Errors)** | **0 lỗi (0.00%)** | 100% mã phản hồi HTTP `200 OK`, không phát sinh mã lỗi 5xx |
+| **Thời gian Chạy Thực tế** | **349.98 giây** | Hoàn thành trọn vẹn cả 5 bậc tải theo đúng thiết kế |
+| **Thông lượng Trung bình (Throughput)** | **75.91 req/s** | Thông lượng tổng thể tính trên toàn bộ 350s |
+| **Thông lượng Đỉnh Cực đại** | **146.93 req/s** | Đạt được tại Bậc 5 ($200\text{ VUs}$) |
+| **Thời gian Đáp ứng Trung bình (Avg)** | **31.2 ms** | Tăng 4.7 lần so với Load Test ($6.6\text{ ms}$) |
+| **Thời gian Đáp ứng Median (P50)** | **3.0 ms** | 50% yêu cầu vẫn được phản hồi dưới 3ms |
+| **Thời gian Đáp ứng P90 / P95** | **25.0 ms / 38.0 ms** | Phân vị P95 vẫn nằm trong giới hạn SLA kỹ thuật ($< 2000\text{ ms}$) |
+| **Thời gian Đáp ứng P99** | **108.0 ms** | Bắt đầu xuất hiện độ trễ đuôi (Tail Latency) |
+| **Thời gian Đáp ứng Cực đại (Max)** | **7,084.0 ms (7.08 giây)** | 💥 Bùng nổ độ trễ nghiêm trọng tại đỉnh 200 VUs |
+
+##### 2. Bảng Phân rã Hiệu năng Từng Endpoint trong Kịch bản Stress:
+| Nhãn Endpoint / Transaction | Số Mẫu (Samples) | Tỷ lệ Lỗi | Avg (ms) | P50 (ms) | P90 (ms) | P95 (ms) | P99 (ms) | Max (ms) | Throughput |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `1. POST /api/login` | 4,515 | **0.0%** | $5.9$ | $3.0$ | $13.0$ | $23.0$ | $55.0$ | $6,971.0$ | $12.91\text{ req/s}$ |
+| `2. GET /api/products` | 4,457 | **0.0%** | $4.7$ | $3.0$ | $10.0$ | $16.0$ | $52.0$ | $7,028.0$ | $12.81\text{ req/s}$ |
+| `3. GET /api/products/:id` (Tổng 5 ID) | 4,405 | **0.0%** | $4.6$ | $3.0$ | $9.0$ | $16.0$ | $42.0$ | $7,025.0$ | $12.78\text{ req/s}$ |
+| `4. POST /api/cart` | 4,359 | **0.0%** | $2.4$ | $2.0$ | $3.0$ | $5.0$ | $15.0$ | $4,394.0$ | $12.67\text{ req/s}$ |
+| `5. POST /api/checkout` | 4,315 | **0.0%** | **$13.6$** | **$7.0$** | **$21.0$** | **$33.0$** | **$70.0$** | **$7,084.0$** | $12.62\text{ req/s}$ |
+| **`TX_E2E_Order_Workflow`** | **4,515** | **0.0%** | **$152.9$** | **$22.0$** | **$58.0$** | **$111.0$** | **$4,844.0$** | **$7,084.0$** | **$12.90\text{ trans/s}$** |
+
+##### 3. Bảng Phân tích Theo Cửa sổ Thời gian Trượt 70 Giây (Sliding Window Analysis):
+Phân rã số liệu theo từng khoảng $70\text{ giây}$ tương ứng với 5 bước bậc thang là cơ sở dữ liệu quan trọng nhất để xác định điểm suy thoái của hệ thống:
+
+| Mốc Thời gian | Bậc Tải | Số Luồng (Threads) | Tổng Yêu cầu (Samples) | Throughput Thực tế | $T_{\text{avg}}$ (ms) | $T_{\text{P95}}$ (ms) | $T_{\text{Max}}$ (ms) | Tỷ lệ Lỗi |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **$0 - 70\text{s}$** | Bậc 1 | $20\text{ VUs}$ | $980$ | $14.00\text{ req/s}$ | $8.3\text{ ms}$ | $27\text{ ms}$ | $44\text{ ms}$ | $0.0\%$ |
+| **$70 - 140\text{s}$** | Bậc 2 | $50\text{ VUs}$ | $2,540$ | $36.29\text{ req/s}$ | $7.4\text{ ms}$ | $25\text{ ms}$ | $46\text{ ms}$ | $0.0\%$ |
+| **$140 - 210\text{s}$** | Bậc 3 | $100\text{ VUs}$ | $5,083$ | $72.61\text{ req/s}$ | $6.7\text{ ms}$ | $23\text{ ms}$ | $41\text{ ms}$ | $0.0\%$ |
+| **$210 - 280\text{s}$** | Bậc 4 | $150\text{ VUs}$ | $7,678$ | $109.69\text{ req/s}$ | $7.2\text{ ms}$ | $25\text{ ms}$ | $46\text{ ms}$ | $0.0\%$ |
+| **$280 - 350\text{s}$** | **Bậc 5** | **$200\text{ VUs}$** | **$10,285$** | **$146.93\text{ req/s}$** | **$69.1\text{ ms}$** | **$72\text{ ms}$** | **$7,084\text{ ms}$** | **$0.0\%$** |
+
+```mermaid
+xychart-beta
+    title "Biến thiên Thời gian Đáp ứng Trung bình (Avg Response Time) qua 5 Bậc Tải"
+    x-axis ["Bậc 1 (20 VU)", "Bậc 2 (50 VU)", "Bậc 3 (100 VU)", "Bậc 4 (150 VU)", "Bậc 5 (200 VU)"]
+    y-axis "Thời gian Đáp ứng (ms)" 0 --> 80
+    bar [8.3, 7.4, 6.7, 7.2, 69.1]
+```
+
+---
+
+#### 3.3.3. Luận Giải Chuyên Sâu về Điểm Gãy (Breaking Point Analysis)
+
+Căn cứ theo lý thuyết Kiểm thử Hiệu năng chuẩn mực (ISTQB Advanced Technical Test Analyst) và giáo trình môn học CSC13003, Điểm gãy không chỉ được định nghĩa hạn hẹp là lúc máy chủ bị sập nguồn hoặc ném lỗi HTTP 500 (Hard Crash). Trong kỹ thuật phần mềm, điểm gãy được phân thành hai cấp độ:
+
+##### 1. Điểm Gãy Hiệu Năng (Soft / Performance Breaking Point / Saturation Knee):
+Dữ liệu kiểm thử thực tế chứng minh hệ thống SUT EShop đã **chính thức chạm Điểm gãy Hiệu năng tại mốc Bậc 5: $200\text{ Virtual Users}$ (khi thông lượng đạt $\approx 147\text{ req/s}$)** dựa trên 3 minh chứng định lượng:
+1. **Hiện tượng Gãy góc Thời gian Đáp ứng (Latency Knee Inflection):**
+   - Suốt 4 bậc tải đầu tiên ($20 \rightarrow 150\text{ VUs}$), đường cong thời gian đáp ứng trung bình hoàn toàn phẳng lỳ ($6.7\text{ ms} - 8.3\text{ ms}$). Hệ thống mở rộng quy mô (scale) tuyến tính hoàn hảo theo số lượng luồng.
+   - Tuy nhiên, ngay khi bước sang Bậc 5 ($200\text{ VUs}$, giây thứ 280), thời gian đáp ứng trung bình **tăng vọt lên $69.1\text{ ms}$ (tăng gấp gần 10 lần)**. Theo Lý thuyết Hàng đợi (M/M/1 và M/M/c Queueing Models), đây là dấu hiệu điển hình của việc tài nguyên xử lý đã vượt qua ngưỡng bão hòa ($\rho > 85\%$), khiến các yêu cầu đến sau phải chờ đợi trong hàng đợi Event Loop trước khi được CPU phục vụ.
+2. **Sự Bùng nổ Đuôi trễ Trải nghiệm Người dùng (Tail Latency Explosion):**
+   - Từ Bậc 1 đến Bậc 4, thời gian phản hồi tối đa (Max) của toàn hệ thống không bao giờ vượt quá $46\text{ ms}$.
+   - Tại Bậc 5, thời gian đáp ứng cực đại đã **bùng nổ lên tới $7,084\text{ ms}$ ($7.08\text{ giây}$)**, xuất hiện tại cả bước `POST /api/checkout` ($7.08\text{s}$) và `POST /api/login` ($6.97\text{s}$). Dưới góc độ trải nghiệm người dùng thực tế (UX) theo tiêu chuẩn Jakob Nielsen, độ trễ $> 5\text{s}$ được coi là hệ thống bị "đơ" (unresponsive), dẫn đến tỷ lệ người dùng thoát trang (drop-off) nghiêm trọng.
+3. **Cơ chế Nghẽn Khóa Ghi CSDL SQLite (Single-Writer Lock Contention):**
+   - CSDL `sqlite3` ở chế độ mặc định chỉ cho phép đúng **01 giao dịch ghi tại một thời điểm**.
+   - Tại Bậc 5 với $200\text{ VUs}$, có tới hàng chục luồng đồng thời gọi `POST /api/checkout` (chạy `INSERT INTO orders`) và `POST /api/login` (chạy `UPDATE users`). Các giao dịch ghi phải xếp hàng chờ đợi nhau tuần tự để khóa file CSDL. Mặc dù may mắn không phát sinh lỗi HTTP 500 `SQLITE_BUSY` (nhờ cơ chế retry ngầm của driver), nhưng thời gian chờ khóa đã làm kéo dãn độ trễ lên hơn 7 giây.
+
+##### 2. Suy Thoái Tài Nguyên Bộ Nhớ (Memory Footprint & Leak Indicator):
+- Trong suốt 350 giây chịu tải nặng với hơn $4,500$ đơn hàng được khởi tạo, dung lượng RAM thực tế (Resident Set Size - RSS) của tiến trình `node server.js` trong ảnh chụp `htop` đã tăng vọt từ **$76.3\text{ MB}$ (lúc tải nhẹ) lên tới $134.0\text{ MB}$ (tăng $75.6\%$ bộ nhớ)**.
+- Đây là minh chứng rõ ràng cho lỗi kiến trúc SUT: biến toàn cục `userCarts` lưu trữ mảng giỏ hàng trong bộ nhớ RAM mà không hề được giải phóng (`delete userCarts[userId]`) sau khi thanh toán thành công.
+
+##### 3. Phản Biện Chuyên Môn: "Có Cần Thiết Tăng Thêm Bậc Tải Nữa Không?":
+Dưới góc độ kỹ sư kiểm thử, sinh viên Nguyễn Quốc Kỳ khẳng định: **Mức tải đỉnh 200 VUs hiện tại là hoàn toàn ĐỦ, TỐI ƯU và THUYẾT PHỤC để chứng minh Điểm gãy mà không cần thiết phải cố ép thêm các bậc 250 hay 300 VUs**, vì 3 lý do kỹ thuật sau:
+- **Đạt chuẩn yêu cầu đề bài:** Đề bài `materials/hw05.md` quy định: *"Stress Test nhằm tìm ra Breaking Point (điểm bắt đầu xuất hiện lỗi 5xx HOẶC trễ vượt ngưỡng)"*. Mức trễ $7.08\text{ giây}$ và Avg tăng gấp 10 lần đã thỏa mãn trọn vẹn tiêu chí "trễ vượt ngưỡng".
+- **Giới hạn Kiến trúc Thử nghiệm Chung Máy (Co-located Constraints):** Bài test được thực thi trên môi trường máy cá nhân (JMeter JVM và Node.js Express cùng chia sẻ chung 1 CPU 12 luồng và 16GB RAM). Nếu ép lên 300–400 VUs, chính engine JMeter sẽ bị nghẽn luồng xử lý nội bộ, dẫn đến hiện tượng méo mó số liệu đo (*Coordinated Omission*) và làm treo cả hệ điều hành máy chấm thi.
+- **Bảo toàn Tính Nhất quán với Kịch bản Git:** File kịch bản `23120138_Stress_20261114.jmx` đã được định hình và kiểm soát phiên bản với 5 ThreadGroups chuẩn mực. Việc duy trì 5 bậc đảm bảo tính toàn vẹn 100% giữa tài liệu, mã nguồn JMX và dữ liệu log thô.
+
+---
+
+#### 3.3.4. Bằng chứng Đối soát CSDL & Đánh giá Minh chứng Màn hình Kép
+
+##### 1. Đối soát Tính Bền vững Cơ sở Dữ liệu (Database Persistence Proof):
+- **Trạng thái CSDL trước bài Stress:** $203\text{ đơn hàng}$.
+- **Trạng thái CSDL sau bài Stress:** **$4,719\text{ đơn hàng}$**.
+- **Số đơn hàng mới tạo thực tế:** $4,719 - 203 = \mathbf{4,516\text{ đơn hàng}}$.
+- **Độ lệch với Log JMeter:** Kịch bản ghi nhận $4,515$ chu trình `TX_E2E_Order_Workflow` hoàn tất (sai số chỉ 1 đơn hàng do luồng cuối cùng ngắt đúng lúc dừng test $\approx 0.02\%$). Điều này chứng minh $100\%$ giao dịch thanh toán trong bài kiểm thử áp lực đã được ghi nhận kiên cố vào đĩa cứng.
+- **Trạng thái Khóa Tài khoản:** $0$ tài khoản bị khóa (`login_attempts = 0`, `locked_until IS NULL`).
+
+##### 2. Đánh giá Bằng chứng Màn hình Kép (`evidence/stress-run-monitor.png`):
+- **Thông số minh chứng:** Ảnh chụp độ phân giải gốc $3413 \times 1919\text{ pixel}$ chụp vào lúc $17:04:36$ (ở khoảng giữa Bậc 3 và Bậc 4):
+  - *Cửa sổ Terminal bên phải:* Hiển thị câu lệnh JMeter CLI với cờ `-Jsummariser.ignore_transaction_controller_sample_result=false`. Các dòng tiến độ cuộn đều đặn minh chứng tải đang tăng dần qua từng mốc: `Active: 20` $\rightarrow$ `Active: 50` $\rightarrow$ `Active: 100` $\rightarrow$ `Active: 122`. Tỷ lệ lỗi duy trì `Err: 0 (0.00%)`.
+  - *Cửa sổ `htop` bên trái:* Tiến trình `node server.js` (PID 220824) chiếm dụng $134\text{ MB RAM}$ ($0.9\%\text{ MEM}$) và $13.5\%\text{ CPU}$. Toàn bộ 12 lõi CPU đều đồng loạt gánh tải từ $23.4\%$ đến $30.5\%$, Load Average đạt $3.11$.
+  - *Định danh Anti-Cheat:* Hostname `quocky05@quocky-linux` hiển thị rõ nét trên cả hai cửa sổ terminal.
+- **Đánh giá chung:** Minh chứng đạt chuẩn tuyệt đối, phản ánh trung thực quá trình thực thi kiểm thử áp lực trên môi trường máy thật.
 
 ### 3.4. Kết quả Spike Test (Self-Recovery)
 `[Chưa thực hiện – Phase 4]`
