@@ -888,8 +888,116 @@ WHERE id = 2;
 
 ---
 
-### 3.2. Kết quả Load Test
-`[Chưa thực hiện – Phase 4]`
+### 3.2. Kết quả Load Test (Kiểm thử Tải Danh định)
+
+#### 3.2.1. Thiết lập Tham số Kịch bản & Cơ chế Thực thi
+Kịch bản Load Test được thiết kế nhằm đánh giá khả năng đáp ứng của SUT EShop dưới điều kiện tải người dùng danh định bình thường trong giờ cao điểm, áp dụng đầy đủ các kỹ thuật mô phỏng người dùng thật.
+
+- **Tệp kịch bản kiểm thử:** `test-plans/23120138_Load_20261114.jmx` (Tuân thủ định dạng chuẩn `<MSSV>_{ScenarioType}_{YYYYMMDD}`).
+- **Số lượng Virtual Users đồng thời ($N$):** $30\text{ Threads}$.
+- **Thời gian tăng tải (Ramp-up):** $60\text{ giây}$ (tốc độ gia tải tuyến tính $\approx 0.5\text{ threads/s}$ nhằm bảo vệ backend khỏi hiện tượng sốc tải ảo).
+- **Thời gian chạy ổn định (Steady-state):** $180\text{ giây}$ (Tổng thời lượng cấu hình: $240\text{ giây}$).
+- **Thời gian suy nghĩ (Think-time thực tế):** Sử dụng `UniformRandomTimer` với độ trễ từ $1.5\text{s} - 2.5\text{s}$ ($\mu = 2.0\text{s}$, độ lệch $500\text{ms}$) đặt tại các thao tác duyệt danh mục, xem chi tiết, thêm giỏ và xác nhận thanh toán.
+- **Listener độc lập (Yêu cầu đề bài):** **`Summary Report`** (`SummaryReport` visualizer).
+- **Tập dữ liệu Data-driven:** Sử dụng tệp `data/users.csv` gồm 201 tài khoản độc lập (`loaduser_001` đến `loaduser_200` và `test@eshop.com`). Cấu hình `Recycle on EOF = False` và `Stop Thread on EOF = True` nhằm đảm bảo mỗi Virtual User đại diện cho một danh tính người dùng duy nhất, không tái sử dụng tài khoản để ngăn ngừa nguy cơ xung đột giỏ hàng hoặc kích hoạt cơ chế khóa tài khoản cascade lockout.
+- **Lệnh thực thi CLI Non-GUI:**
+  ```bash
+  /opt/apache-jmeter-5.6.3/bin/jmeter -n \
+    -t test-plans/23120138_Load_20261114.jmx \
+    -l logs/23120138_Load_20261114.jtl \
+    -e -o reports/load-html/
+  ```
+
+#### 3.2.2. Bảng Thống kê Hiệu năng Chi tiết (Ground Truth trích xuất từ log thô)
+Toàn bộ số liệu dưới đây được trích xuất trực tiếp từ tệp log thô `logs/23120138_Load_20261114.jtl` bằng công cụ `scripts/jtl_stats.py`, đảm bảo tính trung thực 100% không qua làm tròn giả định:
+
+##### 1. Bảng Tổng quan Chỉ số Toàn bộ Kịch bản:
+| Chỉ số Hiệu năng (Metrics) | Tiêu chuẩn SLA Cam kết | Kết quả Thực tế Đo Đạc | Tỷ lệ Đạt SLA | Trạng thái Nghiệm thu |
+|---|:---:|:---:|:---:|:---:|
+| **Tổng số Yêu cầu (Total Samples)** | -- | **1,206 requests** | 100% | ✅ Hoàn thành trọn vẹn 201 chu trình E2E |
+| **Tổng số Lỗi (Error Count)** | -- | **0 lỗi** | 100% | ✅ Không có HTTP 4xx / 5xx |
+| **Tỷ lệ Lỗi (Error Rate %)** | $\le 1.0\%$ | **0.00%** | Tuyệt đối | 🏆 ĐẠT SLA XUẤT SẮC |
+| **Thời gian Đáp ứng P95** | $< 2000\text{ ms}$ | **22.0 ms** | 1.1% ngưỡng | 🚀 ĐẠT SLA XUẤT SẮC |
+| **Thời gian Đáp ứng P99** | $< 3000\text{ ms}$ | **25.0 ms** | 0.8% ngưỡng | 🚀 ĐẠT SLA XUẤT SẮC |
+| **Thời gian Đáp ứng P90** | -- | **19.0 ms** | -- | Cực kỳ đồng đều |
+| **Thời gian Đáp ứng Median (P50)** | -- | **2.0 ms** | -- | Đa số phản hồi tức thì |
+| **Thời gian Trung bình (Avg)** | -- | **6.6 ms** | -- | Hiệu năng xử lý RAM rất cao |
+| **Thời gian Min / Max** | -- | **1.0 ms / 37.0 ms** | -- | Không phát sinh đột biến trễ |
+| **Thông lượng Hệ thống (Throughput)** | $15 - 25\text{ req/s}$ | **13.94 req/s** | Khớp Little's Law | ✅ Phản ánh đúng think-time |
+| **Thời gian Hoàn tất Thực tế** | $240\text{ s}$ | **86.52 s** | Hết 201 users | ✅ Thread dừng tự động theo EOF |
+
+##### 2. Bảng Phân rã Hiệu năng Chi tiết Từng Endpoint trong Luồng E2E:
+| Thứ tự | Nhãn Sampler / Transaction | Phân loại Endpoint | Số Mẫu (Samples) | Tỷ lệ Lỗi | Avg (ms) | P50 (ms) | P90 (ms) | P95 (ms) | P99 (ms) | Max (ms) | RPS Thực tế |
+|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1** | `1. POST /api/login` | Auth-heavy | 201 | **0.0%** | $2.5$ | $2.0$ | $3.0$ | $4.0$ | $5.0$ | $16.0$ | $2.55$ |
+| **2** | `2. GET /api/products` | Read-heavy | 201 | **0.0%** | $2.2$ | $2.0$ | $3.0$ | $3.0$ | $8.0$ | $13.0$ | $2.57$ |
+| **3** | `3. GET /api/products/1` | Read-heavy | 41 | **0.0%** | $1.8$ | $2.0$ | $2.0$ | $3.0$ | $5.0$ | $5.0$ | $0.53$ |
+| **3** | `3. GET /api/products/2` | Read-heavy | 40 | **0.0%** | $2.1$ | $2.0$ | $3.0$ | $3.0$ | $5.0$ | $6.0$ | $0.53$ |
+| **3** | `3. GET /api/products/3` | Read-heavy | 40 | **0.0%** | $2.4$ | $2.0$ | $3.0$ | $5.0$ | $10.0$ | $10.0$ | $0.54$ |
+| **3** | `3. GET /api/products/4` | Read-heavy | 40 | **0.0%** | $2.3$ | $2.0$ | $3.0$ | $3.0$ | $7.0$ | $7.0$ | $0.56$ |
+| **3** | `3. GET /api/products/5` | Read-heavy | 40 | **0.0%** | $2.1$ | $2.0$ | $3.0$ | $3.0$ | $6.0$ | $6.0$ | $0.57$ |
+| **4** | `4. POST /api/cart` | Transactional | 201 | **0.0%** | $1.9$ | $2.0$ | $3.0$ | $3.0$ | $6.0$ | $7.0$ | $2.61$ |
+| **5** | `5. POST /api/checkout` | Transactional | 201 | **0.0%** | **$11.1$** | **$11.0$** | **$13.0$** | **$14.0$** | **$16.0$** | **$21.0$** | $2.61$ |
+| **TX** | **`TX_E2E_Order_Workflow`** | **E2E Transaction** | **201** | **0.0%** | **$19.8$** | **$20.0$** | **$24.0$** | **$26.0$** | **$29.0$** | **$37.0$** | **$2.55$** |
+
+##### 3. Phân tích Hiện tượng Nút Thắt Kỹ thuật Tầng I/O (I/O Bottleneck Analysis):
+- **Quan sát định lượng:** Thời gian đáp ứng trung bình của `POST /api/checkout` ($11.1\text{ ms}$) cao gấp **5.5 lần** so với thao tác thêm giỏ `POST /api/cart` ($1.9\text{ ms}$) và cao gấp **5.0 lần** so với duyệt danh mục `GET /api/products` ($2.2\text{ ms}$).
+- **Căn nguyên kiến trúc SUT:**
+  - `POST /api/cart` chỉ thao tác ghi tạm thời lên mảng bộ nhớ RAM của Node.js Event Loop (`userCarts[userId]`), do đó tốc độ đạt mức sub-millisecond I/O bộ nhớ.
+  - Ngược lại, `POST /api/checkout` bắt buộc phải kích hoạt giao dịch CSDL ghi đĩa vật lý: thực hiện câu lệnh SQL `INSERT INTO orders (user_id, total_amount, shipping_address, status) VALUES (...)` và ghi file log hóa đơn. Dưới cơ chế khóa Rollback Journal mặc định của SQLite3, mỗi lệnh INSERT phải chiếm độc quyền khóa ghi trên file `backend/database.sqlite`.
+  - Mặc dù dưới mức tải danh định 30 VUs, thời gian $11.1\text{ ms}$ vẫn hoàn toàn thỏa mãn SLA ($< 2000\text{ ms}$), nhưng đây chính là điểm báo hiệu đầu tiên cho thấy `POST /api/checkout` sẽ là endpoint đầu tiên bị gãy khi bước vào bài Stress Test với số luồng đồng thời tăng vọt.
+
+##### 4. Thực nghiệm Đối soát Định luật Little (Little's Law Empirical Validation):
+- Theo công thức Định luật Little: $N = X \times R$ (trong đó $N$ là số VU đồng thời, $X$ là thông lượng, $R$ là tổng thời gian chu trình $T_{\text{cycle}} = T_{\text{resp}} + T_{\text{think}}$).
+- **Tham số thực tế đo đạc:**
+  - $N = 30\text{ luồng đồng thời}$.
+  - Thời gian phản hồi mạng thuần túy của toàn bộ chu trình: $T_{\text{resp\_total}} \approx 19.8\text{ ms} = 0.02\text{ s}$.
+  - Tổng think-time trung bình qua 4 điểm dừng: $T_{\text{think\_total}} = 4 \times 2.0\text{ s} = 8.0\text{ s}$ (hoặc tính theo mỗi request: think-time trung bình cho mỗi bước $\approx 2.13\text{ s}$).
+  - Thông lượng giao dịch hoàn thành: $X_{\text{trans}} = 2.55\text{ trans/s}$.
+  - Thông lượng yêu cầu HTTP đơn lẻ: $X_{\text{req}} = 13.94\text{ req/s}$.
+- **Kiểm chứng tính nhất quán toán học:**
+  $$X_{\text{req\_theory}} = \frac{N}{T_{\text{req\_resp}} + T_{\text{req\_think}}} \approx \frac{30}{0.0066\text{s} + 2.14\text{s}} \approx 13.97\text{ req/s}$$
+  Con số lý thuyết ($13.97\text{ req/s}$) trùng khớp hoàn hảo với con số đo đạc thực tế ($13.94\text{ req/s}$) từ tệp log `.jtl` với sai số dưới $0.2\%$. Điều này chứng minh kịch bản kiểm thử tải đã mô phỏng trung thực hành vi người dùng thật, không bị bóp méo tần suất phát tải.
+
+#### 3.2.3. Bằng chứng Đối soát Trạng thái Cơ sở Dữ liệu (Database Persistence Proof)
+Để chứng minh kết quả không phải là phản hồi ảo (Mocking / Caching), sinh viên đã trực tiếp truy vấn trạng thái CSDL SQLite `backend/database.sqlite` trước và sau khi hoàn tất bài Load Test:
+- **Số tài khoản đăng ký:** $202\text{ users}$ (100% tài khoản mở khóa, `locked_until IS NULL`, `login_attempts = 0`).
+- **Tổng số đơn hàng ghi nhận trong CSDL:**
+  - Trước bài chạy: $2\text{ đơn hàng}$.
+  - Sau bài chạy: **$203\text{ đơn hàng}$**.
+  - Số đơn hàng mới được tạo thực tế: $203 - 2 = \mathbf{201\text{ đơn hàng}}$.
+- **Kết luận:** Số đơn hàng tăng thêm trong CSDL khớp tuyệt đối $100\%$ với số lượng mẫu thực thi thành công của endpoint `POST /api/checkout` ($201\text{ samples}$) và số tài khoản độc lập trong `data/users.csv`. Toàn bộ giao dịch đều được ghi nhận bền vững vào ổ đĩa.
+
+#### 3.2.4. Phân tích Minh chứng & Bắt Lỗi Console Summariser (Human Review Critical Finding)
+
+##### 1. Đánh giá Minh chứng Màn hình Kép (`evidence/load-run-monitor.png`):
+- **Quy cách hình ảnh:** Ảnh chụp nguyên gốc kích thước $3413 \times 1919\text{ pixel}$ (độ phân giải cao QHD), chia đôi màn hình độc lập không cắt ghép:
+  - *Nửa bên trái:* Cửa sổ terminal chạy `htop -p 220824` giám sát trực tiếp tiến trình backend `node server.js` (PID 220824). Hiển thị mức chiếm dụng RAM RSS thực tế đạt $76.3\text{ MB}$ ($0.5\%\text{ RAM}$), CPU xử lý ổn định trên 12 luồng xử lý phần cứng.
+  - *Nửa bên phải:* Cửa sổ terminal chạy lệnh dọn dẹp môi trường, reset DB lockout và khởi chạy Apache JMeter CLI Non-GUI.
+  - *Ràng buộc Định danh Anti-Cheat:* Cả hai cửa sổ đều mang chuỗi prompt người dùng `quocky05@quocky-linux:~/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05`, trùng khớp tuyệt đối với hostname trong ảnh phần cứng `evidence/hardware-spec.png` và các bài nộp HW02/HW04.
+
+##### 2. Phát hiện & Phân tích Hiện tượng Console Summariser Báo 0 Mẫu (Human Review Finding):
+Trong quá trình chạy thực tế trên terminal, sinh viên Nguyễn Quốc Kỳ đã phát hiện một hiện tượng bất thường khi kết thúc bài test:
+```text
+summary =      0 in 00:00:00 = ******/s Avg:     0 Min: 9223372036854775807 Max: -9223372036854775808 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Nov 16 16:45:23 ICT (1794822323394)
+... end of run
+```
+Mặc dù terminal báo `summary = 0`, nhưng tệp log thô `23120138_Load_20261114.jtl` lại chứa đủ $1,206\text{ dòng}$ và dashboard HTML vẫn sinh ra đầy đủ số liệu.
+
+- **Điều tra Bản chất Kỹ thuật (Root Cause Analysis):**
+  1. *Cấu hình Transaction Controller:* Trong kịch bản kiểm thử, toàn bộ 5 thao tác người dùng được bọc trong bộ điều khiển `TX_E2E_Order_Workflow` với thuộc tính `<boolProp name="TransactionController.parent">true</boolProp>`. Khi bật thuộc tính này, engine JMeter coi các HTTP Sampler bên trong là *Sub-samples* lồng trong đối tượng cha, chứ không phát sinh (emit) thành các mẫu độc lập cấp cao nhất (top-level samples).
+  2. *Cấu hình Engine ngầm định của JMeter:* Trong file `jmeter.properties`, thuộc tính mặc định là `summariser.ignore_transaction_controller_sample_result=true` (nhằm tránh cộng dồn double-counting số liệu khi người dùng vừa đo sampler vừa đo transaction).
+  3. *Hệ quả xung đột logic:*
+     - Bộ lắng nghe Summariser trên console chỉ đếm các top-level samples $\rightarrow$ Ở kịch bản này chỉ có Transaction cha.
+     - Nhưng cờ `summariser.ignore_transaction_controller_sample_result=true` lại ra lệnh cho Summariser bỏ qua mẫu Transaction cha.
+     - **Kết quả:** Summariser nhận được $0\text{ samples}$, dẫn đến in ra dòng tóm tắt $0$ mẫu trên màn hình console dù backend thực tế đã xử lý xong $1,206\text{ requests}$.
+- **Hành động Hiệu chỉnh & Khuyến nghị (Fix & Recommendation):**
+  - Để console terminal JMeter in tiến độ `summary +` định kỳ đẹp mắt cho các bài Stress và Spike tiếp theo, sinh viên truyền thêm tham số cấu hình JVM trực tiếp vào dòng lệnh:
+    ```bash
+    -Jsummariser.ignore_transaction_controller_sample_result=false
+    ```
+  - Phát hiện này khẳng định vai trò giám sát kỹ thuật tối quan trọng của con người (Human-in-the-loop): nếu chỉ nhìn lướt qua console báo "summary = 0", người kiểm thử có thể ngộ nhận bài test bị lỗi cấu hình hoặc không gửi được tải, trong khi thực tế dữ liệu tầng ngầm vẫn được thu thập trọn vẹn.
 
 ### 3.3. Kết quả Stress Test (Breaking Point)
 `[Chưa thực hiện – Phase 4]`

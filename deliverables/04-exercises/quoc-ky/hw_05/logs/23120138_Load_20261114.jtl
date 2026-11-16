@@ -1,0 +1,1207 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1794822236876,37,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2932,1494,5,5,null,0,9399,11
+1794822236921,16,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,635,258,1,1,http://localhost:3000/api/login,16,0,11
+1794822239254,2,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,2,2,http://localhost:3000/api/products,2,0,0
+1794822241605,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-1,text,true,,451,193,3,3,http://localhost:3000/api/products/1,2,0,0
+1794822244372,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,393,4,4,http://localhost:3000/api/cart,3,0,0
+1794822246296,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,459,5,5,http://localhost:3000/api/checkout,14,0,0
+1794822238861,29,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2997,1495,5,5,null,0,7673,1
+1794822238862,5,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,671,266,2,2,http://localhost:3000/api/login,5,0,1
+1794822240775,3,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,2,2,http://localhost:3000/api/products,3,0,0
+1794822242476,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-2,text,true,,480,193,3,3,http://localhost:3000/api/products/2,2,0,0
+1794822244566,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,393,4,4,http://localhost:3000/api/cart,3,0,0
+1794822246546,16,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,452,5,5,http://localhost:3000/api/checkout,16,0,0
+1794822240860,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2965,1492,6,6,null,0,7661,1
+1794822240861,3,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,671,266,3,3,http://localhost:3000/api/login,3,0,1
+1794822242713,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,3,3,http://localhost:3000/api/products,2,0,0
+1794822244450,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-3,text,true,,448,193,4,4,http://localhost:3000/api/products/3,3,0,0
+1794822246237,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,393,5,5,http://localhost:3000/api/cart,3,0,0
+1794822248531,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,449,6,6,http://localhost:3000/api/checkout,11,0,0
+1794822242859,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,2978,1495,8,8,null,0,8198,1
+1794822242860,4,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,671,266,4,4,http://localhost:3000/api/login,4,0,1
+1794822245352,1,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,5,5,http://localhost:3000/api/products,1,0,0
+1794822247213,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-4,text,true,,461,193,6,6,http://localhost:3000/api/products/4,3,0,0
+1794822248965,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,393,7,7,http://localhost:3000/api/cart,2,0,0
+1794822251067,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,452,8,8,http://localhost:3000/api/checkout,13,0,0
+1794822244856,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2984,1488,8,8,null,0,7269,0
+1794822244857,3,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,671,266,5,5,http://localhost:3000/api/login,3,0,0
+1794822246741,2,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,5,5,http://localhost:3000/api/products,2,0,0
+1794822248773,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-5,text,true,,467,193,6,6,http://localhost:3000/api/products/5,2,0,0
+1794822250597,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,393,7,7,http://localhost:3000/api/cart,2,0,0
+1794822252135,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,445,8,8,http://localhost:3000/api/checkout,13,0,0
+1794822246315,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2968,1502,9,9,null,0,7445,0
+1794822246315,2,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,671,266,5,5,http://localhost:3000/api/login,2,0,0
+1794822248266,2,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,6,6,http://localhost:3000/api/products,2,0,0
+1794822250318,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-1,text,true,,451,193,7,7,http://localhost:3000/api/products/1,2,0,0
+1794822251957,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,393,8,8,http://localhost:3000/api/cart,2,0,0
+1794822253769,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,459,9,9,http://localhost:3000/api/checkout,12,0,0
+1794822246563,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2997,1495,9,9,null,0,8164,0
+1794822246563,3,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,671,266,5,5,http://localhost:3000/api/login,3,0,0
+1794822248665,2,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,6,6,http://localhost:3000/api/products,2,0,0
+1794822250736,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-2,text,true,,480,193,7,7,http://localhost:3000/api/products/2,2,0,0
+1794822252620,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,393,8,8,http://localhost:3000/api/cart,3,0,0
+1794822254738,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,452,9,9,http://localhost:3000/api/checkout,14,0,0
+1794822246854,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2965,1492,10,10,null,0,8398,1
+1794822246854,2,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,671,266,6,6,http://localhost:3000/api/login,2,0,1
+1794822248994,3,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,7,7,http://localhost:3000/api/products,3,0,0
+1794822251096,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-6,text,true,,448,193,8,8,http://localhost:3000/api/products/3,2,0,0
+1794822253144,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,393,9,9,http://localhost:3000/api/cart,2,0,0
+1794822255262,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,449,10,10,http://localhost:3000/api/checkout,13,0,0
+1794822248853,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,2987,1492,10,10,null,0,7209,0
+1794822248854,3,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,674,266,7,7,http://localhost:3000/api/login,3,0,0
+1794822250803,1,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,7,7,http://localhost:3000/api/products,1,0,0
+1794822252436,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-7,text,true,,467,193,8,8,http://localhost:3000/api/products/5,2,0,0
+1794822254084,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,395,9,9,http://localhost:3000/api/cart,3,0,0
+1794822256073,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,447,10,10,http://localhost:3000/api/checkout,12,0,0
+1794822248542,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2981,1499,10,10,null,0,7663,0
+1794822248543,2,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,674,266,6,6,http://localhost:3000/api/login,2,0,0
+1794822250801,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,7,7,http://localhost:3000/api/products,2,0,0
+1794822252903,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-3,text,true,,461,193,9,9,http://localhost:3000/api/products/4,2,0,0
+1794822254612,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,395,9,9,http://localhost:3000/api/cart,2,0,0
+1794822256214,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,454,10,10,http://localhost:3000/api/checkout,11,0,0
+1794822251081,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,3001,1499,11,11,null,0,6755,0
+1794822251081,4,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,675,266,8,8,http://localhost:3000/api/login,3,0,0
+1794822252833,3,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,8,8,http://localhost:3000/api/products,2,0,0
+1794822254443,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-4,text,true,,480,193,9,9,http://localhost:3000/api/products/2,2,0,0
+1794822256066,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,395,10,10,http://localhost:3000/api/cart,3,0,0
+1794822257849,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,454,11,11,http://localhost:3000/api/checkout,11,0,0
+1794822250853,25,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2972,1506,11,11,null,0,7571,1
+1794822250854,3,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,675,266,8,8,http://localhost:3000/api/login,3,0,1
+1794822252993,3,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,9,9,http://localhost:3000/api/products,3,0,0
+1794822254726,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-8,text,true,,451,193,9,9,http://localhost:3000/api/products/1,2,0,0
+1794822256548,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,395,10,10,http://localhost:3000/api/cart,2,0,0
+1794822258436,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,461,11,11,http://localhost:3000/api/checkout,13,0,0
+1794822252852,25,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,2982,1499,12,12,null,0,7830,0
+1794822252854,3,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,675,266,9,9,http://localhost:3000/api/login,3,0,0
+1794822254926,4,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,10,10,http://localhost:3000/api/products,4,0,0
+1794822256841,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-9,text,true,,461,193,10,10,http://localhost:3000/api/products/4,3,0,0
+1794822258692,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,395,11,11,http://localhost:3000/api/cart,2,0,0
+1794822260694,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,454,12,12,http://localhost:3000/api/checkout,13,0,0
+1794822252149,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2969,1496,13,13,null,0,9348,0
+1794822252149,3,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,675,266,8,8,http://localhost:3000/api/login,3,0,0
+1794822254292,3,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,9,9,http://localhost:3000/api/products,3,0,0
+1794822256611,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-5,text,true,,448,193,10,10,http://localhost:3000/api/products/3,2,0,0
+1794822259074,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,395,12,12,http://localhost:3000/api/cart,2,0,0
+1794822261507,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,451,13,13,http://localhost:3000/api/checkout,13,0,0
+1794822253781,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2988,1492,13,13,null,0,7914,0
+1794822253782,2,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,675,266,9,9,http://localhost:3000/api/login,2,0,0
+1794822256186,2,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,10,10,http://localhost:3000/api/products,2,0,0
+1794822258069,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-1,text,true,,467,193,11,11,http://localhost:3000/api/products/5,2,0,0
+1794822260178,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,395,12,12,http://localhost:3000/api/cart,2,0,0
+1794822261702,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,447,13,13,http://localhost:3000/api/checkout,13,0,0
+1794822255275,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2969,1496,13,13,null,0,7147,0
+1794822255276,2,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,675,266,10,10,http://localhost:3000/api/login,2,0,0
+1794822257734,3,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,11,11,http://localhost:3000/api/products,3,0,0
+1794822259311,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-6,text,true,,448,193,12,12,http://localhost:3000/api/products/3,2,0,0
+1794822260911,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,395,13,13,http://localhost:3000/api/cart,2,0,0
+1794822262431,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,451,13,13,http://localhost:3000/api/checkout,13,0,0
+1794822254753,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2972,1506,13,13,null,0,7967,0
+1794822254753,2,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,675,266,9,9,http://localhost:3000/api/login,2,0,0
+1794822256766,3,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,10,10,http://localhost:3000/api/products,3,0,0
+1794822259140,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-2,text,true,,451,193,12,12,http://localhost:3000/api/products/1,2,0,0
+1794822260821,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,395,12,12,http://localhost:3000/api/cart,2,0,0
+1794822262728,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,461,13,13,http://localhost:3000/api/checkout,12,0,0
+1794822256086,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,2982,1499,14,14,null,0,7514,0
+1794822256086,1,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,675,266,10,10,http://localhost:3000/api/login,1,0,0
+1794822257763,2,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,11,11,http://localhost:3000/api/products,2,0,0
+1794822259830,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-7,text,true,,461,193,12,12,http://localhost:3000/api/products/4,3,0,0
+1794822261630,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,395,13,13,http://localhost:3000/api/cart,2,0,0
+1794822263607,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,454,14,14,http://localhost:3000/api/checkout,14,0,0
+1794822254851,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,3001,1499,14,14,null,0,9010,1
+1794822254852,3,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,675,266,10,10,http://localhost:3000/api/login,3,0,1
+1794822257111,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,11,11,http://localhost:3000/api/products,2,0,0
+1794822259517,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-10,text,true,,480,193,12,12,http://localhost:3000/api/products/2,2,0,0
+1794822261537,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,395,13,13,http://localhost:3000/api/cart,1,0,0
+1794822263869,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,454,14,14,http://localhost:3000/api/checkout,9,0,0
+1794822256225,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2988,1492,14,14,null,0,7933,0
+1794822256225,2,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,675,266,10,10,http://localhost:3000/api/login,2,0,0
+1794822258166,3,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,11,11,http://localhost:3000/api/products,3,0,0
+1794822259957,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-3,text,true,,467,193,12,12,http://localhost:3000/api/products/5,2,0,0
+1794822261688,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,395,13,13,http://localhost:3000/api/cart,2,0,0
+1794822264166,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,447,14,14,http://localhost:3000/api/checkout,14,0,0
+1794822256854,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2972,1506,14,14,null,0,7931,1
+1794822256855,3,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,675,266,11,11,http://localhost:3000/api/login,3,0,1
+1794822259263,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,12,12,http://localhost:3000/api/products,2,0,0
+1794822261120,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-11,text,true,,451,193,13,13,http://localhost:3000/api/products/1,2,0,0
+1794822263078,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,395,14,14,http://localhost:3000/api/cart,2,0,0
+1794822264794,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,461,14,14,http://localhost:3000/api/checkout,13,0,0
+1794822257861,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,3001,1499,15,15,null,0,7684,0
+1794822257861,3,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,675,266,11,11,http://localhost:3000/api/login,3,0,0
+1794822259847,3,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,12,12,http://localhost:3000/api/products,3,0,0
+1794822261913,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-4,text,true,,480,193,13,13,http://localhost:3000/api/products/2,3,0,0
+1794822263917,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,395,14,14,http://localhost:3000/api/cart,2,0,0
+1794822265556,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,454,15,15,http://localhost:3000/api/checkout,13,0,0
+1794822258450,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2969,1496,15,15,null,0,7484,0
+1794822258450,3,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,675,266,11,11,http://localhost:3000/api/login,3,0,0
+1794822260263,2,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,12,12,http://localhost:3000/api/products,1,0,0
+1794822262141,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-8,text,true,,448,193,13,13,http://localhost:3000/api/products/3,3,0,0
+1794822264077,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,395,14,14,http://localhost:3000/api/cart,2,0,0
+1794822265943,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,451,15,15,http://localhost:3000/api/checkout,12,0,0
+1794822258850,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2982,1499,16,16,null,0,8158,1
+1794822258850,4,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,675,266,12,12,http://localhost:3000/api/login,4,0,1
+1794822261182,2,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,13,13,http://localhost:3000/api/products,2,0,0
+1794822263289,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-12,text,true,,461,193,14,14,http://localhost:3000/api/products/4,2,0,0
+1794822264815,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,395,14,14,http://localhost:3000/api/cart,2,0,0
+1794822267017,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,454,16,16,http://localhost:3000/api/checkout,13,0,0
+1794822260707,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,2988,1492,16,16,null,0,7863,0
+1794822260707,2,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,675,266,12,12,http://localhost:3000/api/login,2,0,0
+1794822262790,2,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,13,13,http://localhost:3000/api/products,2,0,0
+1794822264339,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-9,text,true,,467,193,14,14,http://localhost:3000/api/products/5,3,0,0
+1794822266634,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,395,15,15,http://localhost:3000/api/cart,2,0,0
+1794822268579,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,447,16,16,http://localhost:3000/api/checkout,14,0,0
+1794822260851,26,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2972,1506,17,17,null,0,8062,1
+1794822260852,3,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,675,266,13,13,http://localhost:3000/api/login,2,0,1
+1794822262691,3,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,13,13,http://localhost:3000/api/products,3,0,0
+1794822264692,3,3. GET /api/products/1,200,OK,TG_Load_30VU 1-13,text,true,,451,193,14,14,http://localhost:3000/api/products/1,3,0,0
+1794822266958,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,395,16,16,http://localhost:3000/api/cart,2,0,0
+1794822268924,15,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,461,17,17,http://localhost:3000/api/checkout,15,0,0
+1794822261716,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2969,1496,17,17,null,0,7976,0
+1794822261717,3,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,675,266,13,13,http://localhost:3000/api/login,3,0,0
+1794822263647,3,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,14,14,http://localhost:3000/api/products,3,0,0
+1794822265805,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-1,text,true,,448,193,15,15,http://localhost:3000/api/products/3,2,0,0
+1794822267555,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,395,16,16,http://localhost:3000/api/cart,2,0,0
+1794822269702,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,451,17,17,http://localhost:3000/api/checkout,14,0,0
+1794822261522,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,3001,1499,17,17,null,0,8488,0
+1794822261522,3,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,675,266,13,13,http://localhost:3000/api/login,3,0,0
+1794822263826,2,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,14,14,http://localhost:3000/api/products,2,0,0
+1794822266171,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-5,text,true,,480,193,15,15,http://localhost:3000/api/products/2,3,0,0
+1794822267768,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,395,16,16,http://localhost:3000/api/cart,3,0,0
+1794822270021,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,454,17,17,http://localhost:3000/api/checkout,11,0,0
+1794822262742,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2988,1492,17,17,null,0,7616,0
+1794822262742,3,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,675,266,13,13,http://localhost:3000/api/login,3,0,0
+1794822264258,1,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,14,14,http://localhost:3000/api/products,1,0,0
+1794822266314,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-2,text,true,,467,193,15,15,http://localhost:3000/api/products/5,3,0,0
+1794822268100,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,395,16,16,http://localhost:3000/api/cart,2,0,0
+1794822270367,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,447,17,17,http://localhost:3000/api/checkout,12,0,0
+1794822262849,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,2972,1506,17,17,null,0,7724,1
+1794822262850,3,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,675,266,14,14,http://localhost:3000/api/login,3,0,1
+1794822264417,3,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,14,14,http://localhost:3000/api/products,3,0,0
+1794822266589,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-14,text,true,,451,193,15,15,http://localhost:3000/api/products/1,2,0,0
+1794822268327,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,395,16,16,http://localhost:3000/api/cart,2,0,0
+1794822270582,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,461,17,17,http://localhost:3000/api/checkout,13,0,0
+1794822262444,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2982,1499,18,18,null,0,8813,0
+1794822262445,2,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,675,266,13,13,http://localhost:3000/api/login,2,0,0
+1794822264342,2,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,14,14,http://localhost:3000/api/products,2,0,0
+1794822266785,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-6,text,true,,461,193,15,15,http://localhost:3000/api/products/4,2,0,0
+1794822269051,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,395,17,17,http://localhost:3000/api/cart,2,0,0
+1794822271265,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,454,18,18,http://localhost:3000/api/checkout,14,0,0
+1794822263878,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2969,1496,18,18,null,0,7750,0
+1794822263879,2,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,675,266,14,14,http://localhost:3000/api/login,2,0,0
+1794822265960,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,15,15,http://localhost:3000/api/products,2,0,0
+1794822267662,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-10,text,true,,448,193,16,16,http://localhost:3000/api/products/3,2,0,0
+1794822269598,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,395,17,17,http://localhost:3000/api/cart,2,0,0
+1794822271635,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,451,18,18,http://localhost:3000/api/checkout,14,0,0
+1794822264847,25,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,2972,1506,18,18,null,0,7323,1
+1794822264848,3,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,675,266,15,15,http://localhost:3000/api/login,3,0,1
+1794822266957,4,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,16,16,http://localhost:3000/api/products,4,0,0
+1794822268645,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-15,text,true,,451,193,16,16,http://localhost:3000/api/products/1,2,0,0
+1794822270583,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,395,17,17,http://localhost:3000/api/cart,2,0,0
+1794822272181,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,461,18,18,http://localhost:3000/api/checkout,14,0,0
+1794822265569,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,3001,1499,18,18,null,0,7080,0
+1794822265569,2,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,675,266,15,15,http://localhost:3000/api/login,2,0,0
+1794822267144,2,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,16,16,http://localhost:3000/api/products,2,0,0
+1794822269309,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-4,text,true,,480,193,17,17,http://localhost:3000/api/products/2,2,0,0
+1794822271018,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,395,18,18,http://localhost:3000/api/cart,2,0,0
+1794822272657,15,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,454,18,18,http://localhost:3000/api/checkout,15,0,0
+1794822263622,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,3001,1499,18,18,null,0,9043,0
+1794822263622,4,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,675,266,14,14,http://localhost:3000/api/login,4,0,0
+1794822266073,2,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,15,15,http://localhost:3000/api/products,2,0,0
+1794822267750,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-7,text,true,,480,193,16,16,http://localhost:3000/api/products/2,2,0,0
+1794822270190,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,395,17,17,http://localhost:3000/api/cart,3,0,0
+1794822272676,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,454,18,18,http://localhost:3000/api/checkout,6,0,0
+1794822264181,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2982,1499,19,19,null,0,8860,0
+1794822264181,3,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,675,266,14,14,http://localhost:3000/api/login,3,0,0
+1794822266656,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,15,15,http://localhost:3000/api/products,2,0,0
+1794822268443,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-3,text,true,,461,193,16,16,http://localhost:3000/api/products/4,2,0,0
+1794822270901,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,395,18,18,http://localhost:3000/api/cart,2,0,0
+1794822273050,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,454,19,19,http://localhost:3000/api/checkout,11,0,0
+1794822264808,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2988,1492,19,19,null,0,8442,0
+1794822264808,2,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,675,266,14,14,http://localhost:3000/api/login,2,0,0
+1794822266776,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,15,15,http://localhost:3000/api/products,1,0,0
+1794822268993,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-11,text,true,,467,193,17,17,http://localhost:3000/api/products/5,2,0,0
+1794822270783,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,395,17,17,http://localhost:3000/api/cart,2,0,0
+1794822273258,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,447,19,19,http://localhost:3000/api/checkout,12,0,0
+1794822265956,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2969,1496,19,19,null,0,7555,0
+1794822265956,3,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,675,266,15,15,http://localhost:3000/api/login,2,0,0
+1794822267927,3,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,16,16,http://localhost:3000/api/products,3,0,0
+1794822269733,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-8,text,true,,448,193,17,17,http://localhost:3000/api/products/3,2,0,0
+1794822271892,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,395,18,18,http://localhost:3000/api/cart,2,0,0
+1794822273521,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,451,19,19,http://localhost:3000/api/checkout,11,0,0
+1794822266844,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,2982,1499,19,19,null,0,7101,0
+1794822266845,2,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,675,266,16,16,http://localhost:3000/api/login,2,0,0
+1794822268708,2,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,16,16,http://localhost:3000/api/products,2,0,0
+1794822270303,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-16,text,true,,461,193,17,17,http://localhost:3000/api/products/4,2,0,0
+1794822272129,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,395,18,18,http://localhost:3000/api/cart,1,0,0
+1794822273952,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,454,19,19,http://localhost:3000/api/checkout,13,0,0
+1794822267031,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2988,1492,20,20,null,0,9229,0
+1794822267031,3,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,675,266,16,16,http://localhost:3000/api/login,3,0,0
+1794822269392,2,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,17,17,http://localhost:3000/api/products,2,0,0
+1794822271595,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-12,text,true,,467,193,18,18,http://localhost:3000/api/products/5,3,0,0
+1794822273995,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,395,19,19,http://localhost:3000/api/cart,2,0,0
+1794822276270,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,447,20,20,http://localhost:3000/api/checkout,11,0,0
+1794822268594,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,2972,1506,20,20,null,0,7874,0
+1794822268594,2,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,675,266,16,16,http://localhost:3000/api/login,2,0,0
+1794822270338,2,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,17,17,http://localhost:3000/api/products,2,0,0
+1794822272839,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-9,text,true,,451,193,18,18,http://localhost:3000/api/products/1,1,0,0
+1794822274671,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,395,19,19,http://localhost:3000/api/cart,2,0,0
+1794822276475,10,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,461,20,20,http://localhost:3000/api/checkout,10,0,0
+1794822268845,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-17,,true,,3001,1499,20,20,null,0,7780,1
+1794822268845,4,1. POST /api/login,200,OK,TG_Load_30VU 1-17,text,true,,675,266,17,17,http://localhost:3000/api/login,4,0,1
+1794822270463,2,2. GET /api/products,200,OK,TG_Load_30VU 1-17,text,true,,1238,191,17,17,http://localhost:3000/api/products,2,0,0
+1794822272368,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-17,text,true,,480,193,18,18,http://localhost:3000/api/products/2,2,0,0
+1794822274187,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-17,text,true,,294,395,19,19,http://localhost:3000/api/cart,2,0,0
+1794822276635,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-17,text,true,,314,454,20,20,http://localhost:3000/api/checkout,12,0,0
+1794822268940,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2969,1496,21,21,null,0,8507,0
+1794822268940,3,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,675,266,17,17,http://localhost:3000/api/login,3,0,0
+1794822271248,2,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,18,18,http://localhost:3000/api/products,2,0,0
+1794822273296,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-13,text,true,,448,193,19,19,http://localhost:3000/api/products/3,1,0,0
+1794822275460,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,395,20,20,http://localhost:3000/api/cart,1,0,0
+1794822277454,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,451,21,21,http://localhost:3000/api/checkout,12,0,0
+1794822269716,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2982,1499,21,21,null,0,8100,0
+1794822269716,3,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,675,266,17,17,http://localhost:3000/api/login,3,0,0
+1794822271941,2,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,18,18,http://localhost:3000/api/products,2,0,0
+1794822273549,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-1,text,true,,461,193,19,19,http://localhost:3000/api/products/4,2,0,0
+1794822275430,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,395,20,20,http://localhost:3000/api/cart,3,0,0
+1794822277826,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,454,21,21,http://localhost:3000/api/checkout,13,0,0
+1794822270380,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2972,1506,21,21,null,0,7679,0
+1794822270380,2,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,675,266,17,17,http://localhost:3000/api/login,2,0,0
+1794822272441,2,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,18,18,http://localhost:3000/api/products,2,0,0
+1794822274487,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-2,text,true,,451,193,19,19,http://localhost:3000/api/products/1,1,0,0
+1794822276275,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,395,20,20,http://localhost:3000/api/cart,2,0,0
+1794822278065,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,461,21,21,http://localhost:3000/api/checkout,11,0,0
+1794822270033,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2988,1492,21,21,null,0,8266,0
+1794822270033,1,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,675,266,17,17,http://localhost:3000/api/login,1,0,0
+1794822271907,2,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,18,18,http://localhost:3000/api/products,2,0,0
+1794822274400,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-5,text,true,,467,193,19,19,http://localhost:3000/api/products/5,3,0,0
+1794822276718,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,395,20,20,http://localhost:3000/api/cart,2,0,0
+1794822278306,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,447,21,21,http://localhost:3000/api/checkout,13,0,0
+1794822270596,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,3001,1499,21,21,null,0,8091,0
+1794822270596,3,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,675,266,17,17,http://localhost:3000/api/login,3,0,0
+1794822272348,3,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,18,18,http://localhost:3000/api/products,3,0,0
+1794822273886,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-14,text,true,,480,193,19,19,http://localhost:3000/api/products/2,2,0,0
+1794822276307,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,395,20,20,http://localhost:3000/api/cart,2,0,0
+1794822278697,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,454,21,21,http://localhost:3000/api/checkout,11,0,0
+1794822271279,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2982,1499,22,22,null,0,7858,0
+1794822271280,2,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,675,266,18,18,http://localhost:3000/api/login,2,0,0
+1794822273445,2,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,19,19,http://localhost:3000/api/products,2,0,0
+1794822275185,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-6,text,true,,461,193,20,20,http://localhost:3000/api/products/4,2,0,0
+1794822276873,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,395,21,21,http://localhost:3000/api/cart,2,0,0
+1794822279145,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,454,22,22,http://localhost:3000/api/checkout,11,0,0
+1794822272672,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,3001,1499,22,22,null,0,6953,0
+1794822272673,2,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,675,266,18,18,http://localhost:3000/api/login,2,0,0
+1794822274295,2,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,19,19,http://localhost:3000/api/products,2,0,0
+1794822276299,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-4,text,true,,480,193,20,20,http://localhost:3000/api/products/2,2,0,0
+1794822277916,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,395,21,21,http://localhost:3000/api/cart,2,0,0
+1794822279633,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,454,22,22,http://localhost:3000/api/checkout,12,0,0
+1794822270842,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-18,,true,,2969,1496,22,22,null,0,8975,0
+1794822270843,2,1. POST /api/login,200,OK,TG_Load_30VU 1-18,text,true,,675,266,18,18,http://localhost:3000/api/login,2,0,0
+1794822273307,2,2. GET /api/products,200,OK,TG_Load_30VU 1-18,text,true,,1238,191,19,19,http://localhost:3000/api/products,2,0,0
+1794822275385,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-18,text,true,,448,193,20,20,http://localhost:3000/api/products/3,2,0,0
+1794822277334,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-18,text,true,,294,395,21,21,http://localhost:3000/api/cart,2,0,0
+1794822279824,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-18,text,true,,314,451,22,22,http://localhost:3000/api/checkout,14,0,0
+1794822272196,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,2972,1506,22,22,null,0,8036,0
+1794822272197,2,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,675,266,18,18,http://localhost:3000/api/login,2,0,0
+1794822274433,2,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,19,19,http://localhost:3000/api/products,2,0,0
+1794822276125,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-15,text,true,,451,193,20,20,http://localhost:3000/api/products/1,1,0,0
+1794822278101,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,395,21,21,http://localhost:3000/api/cart,2,0,0
+1794822280238,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,461,22,22,http://localhost:3000/api/checkout,11,0,0
+1794822271650,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2988,1492,22,22,null,0,8619,0
+1794822271650,3,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,675,266,18,18,http://localhost:3000/api/login,3,0,0
+1794822273808,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,19,19,http://localhost:3000/api/products,2,0,0
+1794822276254,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-10,text,true,,467,193,20,20,http://localhost:3000/api/products/5,2,0,0
+1794822278245,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,395,21,21,http://localhost:3000/api/cart,1,0,0
+1794822280277,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,447,22,22,http://localhost:3000/api/checkout,7,0,0
+1794822272682,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,2969,1496,22,22,null,0,8043,0
+1794822272682,2,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,675,266,18,18,http://localhost:3000/api/login,2,0,0
+1794822274512,2,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,19,19,http://localhost:3000/api/products,2,0,0
+1794822276831,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-7,text,true,,448,193,20,20,http://localhost:3000/api/products/3,3,0,0
+1794822278442,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,395,21,21,http://localhost:3000/api/cart,2,0,0
+1794822280734,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,451,22,22,http://localhost:3000/api/checkout,11,0,0
+1794822272841,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-19,,true,,2982,1499,23,23,null,0,8017,0
+1794822272842,1,1. POST /api/login,200,OK,TG_Load_30VU 1-19,text,true,,675,266,19,19,http://localhost:3000/api/login,1,0,0
+1794822274943,2,2. GET /api/products,200,OK,TG_Load_30VU 1-19,text,true,,1238,191,20,20,http://localhost:3000/api/products,2,0,0
+1794822277128,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-19,text,true,,461,193,21,21,http://localhost:3000/api/products/4,1,0,0
+1794822279051,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-19,text,true,,294,395,22,22,http://localhost:3000/api/cart,2,0,0
+1794822280863,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-19,text,true,,314,454,23,23,http://localhost:3000/api/checkout,11,0,0
+1794822274839,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-20,,true,,2982,1499,23,23,null,0,6749,1
+1794822274840,3,1. POST /api/login,200,OK,TG_Load_30VU 1-20,text,true,,675,266,20,20,http://localhost:3000/api/login,3,0,1
+1794822276346,2,2. GET /api/products,200,OK,TG_Load_30VU 1-20,text,true,,1238,191,20,20,http://localhost:3000/api/products,2,0,0
+1794822277945,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-20,text,true,,461,193,21,21,http://localhost:3000/api/products/4,2,0,0
+1794822279831,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-20,text,true,,294,395,22,22,http://localhost:3000/api/cart,2,0,0
+1794822281597,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-20,text,true,,314,454,23,23,http://localhost:3000/api/checkout,13,0,0
+1794822273271,27,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2972,1506,23,23,null,0,8637,0
+1794822273272,3,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,675,266,19,19,http://localhost:3000/api/login,3,0,0
+1794822275676,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,20,20,http://localhost:3000/api/products,2,0,0
+1794822278134,5,3. GET /api/products/1,200,OK,TG_Load_30VU 1-11,text,true,,451,193,21,21,http://localhost:3000/api/products/1,5,0,0
+1794822280098,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,395,22,22,http://localhost:3000/api/cart,3,0,0
+1794822281921,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,461,23,23,http://localhost:3000/api/checkout,14,0,0
+1794822273965,27,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,2969,1496,23,23,null,0,8118,0
+1794822273965,3,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,675,266,19,19,http://localhost:3000/api/login,3,0,0
+1794822276277,5,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,20,20,http://localhost:3000/api/products,5,0,0
+1794822277924,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-16,text,true,,448,193,21,21,http://localhost:3000/api/products/3,3,0,0
+1794822279699,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,395,22,22,http://localhost:3000/api/cart,2,0,0
+1794822282095,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,451,23,23,http://localhost:3000/api/checkout,14,0,0
+1794822273532,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,3001,1499,23,23,null,0,8728,0
+1794822273532,2,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,675,266,19,19,http://localhost:3000/api/login,2,0,0
+1794822275436,1,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,20,20,http://localhost:3000/api/products,1,0,0
+1794822277526,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-8,text,true,,480,193,21,21,http://localhost:3000/api/products/2,2,0,0
+1794822279875,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,395,22,22,http://localhost:3000/api/cart,2,0,0
+1794822282267,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,454,23,23,http://localhost:3000/api/checkout,7,0,0
+1794822273061,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2988,1492,23,23,null,0,9365,0
+1794822273061,2,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,675,266,19,19,http://localhost:3000/api/login,2,0,0
+1794822275053,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,20,20,http://localhost:3000/api/products,2,0,0
+1794822277538,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-3,text,true,,467,193,21,21,http://localhost:3000/api/products/5,2,0,0
+1794822280018,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,395,22,22,http://localhost:3000/api/cart,2,0,0
+1794822282434,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,447,23,23,http://localhost:3000/api/checkout,12,0,0
+1794822276282,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2988,1492,24,24,null,0,7825,0
+1794822276282,2,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,675,266,20,20,http://localhost:3000/api/login,2,0,0
+1794822278148,2,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,21,21,http://localhost:3000/api/products,2,0,0
+1794822280167,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-12,text,true,,467,193,22,22,http://localhost:3000/api/products/5,2,0,0
+1794822282384,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,395,23,23,http://localhost:3000/api/cart,2,0,0
+1794822284115,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,447,24,24,http://localhost:3000/api/checkout,13,0,0
+1794822276486,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,2972,1506,24,24,null,0,8086,0
+1794822276486,2,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,675,266,20,20,http://localhost:3000/api/login,2,0,0
+1794822278505,3,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,21,21,http://localhost:3000/api/products,3,0,0
+1794822280491,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-9,text,true,,451,193,22,22,http://localhost:3000/api/products/1,1,0,0
+1794822282652,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,395,23,23,http://localhost:3000/api/cart,1,0,0
+1794822284579,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,461,24,24,http://localhost:3000/api/checkout,13,0,0
+1794822276647,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-17,,true,,3001,1499,25,25,null,0,8264,0
+1794822276647,3,1. POST /api/login,200,OK,TG_Load_30VU 1-17,text,true,,675,266,20,20,http://localhost:3000/api/login,3,0,0
+1794822278636,1,2. GET /api/products,200,OK,TG_Load_30VU 1-17,text,true,,1238,191,21,21,http://localhost:3000/api/products,1,0,0
+1794822280356,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-17,text,true,,480,193,22,22,http://localhost:3000/api/products/2,2,0,0
+1794822282727,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-17,text,true,,294,395,23,23,http://localhost:3000/api/cart,2,0,0
+1794822284918,15,5. POST /api/checkout,200,OK,TG_Load_30VU 1-17,text,true,,314,454,25,25,http://localhost:3000/api/checkout,15,0,0
+1794822276836,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-21,,true,,2969,1496,25,25,null,0,8124,1
+1794822276837,3,1. POST /api/login,200,OK,TG_Load_30VU 1-21,text,true,,675,266,21,21,http://localhost:3000/api/login,3,0,1
+1794822279080,2,2. GET /api/products,200,OK,TG_Load_30VU 1-21,text,true,,1238,191,22,22,http://localhost:3000/api/products,2,0,0
+1794822281410,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-21,text,true,,448,193,23,23,http://localhost:3000/api/products/3,2,0,0
+1794822283180,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-21,text,true,,294,395,24,24,http://localhost:3000/api/cart,3,0,0
+1794822284970,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-21,text,true,,314,451,25,25,http://localhost:3000/api/checkout,13,0,0
+1794822278077,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2972,1506,25,25,null,0,8020,0
+1794822278077,2,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,675,266,21,21,http://localhost:3000/api/login,2,0,0
+1794822280012,2,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,22,22,http://localhost:3000/api/products,2,0,0
+1794822282194,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-2,text,true,,451,193,23,23,http://localhost:3000/api/products/1,2,0,0
+1794822283956,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,395,24,24,http://localhost:3000/api/cart,2,0,0
+1794822286105,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,461,25,25,http://localhost:3000/api/checkout,13,0,0
+1794822278708,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,2969,1496,25,25,null,0,7443,0
+1794822278708,2,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,675,266,21,21,http://localhost:3000/api/login,2,0,0
+1794822280472,1,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,22,22,http://localhost:3000/api/products,1,0,0
+1794822282352,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-14,text,true,,448,193,23,23,http://localhost:3000/api/products/3,2,0,0
+1794822284487,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,395,24,24,http://localhost:3000/api/cart,1,0,0
+1794822286158,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,451,25,25,http://localhost:3000/api/checkout,12,0,0
+1794822277466,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2982,1499,25,25,null,0,8795,0
+1794822277466,3,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,675,266,21,21,http://localhost:3000/api/login,3,0,0
+1794822279126,2,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,22,22,http://localhost:3000/api/products,2,0,0
+1794822281480,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-13,text,true,,461,193,23,23,http://localhost:3000/api/products/4,3,0,0
+1794822283898,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,395,24,24,http://localhost:3000/api/cart,3,0,0
+1794822286272,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,454,25,25,http://localhost:3000/api/checkout,11,0,0
+1794822279156,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2988,1492,25,25,null,0,7308,0
+1794822279156,3,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,675,266,22,22,http://localhost:3000/api/login,3,0,0
+1794822280752,1,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,22,22,http://localhost:3000/api/products,1,0,0
+1794822282929,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-6,text,true,,467,193,24,24,http://localhost:3000/api/products/5,2,0,0
+1794822284564,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,395,24,24,http://localhost:3000/api/cart,1,0,0
+1794822286470,15,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,447,25,25,http://localhost:3000/api/checkout,15,0,0
+1794822278320,29,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,3001,1499,25,25,null,0,8233,0
+1794822278320,3,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,675,266,21,21,http://localhost:3000/api/login,3,0,0
+1794822280399,2,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,22,22,http://localhost:3000/api/products,2,0,0
+1794822282873,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-5,text,true,,480,193,24,24,http://localhost:3000/api/products/2,3,0,0
+1794822284502,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,395,24,24,http://localhost:3000/api/cart,1,0,0
+1794822286562,20,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,454,25,25,http://localhost:3000/api/checkout,20,0,0
+1794822277840,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2988,1492,26,26,null,0,9208,0
+1794822277840,2,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,675,266,21,21,http://localhost:3000/api/login,2,0,0
+1794822280034,2,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,22,22,http://localhost:3000/api/products,2,0,0
+1794822282501,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-1,text,true,,467,193,23,23,http://localhost:3000/api/products/5,2,0,0
+1794822284716,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,395,24,24,http://localhost:3000/api/cart,2,0,0
+1794822287056,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,447,26,26,http://localhost:3000/api/checkout,12,0,0
+1794822279646,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,2972,1506,26,26,null,0,7543,0
+1794822279646,2,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,675,266,22,22,http://localhost:3000/api/login,2,0,0
+1794822281632,2,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,23,23,http://localhost:3000/api/products,2,0,0
+1794822283448,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-4,text,true,,451,193,24,24,http://localhost:3000/api/products/1,2,0,0
+1794822285493,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,395,25,25,http://localhost:3000/api/cart,2,0,0
+1794822287197,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,461,26,26,http://localhost:3000/api/checkout,14,0,0
+1794822278836,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-22,,true,,2982,1499,26,26,null,0,8480,0
+1794822278837,2,1. POST /api/login,200,OK,TG_Load_30VU 1-22,text,true,,675,266,22,22,http://localhost:3000/api/login,2,0,0
+1794822281090,2,2. GET /api/products,200,OK,TG_Load_30VU 1-22,text,true,,1238,191,23,23,http://localhost:3000/api/products,2,0,0
+1794822283106,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-22,text,true,,461,193,24,24,http://localhost:3000/api/products/4,3,0,0
+1794822285153,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-22,text,true,,294,395,25,25,http://localhost:3000/api/cart,1,0,0
+1794822287324,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-22,text,true,,314,454,26,26,http://localhost:3000/api/checkout,11,0,0
+1794822280284,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2982,1499,26,26,null,0,7320,0
+1794822280285,2,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,675,266,22,22,http://localhost:3000/api/login,2,0,0
+1794822281898,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,23,23,http://localhost:3000/api/products,2,0,0
+1794822283642,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-10,text,true,,461,193,24,24,http://localhost:3000/api/products/4,2,0,0
+1794822285963,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,395,25,25,http://localhost:3000/api/cart,1,0,0
+1794822287612,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,454,26,26,http://localhost:3000/api/checkout,14,0,0
+1794822279839,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-18,,true,,3001,1499,26,26,null,0,7883,0
+1794822279839,3,1. POST /api/login,200,OK,TG_Load_30VU 1-18,text,true,,675,266,22,22,http://localhost:3000/api/login,3,0,0
+1794822281961,2,2. GET /api/products,200,OK,TG_Load_30VU 1-18,text,true,,1238,191,23,23,http://localhost:3000/api/products,2,0,0
+1794822284055,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-18,text,true,,480,193,24,24,http://localhost:3000/api/products/2,2,0,0
+1794822285642,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-18,text,true,,294,395,25,25,http://localhost:3000/api/cart,3,0,0
+1794822287732,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-18,text,true,,314,454,26,26,http://localhost:3000/api/checkout,8,0,0
+1794822280250,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,2969,1496,26,26,null,0,8144,0
+1794822280250,3,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,675,266,22,22,http://localhost:3000/api/login,3,0,0
+1794822282212,2,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,23,23,http://localhost:3000/api/products,2,0,0
+1794822284664,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-15,text,true,,448,193,24,24,http://localhost:3000/api/products/3,3,0,0
+1794822286187,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,395,25,25,http://localhost:3000/api/cart,2,0,0
+1794822288404,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,451,26,26,http://localhost:3000/api/checkout,13,0,0
+1794822280836,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-23,,true,,2972,1506,26,26,null,0,7946,1
+1794822280836,4,1. POST /api/login,200,OK,TG_Load_30VU 1-23,text,true,,675,266,23,23,http://localhost:3000/api/login,4,0,1
+1794822283294,2,2. GET /api/products,200,OK,TG_Load_30VU 1-23,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822285404,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-23,text,true,,451,193,25,25,http://localhost:3000/api/products/1,1,0,0
+1794822287103,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-23,text,true,,294,395,26,26,http://localhost:3000/api/cart,2,0,0
+1794822288790,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-23,text,true,,314,461,26,26,http://localhost:3000/api/checkout,12,0,0
+1794822280745,12,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,2988,1492,27,27,null,0,8255,0
+1794822280745,2,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,675,266,22,22,http://localhost:3000/api/login,2,0,0
+1794822282786,2,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,23,23,http://localhost:3000/api/products,2,0,0
+1794822284988,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-7,text,true,,467,193,25,25,http://localhost:3000/api/products/5,1,0,0
+1794822287444,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,395,26,26,http://localhost:3000/api/cart,1,0,0
+1794822289006,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,447,27,27,http://localhost:3000/api/checkout,6,0,0
+1794822281610,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-20,,true,,2969,1496,27,27,null,0,8073,0
+1794822281610,2,1. POST /api/login,200,OK,TG_Load_30VU 1-20,text,true,,675,266,23,23,http://localhost:3000/api/login,2,0,0
+1794822283753,2,2. GET /api/products,200,OK,TG_Load_30VU 1-20,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822285379,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-20,text,true,,448,193,25,25,http://localhost:3000/api/products/3,0,0,0
+1794822287265,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-20,text,true,,294,395,26,26,http://localhost:3000/api/cart,2,0,0
+1794822289690,10,5. POST /api/checkout,200,OK,TG_Load_30VU 1-20,text,true,,314,451,27,27,http://localhost:3000/api/checkout,10,0,0
+1794822280875,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-19,,true,,3001,1499,27,27,null,0,9108,0
+1794822280875,3,1. POST /api/login,200,OK,TG_Load_30VU 1-19,text,true,,675,266,23,23,http://localhost:3000/api/login,3,0,0
+1794822283292,1,2. GET /api/products,200,OK,TG_Load_30VU 1-19,text,true,,1238,191,24,24,http://localhost:3000/api/products,1,0,0
+1794822285259,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-19,text,true,,480,193,25,25,http://localhost:3000/api/products/2,2,0,0
+1794822287638,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-19,text,true,,294,395,26,26,http://localhost:3000/api/cart,1,0,0
+1794822289989,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-19,text,true,,314,454,27,27,http://localhost:3000/api/checkout,9,0,0
+1794822282275,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2972,1506,27,27,null,0,8101,0
+1794822282275,1,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,675,266,23,23,http://localhost:3000/api/login,1,0,0
+1794822284197,2,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822286675,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-8,text,true,,451,193,25,25,http://localhost:3000/api/products/1,1,0,0
+1794822288734,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,395,26,26,http://localhost:3000/api/cart,1,0,0
+1794822290380,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,461,27,27,http://localhost:3000/api/checkout,12,0,0
+1794822282110,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,2988,1492,27,27,null,0,8540,0
+1794822282110,2,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,675,266,23,23,http://localhost:3000/api/login,2,0,0
+1794822284553,2,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822286447,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-16,text,true,,467,193,25,25,http://localhost:3000/api/products/5,2,0,0
+1794822288466,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,395,26,26,http://localhost:3000/api/cart,1,0,0
+1794822290657,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,447,27,27,http://localhost:3000/api/checkout,14,0,0
+1794822282833,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-24,,true,,2969,1496,28,28,null,0,8120,0
+1794822282834,2,1. POST /api/login,200,OK,TG_Load_30VU 1-24,text,true,,675,266,24,24,http://localhost:3000/api/login,2,0,0
+1794822284517,2,2. GET /api/products,200,OK,TG_Load_30VU 1-24,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822286336,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-24,text,true,,448,193,25,25,http://localhost:3000/api/products/3,2,0,0
+1794822288667,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-24,text,true,,294,395,26,26,http://localhost:3000/api/cart,1,0,0
+1794822290960,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-24,text,true,,314,451,28,28,http://localhost:3000/api/checkout,12,0,0
+1794822281935,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2982,1499,28,28,null,0,9018,0
+1794822281935,3,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,675,266,23,23,http://localhost:3000/api/login,3,0,0
+1794822283803,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822286112,7,3. GET /api/products/4,200,OK,TG_Load_30VU 1-11,text,true,,461,193,25,25,http://localhost:3000/api/products/4,7,0,0
+1794822288520,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,395,26,26,http://localhost:3000/api/cart,2,0,0
+1794822290967,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,454,28,28,http://localhost:3000/api/checkout,9,0,0
+1794822282447,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,3001,1499,28,28,null,0,9152,0
+1794822282447,2,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,675,266,23,23,http://localhost:3000/api/login,2,0,0
+1794822284767,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,24,24,http://localhost:3000/api/products,2,0,0
+1794822286934,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-3,text,true,,480,193,26,26,http://localhost:3000/api/products/2,1,0,0
+1794822289145,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,395,27,27,http://localhost:3000/api/cart,1,0,0
+1794822291605,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,454,28,28,http://localhost:3000/api/checkout,13,0,0
+1794822284934,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-17,,true,,3001,1499,28,28,null,0,7047,0
+1794822284934,3,1. POST /api/login,200,OK,TG_Load_30VU 1-17,text,true,,675,266,25,25,http://localhost:3000/api/login,2,0,0
+1794822286529,2,2. GET /api/products,200,OK,TG_Load_30VU 1-17,text,true,,1238,191,25,25,http://localhost:3000/api/products,2,0,0
+1794822288140,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-17,text,true,,480,193,26,26,http://localhost:3000/api/products/2,2,0,0
+1794822290073,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-17,text,true,,294,395,27,27,http://localhost:3000/api/cart,2,0,0
+1794822291989,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-17,text,true,,314,454,28,28,http://localhost:3000/api/checkout,12,0,0
+1794822284128,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2982,1499,28,28,null,0,7999,0
+1794822284128,2,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,675,266,24,24,http://localhost:3000/api/login,2,0,0
+1794822286321,1,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,25,25,http://localhost:3000/api/products,1,0,0
+1794822288818,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-12,text,true,,461,193,26,26,http://localhost:3000/api/products/4,2,0,0
+1794822290407,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,395,27,27,http://localhost:3000/api/cart,2,0,0
+1794822292134,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,454,28,28,http://localhost:3000/api/checkout,11,0,0
+1794822284835,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-25,,true,,2972,1506,28,28,null,0,7457,1
+1794822284835,3,1. POST /api/login,200,OK,TG_Load_30VU 1-25,text,true,,675,266,25,25,http://localhost:3000/api/login,3,0,1
+1794822286400,2,2. GET /api/products,200,OK,TG_Load_30VU 1-25,text,true,,1238,191,25,25,http://localhost:3000/api/products,2,0,0
+1794822288227,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-25,text,true,,451,193,26,26,http://localhost:3000/api/products/1,2,0,0
+1794822290703,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-25,text,true,,294,395,27,27,http://localhost:3000/api/cart,2,0,0
+1794822292301,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-25,text,true,,314,461,28,28,http://localhost:3000/api/checkout,11,0,0
+1794822284984,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-21,,true,,2969,1496,28,28,null,0,7711,0
+1794822284984,2,1. POST /api/login,200,OK,TG_Load_30VU 1-21,text,true,,675,266,25,25,http://localhost:3000/api/login,2,0,0
+1794822286657,2,2. GET /api/products,200,OK,TG_Load_30VU 1-21,text,true,,1238,191,25,25,http://localhost:3000/api/products,2,0,0
+1794822288912,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-21,text,true,,448,193,27,27,http://localhost:3000/api/products/3,2,0,0
+1794822290550,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-21,text,true,,294,395,27,27,http://localhost:3000/api/cart,2,0,0
+1794822292703,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-21,text,true,,314,451,28,28,http://localhost:3000/api/checkout,12,0,0
+1794822284593,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,2988,1492,29,29,null,0,8286,0
+1794822284593,2,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,675,266,24,24,http://localhost:3000/api/login,2,0,0
+1794822286860,2,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,26,26,http://localhost:3000/api/products,2,0,0
+1794822288853,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-9,text,true,,467,193,27,27,http://localhost:3000/api/products/5,2,0,0
+1794822290452,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,395,27,27,http://localhost:3000/api/cart,1,0,0
+1794822292886,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,447,29,29,http://localhost:3000/api/checkout,11,0,0
+1794822286171,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,2988,1492,29,29,null,0,8204,0
+1794822286171,1,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,675,266,25,25,http://localhost:3000/api/login,1,0,0
+1794822287825,2,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,26,26,http://localhost:3000/api/products,2,0,0
+1794822290287,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-14,text,true,,467,193,27,27,http://localhost:3000/api/products/5,1,0,0
+1794822292001,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,395,28,28,http://localhost:3000/api/cart,1,0,0
+1794822294380,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,447,29,29,http://localhost:3000/api/checkout,12,0,0
+1794822286284,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2972,1506,29,29,null,0,8115,0
+1794822286285,2,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,675,266,25,25,http://localhost:3000/api/login,2,0,0
+1794822288147,4,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,26,26,http://localhost:3000/api/products,4,0,0
+1794822290360,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-13,text,true,,451,193,27,27,http://localhost:3000/api/products/1,2,0,0
+1794822292730,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,395,28,28,http://localhost:3000/api/cart,1,0,0
+1794822294408,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,461,29,29,http://localhost:3000/api/checkout,9,0,0
+1794822286119,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2982,1499,29,29,null,0,8399,0
+1794822286119,3,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,675,266,25,25,http://localhost:3000/api/login,3,0,0
+1794822287861,2,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,26,26,http://localhost:3000/api/products,2,0,0
+1794822290299,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-2,text,true,,461,193,27,27,http://localhost:3000/api/products/4,1,0,0
+1794822292497,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,395,28,28,http://localhost:3000/api/cart,2,0,0
+1794822294526,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,454,29,29,http://localhost:3000/api/checkout,12,0,0
+1794822286832,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-26,,true,,2982,1499,29,29,null,0,7770,1
+1794822286833,3,1. POST /api/login,200,OK,TG_Load_30VU 1-26,text,true,,675,266,26,26,http://localhost:3000/api/login,3,0,1
+1794822288621,2,2. GET /api/products,200,OK,TG_Load_30VU 1-26,text,true,,1238,191,26,26,http://localhost:3000/api/products,2,0,0
+1794822291115,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-26,text,true,,461,193,28,28,http://localhost:3000/api/products/4,2,0,0
+1794822292850,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-26,text,true,,294,395,29,29,http://localhost:3000/api/cart,2,0,0
+1794822294611,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-26,text,true,,314,454,29,29,http://localhost:3000/api/checkout,6,0,0
+1794822287069,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2988,1492,29,29,null,0,7654,0
+1794822287069,2,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,675,266,26,26,http://localhost:3000/api/login,2,0,0
+1794822288780,2,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,26,26,http://localhost:3000/api/products,2,0,0
+1794822290711,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-1,text,true,,467,193,27,27,http://localhost:3000/api/products/5,2,0,0
+1794822292893,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,395,29,29,http://localhost:3000/api/cart,1,0,0
+1794822294730,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,447,29,29,http://localhost:3000/api/checkout,11,0,0
+1794822286486,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,3001,1499,30,30,null,0,8369,0
+1794822286486,2,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,675,266,25,25,http://localhost:3000/api/login,2,0,0
+1794822288148,3,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,26,26,http://localhost:3000/api/products,3,0,0
+1794822290349,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-6,text,true,,480,193,27,27,http://localhost:3000/api/products/2,1,0,0
+1794822292362,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,395,28,28,http://localhost:3000/api/cart,2,0,0
+1794822294863,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,454,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822286583,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2969,1496,30,30,null,0,8673,0
+1794822286583,1,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,675,266,25,25,http://localhost:3000/api/login,1,0,0
+1794822288987,1,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,27,27,http://localhost:3000/api/products,1,0,0
+1794822291437,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-5,text,true,,448,193,28,28,http://localhost:3000/api/products/3,2,0,0
+1794822293133,4,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,395,29,29,http://localhost:3000/api/cart,4,0,0
+1794822295264,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,451,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822287741,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-18,,true,,2984,1501,30,30,null,0,7939,0
+1794822287741,2,1. POST /api/login,200,OK,TG_Load_30VU 1-18,text,true,,677,266,26,26,http://localhost:3000/api/login,2,0,0
+1794822289972,1,2. GET /api/products,200,OK,TG_Load_30VU 1-18,text,true,,1238,191,27,27,http://localhost:3000/api/products,1,0,0
+1794822291576,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-18,text,true,,461,193,28,28,http://localhost:3000/api/products/4,2,0,0
+1794822293393,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-18,text,true,,294,396,29,29,http://localhost:3000/api/cart,2,0,0
+1794822295687,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-18,text,true,,314,455,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822287336,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-22,,true,,3001,1499,30,30,null,0,8657,0
+1794822287336,2,1. POST /api/login,200,OK,TG_Load_30VU 1-22,text,true,,675,266,26,26,http://localhost:3000/api/login,2,0,0
+1794822289725,2,2. GET /api/products,200,OK,TG_Load_30VU 1-22,text,true,,1238,191,27,27,http://localhost:3000/api/products,2,0,0
+1794822291955,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-22,text,true,,480,193,28,28,http://localhost:3000/api/products/2,3,0,0
+1794822293551,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-22,text,true,,294,395,29,29,http://localhost:3000/api/cart,2,0,0
+1794822296002,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-22,text,true,,314,454,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822287626,12,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2969,1496,30,30,null,0,8382,0
+1794822287627,1,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,675,266,26,26,http://localhost:3000/api/login,1,0,0
+1794822290056,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,27,27,http://localhost:3000/api/products,2,0,0
+1794822292030,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-10,text,true,,448,193,28,28,http://localhost:3000/api/products/3,2,0,0
+1794822294433,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,395,29,29,http://localhost:3000/api/cart,2,0,0
+1794822296015,5,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,451,30,30,http://localhost:3000/api/checkout,5,0,0
+1794822287211,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,2972,1506,30,30,null,0,8949,0
+1794822287212,2,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,675,266,26,26,http://localhost:3000/api/login,2,0,0
+1794822289633,2,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,27,27,http://localhost:3000/api/products,2,0,0
+1794822291622,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-4,text,true,,451,193,28,28,http://localhost:3000/api/products/1,1,0,0
+1794822293873,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,395,29,29,http://localhost:3000/api/cart,2,0,0
+1794822296167,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,461,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822288833,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-27,,true,,3004,1501,30,30,null,0,7341,1
+1794822288834,4,1. POST /api/login,200,OK,TG_Load_30VU 1-27,text,true,,678,266,27,27,http://localhost:3000/api/login,4,0,1
+1794822290813,3,2. GET /api/products,200,OK,TG_Load_30VU 1-27,text,true,,1238,191,27,27,http://localhost:3000/api/products,3,0,0
+1794822292532,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-27,text,true,,480,193,28,28,http://localhost:3000/api/products/2,3,0,0
+1794822294645,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-27,text,true,,294,396,29,29,http://localhost:3000/api/cart,1,0,0
+1794822296185,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-27,text,true,,314,455,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822288418,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,2990,1494,30,30,null,0,7797,0
+1794822288418,2,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,677,266,26,26,http://localhost:3000/api/login,2,0,0
+1794822290170,2,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,27,27,http://localhost:3000/api/products,2,0,0
+1794822292246,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-15,text,true,,467,193,28,28,http://localhost:3000/api/products/5,2,0,0
+1794822293919,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,396,29,29,http://localhost:3000/api/cart,2,0,0
+1794822296223,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,448,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822289012,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,2972,1498,30,30,null,0,7681,0
+1794822289012,2,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,678,266,27,27,http://localhost:3000/api/login,2,0,0
+1794822291005,2,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822292752,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-7,text,true,,448,193,28,28,http://localhost:3000/api/products/3,1,0,0
+1794822294671,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,396,29,29,http://localhost:3000/api/cart,2,0,0
+1794822296700,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,452,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822289999,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-19,,true,,2991,1494,30,30,null,0,7154,0
+1794822289999,2,1. POST /api/login,200,OK,TG_Load_30VU 1-19,text,true,,678,266,27,27,http://localhost:3000/api/login,2,0,0
+1794822292088,2,2. GET /api/products,200,OK,TG_Load_30VU 1-19,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822293875,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-19,text,true,,467,193,29,29,http://localhost:3000/api/products/5,3,0,0
+1794822295446,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-19,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822297161,10,5. POST /api/checkout,200,OK,TG_Load_30VU 1-19,text,true,,314,448,30,30,http://localhost:3000/api/checkout,10,0,0
+1794822288803,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-23,,true,,2975,1508,30,30,null,0,8529,0
+1794822288804,2,1. POST /api/login,200,OK,TG_Load_30VU 1-23,text,true,,678,266,26,26,http://localhost:3000/api/login,2,0,0
+1794822291101,2,2. GET /api/products,200,OK,TG_Load_30VU 1-23,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822293367,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-23,text,true,,451,193,29,29,http://localhost:3000/api/products/1,2,0,0
+1794822294953,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-23,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822297339,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-23,text,true,,314,462,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822290671,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,3004,1501,30,30,null,0,7135,0
+1794822290672,3,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,678,266,27,27,http://localhost:3000/api/login,3,0,0
+1794822292867,2,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822294442,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-16,text,true,,480,193,29,29,http://localhost:3000/api/products/2,2,0,0
+1794822295960,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822297815,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,455,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822290976,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2991,1494,30,30,null,0,7030,0
+1794822290976,2,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,678,266,28,28,http://localhost:3000/api/login,2,0,0
+1794822292714,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822294771,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-11,text,true,,467,193,29,29,http://localhost:3000/api/products/5,3,0,0
+1794822296497,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822298014,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,448,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822289700,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-20,,true,,2985,1501,30,30,null,0,8662,0
+1794822289700,2,1. POST /api/login,200,OK,TG_Load_30VU 1-20,text,true,,678,266,27,27,http://localhost:3000/api/login,2,0,0
+1794822292075,2,2. GET /api/products,200,OK,TG_Load_30VU 1-20,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822294338,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-20,text,true,,461,193,29,29,http://localhost:3000/api/products/4,3,0,0
+1794822296393,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-20,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822298371,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-20,text,true,,314,455,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822290393,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2975,1508,30,30,null,0,8109,0
+1794822290393,2,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,678,266,27,27,http://localhost:3000/api/login,2,0,0
+1794822292536,2,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822294570,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-8,text,true,,451,193,29,29,http://localhost:3000/api/products/1,2,0,0
+1794822296806,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822298509,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,462,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822290973,26,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-24,,true,,2985,1501,30,30,null,0,7755,0
+1794822290973,4,1. POST /api/login,200,OK,TG_Load_30VU 1-24,text,true,,678,266,28,28,http://localhost:3000/api/login,3,0,0
+1794822292661,3,2. GET /api/products,200,OK,TG_Load_30VU 1-24,text,true,,1238,191,28,28,http://localhost:3000/api/products,3,0,0
+1794822294564,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-24,text,true,,461,193,29,29,http://localhost:3000/api/products/4,3,0,0
+1794822296854,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-24,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822298740,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-24,text,true,,314,455,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822290833,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-28,,true,,2972,1498,30,30,null,0,8722,1
+1794822290834,3,1. POST /api/login,200,OK,TG_Load_30VU 1-28,text,true,,678,266,28,28,http://localhost:3000/api/login,3,0,1
+1794822292422,2,2. GET /api/products,200,OK,TG_Load_30VU 1-28,text,true,,1238,191,28,28,http://localhost:3000/api/products,2,0,0
+1794822294842,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-28,text,true,,448,193,30,30,http://localhost:3000/api/products/3,1,0,0
+1794822297110,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-28,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822299564,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-28,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822292146,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2972,1498,30,30,null,0,7650,0
+1794822292146,2,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,678,266,28,28,http://localhost:3000/api/login,2,0,0
+1794822294120,2,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822296261,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-12,text,true,,448,193,30,30,http://localhost:3000/api/products/3,1,0,0
+1794822297948,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822299802,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822292715,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-21,,true,,2991,1494,30,30,null,0,7570,0
+1794822292716,2,1. POST /api/login,200,OK,TG_Load_30VU 1-21,text,true,,678,266,28,28,http://localhost:3000/api/login,2,0,0
+1794822294461,2,2. GET /api/products,200,OK,TG_Load_30VU 1-21,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822296593,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-21,text,true,,467,193,30,30,http://localhost:3000/api/products/5,3,0,0
+1794822298475,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-21,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822300294,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-21,text,true,,314,448,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822291619,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2975,1508,30,30,null,0,8794,0
+1794822291619,2,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,678,266,28,28,http://localhost:3000/api/login,2,0,0
+1794822294023,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822296485,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-3,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822298265,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822300422,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,462,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822292002,11,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-17,,true,,3004,1501,30,30,null,0,8476,0
+1794822292002,2,1. POST /api/login,200,OK,TG_Load_30VU 1-17,text,true,,678,266,28,28,http://localhost:3000/api/login,2,0,0
+1794822293916,2,2. GET /api/products,200,OK,TG_Load_30VU 1-17,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822296125,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-17,text,true,,480,193,30,30,http://localhost:3000/api/products/2,1,0,0
+1794822298007,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-17,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822300485,4,5. POST /api/checkout,200,OK,TG_Load_30VU 1-17,text,true,,314,455,30,30,http://localhost:3000/api/checkout,4,0,0
+1794822292897,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,3004,1501,30,30,null,0,8342,0
+1794822292897,2,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,678,266,29,29,http://localhost:3000/api/login,2,0,0
+1794822295381,2,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822296954,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-9,text,true,,480,193,30,30,http://localhost:3000/api/products/2,2,0,0
+1794822298797,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822301246,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,455,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822292832,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-29,,true,,2975,1508,30,30,null,0,8471,1
+1794822292832,3,1. POST /api/login,200,OK,TG_Load_30VU 1-29,text,true,,678,266,29,29,http://localhost:3000/api/login,3,0,1
+1794822295083,2,2. GET /api/products,200,OK,TG_Load_30VU 1-29,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822297207,3,3. GET /api/products/1,200,OK,TG_Load_30VU 1-29,text,true,,451,193,30,30,http://localhost:3000/api/products/1,3,0,0
+1794822299421,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-29,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822301314,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-29,text,true,,314,462,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822292313,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-25,,true,,2985,1501,30,30,null,0,9382,0
+1794822292313,2,1. POST /api/login,200,OK,TG_Load_30VU 1-25,text,true,,678,266,28,28,http://localhost:3000/api/login,2,0,0
+1794822294760,2,2. GET /api/products,200,OK,TG_Load_30VU 1-25,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822297199,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-25,text,true,,461,193,30,30,http://localhost:3000/api/products/4,1,0,0
+1794822299446,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-25,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822301702,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-25,text,true,,314,455,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822294392,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,2972,1498,30,30,null,0,7615,0
+1794822294392,2,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,678,266,29,29,http://localhost:3000/api/login,2,0,0
+1794822296356,2,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822298420,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-14,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822300219,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822302015,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822294417,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2985,1501,30,30,null,0,7617,0
+1794822294417,3,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,678,266,29,29,http://localhost:3000/api/login,3,0,0
+1794822296262,1,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822298419,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-13,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822300190,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822302043,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,455,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822294831,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-30,,true,,2972,1498,30,30,null,0,7474,1
+1794822294832,3,1. POST /api/login,200,OK,TG_Load_30VU 1-30,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,1
+1794822296392,2,2. GET /api/products,200,OK,TG_Load_30VU 1-30,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822298533,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-30,text,true,,448,193,30,30,http://localhost:3000/api/products/3,3,0,0
+1794822300598,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-30,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822302313,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-30,text,true,,314,452,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822294618,12,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-26,,true,,2975,1508,30,30,null,0,7748,0
+1794822294618,2,1. POST /api/login,200,OK,TG_Load_30VU 1-26,text,true,,678,266,29,29,http://localhost:3000/api/login,2,0,0
+1794822296267,1,2. GET /api/products,200,OK,TG_Load_30VU 1-26,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822298663,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-26,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822300666,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-26,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822302372,5,5. POST /api/checkout,200,OK,TG_Load_30VU 1-26,text,true,,314,462,30,30,http://localhost:3000/api/checkout,5,0,0
+1794822294742,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,3004,1501,30,30,null,0,7701,1
+1794822294742,2,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,678,266,29,29,http://localhost:3000/api/login,2,0,0
+1794822297061,3,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,30,30,http://localhost:3000/api/products,3,0,1
+1794822299122,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-1,text,true,,480,193,30,30,http://localhost:3000/api/products/2,3,0,0
+1794822300817,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822302453,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,455,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822294876,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2985,1501,30,30,null,0,7648,0
+1794822294876,3,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822296580,2,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822298421,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-6,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822300612,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822302532,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,455,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822294538,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2991,1494,30,30,null,0,7992,1
+1794822294538,3,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,678,266,29,29,http://localhost:3000/api/login,3,0,0
+1794822296670,3,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,30,30,http://localhost:3000/api/products,3,0,0
+1794822298605,3,3. GET /api/products/5,200,OK,TG_Load_30VU 1-2,text,true,,467,193,30,30,http://localhost:3000/api/products/5,3,0,0
+1794822300793,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,1
+1794822302541,4,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,448,30,30,http://localhost:3000/api/checkout,4,0,0
+1794822295275,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2991,1494,30,30,null,0,8190,0
+1794822295275,2,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822297287,2,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822299382,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-5,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822301533,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822303473,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,448,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822296020,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2972,1498,30,30,null,0,7751,0
+1794822296020,2,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822297985,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822299505,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-10,text,true,,448,193,30,30,http://localhost:3000/api/products/3,1,0,0
+1794822301325,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822303776,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822296230,12,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,2975,1508,30,30,null,0,7593,0
+1794822296230,1,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,678,266,30,30,http://localhost:3000/api/login,1,0,0
+1794822298337,2,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822300544,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-15,text,true,,451,193,30,30,http://localhost:3000/api/products/1,1,0,0
+1794822302076,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822303829,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,462,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822295703,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-18,,true,,2975,1508,30,30,null,0,8181,0
+1794822295703,3,1. POST /api/login,200,OK,TG_Load_30VU 1-18,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822297789,2,2. GET /api/products,200,OK,TG_Load_30VU 1-18,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822299316,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-18,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822301663,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-18,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822303893,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-18,text,true,,314,462,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822296178,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,2985,1501,30,30,null,0,7953,1
+1794822296178,2,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822298028,2,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822300498,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-4,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822302347,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822304139,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,455,30,30,http://localhost:3000/api/checkout,12,0,1
+1794822296192,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-27,,true,,2991,1494,30,30,null,0,8020,0
+1794822296192,1,1. POST /api/login,200,OK,TG_Load_30VU 1-27,text,true,,678,266,30,30,http://localhost:3000/api/login,1,0,0
+1794822298066,1,2. GET /api/products,200,OK,TG_Load_30VU 1-27,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822300006,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-27,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822302089,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-27,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822304217,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-27,text,true,,314,448,30,30,http://localhost:3000/api/checkout,9,0,0
+1794822296015,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-22,,true,,3004,1501,30,30,null,0,8474,0
+1794822296015,2,1. POST /api/login,200,OK,TG_Load_30VU 1-22,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822298487,2,2. GET /api/products,200,OK,TG_Load_30VU 1-22,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822300981,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-22,text,true,,480,193,30,30,http://localhost:3000/api/products/2,2,0,0
+1794822302688,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-22,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822304497,16,5. POST /api/checkout,200,OK,TG_Load_30VU 1-22,text,true,,314,455,30,30,http://localhost:3000/api/checkout,16,0,0
+1794822296714,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,3004,1501,30,30,null,0,7867,0
+1794822296715,3,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822298279,3,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,30,30,http://localhost:3000/api/products,3,0,0
+1794822300349,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-7,text,true,,480,193,30,30,http://localhost:3000/api/products/2,1,0,0
+1794822302197,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822304590,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,455,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822297822,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,2991,1494,30,30,null,0,7138,0
+1794822297822,2,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822299496,2,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822301196,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-16,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822303159,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822304968,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,448,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822297171,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-19,,true,,2972,1498,30,30,null,0,8366,0
+1794822297171,2,1. POST /api/login,200,OK,TG_Load_30VU 1-19,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822299485,2,2. GET /api/products,200,OK,TG_Load_30VU 1-19,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822301007,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-19,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822303169,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-19,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822305544,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-19,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822297354,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-23,,true,,2985,1501,30,30,null,0,8481,0
+1794822297354,3,1. POST /api/login,200,OK,TG_Load_30VU 1-23,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822299489,2,2. GET /api/products,200,OK,TG_Load_30VU 1-23,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822301367,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-23,text,true,,461,193,30,30,http://localhost:3000/api/products/4,1,0,0
+1794822303561,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-23,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822305843,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-23,text,true,,314,455,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822298382,35,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-20,,true,,3004,1501,30,30,null,0,8068,0
+1794822298383,2,1. POST /api/login,200,OK,TG_Load_30VU 1-20,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822300422,13,2. GET /api/products,200,OK,TG_Load_30VU 1-20,text,true,,1238,191,30,30,http://localhost:3000/api/products,13,0,0
+1794822302798,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-20,text,true,,480,193,30,30,http://localhost:3000/api/products/2,3,0,0
+1794822304467,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-20,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822306471,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-20,text,true,,314,455,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822298027,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2975,1508,30,30,null,0,8498,0
+1794822298027,3,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822300126,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822302031,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-11,text,true,,451,193,30,30,http://localhost:3000/api/products/1,1,0,0
+1794822304432,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822306533,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,462,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822298517,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2972,1498,30,30,null,0,8038,0
+1794822298517,2,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822300432,4,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,30,30,http://localhost:3000/api/products,4,0,0
+1794822302692,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-8,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822304689,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822306566,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,452,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822298755,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-24,,true,,2985,1501,30,30,null,0,8013,0
+1794822298755,2,1. POST /api/login,200,OK,TG_Load_30VU 1-24,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822300953,2,2. GET /api/products,200,OK,TG_Load_30VU 1-24,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822302696,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-24,text,true,,461,193,30,30,http://localhost:3000/api/products/4,1,0,0
+1794822304389,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-24,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822306775,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-24,text,true,,314,455,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822299577,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-28,,true,,2991,1494,30,30,null,0,7496,0
+1794822299577,2,1. POST /api/login,200,OK,TG_Load_30VU 1-28,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822301638,1,2. GET /api/products,200,OK,TG_Load_30VU 1-28,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822303495,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-28,text,true,,467,193,30,30,http://localhost:3000/api/products/5,1,0,0
+1794822305178,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-28,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822307079,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-28,text,true,,314,448,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822299816,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2975,1508,30,30,null,0,7794,0
+1794822299816,2,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822301481,2,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822303961,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-12,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822306105,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822307619,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,462,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822300308,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-21,,true,,3004,1501,30,30,null,0,7641,0
+1794822300308,1,1. POST /api/login,200,OK,TG_Load_30VU 1-21,text,true,,678,266,30,30,http://localhost:3000/api/login,1,0,0
+1794822302469,2,2. GET /api/products,200,OK,TG_Load_30VU 1-21,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822304633,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-21,text,true,,480,193,30,30,http://localhost:3000/api/products/2,1,0,0
+1794822306154,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-21,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822307953,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-21,text,true,,314,455,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822300435,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2972,1498,30,30,null,0,7660,1
+1794822300435,3,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822302600,3,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,30,30,http://localhost:3000/api/products,3,0,1
+1794822304329,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-3,text,true,,448,193,30,30,http://localhost:3000/api/products/3,1,0,0
+1794822305908,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822308104,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822300490,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-17,,true,,2985,1501,30,30,null,0,8407,0
+1794822300490,1,1. POST /api/login,200,OK,TG_Load_30VU 1-17,text,true,,678,266,30,30,http://localhost:3000/api/login,1,0,0
+1794822302392,1,2. GET /api/products,200,OK,TG_Load_30VU 1-17,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822304524,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-17,text,true,,461,193,30,30,http://localhost:3000/api/products/4,1,0,0
+1794822306408,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-17,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822308902,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-17,text,true,,314,455,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822301714,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-25,,true,,3004,1501,30,30,null,0,7234,0
+1794822301714,3,1. POST /api/login,200,OK,TG_Load_30VU 1-25,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822303542,2,2. GET /api/products,200,OK,TG_Load_30VU 1-25,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822305750,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-25,text,true,,480,193,30,30,http://localhost:3000/api/products/2,3,0,0
+1794822307297,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-25,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822308957,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-25,text,true,,314,455,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822302050,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2985,1501,30,30,null,0,7279,0
+1794822302050,3,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822303625,2,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822305419,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-13,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822307511,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822309337,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,455,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822301260,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,2991,1494,30,30,null,0,8277,0
+1794822301260,2,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822303577,2,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822305115,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-9,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822307506,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822309545,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,448,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822302028,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,2972,1498,30,30,null,0,7515,0
+1794822302028,3,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822303753,2,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822305821,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-14,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822307420,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822309552,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,452,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822302545,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2985,1501,30,30,null,0,7009,0
+1794822302545,2,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822304328,2,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822305833,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-2,text,true,,461,193,30,30,http://localhost:3000/api/products/4,3,0,0
+1794822307927,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822309563,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,455,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822301323,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-29,,true,,2975,1508,30,30,null,0,8328,0
+1794822301323,2,1. POST /api/login,200,OK,TG_Load_30VU 1-29,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822303634,1,2. GET /api/products,200,OK,TG_Load_30VU 1-29,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822305185,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-29,text,true,,451,193,30,30,http://localhost:3000/api/products/1,1,0,0
+1794822307406,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-29,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822309656,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-29,text,true,,314,462,30,30,http://localhost:3000/api/checkout,9,0,0
+1794822302378,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-26,,true,,2975,1508,30,30,null,0,7415,0
+1794822302378,2,1. POST /api/login,200,OK,TG_Load_30VU 1-26,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822303889,1,2. GET /api/products,200,OK,TG_Load_30VU 1-26,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822305897,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-26,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822308175,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-26,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822309800,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-26,text,true,,314,462,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822303900,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-18,,true,,2972,1498,30,30,null,0,6326,0
+1794822303900,2,1. POST /api/login,200,OK,TG_Load_30VU 1-18,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822305434,2,2. GET /api/products,200,OK,TG_Load_30VU 1-18,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822307004,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-18,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822308719,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-18,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822310235,14,5. POST /api/checkout,200,OK,TG_Load_30VU 1-18,text,true,,314,452,30,30,http://localhost:3000/api/checkout,14,0,0
+1794822302460,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,3004,1501,30,30,null,0,8338,0
+1794822302460,3,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822304785,1,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822307049,3,3. GET /api/products/2,200,OK,TG_Load_30VU 1-1,text,true,,480,193,30,30,http://localhost:3000/api/products/2,3,0,0
+1794822308732,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822310807,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,455,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822303488,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2991,1494,30,30,null,0,7337,1
+1794822303488,2,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822305314,3,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,30,30,http://localhost:3000/api/products,3,0,1
+1794822307258,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-5,text,true,,467,193,30,30,http://localhost:3000/api/products/5,1,0,0
+1794822308760,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822310832,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,448,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822302538,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2972,1498,30,30,null,0,8386,1
+1794822302538,2,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822305037,2,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822306682,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-6,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822308704,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,1
+1794822310933,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,452,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822302328,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-30,,true,,2991,1494,30,30,null,0,9198,0
+1794822302328,2,1. POST /api/login,200,OK,TG_Load_30VU 1-30,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822304611,2,2. GET /api/products,200,OK,TG_Load_30VU 1-30,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822306890,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-30,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822309238,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-30,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822311534,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-30,text,true,,314,448,30,30,http://localhost:3000/api/checkout,9,0,0
+1794822303835,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,3004,1501,30,30,null,0,7895,0
+1794822303835,2,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822305951,2,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822307488,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-15,text,true,,480,193,30,30,http://localhost:3000/api/products/2,2,0,0
+1794822309271,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822311738,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,455,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822303790,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2975,1508,30,30,null,0,8307,0
+1794822303790,3,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822306023,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822308018,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-10,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822310084,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822312105,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,462,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822304596,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,3004,1501,30,30,null,0,7551,0
+1794822304596,2,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822306634,2,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822308573,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-7,text,true,,480,193,30,30,http://localhost:3000/api/products/2,2,0,0
+1794822310347,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822312154,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,455,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822304227,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-27,,true,,2991,1494,30,30,null,0,7993,0
+1794822304227,2,1. POST /api/login,200,OK,TG_Load_30VU 1-27,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822305982,2,2. GET /api/products,200,OK,TG_Load_30VU 1-27,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822307926,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-27,text,true,,467,193,30,30,http://localhost:3000/api/products/5,1,0,0
+1794822310320,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-27,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822312225,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-27,text,true,,314,448,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822304152,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,2985,1501,30,30,null,0,8071,0
+1794822304152,2,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822306252,2,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822308662,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-4,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822310549,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822312230,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,455,30,30,http://localhost:3000/api/checkout,7,0,0
+1794822304980,29,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,2972,1498,30,30,null,0,7883,0
+1794822304980,2,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822306791,2,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822308904,10,3. GET /api/products/3,200,OK,TG_Load_30VU 1-16,text,true,,448,193,30,30,http://localhost:3000/api/products/3,10,0,0
+1794822311248,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822312878,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,452,30,30,http://localhost:3000/api/checkout,13,0,0
+1794822304513,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-22,,true,,2975,1508,30,30,null,0,8535,0
+1794822304513,5,1. POST /api/login,200,OK,TG_Load_30VU 1-22,text,true,,678,266,30,30,http://localhost:3000/api/login,5,0,0
+1794822306771,2,2. GET /api/products,200,OK,TG_Load_30VU 1-22,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822308871,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-22,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822311022,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-22,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822313059,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-22,text,true,,314,462,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822305557,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-19,,true,,2985,1501,30,30,null,0,7857,0
+1794822305557,2,1. POST /api/login,200,OK,TG_Load_30VU 1-19,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822307641,1,2. GET /api/products,200,OK,TG_Load_30VU 1-19,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822309472,3,3. GET /api/products/4,200,OK,TG_Load_30VU 1-19,text,true,,461,193,30,30,http://localhost:3000/api/products/4,3,0,0
+1794822311224,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-19,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822313421,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-19,text,true,,314,455,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822306540,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,3004,1501,30,30,null,0,7133,0
+1794822306541,1,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,678,266,30,30,http://localhost:3000/api/login,1,0,0
+1794822308047,2,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822309749,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-11,text,true,,480,193,30,30,http://localhost:3000/api/products/2,2,0,0
+1794822312002,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822313679,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,455,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822306573,26,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2972,1498,30,30,null,0,7246,1
+1794822306573,2,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822308906,8,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,30,30,http://localhost:3000/api/products,8,0,0
+1794822310471,3,3. GET /api/products/3,200,OK,TG_Load_30VU 1-8,text,true,,448,193,30,30,http://localhost:3000/api/products/3,3,0,0
+1794822312196,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,1
+1794822313833,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,452,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822305856,13,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-23,,true,,2991,1494,30,30,null,0,8032,0
+1794822305856,2,1. POST /api/login,200,OK,TG_Load_30VU 1-23,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822307872,2,2. GET /api/products,200,OK,TG_Load_30VU 1-23,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822309634,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-23,text,true,,467,193,30,30,http://localhost:3000/api/products/5,1,0,0
+1794822311871,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-23,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822313894,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-23,text,true,,314,448,30,30,http://localhost:3000/api/checkout,6,0,0
+1794822306485,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-20,,true,,2975,1508,30,30,null,0,8072,0
+1794822306485,2,1. POST /api/login,200,OK,TG_Load_30VU 1-20,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822308558,2,2. GET /api/products,200,OK,TG_Load_30VU 1-20,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822310219,3,3. GET /api/products/1,200,OK,TG_Load_30VU 1-20,text,true,,451,193,30,30,http://localhost:3000/api/products/1,3,0,0
+1794822312380,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-20,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822314565,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-20,text,true,,314,462,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822307632,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2975,1508,30,30,null,0,7646,0
+1794822307632,2,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822309699,2,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822311895,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-12,text,true,,451,193,30,30,http://localhost:3000/api/products/1,1,0,0
+1794822313689,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822315284,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,462,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822307965,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-21,,true,,3004,1501,30,30,null,0,7623,0
+1794822307965,2,1. POST /api/login,200,OK,TG_Load_30VU 1-21,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822310228,2,2. GET /api/products,200,OK,TG_Load_30VU 1-21,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822311892,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-21,text,true,,480,193,30,30,http://localhost:3000/api/products/2,1,0,0
+1794822313579,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-21,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822315594,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-21,text,true,,314,455,30,30,http://localhost:3000/api/checkout,12,0,0
+1794822307093,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-28,,true,,2991,1494,30,30,null,0,8553,0
+1794822307093,2,1. POST /api/login,200,OK,TG_Load_30VU 1-28,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822309089,2,2. GET /api/products,200,OK,TG_Load_30VU 1-28,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822311504,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-28,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822313981,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-28,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822315652,8,5. POST /api/checkout,200,OK,TG_Load_30VU 1-28,text,true,,314,448,30,30,http://localhost:3000/api/checkout,8,0,0
+1794822309349,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-13,,true,,2975,1508,30,30,null,0,6567,0
+1794822309349,2,1. POST /api/login,200,OK,TG_Load_30VU 1-13,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822311072,2,2. GET /api/products,200,OK,TG_Load_30VU 1-13,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822312649,3,3. GET /api/products/1,200,OK,TG_Load_30VU 1-13,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822314207,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-13,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822315923,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-13,text,true,,314,462,30,30,http://localhost:3000/api/checkout,11,0,0
+1794822306789,11,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-24,,true,,2985,1501,29,29,null,0,9333,0
+1794822306789,2,1. POST /api/login,200,OK,TG_Load_30VU 1-24,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822309193,1,2. GET /api/products,200,OK,TG_Load_30VU 1-24,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822311408,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-24,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822313659,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-24,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822316127,5,5. POST /api/checkout,200,OK,TG_Load_30VU 1-24,text,true,,314,455,29,29,http://localhost:3000/api/checkout,5,0,0
+1794822308117,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-3,,true,,2972,1498,28,28,null,0,8213,0
+1794822308117,2,1. POST /api/login,200,OK,TG_Load_30VU 1-3,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822310399,2,2. GET /api/products,200,OK,TG_Load_30VU 1-3,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822312737,1,3. GET /api/products/3,200,OK,TG_Load_30VU 1-3,text,true,,448,193,30,30,http://localhost:3000/api/products/3,1,0,0
+1794822314436,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-3,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822316336,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-3,text,true,,314,452,28,28,http://localhost:3000/api/checkout,11,0,0
+1794822309560,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-14,,true,,2972,1498,27,27,null,0,6866,0
+1794822309560,3,1. POST /api/login,200,OK,TG_Load_30VU 1-14,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822311172,2,2. GET /api/products,200,OK,TG_Load_30VU 1-14,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822313000,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-14,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822314857,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-14,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822316433,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-14,text,true,,314,452,27,27,http://localhost:3000/api/checkout,6,0,0
+1794822308963,26,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-25,,true,,2991,1494,26,26,null,0,7748,0
+1794822308963,2,1. POST /api/login,200,OK,TG_Load_30VU 1-25,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822311116,1,2. GET /api/products,200,OK,TG_Load_30VU 1-25,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822313237,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-25,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822314981,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-25,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822316717,19,5. POST /api/checkout,200,OK,TG_Load_30VU 1-25,text,true,,314,448,26,26,http://localhost:3000/api/checkout,19,0,0
+1794822309665,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-29,,true,,2991,1494,25,25,null,0,7136,0
+1794822309665,2,1. POST /api/login,200,OK,TG_Load_30VU 1-29,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822311278,2,2. GET /api/products,200,OK,TG_Load_30VU 1-29,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822312959,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-29,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822315055,3,4. POST /api/cart,200,OK,TG_Load_30VU 1-29,text,true,,294,396,30,30,http://localhost:3000/api/cart,3,0,0
+1794822316809,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-29,text,true,,314,448,25,25,http://localhost:3000/api/checkout,7,0,0
+1794822308914,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-17,,true,,2985,1501,24,24,null,0,8131,0
+1794822308914,3,1. POST /api/login,200,OK,TG_Load_30VU 1-17,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822310805,2,2. GET /api/products,200,OK,TG_Load_30VU 1-17,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822312862,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-17,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822315322,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-17,text,true,,294,396,30,30,http://localhost:3000/api/cart,2,0,0
+1794822317053,13,5. POST /api/checkout,200,OK,TG_Load_30VU 1-17,text,true,,314,455,24,24,http://localhost:3000/api/checkout,13,0,0
+1794822309812,15,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-26,,true,,2975,1508,23,23,null,0,7481,0
+1794822309812,2,1. POST /api/login,200,OK,TG_Load_30VU 1-26,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822311557,1,2. GET /api/products,200,OK,TG_Load_30VU 1-26,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822313512,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-26,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822315331,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-26,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822317298,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-26,text,true,,314,462,23,23,http://localhost:3000/api/checkout,9,0,0
+1794822310249,14,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-18,,true,,3004,1501,22,22,null,0,7101,0
+1794822310249,2,1. POST /api/login,200,OK,TG_Load_30VU 1-18,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822312035,3,2. GET /api/products,200,OK,TG_Load_30VU 1-18,text,true,,1238,191,30,30,http://localhost:3000/api/products,3,0,0
+1794822313678,2,3. GET /api/products/2,200,OK,TG_Load_30VU 1-18,text,true,,480,193,30,30,http://localhost:3000/api/products/2,2,0,0
+1794822315760,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-18,text,true,,294,396,30,30,http://localhost:3000/api/cart,1,0,0
+1794822317358,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-18,text,true,,314,455,22,22,http://localhost:3000/api/checkout,6,0,0
+1794822309556,23,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-9,,true,,3004,1501,21,21,null,0,8230,0
+1794822309557,4,1. POST /api/login,200,OK,TG_Load_30VU 1-9,text,true,,678,266,30,30,http://localhost:3000/api/login,4,0,0
+1794822311793,1,2. GET /api/products,200,OK,TG_Load_30VU 1-9,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822313524,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-9,text,true,,480,193,30,30,http://localhost:3000/api/products/2,1,0,0
+1794822315948,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-9,text,true,,294,396,29,29,http://localhost:3000/api/cart,1,0,0
+1794822317792,16,5. POST /api/checkout,200,OK,TG_Load_30VU 1-9,text,true,,314,455,21,21,http://localhost:3000/api/checkout,16,0,0
+1794822310941,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-6,,true,,2991,1494,20,20,null,0,6881,0
+1794822310941,3,1. POST /api/login,200,OK,TG_Load_30VU 1-6,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822312696,2,2. GET /api/products,200,OK,TG_Load_30VU 1-6,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822314470,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-6,text,true,,467,193,30,30,http://localhost:3000/api/products/5,2,0,0
+1794822316301,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-6,text,true,,294,396,28,28,http://localhost:3000/api/cart,2,0,0
+1794822317831,9,5. POST /api/checkout,200,OK,TG_Load_30VU 1-6,text,true,,314,448,20,20,http://localhost:3000/api/checkout,9,0,0
+1794822309570,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-2,,true,,2985,1501,19,19,null,0,8818,0
+1794822309570,2,1. POST /api/login,200,OK,TG_Load_30VU 1-2,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822311833,1,2. GET /api/products,200,OK,TG_Load_30VU 1-2,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822314019,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-2,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822316412,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-2,text,true,,294,396,27,27,http://localhost:3000/api/cart,1,0,0
+1794822318394,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-2,text,true,,314,455,19,19,http://localhost:3000/api/checkout,12,0,0
+1794822310819,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-1,,true,,2972,1498,18,18,null,0,7685,0
+1794822310819,3,1. POST /api/login,200,OK,TG_Load_30VU 1-1,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822312873,1,2. GET /api/products,200,OK,TG_Load_30VU 1-1,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822314718,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-1,text,true,,448,193,30,30,http://localhost:3000/api/products/3,2,0,0
+1794822316826,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-1,text,true,,294,396,24,24,http://localhost:3000/api/cart,2,0,0
+1794822318512,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-1,text,true,,314,452,18,18,http://localhost:3000/api/checkout,11,0,0
+1794822312233,20,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-27,,true,,2991,1494,17,17,null,0,6979,0
+1794822312233,5,1. POST /api/login,200,OK,TG_Load_30VU 1-27,text,true,,678,266,30,30,http://localhost:3000/api/login,5,0,0
+1794822313878,1,2. GET /api/products,200,OK,TG_Load_30VU 1-27,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822315397,1,3. GET /api/products/5,200,OK,TG_Load_30VU 1-27,text,true,,467,193,30,30,http://localhost:3000/api/products/5,1,0,0
+1794822317163,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-27,text,true,,294,396,23,23,http://localhost:3000/api/cart,1,0,0
+1794822319221,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-27,text,true,,314,448,17,17,http://localhost:3000/api/checkout,12,0,0
+1794822310840,18,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-5,,true,,2985,1501,16,16,null,0,8555,0
+1794822310840,3,1. POST /api/login,200,OK,TG_Load_30VU 1-5,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822312738,1,2. GET /api/products,200,OK,TG_Load_30VU 1-5,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822315062,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-5,text,true,,461,193,30,30,http://localhost:3000/api/products/4,2,0,0
+1794822316955,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-5,text,true,,294,396,24,24,http://localhost:3000/api/cart,1,0,0
+1794822319401,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-5,text,true,,314,455,16,16,http://localhost:3000/api/checkout,11,0,0
+1794822311543,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-30,,true,,2975,1508,15,15,null,0,8462,0
+1794822311543,2,1. POST /api/login,200,OK,TG_Load_30VU 1-30,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822313870,2,2. GET /api/products,200,OK,TG_Load_30VU 1-30,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822315906,2,3. GET /api/products/1,200,OK,TG_Load_30VU 1-30,text,true,,451,193,30,30,http://localhost:3000/api/products/1,2,0,0
+1794822317809,6,4. POST /api/cart,200,OK,TG_Load_30VU 1-30,text,true,,294,396,20,20,http://localhost:3000/api/cart,5,0,0
+1794822320017,10,5. POST /api/checkout,200,OK,TG_Load_30VU 1-30,text,true,,314,462,15,15,http://localhost:3000/api/checkout,10,0,0
+1794822312160,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-7,,true,,2985,1501,14,14,null,0,7864,0
+1794822312160,2,1. POST /api/login,200,OK,TG_Load_30VU 1-7,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822313961,1,2. GET /api/products,200,OK,TG_Load_30VU 1-7,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822316266,1,3. GET /api/products/4,200,OK,TG_Load_30VU 1-7,text,true,,461,193,28,28,http://localhost:3000/api/products/4,1,0,0
+1794822317854,7,4. POST /api/cart,200,OK,TG_Load_30VU 1-7,text,true,,294,396,19,19,http://localhost:3000/api/cart,7,0,0
+1794822320036,5,5. POST /api/checkout,200,OK,TG_Load_30VU 1-7,text,true,,314,455,14,14,http://localhost:3000/api/checkout,5,0,0
+1794822311749,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-15,,true,,3004,1501,13,13,null,0,8673,0
+1794822311749,2,1. POST /api/login,200,OK,TG_Load_30VU 1-15,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822313675,2,2. GET /api/products,200,OK,TG_Load_30VU 1-15,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822316132,1,3. GET /api/products/2,200,OK,TG_Load_30VU 1-15,text,true,,480,193,28,28,http://localhost:3000/api/products/2,1,0,0
+1794822318019,6,4. POST /api/cart,200,OK,TG_Load_30VU 1-15,text,true,,294,396,19,19,http://localhost:3000/api/cart,6,0,0
+1794822320432,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-15,text,true,,314,455,13,13,http://localhost:3000/api/checkout,11,0,0
+1794822312238,17,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-4,,true,,2975,1508,12,12,null,0,8373,0
+1794822312238,3,1. POST /api/login,200,OK,TG_Load_30VU 1-4,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822313971,1,2. GET /api/products,200,OK,TG_Load_30VU 1-4,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822316175,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-4,text,true,,451,193,28,28,http://localhost:3000/api/products/1,1,0,0
+1794822318411,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-4,text,true,,294,396,18,18,http://localhost:3000/api/cart,1,0,0
+1794822320618,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-4,text,true,,314,462,12,12,http://localhost:3000/api/checkout,11,0,0
+1794822313434,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-19,,true,,2985,1501,11,11,null,0,7534,0
+1794822313434,2,1. POST /api/login,200,OK,TG_Load_30VU 1-19,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822315321,2,2. GET /api/products,200,OK,TG_Load_30VU 1-19,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822317089,5,3. GET /api/products/4,200,OK,TG_Load_30VU 1-19,text,true,,461,193,23,23,http://localhost:3000/api/products/4,5,0,0
+1794822318843,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-19,text,true,,294,396,17,17,http://localhost:3000/api/cart,1,0,0
+1794822320979,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-19,text,true,,314,455,11,11,http://localhost:3000/api/checkout,11,0,0
+1794822313690,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-11,,true,,2991,1494,10,10,null,0,7328,2
+1794822313690,2,1. POST /api/login,200,OK,TG_Load_30VU 1-11,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822315950,1,2. GET /api/products,200,OK,TG_Load_30VU 1-11,text,true,,1238,191,29,29,http://localhost:3000/api/products,1,0,0
+1794822317652,6,3. GET /api/products/5,200,OK,TG_Load_30VU 1-11,text,true,,467,193,21,21,http://localhost:3000/api/products/5,5,0,2
+1794822319378,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-11,text,true,,294,396,16,16,http://localhost:3000/api/cart,2,0,0
+1794822321030,5,5. POST /api/checkout,200,OK,TG_Load_30VU 1-11,text,true,,314,448,10,10,http://localhost:3000/api/checkout,5,0,0
+1794822312118,19,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-10,,true,,2972,1498,9,9,null,0,9047,1
+1794822312118,2,1. POST /api/login,200,OK,TG_Load_30VU 1-10,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822314163,2,2. GET /api/products,200,OK,TG_Load_30VU 1-10,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822316404,2,3. GET /api/products/3,200,OK,TG_Load_30VU 1-10,text,true,,448,193,27,27,http://localhost:3000/api/products/3,2,0,1
+1794822318826,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-10,text,true,,294,396,17,17,http://localhost:3000/api/cart,2,0,0
+1794822321174,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-10,text,true,,314,452,9,9,http://localhost:3000/api/checkout,11,0,0
+1794822313070,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-22,,true,,2972,1498,8,8,null,0,8430,0
+1794822313070,1,1. POST /api/login,200,OK,TG_Load_30VU 1-22,text,true,,678,266,30,30,http://localhost:3000/api/login,1,0,0
+1794822315184,2,2. GET /api/products,200,OK,TG_Load_30VU 1-22,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822317475,5,3. GET /api/products/3,200,OK,TG_Load_30VU 1-22,text,true,,448,193,21,21,http://localhost:3000/api/products/3,5,0,0
+1794822319737,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-22,text,true,,294,396,15,15,http://localhost:3000/api/cart,2,0,0
+1794822321511,11,5. POST /api/checkout,200,OK,TG_Load_30VU 1-22,text,true,,314,452,8,8,http://localhost:3000/api/checkout,11,0,0
+1794822313845,13,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-8,,true,,2975,1508,7,7,null,0,7916,0
+1794822313845,2,1. POST /api/login,200,OK,TG_Load_30VU 1-8,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822315711,2,2. GET /api/products,200,OK,TG_Load_30VU 1-8,text,true,,1238,191,30,30,http://localhost:3000/api/products,2,0,0
+1794822317259,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-8,text,true,,451,193,23,23,http://localhost:3000/api/products/1,1,0,0
+1794822319697,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-8,text,true,,294,396,15,15,http://localhost:3000/api/cart,2,0,0
+1794822321769,6,5. POST /api/checkout,200,OK,TG_Load_30VU 1-8,text,true,,314,462,7,7,http://localhost:3000/api/checkout,6,0,0
+1794822314577,22,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-20,,true,,2972,1498,6,6,null,0,7190,0
+1794822314577,2,1. POST /api/login,200,OK,TG_Load_30VU 1-20,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822316643,6,2. GET /api/products,200,OK,TG_Load_30VU 1-20,text,true,,1238,191,26,26,http://localhost:3000/api/products,5,0,0
+1794822318173,6,3. GET /api/products/3,200,OK,TG_Load_30VU 1-20,text,true,,448,193,19,19,http://localhost:3000/api/products/3,6,0,0
+1794822319761,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-20,text,true,,294,396,15,15,http://localhost:3000/api/cart,1,0,0
+1794822321782,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-20,text,true,,314,452,6,6,http://localhost:3000/api/checkout,7,0,0
+1794822315292,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-12,,true,,2985,1501,5,5,null,0,7094,1
+1794822315292,2,1. POST /api/login,200,OK,TG_Load_30VU 1-12,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822316980,8,2. GET /api/products,200,OK,TG_Load_30VU 1-12,text,true,,1238,191,24,24,http://localhost:3000/api/products,8,0,0
+1794822318573,2,3. GET /api/products/4,200,OK,TG_Load_30VU 1-12,text,true,,461,193,17,17,http://localhost:3000/api/products/4,2,0,0
+1794822320597,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-12,text,true,,294,396,12,12,http://localhost:3000/api/cart,2,0,1
+1794822322400,10,5. POST /api/checkout,200,OK,TG_Load_30VU 1-12,text,true,,314,455,5,5,http://localhost:3000/api/checkout,10,0,0
+1794822312891,21,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-16,,true,,3004,1501,4,4,null,0,9672,0
+1794822312891,2,1. POST /api/login,200,OK,TG_Load_30VU 1-16,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822315266,1,2. GET /api/products,200,OK,TG_Load_30VU 1-16,text,true,,1238,191,30,30,http://localhost:3000/api/products,1,0,0
+1794822317764,5,3. GET /api/products/2,200,OK,TG_Load_30VU 1-16,text,true,,480,193,21,21,http://localhost:3000/api/products/2,5,0,0
+1794822320099,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-16,text,true,,294,396,13,13,http://localhost:3000/api/cart,1,0,0
+1794822322573,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-16,text,true,,314,455,4,4,http://localhost:3000/api/checkout,12,0,0
+1794822315606,13,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-21,,true,,2991,1494,3,3,null,0,6968,0
+1794822315606,3,1. POST /api/login,200,OK,TG_Load_30VU 1-21,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822317332,1,2. GET /api/products,200,OK,TG_Load_30VU 1-21,text,true,,1238,191,22,22,http://localhost:3000/api/products,1,0,0
+1794822318955,2,3. GET /api/products/5,200,OK,TG_Load_30VU 1-21,text,true,,467,193,17,17,http://localhost:3000/api/products/5,2,0,0
+1794822320866,2,4. POST /api/cart,200,OK,TG_Load_30VU 1-21,text,true,,294,396,11,11,http://localhost:3000/api/cart,2,0,0
+1794822322583,5,5. POST /api/checkout,200,OK,TG_Load_30VU 1-21,text,true,,314,448,3,3,http://localhost:3000/api/checkout,5,0,0
+1794822313900,16,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-23,,true,,3004,1501,2,2,null,0,8737,0
+1794822313900,2,1. POST /api/login,200,OK,TG_Load_30VU 1-23,text,true,,678,266,30,30,http://localhost:3000/api/login,2,0,0
+1794822316081,2,2. GET /api/products,200,OK,TG_Load_30VU 1-23,text,true,,1238,191,29,29,http://localhost:3000/api/products,2,0,0
+1794822318135,4,3. GET /api/products/2,200,OK,TG_Load_30VU 1-23,text,true,,480,193,19,19,http://localhost:3000/api/products/2,4,0,0
+1794822320545,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-23,text,true,,294,396,12,12,http://localhost:3000/api/cart,1,0,0
+1794822322647,7,5. POST /api/checkout,200,OK,TG_Load_30VU 1-23,text,true,,314,455,2,2,http://localhost:3000/api/checkout,7,0,0
+1794822315661,24,TX_E2E_Order_Workflow,200,"Number of samples in transaction : 5, number of failing samples : 0",TG_Load_30VU 1-28,,true,,2975,1508,1,1,null,0,7705,0
+1794822315661,3,1. POST /api/login,200,OK,TG_Load_30VU 1-28,text,true,,678,266,30,30,http://localhost:3000/api/login,3,0,0
+1794822317552,7,2. GET /api/products,200,OK,TG_Load_30VU 1-28,text,true,,1238,191,21,21,http://localhost:3000/api/products,7,0,0
+1794822319369,1,3. GET /api/products/1,200,OK,TG_Load_30VU 1-28,text,true,,451,193,16,16,http://localhost:3000/api/products/1,1,0,0
+1794822321275,1,4. POST /api/cart,200,OK,TG_Load_30VU 1-28,text,true,,294,396,8,8,http://localhost:3000/api/cart,1,0,0
+1794822323379,12,5. POST /api/checkout,200,OK,TG_Load_30VU 1-28,text,true,,314,462,1,1,http://localhost:3000/api/checkout,12,0,0
