@@ -14,7 +14,7 @@
 | **Student ID:** | 23120138 |
 | **Class / Cohort:** | 23CLC02 |
 | **Assignment ID:** | HW#05 (Performance Testing) |
-| **Assignment date:** | 2026-11-16 |
+| **Assignment date:** | 2026-11-17 |
 | **AI tool(s) used:** | Gemini 3.8 / Claude 3.5 / ChatGPT |
 | **AI declaration:** | [X] Yes  [ ] No |
 
@@ -62,15 +62,16 @@
 | **Artifact #29: Thực thi Load Test 30 VUs, Phát hiện Lệch pha Console Summariser và Đối soát Ground Truth (Phase 4)**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-16 16:50:00)<br/>*Prompt:* Tôi đã chạy xong load test, hãy kiểm tra kết quả cũng như evidence xem có điều gì bất thường không?... trong terminal chạy test hoàn toàn không có dòng summary như bạn đề cập ở trê... | Báo cáo phân tích Ground Truth và điều tra bản chất JMeter Engine: (1) Trích xuất 1,206 mẫu từ logs/23120138_Load_20261114.jtl đạt 0.0% lỗi, P95 22ms, thông lượng 13.94 req/s khớp định luật Little; (2... | **VALID** | ISTQB Advanced Test Automation & Performance Measurement Integrity: Độc lập kiểm chứng giữa giao diện quan sát thời gian thực (Console Visualizer) và dữ liệu ngầm định (Raw Log Persistence) là nguyên tắc cốt lõi trong đo lường hiệu năng. Việc phát hiện sự không đồng nhất giữa Summariser và ResultCollector là minh chứng xuất sắc cho vai trò giám sát kỹ thuật của con người, ngăn ngừa rủi ro ngộ nhận bài test thất bại khi thực tế dữ liệu đã được thu thập hoàn chỉnh. | Sinh viên trực tiếp thực thi kịch bản trên máy cá nhân, chụp ảnh minh chứng kép cùng htop (PID 220824), phát hiện và chất vấn AI về sự biến mất của dòng summary trên terminal, cùng AI bóc tách căn nguyên cấu hình engine ngầm định và phê duyệt bổ sung cờ JVM cho các lần chạy tiếp theo. |
 | **Artifact #30: Thực thi Stress Test Bậc thang (Đỉnh 200 VUs), Phát hiện Cạm bẫy EOF CSV và Xác định Điểm gãy Hiệu năng (Phase 4)**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-16 17:15:00)<br/>*Prompt:* Đã thực hiện xong stress test... Điểm gãy được xác định dựa trên những gì?... Thực hiện các cập nhật đề xuất, giải thích chi tiết tại điểm gãy của stress test này. Hiện tại ta có c... | Báo cáo phân tích Ground Truth và luận giải chuyên sâu về Điểm gãy: (1) Trích xuất 26,566 mẫu từ logs/23120138_Stress_20261114.jtl đạt 0.0% lỗi, thông lượng đỉnh 146.9 req/s; (2) Phân tích 5 cửa sổ tr... | **VALID** | ISTQB Performance Testing & Systems Capacity Analysis: Điểm gãy hiệu năng (Performance Breaking Point / Saturation Knee) được định nghĩa khoa học thông qua sự bẻ cong phi tuyến tính của đường cong thời gian đáp ứng và sự bùng nổ của đuôi trễ (tail latency), không đồng nhất với việc sập cứng hệ thống (Hard Crash). Việc đối soát dữ liệu cửa sổ trượt và phân tích tranh chấp khóa CSDL là minh chứng chuẩn mực của năng lực phân tích hiệu năng nâng cao. | Sinh viên trực tiếp phát hiện cạm bẫy recycle=false trước giờ G, chỉ đạo cập nhật file JMX, trực tiếp thực thi kịch bản 5 bậc tải trên terminal, chụp ảnh minh chứng kép cùng htop, chất vấn AI về cơ sở khoa học xác định điểm gãy và phê duyệt luận điểm phản biện về tính tối ưu của ngưỡng tải 200 VUs. |
 | **Artifact #31: Nâng cấp Kịch bản Spike Test Đỉnh 200 VUs, Thực thi Kiểm thử Sốc tải và Đo lường Năng lực Tự Phục hồi (Phase 4 Gate Sign-off)**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-16 17:35:00)<br/>*Prompt:* Một điểm cần xem: ở bài test trước, hệ thống chỉ gãy ở 200VUs, trong spike test ta chỉ nâng lên mức 120VUs thì liệu có đảm bảo chất lượng của bài test?... thực hiện phương án 2, cậ... | Báo cáo phân tích Ground Truth và đo lường khả năng tự hồi phục: (1) Nâng cấp kịch bản TG_Spike_Burst_190VU đạt đỉnh sốc 200 VUs khớp Breaking Point; (2) Trích xuất 11,266 mẫu từ logs/23120138_Spike_2... | **VALID** | ISTQB Performance Testing & Systems Resilience Verification: Spike testing đo lường phản ứng trước biến động tải đột ngột (d(Load)/dt) và khả năng tự hồi phục (Self-Recovery Resilience). Việc sinh viên phản biện nâng mức spike lên 200 VUs khớp với điểm gãy của Stress Test là minh chứng rõ nét cho tư duy thiết kế kiểm thử có chiều sâu và tính liên kết hệ thống cao. | Sinh viên trực tiếp phát hiện và chất vấn mức tải 120 VUs, chỉ đạo nâng cấp kịch bản Spike lên 200 VUs, trực tiếp thực thi kịch bản trên terminal, chụp ảnh minh chứng kép cùng htop (PID 220824, RAM 141MB) và phê duyệt nội dung nghiệm thu chốt cổng Phase 4. |
+| **Artifact #32: Audit Kỹ thuật & Bắt lỗi Đề cương Endurance Test 30 VUs, Xác lập Ngưỡng Bền và Rò rỉ RAM (Phase 5)**<br/>Tool: Gemini 3.8 Flash (High) (2026-11-17 06:45:00)<br/>*Prompt:* Tôi cần bạn rà soát và hoàn thiện đề cương Endurance/Soak Test trước khi tạo JMX. Giai đoạn hiện tại chỉ được phép đọc, phân tích và đề xuất... 1. Audit tính hợp lý của Workload Pa... | Bản phác thảo ban đầu của AI mắc 4 lỗi ngộ nhận và thiếu sót kỹ thuật nghiêm trọng: (1) Tự khẳng định "30 VUs là khoảng 60% tải danh định của Load Test" trong khi Load Test thực tế chạy với 30 VUs (10... | **INVALID** | ISTQB Advanced Technical Test Analyst & Performance Testing Principles (Rigorous Workload Modeling & Empirical Zero-Hallucination): (1) Thiết kế tải bắt buộc phải đối chiếu Ground Truth của kịch bản đã nghiệm thu, không được suy diễn cơ học; (2) Cơ chế Scheduler của JMeter định nghĩa duration là tổng thời gian sống, việc đặt 600s với ramp-up 60s sẽ vi phạm yêu cầu ngâm tối thiểu 10 phút; (3) Về khoa học máy tính, cần phân biệt rõ rệt giữa Memory Growth (cấp phát trang ban đầu của V8/glibc), Memory Retention (lưu giữ trang) và Confirmed Memory Leak (tham chiếu không thể thu hồi). Tính toán lý thuyết cho thấy 200 users chỉ làm rò rỉ ~0.2-0.4MB trên V8 Heap, không thể giải thích cho việc tăng hàng chục MB RSS; (4) Giám sát tài nguyên phải định danh chính xác qua cổng lắng nghe (TCP 3000), không dùng chuỗi regex mơ hồ. | Sinh viên kích hoạt Reviewer Gatekeeper Protocol, bắt lỗi toàn bộ các ngộ nhận của AI, ra lệnh đóng băng toàn bộ thao tác tạo file/chạy test để audit kỹ thuật. Buộc AI: (1) Định nghĩa lại 30 VUs = 100% Load Test, 60% Bậc 2 Stress Test; (2) Nâng duration lên 660s để đảm bảo steady-state >= 600s; (3) Định danh PID backend trực tiếp qua cổng 3000; (4) Phân tách rạch ròi 3 khái niệm bộ nhớ; (5) Giữ nguyên SummaryReport để tối ưu Non-GUI CLI. Sau khi AI hiệu chỉnh toàn diện, sinh viên mới chính thức phê duyệt tạo file test-plans/23120138_Endurance_20261114.jmx. |
 
 ## **4. Summary of AI Accuracy**
 
 | Metric | Count | Percentage |
 | :---- | :---: | :---: |
-| **Total AI-generated artifacts audited** | **31** | **100%** |
-| **VALID (correct, accepted as-is)** | 17 | 54.8% |
-| **INVALID (wrong; rejected)** | 6 | 19.4% |
-| **INCOMPLETE (acceptable after edits)** | 8 | 25.8% |
+| **Total AI-generated artifacts audited** | **32** | **100%** |
+| **VALID (correct, accepted as-is)** | 17 | 53.1% |
+| **INVALID (wrong; rejected)** | 7 | 21.9% |
+| **INCOMPLETE (acceptable after edits)** | 8 | 25.0% |
 
 ## **5. Conclusion — When should AI be used (or not)?**
 
@@ -88,5 +89,5 @@ Trợ lý AI thể hiện thế mạnh xuất sắc trong việc sinh khung kị
 | **Student ID:** | 23120138 |
 | **Class / Cohort:** | 23CLC02 |
 | **Course:** | CS423 / CSC13003 – Software Testing |
-| **Date:** | 2026-11-16 |
+| **Date:** | 2026-11-17 |
 | **Digital Signature:** | *Nguyen Quoc Ky (Signed)* |

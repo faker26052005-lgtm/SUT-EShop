@@ -527,21 +527,20 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 
 ##### d) Kịch bản 4: Endurance / Soak Test (Ngâm tải dài hạn & Kiểm chứng Rò rỉ Bộ nhớ)
 - **Mức tải Duy trì:**
-  - **Nguyên tắc:** Mức tải Endurance phải lấy từ **Mức tải ổn định tối đa còn đáp ứng SLA (Maximum Sustainable Throughput)** được kiểm chứng từ Stress Test, **tuyệt đối không áp dụng cơ học $60 - 70\%$ số VU tại Breaking Point**.
-  - *Mức tải dự kiến trước thực nghiệm:* Tạm tính $N = 30\text{ VU}$ (tương đương mức Load Test an toàn). Con số chính thức sẽ được chốt sau khi chạy Stress Test thực tế.
+  - **Nguyên tắc:** Mức tải Endurance được ấn định ở mức **$30\text{ Virtual Users}$ cố định**, tương đương chính xác **$100\%$ tải danh định của Load Test** và bằng **$60\%$ Bậc 2 Stress Test ($50\text{ VUs}$)**, nằm sâu trong vùng an toàn danh định (dưới xa Điểm gãy $200\text{ VUs}$).
+  - Mức tải này bảo đảm Event Loop và socket pool không bị bão hòa, tạo điều kiện lý tưởng để khảo sát độ suy thoái dài hạn và hiện tượng rò rỉ bộ nhớ.
 - **Thời lượng & Chu kỳ Lấy mẫu:**
-  - *Thời lượng ngâm test (Duration):* **$600\text{ giây}$ (10 phút)** – tuân thủ nghiêm ngặt khung 10–15 phút của HW05.
-  - *Chu kỳ lấy mẫu tài nguyên (Sampling Interval):* Đo đạc CPU/RAM mỗi **$60\text{ giây}$**.
-  - *Ramp-up / Ramp-down:* Ramp-up $60\text{ s}$, Ramp-down $10\text{ s}$. Tổng thời gian chạy: **$670\text{ giây}$** ($\approx 11.17\text{ phút}$).
-- **Bóc tách 4 Chỉ số Bộ nhớ Node.js V8 (qua script `monitor_resources.py`):**
-  1. `rss` (Resident Set Size): Tổng RAM vật lý tiến trình Node.js chiếm dụng.
-  2. `heapTotal`: Tổng dung lượng bộ nhớ heap V8 đã xin cấp phát từ hệ điều hành.
-  3. `heapUsed`: Dung lượng heap thực tế đang chứa data (đối tượng mảng `userCarts` bị rò rỉ sẽ làm tăng trực tiếp chỉ số này).
-  4. `external`: Bộ nhớ C++ bindings gắn với V8 (buffers, C++ SQLite driver).
-- **Phân định Rạch ròi Tài nguyên Hệ thống:** Tách biệt hoàn toàn CPU/RAM của **JMeter JVM Load Generator** và CPU/RAM của **Node.js SUT Backend**. Không lấy RAM tiêu thụ chung của hệ điều hành để kết luận về Node.js.
-- **Giới hạn Kỹ thuật của Bài Test 10–15 phút:**
-  - Thời lượng 10–15 phút trong môi trường học thuật là bài **Kiểm thử ngâm ngắn hạn (Short-term Soak Test)**. Nó chỉ đủ để phát hiện các **rò rỉ bộ nhớ nghiêm trọng (Gross Memory Leaks)** như biến toàn cục tích tụ dữ liệu sau mỗi request mà không có giới hạn.
-  - Không thể dùng bài test 10 phút để khẳng định 100% hệ thống không bị rò rỉ vi mô (Slow/Subtle Leaks kéo dài hàng ngày/tuần).
+  - *Thời lượng duy trì tải ổn định (Steady-State Duration):* **$600\text{ giây}$ (10 phút)** – đáp ứng trọn vẹn yêu cầu tối thiểu 10–15 phút của đề bài HW05.
+  - *Thời gian Ramp-up:* **$60\text{ giây}$** ($1\text{ VU}$ mỗi $2\text{ giây}$).
+  - *Tổng thời gian cấu hình Scheduler:* **$660\text{ giây}$** ($11.0\text{ phút}$), đảm bảo sau khi trừ 60s tăng tải vẫn duy trì trọn vẹn 10 phút steady-state.
+  - *Chu kỳ lấy mẫu tài nguyên (Sampling Interval):* Ghi nhận định kỳ mỗi **$2\text{ giây}$** bằng `monitor_resources.py` (truyền `--pid` trực tiếp từ tiến trình lắng nghe cổng 3000).
+- **Phân tách Rạch ròi Ba Khái niệm Bộ nhớ:**
+  1. *Memory Growth (Tăng trưởng Tự nhiên):* Xảy ra ở giai đoạn đầu ($0 - 120\text{s}$) khi Node.js mở rộng trang bộ nhớ, tạo buffer socket và nạp cache SQLite.
+  2. *Memory Retention (Lưu giữ Trang):* Glibc malloc arena giữ lại các trang nhớ đã giải phóng thay vì trả lại OS kernel, làm RSS duy trì ở mức cao.
+  3. *Confirmed Memory Leak (Rò rỉ Được Chứng minh):* Khuyết tật kiến trúc trong `server.js` khi biến toàn cục `userCarts` tích lũy mảng item vô hạn mà không hề được dọn dẹp sau checkout.
+- **Giới hạn Kỹ thuật & Phạm vi Đo lường:**
+  - Script `monitor_resources.py` đọc thông số từ hệ điều hành qua `psutil` (Black-box RSS), không thể đo trực tiếp nội vi V8 Heap.
+  - Ước tính lý thuyết cho thấy 200 users tích lũy $\approx 0.2 - 0.4\text{ MB}$ trên V8 Heap sau 10 phút. Không quy chụp toàn bộ sự tăng trưởng RSS là do `userCarts`.
 - **Tên file kịch bản:** `test-plans/23120138_Endurance_20261114.jmx`.
 - **File log thô:** `logs/23120138_Endurance_20261114.jtl`.
 - **Thư mục báo cáo HTML:** `reports/endurance-html/`.
@@ -565,7 +564,7 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 | **Thời gian Tải Đỉnh** | $180\text{ s}$ (3 phút) | $60\text{ s}$ mỗi bậc ($300\text{ s}$ tổng) | $60\text{ s}$ tại đỉnh $120\text{ VU}$ | **$600\text{ s}$ (10 phút)** |
 | **Target Throughput** | $\approx 18.4\text{ req/s}$ | $\approx 12.3 \rightarrow 122.7\text{ req/s}$ | $\approx 6.1 \rightarrow 73.6\text{ req/s}$ | $\approx 18.4\text{ req/s}$ |
 | **Think-time Timer** | Uniform ($1500 + [0-1000]\text{ ms}$) | Uniform ($1500 + [0-1000]\text{ ms}$) | Uniform ($1500 + [0-1000]\text{ ms}$) | Uniform ($1500 + [0-1000]\text{ ms}$) |
-| **Tổng Thời gian Chạy** | **$250\text{ s}$** ($\sim 4.2\text{ phút}$) | **$350\text{ s}$** ($\sim 5.8\text{ phút}$) | **$255\text{ s}$** ($\sim 4.3\text{ phút}$) | **$670\text{ s}$** ($\sim 11.2\text{ phút}$) |
+| **Tổng Thời gian Chạy** | **$250\text{ s}$** ($\sim 4.2\text{ phút}$) | **$350\text{ s}$** ($\sim 5.8\text{ phút}$) | **$255\text{ s}$** ($\sim 4.3\text{ phút}$) | **$660\text{ s}$** ($11.0\text{ phút}$) |
 | **Quy ước Tên File JMX** | `23120138_Load_20261114.jmx` | `23120138_Stress_20261114.jmx` | `23120138_Spike_20261114.jmx` | `23120138_Endurance_20261114.jmx` |
 | **File Log Kết quả (.jtl)** | `23120138_Load_20261114.jtl` | `23120138_Stress_20261114.jtl` | `23120138_Spike_20261114.jtl` | `23120138_Endurance_20261114.jtl` |
 | **Thư mục Báo cáo HTML** | `reports/load-html/` | `reports/stress-html/` | `reports/spike-html/` | `reports/endurance-html/` |
@@ -594,6 +593,7 @@ Dưới đây là bảng đối chiếu kiểm toán toán học chéo giữa **
 | **3. SPIKE TEST** | | | | | | | | | |
 | - *Pha 1 & 5 (Nền)* | **10** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $1.23\text{ it/s}$ | **$6.13\text{ req/s}$** | $\approx \mathbf{6.1\text{ req/s}}$ | ✅ **PASS 100%** |
 | - *Pha 3 (Đỉnh xung)* | **120** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $14.72\text{ it/s}$ | **$73.62\text{ req/s}$** | $\approx \mathbf{73.6\text{ req/s}}$ | ✅ **PASS 100%** |
+| **4. ENDURANCE TEST** | **30** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $3.68\text{ it/s}$ | **$18.40\text{ req/s}$** | $\approx \mathbf{18.4\text{ req/s}}$ | ✅ **PASS 100%** |
 
 ---
 
