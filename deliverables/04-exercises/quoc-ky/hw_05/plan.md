@@ -59,7 +59,7 @@ flowchart TD
 | **1** | Thiết kế thông số tải (Little's Law), SLA, 3 Listeners độc lập | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `c3d0029` (Gate 1 Passed) |
 | **2** | Sinh bản thảo kịch bản JMeter `.jmx` (AI Draft) | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `c0ddb48` (Gate 2 Passed) |
 | **3** | Human Review, sửa lỗi AI, chạy Smoke test 1 VU xác thực luồng | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `9b62d56` (Gate 3 Passed) |
-| **4** | Thực thi Load / Stress / Spike Tests (Task 1) & chụp ảnh `htop` | `IN PROGRESS` 🔄 | Step 4.1 Load & 4.2 Stress Done ✅, Step 4.3 Spike Pending ⏳ | `logs/*{Load,Stress}*.jtl`, `evidence/*{load,stress}*.png` |
+| **4** | Thực thi Load / Stress / Spike Tests (Task 1) & chụp ảnh `htop` | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu toàn bộ 3 kịch bản | `logs/*{Load,Stress,Spike}*.jtl`, `evidence/*-run-monitor.png` |
 | **5** | Kiểm thử Ngâm Endurance Test (10–15p) đo ngưỡng bền & rò rỉ RAM | `PENDING` ⏳ | Chốt ngưỡng bền | Log Endurance, biểu đồ tài nguyên RSS |
 | **6** | Phân tích AI & Săn lỗi hiểu sai (Misinterpretation Hunt - Task 2) | `PENDING` ⏳ | Đối chất $\ge 3$ lỗi | Script `jtl_compare.py`, đối chiếu log thô |
 | **7** | Thẩm định tối ưu (Feasible vs Hallucinated) & Báo bug SUT (Task 2) | `PENDING` ⏳ | Duyệt danh sách bug | `docs/bug-report.md`, ảnh `evidence/bugs/` |
