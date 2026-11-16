@@ -225,13 +225,20 @@ flowchart LR
 
 #### 2.2.2. Bảng Hợp đồng API (Endpoint Contract) Đã Xác Minh từ Mã Nguồn
 
-| Endpoint & Method | Yêu cầu Headers & Auth | Request Body (Payload) | Response Kỳ vọng (Success) | Điều kiện & Mã Thất bại (Failure) | Thao tác DB / RAM Thực tế | Dẫn chứng Mã nguồn (`server.js`) |
-|---|---|---|---|---|---|---|
-| **`POST /api/login`** | `Content-Type: application/json`<br/>*Không cần token (Public)* | JSON: `{ email, password }` | HTTP `200`<br/>`{ message, token, user }` | - Sai email: HTTP `401`<br/>- Sai password: HTTP `401`<br/>- Bị khóa: HTTP `403`<br/>- Lỗi DB: HTTP `500` | - `SELECT * FROM users`<br/>- `UPDATE users SET login_attempts=0` (khi đúng) hoặc tăng `+2` (khi sai)<br/>- Ký `jwt.sign` trong RAM | Dòng 32–65 |
-| **`GET /api/products`** | *Public (Không cần Auth)* | Không có body (có query `?search=...` tùy chọn) | HTTP `200`<br/>Mảng JSON: `[...]` | - Lỗi DB: HTTP `500` trả về dạng HTML: `<h1>Database Error</h1>` | - `SELECT * FROM products`<br/>(Hỗ trợ concurrent readers) | Dòng 141–157 |
-| **`GET /api/products/:id`** | *Public (Không cần Auth)* | Không có body.<br/>Path param `:id` | HTTP `200`<br/>Object JSON: `{ id, name, price, ... }` | - Không tìm thấy ID: **Vẫn trả về HTTP `200` với body rỗng `{}`** | - `SELECT * FROM products WHERE id=?`<br/>- Ép kiểu `price` sang String nếu ID chẵn | Dòng 159–165 |
-| **`POST /api/cart`** | `Authorization: Bearer <token>`<br/>`Content-Type: application/json` | JSON bất kỳ (code không validate schema, kịch bản gửi `{ productId, quantity }`) | HTTP `200`<br/>`{ message: "Added to cart" }` | - Thiếu token: HTTP `401`<br/>- Token sai/hết hạn: HTTP `403` | **HOÀN TOÀN KHÔNG CHẠM DATABASE.**<br/>Chỉ thực hiện `userCarts[userId].push(req.body)` vào biến RAM toàn cục | Dòng 290–295<br/>(Khai báo `userCarts` ở dòng 14) |
-| **`POST /api/checkout`** | `Authorization: Bearer <token>`<br/>`Content-Type: application/json` | JSON: `{ total_amount, shipping_address }` | HTTP `200`<br/>`{ message, orderId }` | - Thiếu token: HTTP `401`<br/>- Token sai/hết hạn: HTTP `403`<br/>- Lỗi DB ghi: HTTP `500` | - `INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, 'pending', ?)`<br/>(Ghi SQLite đơn luồng) | Dòng 297–309 |
+| Step | Method | Endpoint | Headers | Request Body | Expected Status | Expected Response | Extracted Variables |
+| :---: | :---: | :--- | :--- | :--- | :---: | :--- | :--- |
+| **1** | `POST` | `/api/login` | - `Content-Type: application/json`<br/>- `Accept: application/json` | `{"email":"${email}","password":"${password}"}` | `200 OK` | `{"message":"Login successful","token":"...","user":{...}}` | `token` $\leftarrow$ `$.token`<br/>*(Default: `TOKEN_NOT_FOUND`)* |
+| **2** | `GET` | `/api/products` | - `Accept: application/json` | *(None / Empty)* | `200 OK` | Mảng JSON: `[{"id":1,"name":"...","price":...,...},...]` | *(None)* |
+| **3** | `GET` | `/api/products/${product_id}` | - `Accept: application/json` | *(None / Empty)* | `200 OK` | JSON Object: `{"id":${product_id},"name":"...","price":...,...}` | *(None)* |
+| **4** | `POST` | `/api/cart` | - `Authorization: Bearer ${token}`<br/>- `Content-Type: application/json`<br/>- `Accept: application/json` | `{"productId":${product_id},"quantity":1}` | `200 OK` | `{"message":"Added to cart"}` | *(None)* |
+| **5** | `POST` | `/api/checkout` | - `Authorization: Bearer ${token}`<br/>- `Content-Type: application/json`<br/>- `Accept: application/json` | `{"total_amount":${price},"shipping_address":"${shipping_address}"}` | `200 OK` | `{"message":"Checkout successful","orderId":<id>}` | `orderId` $\leftarrow$ `$.orderId`<br/>*(Kiểm tra `orderId > 0`)* |
+
+*Ghi chú kỹ thuật đối chiếu trực tiếp từ mã nguồn backend (`server.js`):*
+- **Step 1 (`POST /api/login` - dòng 32–65):** Public API. Đọc DB `SELECT * FROM users WHERE email=?`. Khi đúng: reset `login_attempts=0, locked_until=NULL` và ký JWT qua `jwt.sign({ id, role }, SECRET_KEY)`. Khi sai: tăng `login_attempts + 2`; nếu $\ge 3$ thì khóa $180\text{ s}$ (HTTP 403).
+- **Step 2 (`GET /api/products` - dòng 141–157):** Public API. Hỗ trợ đọc đồng thời (`SHARED` lock SQLite), trả về mảng danh sách sản phẩm.
+- **Step 3 (`GET /api/products/:id` - dòng 159–165):** Public API. Point query `SELECT * FROM products WHERE id=?`. Dòng 161 quy định nếu ID không tồn tại vẫn trả về HTTP 200 với body `{}` rỗng; dòng 162 ép kiểu String cho `price` nếu ID chẵn. Do đó Assertion bắt buộc kiểm tra `$.id == ${product_id}`.
+- **Step 4 (`POST /api/cart` - dòng 290–295):** Xác thực qua middleware `authenticateToken` (dòng 100–110, yêu cầu `Authorization: Bearer ${token}`). Dòng 293 thực hiện `userCarts[userId].push(req.body)` hoàn toàn trên biến RAM toàn cục, **không chạm Database SQLite** và không có tính chất ACID.
+- **Step 5 (`POST /api/checkout` - dòng 297–309):** Xác thực qua `authenticateToken`. Dòng 299 bóc tách `total_amount` và `shipping_address` từ request body; dòng 301–304 thực hiện câu lệnh ghi autocommit đơn lẻ: `INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, 'pending', ?)`. Phản hồi chứa `orderId: this.lastID`. Lưu ý: SUT không xóa `userCarts` sau checkout, dẫn đến rò rỉ bộ nhớ dài hạn trong bài test ngâm.
 
 #### 2.2.3. Bảng Phân loại Endpoint (Endpoint Classification)
 
@@ -426,7 +433,7 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
     - `Random Delay Maximum`: **`1000 ms`**
   - Phân phối kết quả: **$100\%$ mẫu** được đảm bảo chặt chẽ nằm trong khoảng $[1500, 2500]\text{ ms}$ ($1.5 - 2.5\text{ s}$).
   - Giá trị kỳ vọng toán học: $\bar{t} = 1500 + \frac{1000}{2} = 2000\text{ ms} = \mathbf{2.0\text{ s}}$.
-- **Vị trí và Số lượng Timer:** Đặt chính xác **4 Timer** làm phần tử con (child elements) của Sampler 2 (`GET /api/products`), Sampler 3 (`GET /api/products/:id`), Sampler 4 (`POST /api/cart`), và Sampler 5 (`POST /api/checkout`). Không đặt timer ở Sampler 1 (Login) và không đặt ở cấp Thread Group để bảo đảm không phát sinh timer thứ 5 ngoài ý muốn.
+- **Vị trí và Số lượng Timer (JMeter Scoping Rule):** Đặt chính xác **4 Timer** làm **phần tử con trực tiếp (child elements)** của Sampler 2 (`GET /api/products`), Sampler 3 (`GET /api/products/:id`), Sampler 4 (`POST /api/cart`), và Sampler 5 (`POST /api/checkout`). Tuyệt đối **KHÔNG** đặt timer ở cấp ngang hàng dưới `TransactionController` hoặc `ThreadGroup` (do cơ chế Scoping của JMeter: timer ở cấp cha sẽ tự động áp dụng lên *mọi* sampler con trong phạm vi, gây trễ lặp 4 lần = 8.0s trước mỗi sampler = 40.0s cả chu trình). Sampler 1 (`POST /api/login`) hoàn toàn không có timer để bảo đảm request login được gửi ngay lập tức khi thread khởi chạy.
 
 ---
 
@@ -434,6 +441,13 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 
 ##### a) Kịch bản 1: Load Test (Kiểm tra tải danh định & Nghiệm thu SLA)
 - **Mục tiêu:** Đo lường độ trễ (P95 $< 1000\text{ ms}$) và thông lượng của hệ thống dưới mức tải hoạt động thông thường dự kiến; xác nhận hệ thống đạt tiêu chuẩn SLA không có lỗi ($0\%$ HTTP 5xx).
+- **Kiến trúc Thread Group:** Single Native Standard ThreadGroup (`testclass="ThreadGroup"`):
+  - `ThreadGroup.num_threads`: **`30`** (VU).
+  - `ThreadGroup.ramp_time`: **`60`** (giây) $\implies$ Tốc độ gia tải êm ái: $0.5\text{ VU/s}$.
+  - `ThreadGroup.duration`: **`240`** (giây) = $60\text{s}$ (Ramp-up) + $180\text{s}$ (Steady State Hold).
+  - `ThreadGroup.delay`: `0` (Kích hoạt ngay khi bắt đầu test).
+  - `ThreadGroup.scheduler`: `true`.
+  - `LoopController.loops`: `-1` (Lặp vô hạn trong suốt duration).
 - **Số Virtual Users ($N$):** **$30\text{ VU}$** (Threads).
   - *Target E2E Throughput:* $X_{\text{E2E}} \approx 3.68\text{ tx/s}$.
   - *Target Request Throughput:* $X_{\text{req}} \approx 18.40\text{ req/s}$.
@@ -451,6 +465,16 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 
 ##### b) Kịch bản 2: Stress Test (Tải bậc thang tìm Breaking Point)
 - **Mục tiêu:** Ép tải vượt quá giới hạn thiết kế theo mô hình bậc thang tăng dần (*Stepping Load*) nhằm xác định chính xác **Breaking Point** và phân loại cơ chế gây nghẽn.
+- **Kiến trúc Thread Group (Stepping Multi-ThreadGroup):** Để đạt mô hình tải 5 bậc tăng dần mà không phụ thuộc plugin ngoài, kịch bản triển khai **5 Native Standard ThreadGroups** chạy song song (`TestPlan.serialize_threadgroups = false`) với cơ chế định thời lệch pha (*Startup Delay Staggering*):
+
+| Bậc Tải | Tên Thread Group | Số VU Thêm Mới | Concurrency Tích Lũy | Startup Delay | Ramp-up | Duration | Giai Đoạn Hoạt Động (Timeline) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bậc 1** | `TG_Step1_20VU` | **20** | **20 VU** | **`0 s`** | $10\text{ s}$ | **`350 s`** | $0\text{s} \rightarrow 350\text{s}$ (Chạy nền suốt phiên) |
+| **Bậc 2** | `TG_Step2_30VU` | **30** | **50 VU** | **`70 s`** | $10\text{ s}$ | **`280 s`** | $70\text{s} \rightarrow 350\text{s}$ (Kích hoạt sau Bậc 1) |
+| **Bậc 3** | `TG_Step3_50VU` | **50** | **100 VU** | **`140 s`** | $10\text{ s}$ | **`210 s`** | $140\text{s} \rightarrow 350\text{s}$ (Kích hoạt sau Bậc 2) |
+| **Bậc 4** | `TG_Step4_50VU` | **50** | **150 VU** | **`210 s`** | $10\text{ s}$ | **`140 s`** | $210\text{s} \rightarrow 350\text{s}$ (Kích hoạt sau Bậc 3) |
+| **Bậc 5** | `TG_Step5_50VU` | **50** | **200 VU** | **`280 s`** | $10\text{ s}$ | **`70 s`** | $280\text{s} \rightarrow 350\text{s}$ (Kích hoạt sau Bậc 4) |
+
 - **Mô hình Tải Bậc thang (5 Bậc):**
   - *Bậc 1:* **$20\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 12.3\text{ req/s}$ (Baseline Load).
   - *Bậc 2:* **$50\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 30.7\text{ req/s}$ (Moderate Load).
@@ -459,6 +483,7 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
   - *Bậc 5:* **$200\text{ VU}$** (Duy trì 60s) $\rightarrow$ Target Throughput: $\approx 122.7\text{ req/s}$ (Extreme Limit – chạm trần 201 user).
 - **Ramp-up giữa các bậc:** **$10\text{ giây}$** mỗi bậc (tốc độ gia tải từ $3$ đến $5\text{ VU/s}$).
 - **Tổng thời gian chạy:** $5 \times 60\text{ s} + 5 \times 10\text{ s} = \mathbf{350\text{ giây}}$ ($\approx 5.83\text{ phút}$).
+- **Chia sẻ Tài khoản An Toàn:** Cấu hình `data/users.csv` với `Sharing mode: All threads` bảo đảm con trỏ đọc CSV dùng chung xuyên suốt 5 Thread Groups; mỗi VU mới thức giấc sẽ nhận một tài khoản độc lập duy nhất từ pool 201 users, triệt tiêu nguy cơ tranh chấp hoặc khóa tài khoản giả tạo.
 - **Hệ thống Tiêu chí Đánh giá Tầng bậc:**
   1. *SLA Violation:* Khi P95 $\ge 2000\text{ ms}$ hoặc Error Rate $\ge 1.0\%$.
   2. *Performance Degradation (Suy thoái):* Khi P95 tăng dốc phi tuyến tính ($> 1500\text{ ms}$) và Actual Throughput đạt trạng thái bão hòa (*Throughput Plateau*), không tăng tỷ lệ thuận với số VU.
@@ -476,12 +501,15 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 
 ##### c) Kịch bản 3: Spike Test (Xung tải đột biến & Năng lực Tự phục hồi)
 - **Mục tiêu:** Kiểm tra khả năng hấp thụ sốc tải đột ngột (mô phỏng Flash Sale) và năng lực tự phục hồi (*self-healing*) của máy chủ sau khi xung tải kết thúc.
+- **Kiến trúc Thread Group (Dual Native ThreadGroup):** Sử dụng **2 Native Standard ThreadGroups** phối hợp:
+  1. `TG_Baseline_10VU`: `num_threads = 10`, `ramp_time = 5s`, `delay = 0s`, `duration = 255s`. Duy trì tải nền liên tục $\approx 6.13\text{ req/s}$ xuyên suốt toàn bộ phiên test từ $t=0\text{s} \rightarrow 255\text{s}$.
+  2. `TG_Spike_Burst_110VU`: `num_threads = 110`, `ramp_time = 10s`, `delay = 60s`, `duration = 70s`. Kích hoạt đúng tại $t=60\text{s}$, bơm vọt tải lên đỉnh **$120\text{ VU}$** ($10 + 110$) trong $10\text{s}$, duy trì đỉnh $60\text{s}$ ($t=70\text{s} \rightarrow 130\text{s}$), và tự động kết thúc lúc $t=130\text{s}$.
 - **Quy trình 5 Pha Tải Chi tiết:**
   - *Pha 1 (Pre-spike Baseline):* Duy trì **$10\text{ VU}$** trong **$60\text{ giây}$** ($X_{\text{req}} \approx 6.13\text{ req/s}$) để xác lập baseline ổn định.
   - *Pha 2 (Spike Surge):* Bơm vọt từ $10\text{ VU} \rightarrow \mathbf{120\text{ VU}}$ trong **$10\text{ giây}$** ($11\text{ VU/s}$).
   - *Pha 3 (Spike Hold):* Giữ nguyên đỉnh **$120\text{ VU}$** trong **$60\text{ giây}$** ($X_{\text{req}} \approx 73.62\text{ req/s}$) để tạo áp lực dồn ứ hàng đợi.
-  - *Pha 4 (Spike Drop):* Giảm đột ngột từ $120\text{ VU} \rightarrow \mathbf{10\text{ VU}}$ trong **$5\text{ giây}$**.
-  - *Pha 5 (Post-spike Cooldown):* Duy trì tải nền **$10\text{ VU}$** trong **$120\text{ giây}$** để theo dõi phục hồi.
+  - *Pha 4 (Spike Drop):* `TG_Spike_Burst` kết thúc duration $\implies$ tải rút đột ngột từ $120\text{ VU} \rightarrow \mathbf{10\text{ VU}}$ trong **$5\text{ giây}$**.
+  - *Pha 5 (Post-spike Cooldown):* `TG_Baseline` tiếp tục duy trì tải nền **$10\text{ VU}$** trong **$120\text{ giây}$** ($t=135\text{s} \rightarrow 255\text{s}$) để đo đạc phục hồi.
   - *Tổng thời gian chạy:** $60 + 10 + 60 + 5 + 120 = \mathbf{255\text{ giây}}$ ($4.25\text{ phút}$).
 - **Định nghĩa Định lượng về Recovery Time:**
   - *Thời điểm bắt đầu xả tải ($T_{\text{drop}}$):* Giây thứ $130$ của kịch bản test.
@@ -527,6 +555,8 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 | Thuộc tính Kịch bản | Kịch bản 1: Load Test | Kịch bản 2: Stress Test | Kịch bản 3: Spike Test | Kịch bản 4: Endurance Test |
 |---|---|---|---|---|
 | **Mục đích Trọng tâm** | Nghiệm thu SLA dưới tải danh định | Tìm Breaking Point & Cơ chế lỗi | Đo khả năng chống sốc & Tự phục hồi | Đo ngưỡng bền & Rò rỉ bộ nhớ dài hạn |
+| **Kiến trúc Thread Group** | **Single Native ThreadGroup** | **5 Native ThreadGroups** (Startup Delay Staggering) | **2 Native ThreadGroups** (Baseline + Burst) | **Single Native ThreadGroup** |
+| **Phụ thuộc Plugin Ngoài** | **Không (Zero-Dependency)** | **Không (Zero-Dependency)** | **Không (Zero-Dependency)** | **Không (Zero-Dependency)** |
 | **Loại Listener Độc quyền** | **Summary Report** *(Listener #1)* | **Aggregate Report** *(Listener #2)* | **Response Time Graph** *(Listener #3)* | Summary Report / Backend Listener |
 | **Mục đích của Listener** | Báo cáo nhanh Throughput, Avg, Min, Max toàn bài | Báo cáo chi tiết các phân vị trễ (P90, P95, P99, Error %) | Xem chi tiết diễn biến từng request theo trục thời gian spike | Theo dõi sự ổn định thông lượng qua thời gian ngâm 10 phút |
 | **Virtual Users ($N$)** | $30\text{ VU}$ cố định | $20 \rightarrow 50 \rightarrow 100 \rightarrow 150 \rightarrow 200\text{ VU}$ | Baseline: $10\text{ VU}$<br/>Peak: $120\text{ VU}$ | $30\text{ VU}$ cố định |
@@ -539,6 +569,31 @@ Nếu cấu hình `Constant Delay Offset = 2000 ms`, `Deviation = 500 ms`:
 | **Quy ước Tên File JMX** | `23120138_Load_20261114.jmx` | `23120138_Stress_20261114.jmx` | `23120138_Spike_20261114.jmx` | `23120138_Endurance_20261114.jmx` |
 | **File Log Kết quả (.jtl)** | `23120138_Load_20261114.jtl` | `23120138_Stress_20261114.jtl` | `23120138_Spike_20261114.jtl` | `23120138_Endurance_20261114.jtl` |
 | **Thư mục Báo cáo HTML** | `reports/load-html/` | `reports/stress-html/` | `reports/spike-html/` | `reports/endurance-html/` |
+
+##### Biện giải Kỹ thuật: Native Standard Thread Group vs. Plugin UltimateThreadGroup
+1. **Lý do loại bỏ phụ thuộc Plugin:**
+   - Để sử dụng `UltimateThreadGroup` (`kg.apc.jmeter.threads.UltimateThreadGroup`), hệ thống bắt buộc phải cài đặt 2 thư viện mở rộng: `jmeter-plugins-casutg` và `jmeter-plugins-cmn-jmeter` vào thư mục `lib/ext/` của JMeter.
+   - Khi chạy ở môi trường máy cá nhân, máy chấm điểm hoặc runner CI/CD không có sẵn plugin, kịch bản sẽ bị crash lập tức với lỗi `java.lang.ClassNotFoundException`.
+2. **Ưu thế của Giải pháp Native Multi-ThreadGroup:**
+   - Hoạt động ổn định trên **100% các phiên bản Apache JMeter 5.x tiêu chuẩn**.
+   - Bộ lập lịch JVM Scheduler của JMeter đảm bảo việc kích hoạt `TG_Step` và `TG_Spike_Burst` chính xác đến từng mili-giây theo các mốc thời gian đã định.
+   - Cơ chế chia sẻ `CSV Data Set Config` (`Sharing mode: All threads`) tự động bảo toàn việc phân phối tài khoản duy nhất cho từng luồng của các Thread Group song song, triệt tiêu nguy cơ trùng lặp account.
+
+##### Bảng Đối Chiếu Kiểm Toán Toàn Diện Tham Số Tải (Parameter Audit Table)
+Dưới đây là bảng đối chiếu kiểm toán toán học chéo giữa **Mô hình Little's Law đã duyệt ở Phase 1** và **Thông số Cấu hình JMX thực tế**:
+
+| Kịch bản / Giai đoạn | Số VU ($N$) | Avg Response Time ($T_{\text{resp}}$ Giả định) | Avg Think Time ($T_{\text{think}}$ Cấu hình) | Req / Iter ($k$) | Iteration Duration ($T_{\text{cycle}}$ Lý thuyết) | Target E2E Throughput ($X_{\text{E2E}}$ Tính toán) | Target Req Throughput ($X_{\text{req}}$ Phase 1) | Target Throughput trong Kịch bản JMX | Trạng thái Nhất quán (Audit Status) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. LOAD TEST** | **30** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $3.68\text{ it/s}$ | **$18.40\text{ req/s}$** | $\approx \mathbf{18.4\text{ req/s}}$ | ✅ **PASS 100%** |
+| **2. STRESS TEST** | | | | | | | | | |
+| - *Bậc 1 (Baseline)* | **20** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $2.45\text{ it/s}$ | **$12.27\text{ req/s}$** | $\approx \mathbf{12.3\text{ req/s}}$ | ✅ **PASS 100%** |
+| - *Bậc 2 (Moderate)* | **50** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $6.13\text{ it/s}$ | **$30.67\text{ req/s}$** | $\approx \mathbf{30.7\text{ req/s}}$ | ✅ **PASS 100%** |
+| - *Bậc 3 (Heavy)* | **100** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $12.27\text{ it/s}$ | **$61.35\text{ req/s}$** | $\approx \mathbf{61.4\text{ req/s}}$ | ✅ **PASS 100%** |
+| - *Bậc 4 (Stress)* | **150** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $18.40\text{ it/s}$ | **$92.02\text{ req/s}$** | $\approx \mathbf{92.0\text{ req/s}}$ | ✅ **PASS 100%** |
+| - *Bậc 5 (Extreme)* | **200** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $24.54\text{ it/s}$ | **$122.70\text{ req/s}$** | $\approx \mathbf{122.7\text{ req/s}}$ | ✅ **PASS 100%** |
+| **3. SPIKE TEST** | | | | | | | | | |
+| - *Pha 1 & 5 (Nền)* | **10** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $1.23\text{ it/s}$ | **$6.13\text{ req/s}$** | $\approx \mathbf{6.1\text{ req/s}}$ | ✅ **PASS 100%** |
+| - *Pha 3 (Đỉnh xung)* | **120** | $150\text{ ms}$ ($0.15\text{s}$) | $8000\text{ ms}$ ($8.0\text{s}$) | 5 | $8.150\text{ s}$ | $14.72\text{ it/s}$ | **$73.62\text{ req/s}$** | $\approx \mathbf{73.6\text{ req/s}}$ | ✅ **PASS 100%** |
 
 ---
 

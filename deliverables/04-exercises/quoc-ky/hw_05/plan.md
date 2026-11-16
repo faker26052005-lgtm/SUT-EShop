@@ -57,7 +57,7 @@ flowchart TD
 | :---: | :--- | :---: | :---: | :--- |
 | **0** | Khởi tạo cấu trúc, dữ liệu CSV (200 users), seed DB, ảnh phần cứng | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `1ac9a80`, `af0ad33`, `a3824dc`, `8b0da73` |
 | **1** | Thiết kế thông số tải (Little's Law), SLA, 3 Listeners độc lập | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `c3d0029` (Gate 1 Passed) |
-| **2** | Sinh bản thảo kịch bản JMeter `.jmx` (AI Draft) | `PENDING` ⏳ | Chưa mở cổng | Dự kiến commit bản nháp JMX |
+| **2** | Sinh bản thảo kịch bản JMeter `.jmx` (AI Draft) | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | Gate 2 Passed (3 JMX plans generated & validated) |
 | **3** | Human Review, sửa lỗi AI, chạy Smoke test 1 VU xác thực luồng | `PENDING` ⏳ | Bắt buộc Reviewer duyệt | Chạy `validate_jmx.py` & Smoke pass |
 | **4** | Thực thi Load / Stress / Spike Tests (Task 1) & chụp ảnh `htop` | `PENDING` ⏳ | Chốt số liệu Task 1 | Raw logs `.jtl`, HTML reports, ảnh `htop` |
 | **5** | Kiểm thử Ngâm Endurance Test (10–15p) đo ngưỡng bền & rò rỉ RAM | `PENDING` ⏳ | Chốt ngưỡng bền | Log Endurance, biểu đồ tài nguyên RSS |

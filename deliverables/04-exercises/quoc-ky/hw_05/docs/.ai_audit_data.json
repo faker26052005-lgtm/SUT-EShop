@@ -197,6 +197,46 @@
       "verdict": "VALID",
       "reasoning": "Nguyên tắc Zero Hallucination, ISTQB Performance Testing & Queueing Theory: Bóc tách rạch ròi giữa giả định lý thuyết, phép tính toán học và đo lường thực tế; loại bỏ hoàn toàn các ngộ nhận cào bằng Throughput và khắc phục nhược điểm đuôi trễ của Gaussian Timer.",
       "student_fix": "Sinh viên trực tiếp phản biện và yêu cầu chuẩn hóa toàn bộ các thông số: chuyển Timer sang Uniform 1500+1000ms, giữ Ramp-up 60s, đổi Listener Spike sang Response Time Graph, lập bảng Gap Analysis và kế hoạch Smoke Test 1 VU trong Mục 2.3 của docs/main-report.md."
+    },
+    {
+      "task": "Rà soát & Xác nhận Cơ chế Scoping Timer và Chuẩn hóa Think-time ở cả 3 kịch bản",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 14:47:59",
+      "prompt": "Xác nhận lại cấu hình Timer ở cả 3 kịch bản xem đã khớp với tài liệu kỹ thuật chưa?",
+      "output": "Đối chiếu chi tiết 4 tiêu chí: Uniform Random Timer (1500+1000ms), cơ chế JMeter Scoping bắt buộc là Child Element của Sampler 2, 3, 4, 5 (không đặt ở cấp ngang hàng tránh lặp 4 lần = 40s), TransactionController includeTimers=false và tính nhất quán trên Load, Stress, Spike.",
+      "verdict": "VALID",
+      "reasoning": "JMeter Element Scoping & Queueing Theory: Trong JMeter, Timer đặt ở cấp Controller sẽ áp dụng lên mọi sampler trong phạm vi đó; đặt làm Child Element bảo đảm timer chỉ delay trước sampler đích. Cấu hình Uniform 1500+1000ms bảo toàn tổng think-time 8.0s khớp với Little's Law.",
+      "student_fix": "Sinh viên trực tiếp chất vấn và yêu cầu làm rõ cơ chế scoping Timer trước khi tạo file XML JMX; xác nhận 4 Timers là Child Elements của Sampler 2, 3, 4, 5 và không có timer ở Sampler 1."
+    },
+    {
+      "task": "Rà soát & Chuẩn hóa Bảng API Contract 5 HTTP Samplers theo 8 cột chuẩn đối chiếu mã nguồn SUT",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 14:52:00",
+      "prompt": "Rà soát lại cấu trúc 5 HTTP Samplers trong Artifact Outline của cả ba kịch bản. Đối chiếu trực tiếp với mã nguồn SUT và API Contract đã được xác minh ở bước trước. Đặc biệt, cần bổ sung đầy đủ thông tin cho hai API: POST /api/cart, POST /api/checkout... Không tự suy diễn payload, status code hoặc response structure. Trình bày bảng API Contract cuối cùng với các cột: Step, Method, Endpoint, Headers, Request Body, Expected Status, Expected Response, Extracted Variables. Giữ nguyên thứ tự năm HTTP requests.",
+      "output": "Báo cáo đối chiếu chi tiết mã nguồn server.js dòng 32-65, 100-110, 141-165, 284-309; làm rõ bản chất /api/cart là RAM-only userCarts[userId] và /api/checkout nhận total_amount, shipping_address ghi SQLite orders; xuất bản Bảng API Contract cuối cùng chuẩn hóa 8 cột.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Test Design, API Contract Testing & Source Code Verification: Đối chiếu mã nguồn SUT để xác minh API contract trước khi sinh test script; loại bỏ suy diễn payload và kiểm soát rò rỉ bộ nhớ từ biến RAM userCarts.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo rà soát mã nguồn SUT, yêu cầu bổ sung thông tin chi tiết cho 2 API Transactional (POST /api/cart và POST /api/checkout), chuẩn hóa bảng hợp đồng API 8 cột đầy đủ và cập nhật Mục 2.2.2 docs/main-report.md."
+    },
+    {
+      "task": "Rà soát & Thiết kế Kiến trúc Thread Group (Native Multi-ThreadGroup vs Plugin) cho Load, Stress, Spike",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 14:57:21",
+      "prompt": "Rà soát phần thiết kế Thread Group của ba kịch bản Load, Stress và Spike. Hiện tại Artifact Outline mới mô tả tên Load Profile mà chưa xác định cụ thể cơ chế JMeter thực hiện. Hãy làm rõ: 1. Loại Thread Group... 2. Các thuộc tính cấu hình... 3. Cách triển khai Stepping Load cho Stress Test... 4. Cách triển khai Flash Spike cho Spike Test... 5. Khả năng thực thi chính xác các giai đoạn chuyển đổi tải. Nếu cần sử dụng JMeter Plugin: Nêu rõ tên plugin và Test Element, giải thích lý do, xác định yêu cầu cài đặt trong môi trường thực thi... Đảm bảo cấu hình đề xuất thực sự có thể biểu diễn Load Profile đã được thiết kế ở Phase 1.",
+      "output": "Phân tích đa chiều 2 phương án: Native Standard Thread Group (Zero-Dependency) vs UltimateThreadGroup Plugin (jmeter-plugins-casutg). Đề xuất kiến trúc chuẩn: Load dùng 1 ThreadGroup (30 VU, ramp 60s, dur 240s); Stress dùng 5 Native ThreadGroups song song với Startup Delay (20, 30, 50, 50, 50 VU tăng dần từng 70s, tổng 350s); Spike dùng 2 Native ThreadGroups (TG_Baseline 10 VU chạy 255s và TG_Spike_Burst 110 VU delay 60s dur 70s tạo đỉnh 120 VU và hồi phục 10 VU).",
+      "verdict": "VALID",
+      "reasoning": "JMeter Architecture, Test Execution Portability & Zero-Dependency Policy: Native Thread Groups sử dụng bộ lập lịch nội tại JVM Scheduler đảm bảo chuyển đổi tải chính xác từng giây mà không phụ thuộc file .jar ngoài. Giải pháp triệt tiêu hoàn toàn rủi ro ClassNotFoundException trên máy cá nhân và CI/CD runner.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo rà soát cơ chế thực thi của Thread Group, phân tích rủi ro môi trường khi dùng plugin, chốt phương án Native Multi-ThreadGroup với Startup Delay và cập nhật chi tiết vào Mục 2.3.3 và 2.3.4 của docs/main-report.md."
+    },
+    {
+      "task": "Kiểm toán & Đối chiếu Tham số Tải theo Little's Law và Rà soát Nhất quán Thông số Kịch bản JMX",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:04:11",
+      "prompt": "Tiến hành audit lại bảng tham số tải của ba kịch bản trong Artifact Outline. Mục tiêu là đảm bảo các thông số được sử dụng khi sinh JMX nhất quán với kết quả tính toán đã được phê duyệt ở Phase 1. Rà soát các thông số: Virtual Users, Average Response Time, Average Think Time, Requests per Iteration, Iteration Duration, Expected Throughput. Yêu cầu: 1. Truy xuất giá trị từng tham số về kết quả Phase 1. 2. Phân biệt rõ giá trị được tính toán, giá trị cấu hình và giá trị throughput kỳ vọng. 3. Kiểm tra phép tính Little's Law và các giả định được sử dụng. 4. Đối chiếu Target Throughput trong Outline với kết quả tính toán. 5. Nếu phát hiện sai lệch, chỉ rõ nguyên nhân và đề xuất điều chỉnh. Không tự ý thay đổi các thông số đã được phê duyệt. Trình bày bảng đối chiếu cho cả ba kịch bản. Không tạo file JMX.",
+      "output": "Báo cáo kiểm toán đối chiếu chi tiết: N, T_resp (150ms giả định), T_think (8.0s cấu hình qua 4 uniform timers), k=5, T_cycle=8.150s, X_req khớp 100% với Phase 1 (Load 18.4 req/s, Stress 12.3-122.7 req/s, Spike 6.1-73.6 req/s); làm rõ phân biệt ThreadGroup.duration=240s vs Wall-clock 250s và hiện tượng sụt giảm Actual Throughput khi server suy thoái theo mô hình tải đóng.",
+      "verdict": "VALID",
+      "reasoning": "Little's Law, Queueing Theory & Closed Workload Modelling: Kiểm toán toán học chéo giữa mô hình tải lý thuyết và cấu hình XML JMeter; bảo đảm tính nhất quán tuyệt đối về tham số trước khi sinh kịch bản.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo kiểm toán toàn diện bảng tham số tải, yêu cầu phân biệt rạch ròi giữa giá trị giả định (Assumed), giá trị cấu hình (Configured) và giá trị kỳ vọng (Target), đồng thời phê duyệt bảng đối chiếu cho cả 3 kịch bản."
     }
   ]
 }
