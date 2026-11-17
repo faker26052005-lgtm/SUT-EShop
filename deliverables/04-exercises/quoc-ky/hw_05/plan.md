@@ -62,8 +62,8 @@ flowchart TD
 | **4** | Thực thi Load / Stress / Spike Tests (Task 1) & chụp ảnh `htop` | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu toàn bộ 3 kịch bản | `logs/*{Load,Stress,Spike}*.jtl`, `evidence/*-run-monitor.png` |
 | **5** | Kiểm thử Ngâm Endurance Test (10–15p) đo ngưỡng bền & rò rỉ RAM | `COMPLETED` ✅ | Chốt ngưỡng bền | Log Endurance (14k samples), CSV tài nguyên (Drift 0.284MB/min) |
 | **6** | Phân tích AI & Săn lỗi hiểu sai (Misinterpretation Hunt - Task 2) | `COMPLETED` ✅ | Bắt trọn 4/4 lỗi AI bằng `jtl_compare.py` | Bảng đối chất Section 4, `claims.json`, Audit Log #34 |
-| **7** | Thẩm định tối ưu (Feasible vs Hallucinated) & Báo bug SUT (Task 2) | `PENDING` ⏳ | Duyệt danh sách bug | `docs/bug-report.md`, ảnh `evidence/bugs/` |
-| **8** | Đề xuất Continuous Performance Testing & Trade-offs (Task 3 - G9.6)| `PENDING` ⏳ | Duyệt sơ đồ CI/CD | Sơ đồ Mermaid, bài luận Trade-offs |
+| **7** | Thẩm định tối ưu (Feasible vs Hallucinated) & Báo bug SUT (Task 2) | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `63d73ee`, `7a3d33e`, `docs/bug-report.md`, GitHub Issues #189, #190 |
+| **8** | Đề xuất Continuous Performance Testing & Trade-offs (Task 3 - G9.6)| `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu Revision 3 | Sơ đồ Mermaid FSM, Dual-Baseline, 8 trục Trade-offs (Mục 7) |
 | **9** | Video Demo chính chủ, Skill Demo, xuất PDF, đóng gói nộp bài | `PENDING` ⏳ | Nghiệm thu toàn bài | `23120138_HW05_AI_Performance_100.zip` |
 
 ---
