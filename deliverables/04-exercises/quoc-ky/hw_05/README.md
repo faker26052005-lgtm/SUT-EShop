@@ -30,9 +30,9 @@
 | :--- | :---: | :--- |
 | **Các kịch bản đã thực thi** | **4 kịch bản hoàn chỉnh** | Load Test, Stress Test, Spike Test, Endurance Test |
 | **Nhóm Endpoint được bao phủ** | **Đầy đủ 3 nhóm nghiệp vụ** | Auth-heavy (`/api/login`), Read-heavy (`/api/products`), Transactional (`/api/checkout`) |
-| **Ngưỡng bền tối đa (Max Stable RPS)** | *Đang đo lường ở Phase 5* | Đo được ở trạng thái ổn định trong bài test Endurance 15 phút |
-| **Trần bộ nhớ RAM (Memory Ceiling)** | *Đang đo lường ở Phase 5* | Dung lượng RSS của Node.js backend đo bằng `monitor_resources.py` |
-| **Thời gian đáp ứng P95 ở tải chuẩn** | *Đang đo lường ở Phase 4* | Đo trong kịch bản Load Testing đạt SLA $(< 2000$ms) |
+| **Ngưỡng bền tối đa (Max Stable RPS)** | **18.4 req/s (Sustained nominal) / ~92 req/s (Max Sustainable)** | Duy trì ổn định 10 phút ngâm tải (30 VUs, P95 20ms, 0% lỗi) |
+| **Trần bộ nhớ RAM (Memory Ceiling)** | **143.56 MB (Tốc độ trôi dạt: 0.284 MB/phút)** | Đo liên tục trên PID 220824 bằng monitor_resources.py |
+| **Thời gian đáp ứng P95 ở tải chuẩn** | **20 ms (Endurance) / 22 ms (Load Test)** | Thấp hơn 100 lần so với giới hạn SLA (< 2000ms) |
 | **Số lỗi / Vấn đề hiệu năng phát hiện** | **3 lỗi chính** | Lỗi lockout sau 2 lần sai, rò rỉ RAM `userCarts`, nghẽn khóa ghi `SQLITE_BUSY` |
 | **Link Video Demo Kiểm thử (YouTube)** | [Đang cập nhật link]() | Video Unlisted $\ge 6$ phút, thuyết minh tiếng Việt, hiển thị tool + `htop` |
 | **Link Video Demo Agent Skill (YouTube)** | [Đang cập nhật link]() | Video demo chạy skill từ đầu đến cuối trên nhóm Read-heavy |

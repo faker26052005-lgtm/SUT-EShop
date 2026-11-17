@@ -327,6 +327,16 @@
       "verdict": "INVALID",
       "reasoning": "ISTQB Advanced Technical Test Analyst & Performance Testing Principles (Rigorous Workload Modeling & Empirical Zero-Hallucination): (1) Thiết kế tải bắt buộc phải đối chiếu Ground Truth của kịch bản đã nghiệm thu, không được suy diễn cơ học; (2) Cơ chế Scheduler của JMeter định nghĩa duration là tổng thời gian sống, việc đặt 600s với ramp-up 60s sẽ vi phạm yêu cầu ngâm tối thiểu 10 phút; (3) Về khoa học máy tính, cần phân biệt rõ rệt giữa Memory Growth (cấp phát trang ban đầu của V8/glibc), Memory Retention (lưu giữ trang) và Confirmed Memory Leak (tham chiếu không thể thu hồi). Tính toán lý thuyết cho thấy 200 users chỉ làm rò rỉ ~0.2-0.4MB trên V8 Heap, không thể giải thích cho việc tăng hàng chục MB RSS; (4) Giám sát tài nguyên phải định danh chính xác qua cổng lắng nghe (TCP 3000), không dùng chuỗi regex mơ hồ.",
       "student_fix": "Sinh viên kích hoạt Reviewer Gatekeeper Protocol, bắt lỗi toàn bộ các ngộ nhận của AI, ra lệnh đóng băng toàn bộ thao tác tạo file/chạy test để audit kỹ thuật. Buộc AI: (1) Định nghĩa lại 30 VUs = 100% Load Test, 60% Bậc 2 Stress Test; (2) Nâng duration lên 660s để đảm bảo steady-state >= 600s; (3) Định danh PID backend trực tiếp qua cổng 3000; (4) Phân tách rạch ròi 3 khái niệm bộ nhớ; (5) Giữ nguyên SummaryReport để tối ưu Non-GUI CLI. Sau khi AI hiệu chỉnh toàn diện, sinh viên mới chính thức phê duyệt tạo file test-plans/23120138_Endurance_20261114.jmx."
+    },
+    {
+      "task": "Thực thi Endurance Test 11 phút (30 VUs), Đo lường Ngưỡng Bền, Memory Drift và Bác bỏ Giả thuyết OOM (Phase 5)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-17 07:10:00",
+      "prompt": "Tôi đã chạy htop, tiếp theo cần chạy gì?... lệnh jmeter hiện tại không in ra các dòng log chạy tại terminal... đã thực hiện durance test xong",
+      "output": "Báo cáo phân tích Ground Truth và đo lường Ngưỡng bền: (1) Khởi chạy monitor tài nguyên nền PID 220824 và giải thích cặn kẽ hiện tượng Console Summariser im lặng do TransactionController.parent=true mà không ngắt bài test; (2) Trích xuất 14,181 mẫu từ logs/23120138_Endurance_20261114.jtl đạt 0.0% lỗi, P95 20ms, thông lượng 17.89 req/s; (3) Phân tích chuỗi 387 mẫu tài nguyên ghi nhận Memory Ceiling 143.56 MB, Delta RSS +2.84 MB (Drift Rate 0.284 MB/phút << 1.0 MB/phút SLA); (4) Luận giải biến userCarts chỉ rò rỉ ~0.22 MB lý thuyết, bác bỏ giả thuyết OOM; (5) Phát hiện độ trễ P95 checkout tăng từ 15ms lên 29ms (+93.3%) do CSDL nạp thêm 2,348 đơn hàng (tăng từ 6,480 lên 8,828 đơn).",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Technical Test Analyst & Empirical Systems Soak Verification: Endurance test đo lường tính ổn định lâu dài (Continuous Stability), phát hiện tích tụ tài nguyên (Resource Leakage) và độ suy thoái phân vị theo thời gian (Tail Latency Degradation). Việc duy trì 0% lỗi qua 14k requests, drift rate 0.284 MB/phút và đối soát khớp 100% số đơn hàng SQLite chứng minh hệ thống đạt chuẩn ngưỡng bền xuất sắc.",
+      "student_fix": "Sinh viên trực tiếp thực thi kịch bản trên terminal máy cá nhân, mở htop giám sát, chụp ảnh minh chứng kép evidence/endurance-run-monitor.png, chất vấn AI về trạng thái terminal, kiên trì chờ đủ 11 phút và phê duyệt cập nhật toàn diện kết quả thực nghiệm vào Section 3.5 Báo cáo chính."
     }
   ]
 }

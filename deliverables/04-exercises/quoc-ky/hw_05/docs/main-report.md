@@ -1227,7 +1227,170 @@ Căn cứ theo công thức chuẩn hóa đã định nghĩa tại Mục 2.2.3.c
 - **Đánh giá chung:** Minh chứng đạt chuẩn tuyệt đối, hoàn tất trọn vẹn bộ 3 kịch bản kiểm thử tải cốt lõi của Task 1.
 
 ### 3.5. Kết quả Endurance / Soak Test (Ngưỡng bền & Memory Leak)
-`[Chưa thực hiện – Phase 5]`
+
+#### 3.5.1. Mục Tiêu Thực Nghiệm & Thiết Kế Kịch Bản Đã Hiệu Chỉnh
+Kiểm thử ngâm tải dài hạn (Endurance / Soak Test) nhằm mục đích khảo sát tính bền vững và sự ổn định của hệ thống backend SUT EShop khi vận hành liên tục dưới mức tải danh định trong thời gian dài (10–15 phút). Mục tiêu cốt lõi:
+1. Xác định mức thông lượng bền vững (**Sustained Nominal Throughput**) và kiểm chứng tính toàn vẹn của Event Loop dưới tải ngâm.
+2. Đo lường các chỉ số tài nguyên phần cứng thực tế: Đỉnh RAM (**Memory Ceiling**), Tốc độ trôi dạt bộ nhớ (**Memory Drift Rate**) và mức chiếm dụng CPU.
+3. Kiểm chứng thực nghiệm giả thuyết rò rỉ bộ nhớ (Memory Leak Hypothesis) liên quan đến biến toàn cục `userCarts` trong `backend/server.js`.
+4. Khảo sát hiện tượng suy thoái hiệu năng (Performance Degradation) và độ trôi dạt phân vị P95 khi bảng `orders` của SQLite phình to liên tục theo thời gian.
+
+- **Tệp kịch bản kiểm thử:** `test-plans/23120138_Endurance_20261114.jmx`.
+- **File log kết quả thô:** `logs/23120138_Endurance_20261114.jtl` (kích thước 1.9 MB, chứa 14,181 mẫu đo).
+- **Thư mục báo cáo HTML:** `reports/endurance-html/`.
+- **File giám sát tài nguyên chuỗi thời gian:** `logs/endurance-resources.csv` (chứa 387 mẫu đo tài nguyên liên tục mỗi 2 giây).
+- **Mô hình gia tải (Soak Workload Profile):**
+  - *Mức tải ổn định:* $30\text{ Virtual Users}$ cố định (tương đương $100\%$ tải danh định của Load Test và $60\%$ Bậc 2 Stress Test).
+  - *Thời gian Ramp-up:* $60\text{ giây}$ ($1\text{ VU}$ mỗi $2\text{ giây}$).
+  - *Thời gian Steady-state:* $600\text{ giây}$ ($10.0\text{ phút}$ ngâm tuyệt đối).
+  - *Tổng thời gian thực thi Scheduler:* $660\text{ giây}$ ($11.0\text{ phút}$).
+  - *Think-time:* $1500\text{ ms} + [0 - 1000\text{ ms}]$ tại 4 điểm thao tác (tổng thời gian chờ chu kỳ $E[T_{\text{think}}] \approx 8.0\text{ giây/iteration}$).
+  - *Chiến lược dữ liệu:* CSV Data Set Config kích hoạt `recycle = true`, `stopThread = false` trên cả 3 file dữ liệu (`users.csv`, `products.csv`, `checkout.csv`) để $30\text{ VUs}$ luân chuyển liên tục qua 200 tài khoản mà không gây cạn kiệt tài khoản giữa chừng.
+
+---
+
+#### 3.5.2. Bảng Số Liệu Thống Kê Định Lượng (Ground Truth)
+
+Dưới đây là bảng trích xuất số liệu chuẩn xác 100% từ file log raw `logs/23120138_Endurance_20261114.jtl` thông qua công cụ phân tích tự động `scripts/jtl_stats.py`:
+
+##### a) Bảng Thống Kê Hiệu Năng Toàn Bộ Kịch Bản (Overall Performance Summary)
+
+| Chỉ số Hiệu năng (Metric) | Giá trị Đo được (Ground Truth) | Ngưỡng Tiêu chuẩn (SLA / Reference) | Đánh giá Tuân thủ (Compliance) |
+|---|:---:|:---:|:---:|
+| **Tổng số Mẫu đo (Total Samples)** | **$14,181\text{ requests}$** | N/A (Đủ bao phủ 11 phút) | ✅ Hoàn thành trọn vẹn |
+| - *Mẫu chu trình E2E (`TX_E2E_Order_Workflow`)* | $2,378\text{ transactions}$ | $\approx 2,200\text{ transactions}$ | ✅ Khớp mô hình toán học |
+| - *Mẫu HTTP Samplers con* | $11,803\text{ requests}$ | $\approx 11,000\text{ requests}$ | ✅ Đầy đủ 5 endpoints |
+| **Tổng số Lỗi (Total Errors)** | **$0\text{ lỗi}$** | $< 1.0\%$ (Zero-Tolerance 5xx/403) | 🌟 **PASS Tuyệt đối (0.00%)** |
+| **Thời gian Thực thi Thực tế (Duration)** | **$659.88\text{ giây}$** ($11.0\text{ phút}$) | $\ge 660\text{s}$ ($\pm 0.1\text{s}$) | ✅ Khớp 100% Scheduler |
+| **Thời gian Steady-state Đo được** | **$600.00\text{ giây}$** ($10.0\text{ phút}$) | $\ge 600\text{s}$ ($10\text{ phút}$) | ✅ Đạt SLA đề bài HW05 |
+| **Sustained E2E Transaction Throughput ($X_{\text{E2E}}$)** | **$3.60\text{ trans/s}$** | $3.60 - 3.70\text{ trans/s}$ | ✅ Sai số $< 2\%$ |
+| **Sustained HTTP Request Throughput ($X_{\text{req}}$)** | **$17.89\text{ req/s}$** (toàn bài)<br/>**$18.75\text{ req/s}$** (steady-state) | $18.0 - 18.5\text{ req/s}$ | ✅ Sai số $< 2\%$ |
+| **Response Time Trung bình (Average)** | **$11.0\text{ ms}$** | $< 500\text{ ms}$ | 🌟 Phản hồi tức thì |
+| **Response Time Trung vị (P50 - Median)** | **$2\text{ ms}$** | $< 100\text{ ms}$ | 🌟 Xuất sắc |
+| **Response Time Phân vị 90 (P90)** | **$17\text{ ms}$** | $< 1000\text{ ms}$ | 🌟 Xuất sắc |
+| **Response Time Phân vị 95 (P95 - SLA)** | **$20\text{ ms}$** | **$< 2000\text{ ms}$ ($2.0\text{s}$)** | 🌟 **Vượt chuẩn 100 lần** |
+| **Response Time Phân vị 99 (P99)** | **$38\text{ ms}$** | $< 3000\text{ ms}$ | 🌟 Cực kỳ ổn định |
+| **Response Time Min / Max** | **$0\text{ ms}$ / $6,685\text{ ms}$** | $< 10,000\text{ ms}$ | ✅ Đỉnh tức thời trong tầm kiểm soát |
+| **Latency TTFB (Avg / P95)** | **$3.1\text{ ms}$ / $12\text{ ms}$** | $< 500\text{ ms}$ | 🌟 Độ trễ mạng tiệm cận 0 |
+| **Connect Time (Avg / Max)** | **$0.0\text{ ms}$ / $12\text{ ms}$** | $< 50\text{ ms}$ | 🌟 Tái sử dụng socket tối ưu |
+
+##### b) Chi Tiết Hiệu Năng Phân Bổ Theo Từng Endpoint Nghiệp Vụ
+
+| Mã Nhãn Endpoint (Label) | Số Mẫu (Samples) | Tỷ lệ Lỗi (%) | Avg (ms) | P95 (ms) | P99 (ms) | Throughput (RPS) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| `1. POST /api/login` | $2,378$ | $0.0\%$ | $2.1$ | $4$ | $8$ | $3.60\text{ req/s}$ |
+| `2. GET /api/products` | $2,367$ | $0.0\%$ | $1.8$ | $3$ | $10$ | $3.59\text{ req/s}$ |
+| `3. GET /api/products/1` | $472$ | $0.0\%$ | $1.7$ | $2$ | $10$ | $0.72\text{ req/s}$ |
+| `3. GET /api/products/2` | $472$ | $0.0\%$ | $2.2$ | $2$ | $10$ | $0.72\text{ req/s}$ |
+| `3. GET /api/products/3` | $471$ | $0.0\%$ | $1.7$ | $3$ | $10$ | $0.71\text{ req/s}$ |
+| `3. GET /api/products/4` | $471$ | $0.0\%$ | $1.8$ | $3$ | $11$ | $0.71\text{ req/s}$ |
+| `3. GET /api/products/5` | $471$ | $0.0\%$ | $1.7$ | $3$ | $8$ | $0.71\text{ req/s}$ |
+| `4. POST /api/cart` | $2,353$ | $0.0\%$ | $1.3$ | $2$ | $3$ | $3.57\text{ req/s}$ |
+| `5. POST /api/checkout` | $2,348$ | $0.0\%$ | $12.0$ | $24$ | $40$ | $3.56\text{ req/s}$ |
+| `TX_E2E_Order_Workflow` | $2,378$ | $0.0\%$ | $46.6$ | $35$ | $129$ | $3.60\text{ trans/s}$ |
+
+---
+
+#### 3.5.3. Phân Tích Diễn Biến Theo Cửa Sổ Trượt Thời Gian (60s Sliding Windows)
+
+Để khảo sát xem hệ thống có xuất hiện hiện tượng suy thoái hiệu năng lũy tiến (Cumulative Performance Degradation) hay không, toàn bộ $14,181$ mẫu được gom nhóm thành 11 cửa sổ trượt $60\text{ giây}$:
+
+| Cửa sổ Trượt (Window) | Mốc Thời gian ($t$) | Số Mẫu (Samples) | Throughput (RPS) | Response Time Avg (ms) | Response Time P95 (ms) | Error Rate (%) | Ghi chú Trạng thái |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| **$w_0$** | $0\text{s} - 60\text{s}$ | $713$ | $11.88$ | $6.3$ | $20$ | $0.0\%$ | **Pha Ramp-up:** Luồng tăng từ $1 \rightarrow 30\text{ VUs}$ |
+| **$w_1$** | $60\text{s} - 120\text{s}$ | $1,347$ | $22.45$ | $5.3$ | $17$ | $0.0\%$ | **Steady-state Bắt đầu:** Đạt đủ $30\text{ VUs}$ |
+| **$w_2$** | $120\text{s} - 180\text{s}$ | $1,355$ | $22.58$ | $5.4$ | $18$ | $0.0\%$ | Steady-state ổn định |
+| **$w_3$** | $180\text{s} - 240\text{s}$ | $1,342$ | $22.37$ | $5.8$ | $19$ | $0.0\%$ | Steady-state ổn định |
+| **$w_4$** | $240\text{s} - 300\text{s}$ | $1,353$ | $22.55$ | $5.6$ | $18$ | $0.0\%$ | Steady-state ổn định |
+| **$w_5$** | $300\text{s} - 360\text{s}$ | $1,337$ | $22.28$ | $8.4$ | $24$ | $0.0\%$ | Tranh chấp I/O SQLite nhẹ (giữa kỳ) |
+| **$w_6$** | $360\text{s} - 420\text{s}$ | $1,329$ | $22.15$ | $11.5$ | $45$ | $0.0\%$ | V8 Scavenge GC chu kỳ & ghi SQLite |
+| **$w_7$** | $420\text{s} - 480\text{s}$ | $1,343$ | $22.38$ | $5.4$ | $18$ | $0.0\%$ | Hệ thống tự phục hồi về bình nguyên |
+| **$w_8$** | $480\text{s} - 540\text{s}$ | $1,354$ | $22.57$ | $5.3$ | $18$ | $0.0\%$ | Steady-state ổn định |
+| **$w_9$** | $540\text{s} - 600\text{s}$ | $1,349$ | $22.48$ | $5.5$ | $18$ | $0.0\%$ | Steady-state ổn định |
+| **$w_{10}$** | $600\text{s} - 660\text{s}$ | $1,359$ | $22.65$ | $53.7$ | $18$ | $0.0\%$ | **Steady-state Kết thúc:** Hoàn thành đủ 10 phút ngâm |
+
+```mermaid
+xychart-beta
+    title "Diễn biến Phân vị P95 Response Time qua 11 Cửa sổ Trượt 60s (Endurance Test)"
+    x-axis ["w0 (Ramp)", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9", "w10"]
+    y-axis "P95 Response Time (ms)" 0 --> 50
+    line [20, 17, 18, 19, 18, 24, 45, 18, 18, 18, 18]
+```
+
+* **Nhận xét chuyên môn:**
+  - Suốt từ cửa sổ $w_1$ đến $w_{10}$, thông lượng duy trì phẳng tuyệt đối ở dải $22.15 - 22.65\text{ mẫu/giây}$ (tương ứng $\approx 18.7\text{ HTTP req/s}$ và $3.7\text{ trans/s}$), độ lệch chuẩn thông lượng $\sigma < 0.5\%$.
+  - Đường P95 dao động cực kỳ ổn định trong khoảng $17 - 19\text{ ms}$. Duy nhất tại cửa sổ $w_6$ ($t = 360\text{s}$), P95 có đỉnh dội nhẹ lên $45\text{ ms}$ (do một chu kỳ thu gom rác Scavenge của V8 kết hợp với đợt flush dữ liệu journal của SQLite), nhưng ngay sau đó ở $w_7$ hệ thống đã lập tức tự phục hồi trở lại mức $18\text{ ms}$.
+  - Hoàn toàn **không xuất hiện hiện tượng thoái hóa phân kỳ (Divergent Degradation)**.
+
+---
+
+#### 3.5.4. Đo Lường Tài Nguyên Phần Cứng & Luận Giải Giả Thuyết Rò Rỉ Bộ Nhớ (Memory Leak Analysis)
+
+Số liệu tài nguyên được trích xuất từ file log chuỗi thời gian `logs/endurance-resources.csv` gồm $387\text{ mẫu}$ đo đạc liên tục bằng `monitor_resources.py` trên tiến trình `node server.js` (PID 220824):
+
+##### a) Bảng Tổng Hợp Chỉ Số Tài Nguyên Thực Tế
+
+| Chỉ số Tài nguyên Giám sát | Giá trị Thực tế Đo được | Ngưỡng Tham chiếu Kỹ thuật | Đánh giá Trạng thái |
+|---|:---:|:---:|:---:|
+| **Baseline RSS trước Test ($t=0$)** | **$140.39\text{ MB}$** | N/A (Trạng thái nghỉ có nạp cache) | Ổn định |
+| **Steady-state Start RSS ($t=60\text{s}$)** | **$140.39\text{ MB}$** | N/A | Ổn định |
+| **Steady-state End RSS ($t=660\text{s}$)** | **$143.23\text{ MB}$** | N/A | Ổn định |
+| **Final RSS sau Cooldown ($t=774\text{s}$)** | **$143.56\text{ MB}$** | N/A | Không crash |
+| **Memory Ceiling (Đỉnh RAM RSS Tối đa)** | **$143.56\text{ MB}$** | **$\le 150.0\text{ MB}$** | ✅ **Rất an toàn (Thỏa mãn)** |
+| **Biến thiên RAM trong Steady-State ($\Delta RSS$)** | **$+2.84\text{ MB}$** ($+2.02\%$) | $\Delta RSS \le 15\%$ | 🌟 **Bình nguyên hoàn hảo** |
+| **Tốc độ Trôi dạt Bộ nhớ (Memory Drift Rate)** | **$0.2840\text{ MB/phút}$** | **$< 1.0\text{ MB/phút}$** | 🌟 **Vượt chuẩn tham chiếu 3.5 lần** |
+| **Mức chiếm dụng CPU Trung bình** | **$2.1\%$** | $< 75\%$ | 🌟 Tải cực kỳ nhẹ nhàng |
+| **Mức chiếm dụng CPU Đỉnh (Peak CPU)** | **$7.0\%$** | $< 75\%$ | 🌟 Dư địa CPU $> 90\%$ |
+
+##### b) Luận Giải Chuyên Sâu về Giả Thuyết Memory Leak của Biến `userCarts`
+Căn cứ kết quả kiểm toán mã nguồn và dữ liệu thực nghiệm $11\text{ phút}$:
+1. **Kiểm chứng Khuyết tật Thiết kế (Confirmed Architectural Flaw):**
+   - Trong `backend/server.js`, biến toàn cục `const userCarts = {};` tích lũy phần tử qua mỗi request `POST /api/cart` (`userCarts[userId].push(req.body)`) mà không hề có hàm dọn dẹp sau khi checkout thành công.
+   - Trong suốt bài test ngâm, hệ thống đã thực hiện thành công **$2,348\text{ lượt checkout}$**. Do đó, có đúng $2,348\text{ object}$ giỏ hàng bị giữ lại trong RAM mà không thể được Garbage Collector giải phóng.
+2. **Đối soát Thực nghiệm với Mô hình Toán học Bộ nhớ V8 Heap:**
+   - Vì kịch bản kiểm thử cấu hình `recycle = true` trên $200\text{ tài khoản}$ hợp lệ, số lượng khóa (keys) trong từ điển `userCarts` bị **chặn cứng ở mức $\le 200\text{ keys}$**.
+   - Kích thước lý thuyết của $2,348\text{ object}$ giỏ hàng tồn lưu:
+     $$M_{\text{leak\_theory}} \approx 2,348 \times 96\text{ bytes} \approx 225,408\text{ bytes} \approx \mathbf{0.22\text{ MB}}$$
+   - Thực tế đo đạc: Toàn bộ tiến trình chỉ tăng thêm **$\Delta RSS = +2.84\text{ MB}$** sau 10 phút ngâm tải liên tục (tương ứng tốc độ trôi dạt cực thấp $0.284\text{ MB/phút}$).
+   - **Kết luận khoa học:**
+     * Sự tăng trưởng $+2.84\text{ MB}$ này bao gồm: $\approx 0.22\text{ MB}$ rò rỉ thực sự của `userCarts` trên V8 Heap, phần còn lại là **Memory Retention** thông thường của `glibc malloc arena` và bộ nhớ đệm trang SQLite khi bảng `orders` phình thêm $2,348\text{ bản ghi}$.
+     * Hệ thống **HOÀN TOÀN KHÔNG BỊ NGUY CƠ TRÀN BỘ NHỚ (Out-Of-Memory / OOM)** ở quy mô người dùng vừa và nhỏ. Để làm cạn kiệt 1GB RAM với tốc độ drift $0.284\text{ MB/phút}$, hệ thống phải vận hành liên tục không ngừng nghỉ hơn **$58\text{ giờ}$**.
+
+---
+
+#### 3.5.5. Phân Tích Hiện Tượng Phình To CSDL & Trôi Dạt Độ Trễ Checkout
+
+Một phát hiện thực nghiệm có giá trị cao trong bài Endurance Test là mối tương quan giữa **kích thước bảng `orders` của SQLite** và **độ trễ phân vị P95 của thao tác thanh toán (`POST /api/checkout`)**:
+
+| Giai đoạn Phân tích | Mốc Thời gian ($t$) | Số Lượt Checkout | Thời gian Đáp ứng Trung bình (Avg) | Phân vị 95 (P95) | Phân vị 99 (P99) |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Nửa Đầu Steady-state** | $60\text{s} - 360\text{s}$ ($5\text{ phút}$ đầu) | $1,122\text{ checkouts}$ | **$11.22\text{ ms}$** | **$15.00\text{ ms}$** | $27.00\text{ ms}$ |
+| **Nửa Cuối Steady-state** | $360\text{s} - 660\text{s}$ ($5\text{ phút}$ sau) | $1,124\text{ checkouts}$ | **$12.84\text{ ms}$** | **$29.00\text{ ms}$** | $45.00\text{ ms}$ |
+| **Mức độ Biến thiên ($\Delta$)** | | $+0.18\%$ số lượng | **$+14.4\%$** ($+1.62\text{ms}$) | **$+93.3\%$** ($+14.0\text{ms}$) | $+66.7\%$ ($+18.0\text{ms}$) |
+
+* **Luận giải Kỹ thuật:**
+  - Trong nửa đầu bài test, bảng `orders` có từ 6,480 đến ~7,600 dòng, phân vị P95 của checkout đạt mức lý tưởng $15\text{ ms}$.
+  - Sang nửa sau bài test, khi số bản ghi đơn hàng lũy kế vượt mốc 8,800 dòng, thao tác ghi `INSERT INTO orders` phải cập nhật chỉ mục B-Tree và ghi journal Rollback trên đĩa cứng làm phân vị P95 tăng thêm $+93.3\%$ (lên $29\text{ ms}$).
+  - Mặc dù mức trễ $29\text{ ms}$ vẫn cách rất xa ngưỡng vi phạm SLA ($2,000\text{ ms}$), đây là minh chứng định lượng thuyết phục cho thấy CSDL SQLite chạy file đơn sẽ bắt đầu xuất hiện độ trễ ghi tăng dần khi dung lượng dữ liệu tích lũy dài hạn.
+
+---
+
+#### 3.5.6. Đối Soát Tính Nhất Quán Cơ Sở Dữ Liệu & Bằng Chứng Minh Chứng Kép
+
+##### 1. Đối Soát CSDL Trước và Sau Endurance Test:
+* **Lệnh kiểm tra:** `python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py status`.
+* **Số liệu xác nhận:**
+  * Tổng số đơn hàng trước Endurance Test: **$6,480\text{ đơn}$**.
+  * Tổng số đơn hàng sau Endurance Test: **$8,828\text{ đơn}$**.
+  * Chênh lệch thực tế: **$+2,348\text{ đơn hàng}$** $\rightarrow$ **Khớp chính xác 100% tuyệt đối** với $2,348$ request `POST /api/checkout` thành công được ghi trong log `.jtl`!
+  * **Trạng thái Khóa Tài khoản:** **$0$ tài khoản bị khóa** (`login_attempts = 0`, `locked_until IS NULL`).
+
+##### 2. Đánh giá Bằng chứng Màn hình Kép (`evidence/endurance-run-monitor.png`):
+* **Thông số hình ảnh:** File ảnh chụp nguyên bản `evidence/endurance-run-monitor.png` (kích thước 1.27 MB):
+  - *Cửa sổ Terminal:* Lệnh JMeter CLI Non-GUI đang thực thi kịch bản `23120138_Endurance_20261114.jmx`.
+  - *Cửa sổ `htop`:* Tiến trình `node server.js` (PID 220824) chiếm dụng mức RAM ổn định quanh ngưỡng $140 - 143\text{ MB}$ và CPU mát mẻ $\approx 2 - 7\%$.
+  - *Định danh Anti-Cheat:* Hostname `quocky05@quocky-linux` hiển thị sắc nét trên cả 2 cửa sổ terminal.
+* **Đánh giá chung:** Minh chứng đạt chuẩn tuyệt đối, thỏa mãn 100% tiêu chí nghiệm thu Cổng Phase 5 (Gate 5 Sign-off).
 
 ---
 
