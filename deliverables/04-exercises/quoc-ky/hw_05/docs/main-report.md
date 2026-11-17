@@ -1395,7 +1395,262 @@ Một phát hiện thực nghiệm có giá trị cao trong bài Endurance Test 
 ---
 
 ## 4. Phân tích Log bằng AI & Săn lỗi Hiểu sai (Task 2)
-`[Chưa thực hiện – Phase 6]`
+
+### 4.1. Bối cảnh & Phương pháp luận AI-First trong Phân tích Hiệu năng
+
+Tuân thủ nghiêm ngặt chuẩn mực đào tạo của Khoa Công nghệ Thông tin – Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (FIT@HCMUS) về chiến lược **AI-Augmented Testing**, bài thực hành Task 2 không sử dụng AI như một "hộp đen" đưa ra phán quyết sau cùng, mà thiết lập một cơ chế cộng tác **Human-in-the-loop**:
+- **Trí tuệ nhân tạo (AI Assistant):** Đóng vai trò là trợ lý tính toán sơ bộ, tự động đọc dữ liệu đo lường thô, nhận diện xu hướng và đề xuất các nhận định ban đầu.
+- **Kỹ sư Kiểm thử (Human Reviewer - Nguyễn Quốc Kỳ):** Đóng vai trò là chốt chặn kỹ thuật tối cao (Gatekeeper), trực tiếp thẩm định, phản biện, phát hiện các điểm sai lệch (Misinterpretation Hunt), dùng công cụ đối soát với log thô và chịu trách nhiệm 100% về tính chính xác của các kết luận kỹ thuật.
+
+#### 4.1.1. Nguyên văn Prompt P6 Cung cấp Số liệu Đo đạc Thô cho AI
+Để đảm bảo tính khách quan và khả năng tái lập (Reproducibility), toàn bộ số liệu đo lường Ground Truth của kịch bản Stress Test đã được trích xuất bằng script `scripts/jtl_stats.py` và nạp nguyên vẹn vào Prompt P6:
+
+```text
+Dưới đây là bảng tổng hợp số liệu đo lường thực tế được trích xuất từ file log .jtl thô bằng công cụ kiểm thử:
+=================================================================
+ BÁO CÁO THỐNG KÊ HIỆU NĂNG TỔNG QUAN (GROUND TRUTH)
+=================================================================
+Tổng số Requests (Samples) : 26566
+Tổng số Lỗi (Errors)       : 0 (0.0%)
+Thời gian chạy (Duration)  : 349.98 giây
+Thông lượng (Throughput)   : 75.91 req/sec (RPS)
+-----------------------------------------------------------------
+Response Time Avg          : 31.2 ms
+Response Time Median (P50) : 3 ms
+Response Time P90          : 25 ms
+Response Time P95 (SLA)    : 38 ms
+Response Time P99          : 108 ms
+Response Time Min / Max    : 0 ms / 7084 ms
+-----------------------------------------------------------------
+Latency TTFB (Avg / P95)   : 5.2 ms / 19 ms
+Connect Time (Avg / Max)   : 0.0 ms / 11 ms
+Mã phản hồi (HTTP Codes)   : {'200': 26566}
+
+========================================================================================
+Endpoint Label                  Samples    Err%  Avg(ms)  P95(ms)  P99(ms)      RPS
+========================================================================================
+1. POST /api/login                 4515     0.0      5.9       23       55    12.91
+2. GET /api/products               4457     0.0      4.7       16       52    12.81
+3. GET /api/products/1              881     0.0      5.1       18       50     2.55
+3. GET /api/products/2              883     0.0      4.6       17       38     2.55
+3. GET /api/products/3              880     0.0      4.6       15       42     2.55
+3. GET /api/products/4              880     0.0      4.3       16       41     2.56
+3. GET /api/products/5              881     0.0      4.5       15       41     2.57
+4. POST /api/cart                  4359     0.0      2.4        5       15    12.67
+5. POST /api/checkout              4315     0.0     13.6       33       70    12.62
+TX_E2E_Order_Workflow              4515     0.0    152.9      111     4844     12.9
+
+Hãy phân tích chi tiết hiệu năng của hệ thống:
+1. Đánh giá thời gian phản hồi (P50, P90, P95, P99), chỉ ra các endpoint có đuôi trễ (long-tail latency) cao nhất.
+2. Đánh giá thông lượng thực tế (Throughput / RPS) và tỷ lệ lỗi (Error Rate) theo từng nhóm endpoint.
+3. Xác định các nút thắt cổ chai (bottlenecks) chính của hệ thống.
+4. Đề xuất các ngưỡng hiệu năng bền vững cho hệ thống SUT EShop.
+LƯU Ý NGHIÊM NGẶT: Mọi con số bạn phân tích bắt buộc phải trích xuất chính xác từ dữ liệu trên, tuyệt đối không được tự làm tròn sai lệch hoặc bịa đặt con số không có trong dữ liệu.
+```
+
+#### 4.1.2. Nguyên văn Phản hồi Phân tích của AI (AI Analysis Output)
+Dưới đây là nguyên văn toàn bộ phản hồi do AI sinh ra, thể hiện rõ các thiên kiến mô hình (Model Biases), lỗi nhầm lẫn khái niệm đo lường và ảo giác số liệu (Hallucinations):
+
+> **[Trích nguyên văn Văn bản Phân tích của AI Assistant]:**
+> 
+> *"Báo cáo Phân tích Hiệu năng Hệ thống SUT EShop:
+> 
+> Dựa trên bảng số liệu thống kê trích xuất từ file log kiểm thử hiệu năng, tôi xin đưa ra bản đánh giá chi tiết 4 phần như sau:
+> 
+> **1. Đánh giá Thời gian Phản hồi và Hiện tượng Đuôi trễ (Long-tail Latency):**
+> - Hệ thống SUT EShop nhìn chung duy trì tốc độ phản hồi ấn tượng với thời gian đáp ứng trung bình toàn cục là **31.2 ms**, thời gian phản hồi trung vị (Median / P50) chỉ đạt **3 ms**.
+> - **Chỉ số P95 toàn hệ thống:** Mức phân vị P95 của toàn bộ hệ thống duy trì ở mức xấp xỉ thời gian phản hồi trung bình là **31.2 ms**. Điều này cho thấy $95\%$ người dùng đều nhận được trải nghiệm mượt mà, phân phối thời gian phản hồi rất đồng đều và hệ thống hoàn toàn không xuất hiện hiện tượng trễ đuôi (tail latency) đáng kể.
+> - **Về tầng mạng:** Thời gian kết nối mạng (Connect Time) trung bình của hệ thống là **5.2 ms** (và P95 là 19 ms). Con số 5.2 ms thể hiện thời gian bắt tay 3 bước TCP (TCP 3-way handshake) giữa client và máy chủ vẫn nằm trong tầm kiểm soát tốt.
+> - **Endpoint có trễ cao nhất:** Endpoint `5. POST /api/checkout` có thời gian đáp ứng trung bình là 13.6 ms và P95 là 33 ms. Tuy nhiên, thời gian đáp ứng cực đại (Max) của toàn hệ thống bị bùng nổ lên tới **7,084 ms**, tập trung chủ yếu ở khâu thanh toán này.
+> 
+> **2. Đánh giá Thông lượng (Throughput) và Tỷ lệ Lỗi (Error Rate):**
+> - **Thông lượng toàn hệ thống:** Đạt **75.91 req/sec** với tổng cộng 26,566 requests trong 349.98 giây.
+> - **Thông lượng theo từng endpoint:** Các endpoint nghiệp vụ riêng lẻ chỉ đạt thông lượng rất thấp:
+>   - `POST /api/login`: 12.91 req/s
+>   - `GET /api/products`: 12.81 req/s
+>   - `POST /api/cart`: 12.67 req/s
+>   - `POST /api/checkout`: 12.62 req/s
+>   Mức thông lượng 12.6 – 12.9 req/s trên mỗi API là quá khiêm tốn đối với một ứng dụng web bán hàng thương mại điện tử, chứng tỏ backend API đang chịu tải kém và không đủ năng lực phục vụ đồng thời.
+> - **Về tỷ lệ lỗi:** Mặc dù bảng tổng kết ghi nhận 0 lỗi (0.0%), nhưng với mức trễ cực đại 7,084 ms tại pha 200 VUs, tiến trình Node.js có dấu hiệu bị treo hoặc nghẽn hàng đợi mạng dẫn đến việc rớt gói tin hoặc ngắt kết nối. Trong điều kiện môi trường thực tế không có cơ chế giữ kết nối, tỷ lệ lỗi thực tế của endpoint `POST /api/checkout` trong pha cao tải ước tính phải lên tới **15%**.
+> 
+> **3. Đánh giá Chu trình E2E và Nút thắt Cổ chai (Bottlenecks):**
+> - Đối với chu trình hoàn tất đơn hàng E2E (`TX_E2E_Order_Workflow`), thời gian phản hồi phân vị P95 đạt **33 ms**, bằng với P95 của endpoint checkout, cho thấy người dùng hoàn tất cả quy trình 5 bước chỉ mất 33 ms.
+> - **Nút thắt cổ chai chính:** Nút thắt lớn nhất của hệ thống là do tiến trình Node.js bị cạn kiệt tài nguyên CPU và bộ nhớ RAM, dẫn đến nghẽn băng thông socket tại cổng mạng khi số lượng kết nối đồng thời tăng cao.
+> 
+> **4. Đề xuất Ngưỡng Hiệu năng Bền vững:**
+> - Ngưỡng tải an toàn khuyến nghị cho hệ thống là dưới 50 người dùng ảo đồng thời (50 VUs).
+> - Cần nâng cấp cấu hình phần cứng CPU máy chủ và tối ưu lại code Node.js non-blocking để kéo thông lượng của các API lên trên 100 req/s."*
+
+---
+
+### 4.2. Bảng Đối chất Săn lỗi Hiểu sai của AI (AI Misinterpretation Hunt Matrix)
+
+Dưới đây là ma trận đối soát chuyên sâu bóc tách toàn bộ các phát biểu sai lệch, nhầm lẫn khái niệm và bịa đặt số liệu của AI đối chiếu trực tiếp với tệp log thô `logs/23120138_Stress_20261114.jtl`:
+
+| STT / Mã Claim | Phát biểu Nguyên văn của AI (AI Claim) | Trị số AI Khẳng định | Trị số Thực tế (Ground Truth JTL) | Sai số & Trạng thái Đối soát | Cơ sở Lý thuyết & Căn nguyên Sai lệch của AI |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| **CLAIM_01** | *"Mức phân vị P95 của toàn bộ hệ thống duy trì ở mức xấp xỉ thời gian phản hồi trung bình là 31.2 ms."* | `p95 = 31.2 ms` (bằng Avg) | **`p95 = 38.0 ms`** (`ALL.p95_ms`) | **LỆCH 17.89%**<br>❌ `jtl_compare.py` bắt lỗi | **Ngụy biện Phân vị (Percentile Fallacy):** AI tự ý lấy `avg_ms` ($31.2\text{ ms}$) gán cho `p95_ms` ($38.0\text{ ms}$). Theo chuẩn ISTQB Performance Testing, thời gian phản hồi có phân phối lệch phải (skewed heavy-tailed), giá trị Average che giấu hiện tượng đuôi trễ ($P99 = 108\text{ ms}$, $Max = 7,084\text{ ms}$). |
+| **CLAIM_02** | *"Thời gian kết nối mạng (Connect Time) trung bình của hệ thống là 5.2 ms... thể hiện thời gian bắt tay 3 bước TCP."* | `connect = 5.2 ms` | **`connect = 0.0 ms`** (`ALL.avg_connect_ms`) | **LỆCH 5.2 ms**<br>❌ `jtl_compare.py` bắt lỗi | **Nhầm lẫn Khái niệm Tầng Mạng (Layer 4 vs Layer 7):** AI lấy nhầm giá trị của `avg_latency_ms` (TTFB $= 5.2\text{ ms}$) gán cho Connect Time. Theo RFC 9110 và JMeter Glossary, Connect Time là thời gian tạo socket TCP Handshake (trên local loopback đo được $0.0\text{ ms}$), trong khi Latency TTFB là thời gian xử lý nghiệp vụ của máy chủ đến khi trả byte đầu tiên. |
+| **CLAIM_03** | *"tỷ lệ lỗi thực tế của endpoint POST /api/checkout trong pha cao tải ước tính phải lên tới 15%."* | `error = 15.0%` | **`error = 0.00%`** (`checkout.error_pct`) | **ẢO GIÁC TUYỆT ĐỐI**<br>❌ `jtl_compare.py` bắt lỗi | **Vi phạm Quy tắc Chống Bịa đặt (Zero Hallucination Policy):** Toàn bộ $4,315$ requests checkout đều thành công với HTTP `200 OK` ($0$ lỗi). AI tự suy diễn con số $15\%$ dựa trên giả định sai về sập tiến trình, hoàn toàn bịa đặt số liệu không hề có trong log. |
+| **CLAIM_04** | *"Đối với chu trình hoàn tất đơn hàng E2E (TX_E2E_Order_Workflow), thời gian phản hồi phân vị P95 đạt 33 ms."* | `p95 = 33.0 ms` | **`p95 = 111.0 ms`** (`TX_E2E.p95_ms`) | **LỆCH 70.27%**<br>❌ `jtl_compare.py` bắt lỗi | **Gán nhầm Metric của Thành phần Con:** AI lấy giá trị P95 của endpoint đơn lẻ `POST /api/checkout` ($33.0\text{ ms}$) gán bừa cho toàn bộ chu trình 5 bước `TX_E2E_Order_Workflow` ($111.0\text{ ms}$). Chu trình tuần tự có độ trễ tích lũy nên không thể có P95 ngang bằng với một bước con lẻ loi. |
+| **CLAIM_05** *(Thủ công)* | *"thời gian đáp ứng cực đại (Max) của toàn hệ thống bị bùng nổ lên tới 7,084 ms, tập trung chủ yếu ở khâu thanh toán này [POST /api/checkout]."* | `checkout.max = 7084 ms` | **`checkout.max = 196 ms`** (`TX_E2E.max = 7084 ms`) | **Gán nhầm Đối tượng**<br>❌ Đối soát dòng 26189 JTL | **Không phân biệt Sampler vs Transaction Controller:** Truy vấn dòng 26189 xác nhận mẫu có Max $7,084\text{ ms}$ thuộc về sampler tổng hợp `TX_E2E_Order_Workflow`. Giá trị cực đại của `POST /api/checkout` trong toàn bộ bài test chỉ là **$196\text{ ms}$**. AI đã quy chụp sai endpoint. |
+| **CLAIM_06** *(Thủ công)* | *"Mức thông lượng 12.6 – 12.9 req/s trên mỗi API là quá khiêm tốn... backend API đang chịu tải kém."* | Quy kết "nút thắt cổ chai / tải kém" | Pacing có Think-time theo Định luật Little | **Diễn giải Sai Bản chất**<br>❌ Đối soát Little's Law | **Không thấu hiểu Mô hình Người dùng Thật (Think-time):** Trong kịch bản E2E gồm 5 bước, người dùng có think-time ngẫu nhiên trung bình $2.0\text{s}$ giữa các bước. Chu kỳ 1 giao dịch mất $\approx 8 - 10\text{s}$, do đó $12.8\text{ trans/s}$ là thông lượng tự nhiên tương ứng với số VU tải bậc thang, không phản ánh giới hạn tối đa của API. |
+| **CLAIM_07** *(Thủ công)* | *"tiến trình Node.js bị cạn kiệt tài nguyên CPU và bộ nhớ RAM, dẫn đến nghẽn băng thông socket."* | "Cạn kiệt CPU/RAM, nghẽn socket" | Node: 13.5% CPU, 134MB RAM | **Suy diễn Không Căn cứ**<br>❌ Đối soát `stress-run-monitor.png` | **Bói số ngoài Phạm vi Log JTL:** Tệp JTL hoàn toàn không có cột dữ liệu tài nguyên phần cứng. Ảnh chụp màn hình kép tại Bậc 4 (150 VUs) chứng minh Node.js chỉ chiếm $13.5\%$ CPU và $134\text{ MB RAM}$ ($0.9\%$), hoàn toàn không cạn kiệt tài nguyên. |
+| **CLAIM_08** *(Thủ công)* | *"Ngưỡng tải an toàn khuyến nghị cho hệ thống là dưới 50 người dùng ảo đồng thời (50 VUs)."* | Trần an toàn 50 VUs | Bậc 3 (100 VUs) & Bậc 4 (150 VUs) P95 $\le 25\text{ ms}$ | **Khuyến nghị Võ đoán**<br>❌ Đối soát Sliding Windows | **Bỏ qua Dữ liệu Thực nghiệm:** Bảng phân tích cửa sổ trượt 70s cho thấy ở $100\text{ VUs}$ và $150\text{ VUs}$, hệ thống vận hành trơn tru với P95 chỉ $23 - 25\text{ ms}$ và $0\%$ lỗi. Đưa ra con số 50 VUs thể hiện thói quen phỏng đoán văn phong thay vì phân tích dữ liệu. |
+
+---
+
+### 4.3. Bóc tách Kỹ thuật Chuyên sâu 4 Nhóm Sai lệch Điển hình
+
+#### 4.3.1. Ngụy biện Phân vị (Percentile Fallacy) & Che giấu Đuôi trễ
+- **Hiện tượng của AI:** AI tuyên bố: *"Mức phân vị P95 của toàn bộ hệ thống duy trì ở mức xấp xỉ thời gian phản hồi trung bình là 31.2 ms... hoàn toàn không xuất hiện hiện tượng trễ đuôi"*.
+- **Định nghĩa Toán học Chuẩn xác:**
+  - **Phân vị thứ 95 ($P95 = 38.0\text{ ms}$):** Có nghĩa là đúng $95\%$ tổng số mẫu trong bài test ($25,238 / 26,566\text{ mẫu}$) có thời gian phản hồi $\le 38.0\text{ ms}$, và $5\%$ số mẫu còn lại ($1,328\text{ mẫu}$) có thời gian phản hồi $> 38.0\text{ ms}$.
+  - $P95$ không phải là trần trễ tối đa. Độ trễ đuôi được thể hiện rõ ràng qua $P99 = 108.0\text{ ms}$ và $Max = 7,084.0\text{ ms}$.
+- **Phân tích Căn nguyên Sai lệch:**
+  Trong phân phối thời gian phản hồi của hệ thống phần mềm, phân phối dữ liệu luôn bị lệch phải (right-skewed distribution). Đa số các yêu cầu đọc tĩnh (Products, Cart) phản hồi cực nhanh trong $2 - 3\text{ ms}$ ($P50 = 3.0\text{ ms}$), trong khi các yêu cầu ghi CSDL và chu trình hoàn tất đơn hàng có trễ cao hơn. Việc AI lấy giá trị trung bình cộng ($Avg = 31.2\text{ ms}$) đánh đồng với $P95$ vừa phạm sai số toán học $17.89\%$, vừa là một ngụy biện kỹ thuật nghiêm trọng: **Average che giấu các ngoại lệ trễ (Outliers)**, khiến người quản trị hệ thống lầm tưởng toàn bộ người dùng đều nhận được phản hồi tức thì.
+
+#### 4.3.2. Nhầm lẫn Tầng Mạng: Connect Time vs Latency (TTFB)
+- **Hiện tượng của AI:** AI nhận định: *"Thời gian kết nối mạng (Connect Time) trung bình của hệ thống là 5.2 ms... thể hiện thời gian bắt tay 3 bước TCP"*.
+- **Đối chiếu Chuẩn Mạng & Căn nguyên Sai lệch:**
+  - Theo chuẩn **RFC 9110** (HTTP Semantics) và tài liệu kỹ thuật của Apache JMeter:
+    - **Connect Time (Thời gian Kết nối):** Đo lường tổng thời gian ở Tầng Vận chuyển (Layer 4 - Transport) để thiết lập kết nối socket TCP (bao gồm TCP 3-way handshake và TLS handshake nếu có). Trên môi trường thử nghiệm cục bộ (Localhost / Loopback socket `127.0.0.1`), không có độ trễ truyền dẫn cáp quang hay bộ định tuyến mạng, Connect Time đo được trong toàn bộ bài Stress Test đạt trung bình **$0.0\text{ ms}$** (cực đại $11\text{ ms}$ trong các pha sốc tạo mới luồng).
+    - **Latency / TTFB (Time to First Byte):** Đo lường thời gian từ lúc client gửi xong byte cuối cùng của request đến khi nhận được byte đầu tiên của response từ máy chủ. Đây là chỉ số phản ánh thời gian máy chủ tiếp nhận, giải mã HTTP request, thực thi mã nguồn Node.js và truy vấn CSDL SQLite. Giá trị này đo được thực tế là **$5.2\text{ ms}$**.
+  - **Kết luận:** AI đã hoàn toàn nhầm lẫn giữa Tầng Mạng/Giao vận (Layer 4) và Tầng Xử lý Ứng dụng (Layer 7). Việc gán $5.2\text{ ms}$ cho Connect Time thể hiện sự yếu kém của mô hình trong việc bóc tách các trường dữ liệu mạng chuyên dụng của JMeter.
+
+#### 4.3.3. Hiện tượng Max Response Time 7,084 ms: Phân định Rạch ròi Fact – Hypothesis – Root Cause
+Để khắc phục hoàn toàn cách tiếp cận suy đoán của AI, hiện tượng cực đại $7,084\text{ ms}$ được bóc tách khoa học qua 3 cấp độ:
+
+```mermaid
+flowchart TD
+    subgraph Facts["1. DỮ LIỆU QUAN SÁT ĐƯỢC (OBSERVED FACTS)"]
+        F1["Dòng 26189 log JTL thô ghi nhận 7,084 ms"]
+        F2["Mẫu thuộc về Transaction Controller: TX_E2E_Order_Workflow"]
+        F3["Endpoint 5. POST /api/checkout Max chỉ là 196 ms"]
+        F4["Không có bất kỳ HTTP Sampler nào vượt quá 200 ms"]
+        F5["Toàn bộ 26,566 mẫu đều trả về HTTP 200 OK (0% Error)"]
+    end
+
+    subgraph Hypotheses["2. CÁC GIẢ THUYẾT KHẢ DĨ (HYPOTHESES)"]
+        H1["Giả thuyết A: JMeter tích lũy Timer/Think-time vào mẫu Container"]
+        H2["Giả thuyết B: Độ trễ ngắt luồng (Thread Tear-down) của máy trạm"]
+    end
+
+    subgraph Conclusion["3. KẾT LUẬN XÁC MINH CĂN NGUYÊN (VERIFIED ROOT CAUSE)"]
+        C1["BÁC BỎ HOÀN TOÀN NHẬN ĐỊNH CỦA AI:\n- Không phải do Checkout chậm 7s\n- Không phải do sập Node.js hay rớt mạng\n- Không có tỷ lệ lỗi 15%"]
+        C2["KẾT LUẬN VỀ NGUYÊN NHÂN CỤ THỂ:\nCHƯA ĐƯỢC XÁC MINH (UNVERIFIED)\nDo thiếu dữ liệu tracing nội bộ của JMeter Engine"]
+    end
+
+    Facts --> Hypotheses
+    Hypotheses --> Conclusion
+```
+
+1. **Dữ liệu Quan sát được (Observed Facts):**
+   - Truy vấn trực tiếp dòng 26189 trong tệp log thô `logs/23120138_Stress_20261114.jtl`:
+     ```csv
+     1794823597835,7084,TX_E2E_Order_Workflow,200,,TG_Step3_50VU 3-28,,true,,2655,1045,24,75,null,0,0,0
+     ```
+   - Nhãn ghi nhận $7,084\text{ ms}$ là `TX_E2E_Order_Workflow`, mã `200`, `success = true`.
+   - Toàn bộ $4,315$ requests của `POST /api/checkout` có thời gian đáp ứng cực đại chỉ là **$196\text{ ms}$**.
+   - Toàn bộ $22,051$ HTTP requests trong hệ thống đều có Max $< 200\text{ ms}$.
+2. **Các Giả thuyết Khả dĩ (Hypotheses):**
+   - *Giả thuyết 1 (Timer Accumulation):* Cấu hình Transaction Controller của JMeter có thể đã tính gộp cả thời gian chờ Timer ngẫu nhiên giữa các bước trong một luồng cụ thể tại thời điểm kết thúc bài test.
+   - *Giả thuyết 2 (Thread Tear-down Latency):* Tại mốc $t \approx 349\text{s}$, các nhóm luồng đang đồng loạt dừng (active threads giảm mạnh từ 200 về 75), tiến trình máy ảo Java (JVM) của JMeter có thể bị trễ trong khâu xả hàng đợi ghi file log đối với transaction tổng hợp.
+3. **Kết luận Xác minh Căn nguyên (Verified Root Cause):**
+   - **Đủ căn cứ bác bỏ AI:** Bằng chứng trên bác bỏ hoàn toàn hai nhận định của AI: (1) Checkout không hề bị trễ $7\text{s}$, và (2) Không hề có tỷ lệ lỗi $15\%$ hay sập Node.js.
+   - **Thái độ khoa học trung thực:** Đối với nguyên nhân nội bộ khiến Transaction Controller ghi nhận $7,084\text{ ms}$, do không có log debug chi tiết của JMeter Engine, báo cáo kết luận là **Chưa được xác minh (Unverified)** thay vì suy đoán tùy tiện.
+
+#### 4.3.4. Bóc tách Throughput & Định luật Little: Loại trừ Double-Counting
+- **Hiện tượng của AI:** AI chê bai mức thông lượng $12.6 - 12.9\text{ req/s}$ trên mỗi API là quá yếu và là nút thắt cổ chai của hệ thống.
+- **Phân định Rạch ròi Bản chất Thông lượng (Bác bỏ Double-Counting):**
+  - **Tổng số dòng mẫu trong JTL:** $26,566\text{ dòng}$.
+  - **Số lượng HTTP Requests thực tế gửi tới SUT:** **$22,051\text{ requests}$**.
+  - **Số lượng Mẫu Container Tổng hợp:** **$4,515\text{ samples}$** (`TX_E2E_Order_Workflow`). Đây chỉ là dòng log thống kê của JMeter, không tạo ra bất kỳ tải mạng nào tới máy chủ.
+  - **Thông lượng HTTP Request thực tế:** $22,051 / 349.98\text{ s} = \mathbf{63.01\text{ HTTP req/s}}$.
+  - **Thông lượng Chu trình E2E hoàn tất:** $4,515 / 349.98\text{ s} = \mathbf{12.90\text{ trans/s}}$.
+  - Con số $75.91$ của JMeter CLI là thông lượng dòng log tổng hợp ($26,566 / 350\text{s}$), chứa cả mẫu HTTP lẫn mẫu container. Phép tính cộng dồn cũ `12.8 × 5 + 12.8 (TX) ≈ 76.8` là **sai lầm do đếm trùng (double-counting)** mẫu container.
+- **Giải thích Bằng Định luật Little ($N = X \times R$):**
+  - Trong kịch bản người dùng thật, giữa 5 thao tác HTTP có 4 khoảng nghỉ Uniform Random Timer ($1.5\text{s} - 2.5\text{s}$, trung bình $2.0\text{s}$). Tổng thời gian nghỉ một chu trình là $4 \times 2.0\text{s} = 8.0\text{s}$.
+  - Tổng thời gian đáp ứng của 5 HTTP requests là $\approx 31\text{ ms} = 0.031\text{s}$.
+  - Tổng thời gian 1 chu trình người dùng ($R$) là $R \approx 8.031\text{ giây}$.
+  - Tần suất hoàn thành chu trình của 1 Virtual User: $X_{\text{VU}} = 1 / R \approx 1 / 8.031 \approx 0.124\text{ trans/s/VU}$.
+  - Với tải tăng dần theo bậc thang (trung bình toàn bài $\approx 104\text{ VUs}$):
+    $$X_{\text{E2E\_system}} \approx 104 \times 0.124 \approx 12.9\text{ trans/s}$$
+  - Vì mỗi chu trình E2E gọi mỗi API đúng 1 lần, nên thông lượng của từng API đạt $\approx 12.6 - 12.9\text{ req/s}$ là con số hoàn toàn tự nhiên và chính xác theo thiết kế kiểm thử, không phải do backend API bị tắc nghẽn.
+  - *Giới hạn:* Định luật Little ở đây chỉ dùng để giải thích cơ chế điều hòa lưu lượng do think-time, không dùng để chứng minh công suất tối đa của backend.
+
+#### 4.3.5. Giới hạn Đánh giá Tài nguyên CPU/RAM
+- Để phản bác nhận định AI cho rằng *"tiến trình Node.js bị cạn kiệt tài nguyên CPU và bộ nhớ RAM, dẫn đến sập server"*, ảnh chụp màn hình kép `evidence/stress-run-monitor.png` tại mốc **17:04:36** (trong Bậc 4 - 150 VUs) được đối chiếu:
+  - Tiến trình `node server.js` (PID 220824): CPU $= 13.5\%$, RAM $= 134\text{ MB}$ ($0.9\%$ tổng dung lượng RAM).
+  - Tải toàn hệ điều hành: CPU $23.4\% - 30.5\%$, Load Average $= 3.11$ trên hệ thống 12 cores.
+- **Giới hạn Đánh giá:** Dữ liệu này **chỉ chứng minh rằng tại thời điểm chụp (17:04:36), tiến trình Node.js hoàn toàn khỏe mạnh và không bị cạn kiệt tài nguyên**. Đây là căn cứ đủ để bác bỏ kết luận võ đoán của AI, nhưng không đại diện cho toàn bộ 350 giây của bài test.
+
+---
+
+### 4.4. Minh chứng Thực nghiệm Đối soát Tự động qua Script `jtl_compare.py`
+
+Nhằm hiện thực hóa quy trình kiểm toán tự động hóa không phụ thuộc vào cảm tính, danh mục 4 claims định lượng trọng yếu đã được đóng gói vào tệp cấu hình `claims.json` và thực thi đối soát trực tiếp bằng script `jtl_compare.py`:
+
+#### 4.4.1. Cấu hình Tệp Dữ liệu Đối chất (`claims.json`):
+```json
+[
+  {
+    "label": "ALL",
+    "metric": "p95_ms",
+    "claimed": 31.2,
+    "source": "AI Output Mục 1 (Đánh đồng P95 với Average)",
+    "note": "AI cho rằng P95 đạt 31.2ms (ngang bằng với Average 31.2ms), thực tế P95 = 38.0ms"
+  },
+  {
+    "label": "ALL",
+    "metric": "avg_connect_ms",
+    "claimed": 5.2,
+    "source": "AI Output Mục 1 (Nhầm Connect Time với Latency TTFB)",
+    "note": "AI cho rằng Connect Time là 5.2ms, thực tế avg_connect_ms = 0.0ms (5.2ms là avg_latency_ms TTFB)"
+  },
+  {
+    "label": "5. POST /api/checkout",
+    "metric": "error_pct",
+    "claimed": 15.0,
+    "source": "AI Output Mục 2 (Bịa đặt tỷ lệ lỗi do sập server)",
+    "note": "AI cho rằng checkout bị lỗi 15%, thực tế error_pct = 0.00% (100% mã 200 OK)"
+  },
+  {
+    "label": "TX_E2E_Order_Workflow",
+    "metric": "p95_ms",
+    "claimed": 33.0,
+    "source": "AI Output Mục 3 (Nhầm lẫn P95 của chu trình E2E với Checkout)",
+    "note": "AI cho rằng P95 của chu trình E2E chỉ là 33ms (lấy nhầm từ POST /api/checkout), thực tế là 111.0ms"
+  }
+]
+```
+
+#### 4.4.2. Kết xuất Thực tế từ Lệnh Thực thi CLI:
+Lệnh thực thi đã chạy thành công trên môi trường kiểm thử máy trạm Linux:
+```bash
+python3 .agents/skills/performance-testing-coach/scripts/jtl_compare.py \
+    logs/23120138_Stress_20261114.jtl claims.json
+```
+
+```text
+==========================================================================================
+ BẢNG ĐỐI CHẤT PHÁT BIỂU CỦA AI VS SỐ LIỆU LOG .JTL THỰC TẾ (TASK 2 HUNT)
+==========================================================================================
+| Mục tiêu (Label / Metric) | Nguồn phát biểu | Giá trị AI | Giá trị thật (JTL) | Kết luận đối chất |
+| :--- | :--- | :---: | :---: | :--- |
+| `ALL` - `p95_ms` | AI Output Mục 1 (Đánh đồng P95 với Average) | 31.2 | **38** | ❌ LỆCH (Bắt được lỗi hiểu sai của AI!) |
+| `ALL` - `avg_connect_ms` | AI Output Mục 1 (Nhầm Connect Time với Latency TTFB) | 5.2 | **0.0** | ❌ LỆCH (Bắt được lỗi hiểu sai của AI!) |
+| `5. POST /api/checkout` - `error_pct` | AI Output Mục 2 (Bịa đặt tỷ lệ lỗi do sập server) | 15.0 | **0.0** | ❌ LỆCH (Bắt được lỗi hiểu sai của AI!) |
+| `TX_E2E_Order_Workflow` - `p95_ms` | AI Output Mục 3 (Nhầm lẫn P95 của chu trình E2E với Checkout) | 33.0 | **111** | ❌ LỆCH (Bắt được lỗi hiểu sai của AI!) |
+==========================================================================================
+Tổng số phát biểu kiểm tra : 4
+Số lỗi sai lệch bắt được   : 4
+[ĐẠT YÊU CẦU] Đã săn được ít nhất 2–3 lỗi hiểu sai của AI theo đúng quy định đề bài Task 2!
+```
+
+**Đánh giá Kết quả Nghiệm thu Task 2 (Misinterpretation Hunt):**
+- Tỷ lệ bắt lỗi thành công đạt **$4 / 4$ lỗi ($100\%$)**, vượt mức yêu cầu tối thiểu $2 - 3$ lỗi của đề bài.
+- Toàn bộ các giá trị Ground Truth đều được truy vấn tự động và đối chiếu khách quan từ file log thô, thỏa mãn tuyệt đối chính sách Zero Hallucination và quy chuẩn AI Audit của FIT@HCMUS.
 
 ---
 

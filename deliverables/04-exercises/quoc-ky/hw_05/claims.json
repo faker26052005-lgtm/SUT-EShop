@@ -1,0 +1,30 @@
+[
+  {
+    "label": "ALL",
+    "metric": "p95_ms",
+    "claimed": 31.2,
+    "source": "AI Output Mục 1 (Đánh đồng P95 với Average)",
+    "note": "AI cho rằng P95 đạt 31.2ms (ngang bằng với Average 31.2ms), thực tế P95 = 38.0ms"
+  },
+  {
+    "label": "ALL",
+    "metric": "avg_connect_ms",
+    "claimed": 5.2,
+    "source": "AI Output Mục 1 (Nhầm Connect Time với Latency TTFB)",
+    "note": "AI cho rằng Connect Time là 5.2ms, thực tế avg_connect_ms = 0.0ms (5.2ms là avg_latency_ms TTFB)"
+  },
+  {
+    "label": "5. POST /api/checkout",
+    "metric": "error_pct",
+    "claimed": 15.0,
+    "source": "AI Output Mục 2 (Bịa đặt tỷ lệ lỗi do sập server)",
+    "note": "AI cho rằng checkout bị lỗi 15%, thực tế error_pct = 0.00% (100% mã 200 OK)"
+  },
+  {
+    "label": "TX_E2E_Order_Workflow",
+    "metric": "p95_ms",
+    "claimed": 33.0,
+    "source": "AI Output Mục 3 (Nhầm lẫn P95 của chu trình E2E với Checkout)",
+    "note": "AI cho rằng P95 của chu trình E2E chỉ là 33ms (lấy nhầm từ POST /api/checkout), thực tế là 111.0ms"
+  }
+]

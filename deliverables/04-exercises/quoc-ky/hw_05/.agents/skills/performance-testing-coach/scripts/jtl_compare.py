@@ -36,7 +36,7 @@ def main():
     ap = argparse.ArgumentParser(description="Đối chất phát biểu của AI với số liệu log .jtl")
     ap.add_argument("jtl", help="Đường dẫn file .jtl thô")
     ap.add_argument("claims", help="Đường dẫn file JSON chứa các phát biểu cần kiểm tra của AI")
-    ap.add_argument("--tol", type=float, default=0.05, help="Sai số tương đối cho phép (mặc định 0.05 = 5%)")
+    ap.add_argument("--tol", type=float, default=0.05, help="Sai số tương đối cho phép (mặc định 0.05 = 5%%)")
     args = ap.parse_args()
 
     rows = load_jtl(args.jtl)

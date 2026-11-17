@@ -1,0 +1,237 @@
+{
+  "source_file": "logs/23120138_Stress_20261114.jtl",
+  "overall": {
+    "samples": 26566,
+    "errors": 0,
+    "error_pct": 0.0,
+    "duration_s": 349.98,
+    "throughput_rps": 75.91,
+    "avg_ms": 31.2,
+    "min_ms": 0,
+    "median_ms": 3,
+    "p90_ms": 25,
+    "p95_ms": 38,
+    "p99_ms": 108,
+    "max_ms": 7084,
+    "avg_latency_ms": 5.2,
+    "p95_latency_ms": 19,
+    "avg_connect_ms": 0.0,
+    "max_connect_ms": 11,
+    "codes": {
+      "200": 26566
+    }
+  },
+  "labels": {
+    "1. POST /api/login": {
+      "samples": 4515,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 349.83,
+      "throughput_rps": 12.91,
+      "avg_ms": 5.9,
+      "min_ms": 0,
+      "median_ms": 3,
+      "p90_ms": 14,
+      "p95_ms": 23,
+      "p99_ms": 55,
+      "max_ms": 158,
+      "avg_latency_ms": 5.9,
+      "p95_latency_ms": 23,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 11,
+      "codes": {
+        "200": 4515
+      }
+    },
+    "2. GET /api/products": {
+      "samples": 4457,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 347.97,
+      "throughput_rps": 12.81,
+      "avg_ms": 4.7,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 9,
+      "p95_ms": 16,
+      "p99_ms": 52,
+      "max_ms": 153,
+      "avg_latency_ms": 4.7,
+      "p95_latency_ms": 16,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 2,
+      "codes": {
+        "200": 4457
+      }
+    },
+    "3. GET /api/products/1": {
+      "samples": 881,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 345.75,
+      "throughput_rps": 2.55,
+      "avg_ms": 5.1,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 9,
+      "p95_ms": 18,
+      "p99_ms": 50,
+      "max_ms": 152,
+      "avg_latency_ms": 5.0,
+      "p95_latency_ms": 18,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 8,
+      "codes": {
+        "200": 881
+      }
+    },
+    "3. GET /api/products/2": {
+      "samples": 883,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 345.93,
+      "throughput_rps": 2.55,
+      "avg_ms": 4.6,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 9,
+      "p95_ms": 17,
+      "p99_ms": 38,
+      "max_ms": 113,
+      "avg_latency_ms": 4.6,
+      "p95_latency_ms": 17,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 3,
+      "codes": {
+        "200": 883
+      }
+    },
+    "3. GET /api/products/3": {
+      "samples": 880,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 345.12,
+      "throughput_rps": 2.55,
+      "avg_ms": 4.6,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 9,
+      "p95_ms": 15,
+      "p99_ms": 42,
+      "max_ms": 159,
+      "avg_latency_ms": 4.6,
+      "p95_latency_ms": 15,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 3,
+      "codes": {
+        "200": 880
+      }
+    },
+    "3. GET /api/products/4": {
+      "samples": 880,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 343.89,
+      "throughput_rps": 2.56,
+      "avg_ms": 4.3,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 8,
+      "p95_ms": 16,
+      "p99_ms": 41,
+      "max_ms": 124,
+      "avg_latency_ms": 4.3,
+      "p95_latency_ms": 16,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 2,
+      "codes": {
+        "200": 880
+      }
+    },
+    "3. GET /api/products/5": {
+      "samples": 881,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 343.31,
+      "throughput_rps": 2.57,
+      "avg_ms": 4.5,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 9,
+      "p95_ms": 15,
+      "p99_ms": 41,
+      "max_ms": 150,
+      "avg_latency_ms": 4.4,
+      "p95_latency_ms": 15,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 2,
+      "codes": {
+        "200": 881
+      }
+    },
+    "4. POST /api/cart": {
+      "samples": 4359,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 343.95,
+      "throughput_rps": 12.67,
+      "avg_ms": 2.4,
+      "min_ms": 0,
+      "median_ms": 2,
+      "p90_ms": 4,
+      "p95_ms": 5,
+      "p99_ms": 15,
+      "max_ms": 77,
+      "avg_latency_ms": 2.4,
+      "p95_latency_ms": 5,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 5,
+      "codes": {
+        "200": 4359
+      }
+    },
+    "5. POST /api/checkout": {
+      "samples": 4315,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 341.79,
+      "throughput_rps": 12.62,
+      "avg_ms": 13.6,
+      "min_ms": 2,
+      "median_ms": 10,
+      "p90_ms": 23,
+      "p95_ms": 33,
+      "p99_ms": 70,
+      "max_ms": 196,
+      "avg_latency_ms": 13.6,
+      "p95_latency_ms": 33,
+      "avg_connect_ms": 0.0,
+      "max_connect_ms": 4,
+      "codes": {
+        "200": 4315
+      }
+    },
+    "TX_E2E_Order_Workflow": {
+      "samples": 4515,
+      "errors": 0,
+      "error_pct": 0.0,
+      "duration_s": 349.98,
+      "throughput_rps": 12.9,
+      "avg_ms": 152.9,
+      "min_ms": 1,
+      "median_ms": 23,
+      "p90_ms": 67,
+      "p95_ms": 111,
+      "p99_ms": 4844,
+      "max_ms": 7084,
+      "avg_latency_ms": 0.0,
+      "p95_latency_ms": 0,
+      "avg_connect_ms": 0.1,
+      "max_connect_ms": 11,
+      "codes": {
+        "200": 4515
+      }
+    }
+  },
+  "windows": []
+}
