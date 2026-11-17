@@ -1654,8 +1654,243 @@ Số lỗi sai lệch bắt được   : 4
 
 ---
 
-## 5. Thẩm định Đề xuất Tối ưu & Báo cáo Lỗi SUT
-`[Chưa thực hiện – Phase 7]`
+## 5. Thẩm định Đề xuất Tối ưu & Báo cáo Lỗi SUT (Task 2: Optimization Triage)
+
+### 5.1. Bối cảnh & Phương pháp luận Thẩm định Tối ưu
+
+Trong khuôn khổ Task 2 của bài tập HW05, sau khi AI Assistant hoàn thành phân tích sơ bộ các chỉ số đo lường hiệu năng, hệ thống tiếp tục yêu cầu AI đưa ra các khuyến nghị tối ưu hóa kỹ thuật (Prompt P7). Tuân thủ nguyên tắc **AI-First & Human Review** và triết lý đào tạo của FIT@HCMUS, Kỹ sư Kiểm thử Nguyễn Quốc Kỳ đóng vai trò là chốt chặn kỹ thuật tối cao (Gatekeeper), trực tiếp thẩm định từng đề xuất thông qua việc đối chiếu với mã nguồn thực tế tại `backend/server.js`, `backend/database.js` và `backend/package.json`.
+
+Mục tiêu cốt lõi của hoạt động thẩm định (*Optimization Triage*):
+1. **Sàng lọc Ảo giác Mô hình (Hallucination Filtering):** Loại bỏ các đề xuất dựa trên suy diễn mẫu (*Pattern-matching Bias*) về các công nghệ, thư viện ORM hoặc hạ tầng không tồn tại trong hệ thống SUT.
+2. **Phân loại Đa chiều:** Phân định rõ ràng 3 nhóm đề xuất độc lập:
+   - **`FEASIBLE` (Khả thi):** Khớp 100% với công nghệ SUT đang sử dụng, nhắm trúng nút thắt/cơ hội cải thiện có thể can thiệp trực tiếp bằng mã nguồn hoặc cấu hình.
+   - **`HALLUCINATED` (Ảo giác / Bất khả thi):** Bịa đặt công nghệ hoặc cấu trúc dữ liệu không hề tồn tại trong hệ thống.
+   - **`OUT_OF_SCOPE` (Ngoài phạm vi):** Nằm ngoài phạm vi kiểm thử Backend REST API JSON hoặc đề xuất công nghệ đã bị bãi bỏ trên thực tế.
+3. **Đối soát Thực nghiệm Độc lập:** Mọi khẳng định về CSDL đều phải đi kèm phương pháp kiểm chứng bằng `EXPLAIN QUERY PLAN` và phân tích sâu cơ chế khóa tầng thấp của SQLite.
+
+---
+
+### 5.2. Ma trận Thẩm định Đề xuất Tối ưu Chi tiết (8 Đề xuất Kỹ thuật)
+
+Dưới đây là ma trận thẩm định toàn diện 8 khuyến nghị kỹ thuật điển hình do AI Assistant đưa ra, được phân tích chặt chẽ qua 6 tiêu chí chuẩn mực:
+
+```mermaid
+flowchart TD
+    subgraph AI_Proposals["8 ĐỀ XUẤT TỐI ƯU CỦA AI (PROMPT P7)"]
+        P1["OPT-01: Bật SQLite WAL Mode"]
+        P2["OPT-02: Bổ sung B-Tree Indexes"]
+        P3["OPT-03: Loại bỏ Ghi CSDL Dư thừa khi Login"]
+        P4["OPT-04: Giải phóng Giỏ hàng RAM sau Checkout"]
+        P5["OPT-05: Tăng Connection Pool Prisma/TypeORM"]
+        P6["OPT-06: Tối ưu TTL Cache Redis Session"]
+        P7["OPT-07: Tối ưu SQL JOIN orders và order_items"]
+        P8["OPT-08: Cấu hình CDN & HTTP/2 Server Push"]
+    end
+
+    subgraph Triage_Decision["KẾT QUẢ THẨM ĐỊNH CỦA HUMAN REVIEWER"]
+        direction TB
+        F["FEASIBLE (Khả thi)
+        - OPT-01: SQLite WAL & Busy Timeout
+        - OPT-02: B-Tree Indexes cho email/user_id
+        - OPT-03: Bỏ UPDATE dư thừa khi Login đúng
+        - OPT-04: Giải phóng userCarts sau Checkout"]
+        
+        H["HALLUCINATED (Ảo giác / Không khả thi)
+        - OPT-05: SUT không dùng Prisma ORM
+        - OPT-06: SUT không có hạ tầng Redis
+        - OPT-07: Không có bảng order_items & không có JOIN"]
+        
+        O["OUT_OF_SCOPE (Ngoài phạm vi)
+        - OPT-08: Ngoài phạm vi REST API;
+          HTTP/2 Push đã bị bãi bỏ (RFC 9113)"]
+    end
+
+    AI_Proposals --> Triage_Decision
+```
+
+#### 5.2.1. Nhóm Đề xuất Khả thi (`FEASIBLE` — 4 đề xuất)
+
+---
+
+##### 🔹 OPT-01: Bật chế độ SQLite WAL Mode & Cấu hình Busy Timeout
+1. **Hiện trạng thực tế:** Cơ sở dữ liệu `backend/database.sqlite` được mở qua thư viện `sqlite3` thuần túy bằng hàm `new sqlite3.Database(dbPath)` mà không cấu hình `PRAGMA journal_mode`, do đó SQLite vận hành ở chế độ mặc định **Rollback Journal (`journal_mode = delete`)**. Tham số thời gian chờ khóa `busy_timeout` không được thiết lập trong mã nguồn khởi tạo.
+2. **Bằng chứng mã nguồn:** [`backend/database.js:4-11`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/database.js#L4-L11).
+3. **Phân tích kỹ thuật chuyên sâu:**
+   * Trong chế độ Rollback Journal, khi thao tác ghi nâng cấp lên mức khóa `PENDING` và `EXCLUSIVE`, toàn bộ các thao tác đọc mới đều bị treo chờ.
+   * Chế độ **Write-Ahead Logging (WAL)** cho phép các kết nối đọc (**Readers**) đọc dữ liệu tại commit snapshot thông qua shared memory (`-shm`) mà không bị chặn bởi thao tác ghi (**Writer**) đang append các frames vào file `-wal`.
+   * **Giới hạn kỹ thuật cốt lõi (Single-Writer limitation):** WAL **không loại bỏ giới hạn đơn luồng ghi** của SQLite. Tại một thời điểm, chỉ có duy nhất 1 giao dịch ghi được cấp phát mutex ghi. Các request `POST /api/checkout` đồng thời vẫn phải xếp hàng tuần tự. Do đó, **không mặc định P95 Checkout chắc chắn giảm**; P95 Checkout chỉ giảm nếu trước đó bị nghẽn do Readers giữ `SHARED` lock quá lâu cản trở Writer.
+4. **Lý do phân loại:** **`FEASIBLE`** — Hoàn toàn tương thích với driver `sqlite3`, can thiệp cấu hình trực tiếp trong mã nguồn mà không cần thay đổi kiến trúc.
+5. **Điều kiện áp dụng:** Hệ thống có tỷ lệ đọc áp đảo ghi (Read-heavy) và chịu tải hỗn hợp đồng thời từ cả đọc (`GET /api/products`) lẫn ghi (`POST /api/checkout`).
+6. **Cách đo lường và xác minh sau tối ưu:**
+   * Cấu hình thực tế: Thêm `db.run("PRAGMA journal_mode = WAL;"); db.run("PRAGMA busy_timeout = 5000;");` ngay sau khi kết nối CSDL tại `database.js`.
+   * Xác minh: Kiểm tra sự xuất hiện của tệp `database.sqlite-wal` trên đĩa và lệnh CLI `sqlite3 backend/database.sqlite "PRAGMA journal_mode;"` trả về `wal`.
+   * Đo lường lại: Thực thi lại Stress Test 200 VUs, so sánh độ trễ của `GET /api/products` (kỳ vọng giảm trễ do giải phóng khỏi khóa ghi) và theo dõi tỷ lệ phát sinh mã lỗi 500 (`SQLITE_BUSY`).
+
+---
+
+##### 🔹 OPT-02: Bổ sung B-Tree Indexes cho các Cột Truy vấn Lọc & Khóa ngoại
+1. **Hiện trạng thực tế:** Bảng `users` chỉ có khóa chính `id INTEGER PRIMARY KEY AUTOINCREMENT`. Cột `email` dùng để xác thực khi đăng nhập không có ràng buộc `UNIQUE` và không có Index. Bảng `orders` không có Index trên cột `user_id`.
+2. **Bằng chứng mã nguồn & Schema:**
+   * Schema CSDL: [`backend/database.js:50-61`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/database.js#L50-L61) (`CREATE TABLE users`), dòng 74–81 (`CREATE TABLE orders`).
+   * Câu truy vấn thực tế: [`backend/server.js:35`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js#L35) (`SELECT * FROM users WHERE email = ?`), dòng 313 (`SELECT * FROM orders WHERE user_id = ?`).
+3. **Phân tích kỹ thuật & Bằng chứng `EXPLAIN QUERY PLAN`:**
+   * Thực thi câu lệnh kiểm tra kế hoạch thực thi trên CSDL thực tế ([minh chứng `perf-03-sqlite-explain-query-plan.png`](../evidence/bugs/perf-03-sqlite-explain-query-plan.png)):
+     ```text
+     sqlite3 backend/database.sqlite "EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'test@eshop.com';"
+     QUERY PLAN
+     `--SCAN users
+     ```
+   * Kết quả xác nhận SQLite đang phải thực hiện **`SCAN users`** (Full Table Scan) với độ phức tạp $O(N)$ trên mỗi lượt đăng nhập.
+   * Thêm chỉ mục B-Tree sẽ chuyển đổi kế hoạch truy vấn thành **`SEARCH users USING INDEX idx_users_email (email=?)`** với chi phí tìm kiếm $O(\log N)$.
+   * *Điều kiện kỹ thuật về Unique:* Cần kiểm tra xem CSDL hiện hữu có bản ghi email trùng lặp hay không trước khi tạo `UNIQUE INDEX`. Nếu nghiệp vụ SRS không bắt buộc email duy nhất, chỉ nên tạo `CREATE INDEX` thông thường để tránh lỗi khi đăng ký. Hiệu quả của Index phụ thuộc vào tính chọn lọc (Cardinality) và tần suất truy vấn, không gắn cố định vào ngưỡng 1,000 dòng.
+4. **Lý do phân loại:** **`FEASIBLE`** — Bản chất CSDL quan hệ của SQLite hỗ trợ đầy đủ B-Tree Index; giải quyết triệt để vấn đề mở rộng quy mô dữ liệu.
+5. **Điều kiện áp dụng:** Số lượng bản ghi `users` và `orders` tăng trưởng liên tục theo thời gian vận hành.
+6. **Cách đo lường và xác minh sau tối ưu:**
+   * Thực hiện: `CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);` và `CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);`.
+   * Xác minh: Chạy lại `EXPLAIN QUERY PLAN`, xác nhận xuất hiện từ khóa `SEARCH ... USING INDEX`.
+   * Đo lường lại: So sánh thời gian phản hồi của `POST /api/login` khi nạp bộ dữ liệu thử nghiệm lớn.
+
+---
+
+##### 🔹 OPT-03: Loại bỏ Thao tác Ghi CSDL Dư thừa khi Đăng nhập Thành công
+1. **Hiện trạng thực tế:** Hàm xử lý `POST /api/login` luôn thực thi lệnh `UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?` cho **mọi** trường hợp người dùng nhập đúng mật khẩu.
+2. **Bằng chứng mã nguồn:** [`backend/server.js:46-52`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js#L46-L52).
+3. **Phân tích kỹ thuật:**
+   * Trong kịch bản vận hành thông thường (Happy Path), tài khoản hợp lệ đã có sẵn `login_attempts = 0` và `locked_until = NULL`. Việc thực thi câu lệnh `UPDATE` này là một thao tác **ghi dư thừa (Redundant Write)**.
+   * Lệnh `db.run()` tại dòng 47 được gọi **hoàn toàn không có callback**, gửi truy vấn vào hàng đợi bất đồng bộ của `libuv` trong khi dòng 51–52 đã ký JWT và trả về `res.json()` ngay lập tức.
+   * Do SQLite là hệ quản trị Single-Writer, hàng nghìn thao tác ghi đè vô ích này tạo ra hiện tượng **khuếch đại ghi (Write Amplification)**, làm gia tăng tần suất tranh chấp khóa ghi.
+   * *Lưu ý phản biện:* Đây là một **Optimization Opportunity (Cơ hội Tối ưu hóa)**, **không phải là nguyên nhân duy nhất gây nghẽn** nếu chưa có số liệu I/O profiling tách biệt. Đoạn mã tối ưu dưới đây đóng vai trò là **Suggested Fix** tham khảo:
+     ```javascript
+     // Suggested Fix tham khảo:
+     if (user.login_attempts > 0 || user.locked_until !== null) {
+       db.run(
+         "UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?",
+         [user.id]
+       );
+     }
+     ```
+4. **Lý do phân loại:** **`FEASIBLE`** — Can thiệp trực tiếp vào mã nguồn điều khiển luồng của Node.js Express mà không làm thay đổi logic nghiệp vụ.
+5. **Điều kiện áp dụng:** Hệ thống có tỷ lệ đăng nhập thành công áp đảo số lần đăng nhập thất bại.
+6. **Cách đo lường và xác minh sau tối ưu:**
+   * Xác minh: Đăng nhập với tài khoản có `login_attempts = 0`, theo dõi log truy vấn SQLite xác nhận không phát sinh lệnh `UPDATE`.
+   * Đo lường lại: Đo lường thông lượng xử lý của endpoint Login dưới tải cao nhằm đánh giá mức giảm tải I/O ghi đĩa.
+
+---
+
+##### 🔹 OPT-04: Giải phóng Dữ liệu Giỏ hàng Khỏi RAM Sau Khi Checkout Thành Công
+1. **Hiện trạng thực tế:** Trạng thái giỏ hàng được lưu trữ tạm thời trong biến bộ nhớ toàn cục `const userCarts = {};` tại dòng 12. Khi người dùng gọi `POST /api/checkout`, đơn hàng được lưu kiên cố vào bảng `orders` của SQLite nhưng mảng `userCarts[userId]` hoàn toàn không được xóa hoặc làm rỗng.
+2. **Bằng chứng mã nguồn:** [`backend/server.js:12, 290-309`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js#L12).
+3. **Phân tích kỹ thuật & Phân định Khái niệm Bộ nhớ:**
+   * **Reachable Objects:** Mảng `userCarts[userId]` vẫn duy trì tham chiếu mạnh từ Root Object `userCarts`. Dù đơn hàng đã checkout thành công, V8 Garbage Collector **không thể thu hồi** các object này.
+   * **Phân biệt RSS vs Memory Leak:** Mức tăng RSS $+2.84\text{ MB}$ trong bài Endurance Test phản ánh mức chiếm dụng bộ nhớ vật lý của toàn tiến trình (bao gồm V8 Heap, glibc malloc arena retention và SQLite page cache), **không thể quy kết toàn bộ cho Memory Leak**.
+   * **Phân loại khoa học:** Do chưa có Heap Snapshot đối soát độc lập, khuyết tật này được định danh chuẩn xác là **`Potential Unbounded In-Memory Cart Retention`** (Nguy cơ giữ lại bộ nhớ giỏ hàng không giới hạn). Về lâu dài ở môi trường Production với hàng nghìn người dùng phát sinh checkout liên tục, biến `userCarts` sẽ phình to đơn điệu.
+4. **Lý do phân loại:** **`FEASIBLE`** — Có thể khắc phục triệt để bằng 1 dòng lệnh trong callback thành công của Checkout.
+5. **Điều kiện áp dụng:** Áp dụng cho mọi dịch vụ lưu trữ state giỏ hàng trong RAM tiến trình.
+6. **Cách đo lường và xác minh sau tối ưu:**
+   * Khắc phục: Bổ sung `delete userCarts[userId];` (hoặc `userCarts[userId] = [];`) trong callback thành công của `POST /api/checkout`.
+   * Xác minh: Kiểm tra `GET /api/cart` ngay sau khi checkout trả về mảng rỗng `[]`.
+   * Đo lường lại: Thực thi Endurance Test 15 phút, theo dõi Memory Drift Rate tiệm cận mức bình nguyên ổn định.
+
+---
+
+#### 5.2.2. Nhóm Đề xuất Ảo giác (`HALLUCINATED` — 3 đề xuất)
+
+---
+
+##### 🔸 OPT-05: Mở rộng Connection Pool của Prisma / TypeORM lên 50 Connections
+1. **Hiện trạng thực tế:** Backend SUT EShop kết nối trực tiếp đến một tệp CSDL đơn lẻ `database.sqlite` thông qua driver `sqlite3` thuần túy (`new sqlite3.Database(dbPath)`).
+2. **Bằng chứng mã nguồn:** [`backend/package.json:13-19`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/package.json#L13-L19) (chỉ có các phụ thuộc: `body-parser`, `cors`, `express`, `jsonwebtoken`, `sqlite3`).
+3. **Phân tích kỹ thuật & Lý do bác bỏ:**
+   * Mã nguồn hệ thống **hoàn toàn không cài đặt hoặc sử dụng bất kỳ thư viện ORM nào** (Prisma, TypeORM, Sequelize).
+   * *Hiệu chỉnh lý luận:* Về nguyên lý, SQLite cho phép mở nhiều connection objects từ tiến trình Node.js tới cùng một file CSDL, nhưng SUT EShop hiện chỉ khởi tạo đúng 1 đối tượng `db` duy nhất và **hoàn toàn không có tầng cấu hình connection pool của ORM để tinh chỉnh**.
+4. **Lý do phân loại:** **`HALLUCINATED`** — AI suy diễn mẫu từ các ứng dụng Express thông thường, bịa đặt sự tồn tại của Prisma/TypeORM trên hệ thống SUT.
+5. **Điều kiện áp dụng:** Không áp dụng được cho SUT EShop.
+6. **Cách đo lường và xác minh sau tối ưu:** Không thể thực hiện vì thành phần không tồn tại.
+
+---
+
+##### 🔸 OPT-06: Tối ưu TTL Cache trên Redis Session Store cho API Xác thực
+1. **Hiện trạng thực tế:** Cơ chế xác thực của SUT là **Stateless JSON Web Token (JWT)**, được ký và xác minh qua thư viện `jsonwebtoken` với `SECRET_KEY` nội bộ.
+2. **Bằng chứng mã nguồn:** [`backend/package.json`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/package.json), [`backend/server.js:9, 51, 100-110`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js#L100-L110).
+3. **Phân tích kỹ thuật & Lý do bác bỏ:**
+   * Trong kiến trúc thực tế của SUT, **hoàn toàn không có dịch vụ Redis nào được cài đặt hoặc kết nối**.
+   * *Hiệu chỉnh lý luận:* Trên lý thuyết, Redis hoàn toàn có thể kết hợp với kiến trúc JWT (ví dụ: dùng làm Token Blacklist hoặc lưu Refresh Token). Tuy nhiên, đề xuất của AI bị phân loại là Hallucinated vì nó khẳng định SUT đang có một "Redis Session Store" cần tối ưu TTL, trong khi hệ thống SUT hiện tại không hề chứa Redis.
+4. **Lý do phân loại:** **`HALLUCINATED`** — AI bịa đặt hạ tầng kỹ thuật không tồn tại trong hệ thống.
+5. **Điều kiện áp dụng:** Chỉ áp dụng nếu dự án quyết định đầu tư bổ sung thêm một dịch vụ hạ tầng độc lập (Redis container/service), vượt ngoài phạm vi tối ưu mã nguồn SUT hiện hành.
+6. **Cách đo lường và xác minh sau tối ưu:** Không thể thực hiện trên hạ tầng hiện tại.
+
+---
+
+##### 🔸 OPT-07: Tối ưu Câu lệnh SQL JOIN phức tạp giữa `orders` và `order_items` trong API Checkout
+1. **Hiện trạng thực tế:** Cơ sở dữ liệu của SUT EShop chỉ gồm 6 bảng: `categories`, `coupons`, `coupon_usage`, `users`, `products`, và `orders`. Hệ thống **hoàn toàn không có bảng `order_items`**.
+2. **Bằng chứng mã nguồn & Schema:**
+   * Schema CSDL: [`backend/database.js:15-21`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/database.js#L15-L21) (`DROP TABLE IF EXISTS ...`).
+   * Mã nguồn API Checkout: [`backend/server.js:297-309`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js#L297-L309).
+3. **Phân tích kỹ thuật & Lý do bác bỏ:**
+   * Endpoint `POST /api/checkout` chỉ thực thi đúng 1 câu lệnh SQL đơn giản:
+     `INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)`
+   * Không có bất kỳ câu lệnh truy vấn nào chứa mệnh đề `JOIN`, và không có bảng `order_items` để liên kết.
+4. **Lý do phân loại:** **`HALLUCINATED`** — AI tự động suy diễn cấu trúc CSDL thương mại điện tử điển hình mà không hề kiểm tra schema thực tế của SUT EShop.
+5. **Điều kiện áp dụng:** Không áp dụng được cho SUT EShop.
+6. **Cách đo lường và xác minh sau tối ưu:** Không thể thực hiện.
+
+---
+
+#### 5.2.3. Nhóm Đề xuất Ngoài phạm vi (`OUT_OF_SCOPE` — 1 đề xuất)
+
+---
+
+##### ◽ OPT-08: Cấu hình CDN Edge Caching và HTTP/2 Server Push cho Tài nguyên Giao diện Tĩnh
+1. **Hiện trạng thực tế:** Phạm vi kiểm thử HW05 được giới hạn độc quyền trên **Backend REST API JSON** (`http://localhost:3000`).
+2. **Bằng chứng kỹ thuật:** `GEMINI.md: Mục 2` (Scope & Endpoint Workflow), `docs/main-report.md: Mục 1.1`.
+3. **Phân tích kỹ thuật & Lý do phân loại:**
+   * Backend API trả về dữ liệu động (JSON), không phục vụ file tĩnh giao diện (HTML/CSS/JS frontend nằm ở cổng `:5173`). Do đó việc đề xuất CDN là nằm ngoài phạm vi (*Out of Scope*) của bài kiểm thử API backend.
+   * **Về mặt công nghệ:** Đề xuất sử dụng **HTTP/2 Server Push là lỗi thời về mặt kỹ thuật**. Tính năng HTTP/2 Server Push đã chính thức bị **loại bỏ (deprecated & removed)** trên Chrome/Chromium từ phiên bản 106 (tháng 9/2022) do gây lãng phí băng thông và độ phức tạp bộ nhớ đệm; chuẩn RFC 9113 cũng khuyến nghị hạn chế sử dụng. Việc AI vẫn đề xuất HTTP/2 Push chứng tỏ dữ liệu huấn luyện của mô hình bị lỗi thời.
+4. **Lý do phân loại:** **`OUT_OF_SCOPE`** — Nằm ngoài phạm vi kiểm thử backend API, kèm khuyến nghị công nghệ đã bị loại bỏ trên thực tế.
+5. **Điều kiện áp dụng:** Không áp dụng cho kiểm thử REST API backend.
+6. **Cách đo lường và xác minh sau tối ưu:** Không áp dụng.
+
+---
+
+### 5.3. Phân tích Chuyên sâu Cơ chế Khóa SQLite & Giới hạn Single-Writer
+
+Để bác bỏ ngộ nhận của AI cho rằng *"SQLite luôn giữ Exclusive Lock trong suốt quá trình ghi và chặn tất cả Reader ngay lập tức"*, cơ chế khóa tầng thấp của SQLite được bóc tách khoa học qua 5 trạng thái khóa:
+
+```mermaid
+stateDiagram-v2
+    [*] --> UNLOCKED
+    UNLOCKED --> SHARED: Readers bắt đầu đọc (Đồng thời nhiều Readers)
+    SHARED --> RESERVED: Writer chuẩn bị ghi (Readers hiện tại & mới vẫn đọc bình thường)
+    RESERVED --> PENDING: Writer chuẩn bị flush đĩa (Readers cũ đọc nốt; chặn Reader mới)
+    PENDING --> EXCLUSIVE: Toàn bộ SHARED locks đã giải phóng (Writer độc quyền ghi)
+    EXCLUSIVE --> UNLOCKED: Commit hoàn tất & Giải phóng khóa
+```
+
+1. **Chu trình 5 Cấp độ Khóa trong Rollback Journal:**
+   * **`UNLOCKED`:** Trạng thái ban đầu, không có kết nối nào truy cập file CSDL.
+   * **`SHARED`:** Bất kỳ số lượng Readers nào cũng có thể đồng thời giữ `SHARED` lock để đọc các trang dữ liệu. Miễn là còn ít nhất 1 `SHARED` lock, không Writer nào được ghi.
+   * **`RESERVED`:** Khi một kết nối chuẩn bị ghi dữ liệu, nó nâng cấp từ `SHARED` lên `RESERVED` lock. Lúc này, **các Readers hiện tại vẫn đọc bình thường và các Readers mới đến vẫn được cấp phát `SHARED` lock**. Duy nhất chỉ có 1 `RESERVED` lock được tồn tại trên file CSDL tại một thời điểm.
+   * **`PENDING`:** Khi Writer đã chuẩn bị xong các trang sửa đổi trong bộ nhớ và muốn ghi xuống đĩa, nó nâng cấp lên `PENDING` lock. Tại mức này, **các Readers đang giữ `SHARED` lock được phép đọc nốt cho xong**, nhưng **mọi Reader mới đến đều bị treo chờ** (không cấp phát `SHARED` mới).
+   * **`EXCLUSIVE`:** Khi toàn bộ `SHARED` locks của Readers đã kết thúc và giải phóng hoàn toàn, Writer nâng cấp lên `EXCLUSIVE` lock để độc quyền ghi các trang vào file DB và rollback journal. Thời gian giữ `EXCLUSIVE` lock thực tế rất ngắn (chỉ trong lúc flush đĩa).
+2. **Sự Khác biệt Bản chất của WAL Mode:**
+   * Trong WAL mode, Writer append các trang thay đổi vào file `-wal` riêng biệt thay vì ghi đè trực tiếp lên file DB; Readers đọc snapshot quá khứ thông qua shared memory (`-shm`). Do đó, **Readers và Writer hoàn toàn không chặn nhau**.
+   * **Bản chất Single-Writer không đổi:** WAL **không loại bỏ giới hạn đơn luồng ghi** của SQLite. Tại một thời điểm, chỉ có duy nhất 1 giao dịch ghi được cấp phát mutex ghi. Các request `POST /api/checkout` đồng thời vẫn phải tuần tự hóa qua mutex ghi. Do đó, việc bật WAL chỉ giúp giải phóng các request đọc (`GET /api/products`), không cam kết P95 Checkout chắc chắn giảm.
+
+---
+
+### 5.4. Báo cáo Khuyết tật Hệ thống & Nút thắt Cổ chai (SUT Bug Report Summary)
+
+Tuân thủ quy chuẩn phân loại khuyết tật của ISTQB, các phát hiện trong quá trình kiểm thử được tách bạch thành 2 nhóm độc lập, đối soát trực tiếp với tệp [docs/bug-report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/docs/bug-report.md):
+
+| Nhóm Phân loại | Mã Lỗi | Tên Lỗi & Hiện trạng Kỹ thuật | File & Dòng Code | Mức độ / Ưu tiên | Minh chứng Hình ảnh |
+|:---|:---:|:---|:---:|:---:|:---:|
+| **Functional / Logic Defect** | **BUG-FUNC-01** | Sai lệch logic nhảy cóc số lần login sai `newAttempts = user.login_attempts + 2`, gây khóa tài khoản sau 2 lần sai thay vì 3 lần theo đặc tả `hw05.md`. | `server.js:54` | **Major** / High | [bug-func-01-lockout-logic.png](../evidence/bugs/bug-func-01-lockout-logic.png) |
+| **API Contract Defect** | **BUG-FUNC-02** | Vi phạm hợp đồng kiểu dữ liệu: `row.price` bị ép kiểu `string` (ví dụ `"28000000"`) khi ID chẵn, trong khi ID lẻ trả về `number` (`30000000`). | `server.js:162` | **Moderate** / Medium | [bug-func-02-price-type-inconsistency.png](../evidence/bugs/bug-func-02-price-type-inconsistency.png) |
+| **Performance Risk** | **BUG-PERF-01** | Nguy cơ giữ lại bộ nhớ giỏ hàng không giới hạn (*Potential Unbounded In-Memory Cart Retention*) do `userCarts[userId]` không được dọn dẹp sau Checkout. | `server.js:290-309` | **Moderate** / Medium | [perf-01-cart-retention-code.png](../evidence/bugs/perf-01-cart-retention-code.png) |
+| **Optimization Opportunity** | **BUG-PERF-02** | Rủi ro tranh chấp khóa Single-Writer SQLite và lãng phí I/O ghi do lệnh `UPDATE users` dư thừa trên mọi request login đúng. | `server.js:47-50`<br>`database.js:4-11` | **Minor** / Low | Code Inspection & Stress Test Log |
+| **Database Performance** | **BUG-PERF-03** | Thiếu B-Tree Indexes trên `users(email)` và `orders(user_id)`. Kế hoạch truy vấn xác nhận bằng CLI hiển thị `SCAN users` (Full Table Scan). | `database.js:50-81` | **Minor** / Low | [perf-03-sqlite-explain-query-plan.png](../evidence/bugs/perf-03-sqlite-explain-query-plan.png) |
+
+> 📄 *Chi tiết đầy đủ về từng khuyết tật, các bước tái hiện lỗi, bằng chứng đối chiếu 3 tầng và đề xuất giải pháp kỹ thuật được trình bày chi tiết tại tệp [docs/bug-report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/docs/bug-report.md).*
 
 ---
 
