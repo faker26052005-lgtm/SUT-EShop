@@ -1,3 +1,4 @@
+7c135bf | Nguyen Quoc Ky | 2026-11-17 14:54:49 +0700 | docs(report): finalize main report, critique, commit log and HTML reports
 692973a | Nguyen Quoc Ky | 2026-11-17 14:53:26 +0700 | docs(demo): add detailed action and narration scripts for demo videos
 746dac5 | Nguyen Quoc Ky | 2026-11-17 09:05:05 +0700 | docs(task3): propose continuous perf testing model and trade-offs
 7a3d33e | Nguyen Quoc Ky | 2026-11-17 08:37:42 +0700 | docs(bugs): link GitHub issues #189 and #190 in defect reports
