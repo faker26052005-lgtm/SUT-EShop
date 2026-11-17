@@ -15,14 +15,14 @@ Trong quá trình thực thi kiểm thử hiệu năng (Task 1) và rà soát m�
 
 ### Bảng Ma trận Theo dõi Khuyết tật (Defect Tracking Matrix)
 
-| Mã Khuyết tật | Phân loại Lỗi | Tên Tóm tắt Khuyết tật | Vị trí Mã nguồn | Mức độ (Severity) | Độ ưu tiên (Priority) | Bằng chứng Minh chứng | Trạng thái Xác minh |
-|:---:|:---:|:---|:---:|:---:|:---:|:---:|:---:|
-| **BUG-FUNC-01** | Functional / Business Logic | Sai lệch logic tăng số lần đăng nhập thất bại (`+ 2`), gây khóa tài khoản sớm | `backend/server.js:54` | **Major** | **High** | [bug-func-01-lockout-logic.png](../evidence/bugs/bug-func-01-lockout-logic.png) | **CONFIRMED** |
-| **BUG-FUNC-02** | API Contract / Data Integrity | Sai lệch kiểu dữ liệu trường `price` (`string` thay vì `number` khi ID chẵn) | `backend/server.js:162` | **Moderate** | **Medium** | [bug-func-02-price-type-inconsistency.png](../evidence/bugs/bug-func-02-price-type-inconsistency.png) | **CONFIRMED** |
-| **BUG-PERF-01** | Performance / Architecture | Nguy cơ giữ lại dữ liệu giỏ hàng trong RAM không giới hạn (*Unbounded Cart Retention*) | `backend/server.js:290-309` | **Moderate** | **Medium** | [perf-01-cart-retention-code.png](../evidence/bugs/perf-01-cart-retention-code.png) | **CONFIRMED (Code)**<br>*Potential Bottleneck* |
-| **BUG-PERF-02** | Performance / Concurrency | Rủi ro tranh chấp khóa Single-Writer SQLite và lãng phí I/O ghi khi login đúng | `backend/server.js:47-50`<br>`backend/database.js:4-11` | **Minor** | **Low** | Code Inspection & Stress Test Log | **ARCHITECTURAL RISK**<br>*Optimization Opportunity* |
-| **BUG-PERF-03** | Performance / Database Design | Thiếu B-Tree Indexes trên các cột tra cứu và lọc dữ liệu (`email`, `user_id`) | `backend/database.js:50-81` | **Minor** | **Low** | [perf-03-sqlite-explain-query-plan.png](../evidence/bugs/perf-03-sqlite-explain-query-plan.png) | **VERIFIED (CLI)** |
-| **SEC-VERIFY-01** | Security / Vulnerability | Nối chuỗi SQL thô và lộ thông tin lỗi HTML trong API tìm kiếm sản phẩm | `backend/server.js:144-149` | **Critical** | **High** | Code Inspection | **NEEDS VERIFICATION**<br>*(Ngoài E2E Perf Scope)* |
+| Mã Khuyết tật | Phân loại Lỗi | Tên Tóm tắt Khuyết tật | Vị trí Mã nguồn | Mức độ (Severity) | Độ ưu tiên (Priority) | Bằng chứng Minh chứng | GitHub Issue | Trạng thái Xác minh |
+|:---:|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **BUG-FUNC-01** | Functional / Business Logic | Sai lệch logic tăng số lần đăng nhập thất bại (`+ 2`), gây khóa tài khoản sớm | `backend/server.js:54` | **Major** | **High** | [bug-func-01-lockout-logic.png](../evidence/bugs/bug-func-01-lockout-logic.png) | [#189](https://github.com/faker26052005-lgtm/SUT-EShop/issues/189) | **CONFIRMED** |
+| **BUG-FUNC-02** | API Contract / Data Integrity | Sai lệch kiểu dữ liệu trường `price` (`string` thay vì `number` khi ID chẵn) | `backend/server.js:162` | **Moderate** | **Medium** | [bug-func-02-price-type-inconsistency.png](../evidence/bugs/bug-func-02-price-type-inconsistency.png) | [#190](https://github.com/faker26052005-lgtm/SUT-EShop/issues/190) | **CONFIRMED** |
+| **BUG-PERF-01** | Performance / Architecture | Nguy cơ giữ lại dữ liệu giỏ hàng trong RAM không giới hạn (*Unbounded Cart Retention*) | `backend/server.js:290-309` | **Moderate** | **Medium** | [perf-01-cart-retention-code.png](../evidence/bugs/perf-01-cart-retention-code.png) | N/A *(Ref [#136](https://github.com/faker26052005-lgtm/SUT-EShop/issues/136))* | **CONFIRMED (Code)**<br>*Potential Bottleneck* |
+| **BUG-PERF-02** | Performance / Concurrency | Rủi ro tranh chấp khóa Single-Writer SQLite và lãng phí I/O ghi khi login đúng | `backend/server.js:47-50`<br>`backend/database.js:4-11` | **Minor** | **Low** | Code Inspection & Stress Test Log | N/A *(Risk)* | **ARCHITECTURAL RISK**<br>*Optimization Opportunity* |
+| **BUG-PERF-03** | Performance / Database Design | Thiếu B-Tree Indexes trên các cột tra cứu và lọc dữ liệu (`email`, `user_id`) | `backend/database.js:50-81` | **Minor** | **Low** | [perf-03-sqlite-explain-query-plan.png](../evidence/bugs/perf-03-sqlite-explain-query-plan.png) | N/A *(Triage)* | **VERIFIED (CLI)** |
+| **SEC-VERIFY-01** | Security / Vulnerability | Nối chuỗi SQL thô và lộ thông tin lỗi HTML trong API tìm kiếm sản phẩm | `backend/server.js:144-149` | **Critical** | **High** | Code Inspection | N/A *(Verify)* | **NEEDS VERIFICATION**<br>*(Ngoài E2E Perf Scope)* |
 
 ---
 
@@ -31,6 +31,7 @@ Trong quá trình thực thi kiểm thử hiệu năng (Task 1) và rà soát m�
 ### 🐞 BUG-FUNC-01: Sai lệch Logic Tăng Số lần Đăng nhập Thất bại (`login_attempts`)
 
 * **Mã lỗi:** `BUG-FUNC-01`
+* **GitHub Issue:** [#189](https://github.com/faker26052005-lgtm/SUT-EShop/issues/189)
 * **Phân loại:** Functional Defect / Security Logic Flaw
 * **Mức độ ảnh hưởng (Severity):** **Major** (Ảnh hưởng trực tiếp đến tính khả dụng của tài khoản người dùng và cơ chế bảo vệ brute-force).
 * **Độ ưu tiên xử lý (Priority):** **High** (Cần khắc phục ngay trong sprint).
@@ -76,6 +77,7 @@ Trong quá trình thực thi kiểm thử hiệu năng (Task 1) và rà soát m�
 ### 🐞 BUG-FUNC-02: Vi phạm Hợp đồng Kiểu Dữ liệu Giá Sản phẩm (`row.price`)
 
 * **Mã lỗi:** `BUG-FUNC-02`
+* **GitHub Issue:** [#190](https://github.com/faker26052005-lgtm/SUT-EShop/issues/190)
 * **Phân loại:** API Contract Defect / Data Integrity Defect
 * **Mức độ ảnh hưởng (Severity):** **Moderate** (Gây lỗi parse dữ liệu, tính toán sai tổng tiền hoặc sập ứng dụng client nếu client mong đợi kiểu `number`).
 * **Độ ưu tiên xử lý (Priority):** **Medium** (Cần chuẩn hóa trong sprint API contract).
