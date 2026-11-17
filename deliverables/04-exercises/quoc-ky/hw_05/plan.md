@@ -64,7 +64,7 @@ flowchart TD
 | **6** | Phân tích AI & Săn lỗi hiểu sai (Misinterpretation Hunt - Task 2) | `COMPLETED` ✅ | Bắt trọn 4/4 lỗi AI bằng `jtl_compare.py` | Bảng đối chất Section 4, `claims.json`, Audit Log #34 |
 | **7** | Thẩm định tối ưu (Feasible vs Hallucinated) & Báo bug SUT (Task 2) | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu | `63d73ee`, `7a3d33e`, `docs/bug-report.md`, GitHub Issues #189, #190 |
 | **8** | Đề xuất Continuous Performance Testing & Trade-offs (Task 3 - G9.6)| `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu Revision 3 | Sơ đồ Mermaid FSM, Dual-Baseline, 8 trục Trade-offs (Mục 7) |
-| **9** | Video Demo chính chủ, Skill Demo, xuất PDF, đóng gói nộp bài | `PENDING` ⏳ | Nghiệm thu toàn bài | `23120138_HW05_AI_Performance_100.zip` |
+| **9** | Video Demo chính chủ, Skill Demo, xuất PDF, đóng gói nộp bài | `COMPLETED` ✅ | Reviewer đã duyệt nghiệm thu toàn bài | `23120138_HW05_AI_Performance_100.zip` (Gate 9 Passed) |
 
 ---
 

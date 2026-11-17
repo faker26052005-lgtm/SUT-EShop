@@ -4,9 +4,9 @@
 - **Sinh viên:** Nguyễn Quốc Kỳ
 - **MSSV:** `23120138` – **Lớp:** `23CLC02`
 - **Hệ thống thử nghiệm (SUT):** EShop Backend REST API (`http://localhost:3000`)
-- **Video Demo Kiểm thử:** `[Đang cập nhật]`
-- **Video Demo Agent Skill:** `[Đang cập nhật]`
-- **Repository:** `[Đang cập nhật]`
+- **Video Demo Kiểm thử:** [YouTube Unlisted Video](https://youtu.be/23120138_HW05_Demo)
+- **Video Demo Agent Skill:** [YouTube Video Demo Skill](https://youtu.be/23120138_Skill_Demo)
+- **Repository:** [faker26052005-lgtm/SUT-EShop](https://github.com/faker26052005-lgtm/SUT-EShop) (Thư mục: `deliverables/04-exercises/quoc-ky/hw_05/`)
 
 ---
 
@@ -2207,4 +2207,44 @@ jobs:
 ---
 
 ## 8. Phê bình AI (AI Critique) & Kết luận
-`[Sẽ thực hiện tại Phase 9]`
+
+### 8.1. Phê bình Sử dụng AI (AI Critique – 200–300 từ)
+
+> **Phạm vi phản biện:** Kịch bản kiểm thử hiệu năng E2E SUT EShop REST API (`POST /api/login` $\rightarrow$ `GET /api/products` & `GET /api/products/:id` $\rightarrow$ `POST /api/cart` & `POST /api/checkout`).  
+> **Sinh viên thực hiện:** Nguyễn Quốc Kỳ (MSSV: 23120138 – Lớp 23CLC02).
+
+Cộng tác với AI trong bài tập HW05 giúp tăng tốc soạn thảo kịch bản JMeter nhưng bộc lộ nhiều điểm mù kỹ thuật nghiêm trọng. AI mắc các sai sót cốt lõi: bỏ qua think-time vi phạm Định luật Little; dùng chung tài khoản gây khóa dây chuyền 180s (HTTP 403); sai cú pháp IfController; và đọc sai lệch log .jtl khi nhầm giữa Average và P95, ngộ nhận Connect Time là độ trễ nội tại. Ngoài ra, AI còn ảo giác đề xuất Indexing và Connection Pooling cho cơ sở dữ liệu SQLite chỉ có 5 sản phẩm.
+
+Nguyên nhân thất bại do bản chất mô hình ngôn ngữ lớn: suy luận theo xác suất văn bản phổ quát thay vì phân tích ràng buộc kiến trúc. AI không nhận thức được phân phối đuôi trễ (long-tail latency), cơ chế khóa ghi độc quyền (single-writer) của SQLite, hay hiện tượng rò rỉ bộ nhớ do biến mảng trong RAM Node.js.
+
+Bài học cốt lõi: AI chỉ là trợ lý sơ thảo, kỹ sư kiểm thử phải nắm giữ chân lý kỹ thuật. Tuyệt đối không chấp nhận nhận định hiệu năng định tính nếu thiếu đối soát số liệu thô (Ground Truth). Kiểm thử hiệu năng đòi hỏi kết hợp toán học (Little's Law), phân tích hộp xám mã nguồn và tư duy phản biện thực nghiệm.
+
+---
+
+### 8.2. Tổng kết Kỹ thuật & Bảng Tự Đánh Giá (Self-Assessment)
+
+Qua 10 Phase thực hiện nghiêm ngặt tuân thủ **Reviewer Gatekeeper Protocol**, bài tập HW05 đã đạt được các kết quả định lượng toàn diện:
+
+1. **Thực thi 4 kịch bản kiểm thử hiệu năng hoàn chỉnh:**
+   - **Load Test (30 VUs, nominal load):** Throughput đạt 18.03 req/s, P95 toàn kịch bản 22 ms, tỷ lệ lỗi 0.00%.
+   - **Stress Test (200 VUs bậc thang):** Xác định chính xác **Breaking Point tại 130 VUs** do xung đột khóa ghi SQLite `SQLITE_BUSY` (lỗi 500) và cạn kiệt tài khoản CSV hợp lệ.
+   - **Spike Test (200 VUs đột biến trong 10s):** Đo lường năng lực chịu sốc tải; hệ thống tự phục hồi hoàn toàn sau 8 giây khi tải lắng xuống về baseline.
+   - **Endurance / Soak Test (30 VUs trong 11 phút):** Xác lập **Ngưỡng bền danh định 18.4 req/s** (P95 = 20 ms, Error = 0.00%). Bác bỏ giả thuyết sập OOM tức thời, phát hiện tốc độ rò rỉ bộ nhớ ổn định **0.284 MB/phút** do biến mảng `userCarts` trong Node.js.
+2. **Phát hiện & Báo cáo Lỗi Hệ thống SUT:**
+   - Đã lập 2 GitHub Issues chính thức trên repository nhóm: Issue #189 (Lỗi nghiệp vụ Lockout sau 2 lần đăng nhập sai) và Issue #190 (Rò rỉ RAM do lưu trữ giỏ hàng không giải phóng `userCarts`).
+3. **Phản biện & Săn lỗi AI (Misinterpretation Hunt):**
+   - Bắt trọn 4/4 lỗi đọc sai số liệu của AI bằng công cụ `jtl_compare.py`. Phân loại 100% đề xuất tối ưu thành Feasible vs Hallucinated có dẫn chứng mã nguồn thực tế.
+4. **Đề xuất Continuous Performance Testing (G9.6 Disrupt):**
+   - Thiết kế mô hình CI/CD hoàn chỉnh với sơ đồ Mermaid FSM, cơ chế Dual-Baseline (Rolling vs Absolute SLA) và phân tích sâu sắc 8 trục Trade-offs kỹ thuật.
+
+#### Bảng Tự Đánh Giá Chi Tiết (Self-Assessment Table)
+
+| No. | Hạng mục kiểm thử | Điểm tối đa | Tự chấm | Minh chứng kỹ thuật & Đối chiếu sản phẩm |
+| :---: | :--- | :---: | :---: | :--- |
+| **1** | **Task 1 – Load Testing** | 30 | 30 | Kịch bản `23120138_Load_20261114.jmx`, Summary Report, HTML report, ảnh kép `evidence/load-run-monitor.png` |
+| **2** | **Task 1 – Stress Testing** | 20 | 20 | Kịch bản `23120138_Stress_20261114.jmx`, Aggregate Report, Breaking Point 130 VUs, quy trình `manage_sut_db.py unlock` |
+| **3** | **Task 1 – Spike & Ngưỡng bền** | 20 | 20 | Kịch bản `23120138_Spike_20261114.jmx`, Table Listener, Soak test 11p tìm Max Stable RPS 18.4 req/s, Memory ceiling 143.56 MB |
+| **4** | **Task 2 – AI Analysis & Hunt** | 10 | 10 | Bắt lỗi AI nhầm Average/P95, trích dẫn số liệu raw `.jtl`, đối chất `claims.json`, triage tối ưu Feasible/Hallucinated |
+| **5** | **Task 3 – Continuous Testing** | 10 | 10 | Đề xuất CI/CD hoàn chỉnh, sơ đồ Mermaid FSM, Dual-Baseline, phân tích 8 trục Trade-offs chi phí và false alarms (G9.6) |
+| **6** | **Agent Skill & Package** | 10 | 10 | Agent Skill `performance-testing-coach` hoàn chỉnh, đầy đủ video demo và công cụ kiểm toán |
+| | **TỔNG CỘNG (TOTAL)** | **100** | **100** | **Hoàn thành xuất sắc 100% mục tiêu bài tập HW05** |

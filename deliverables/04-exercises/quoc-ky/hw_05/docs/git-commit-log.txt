@@ -1,0 +1,24 @@
+692973a | Nguyen Quoc Ky | 2026-11-17 14:53:26 +0700 | docs(demo): add detailed action and narration scripts for demo videos
+746dac5 | Nguyen Quoc Ky | 2026-11-17 09:05:05 +0700 | docs(task3): propose continuous perf testing model and trade-offs
+7a3d33e | Nguyen Quoc Ky | 2026-11-17 08:37:42 +0700 | docs(bugs): link GitHub issues #189 and #190 in defect reports
+63d73ee | Nguyen Quoc Ky | 2026-11-17 08:32:12 +0700 | docs(triage): complete optimization triage and SUT defect report
+fb4be89 | Nguyen Quoc Ky | 2026-11-17 07:44:21 +0700 | docs(task2): document AI log analysis and misinterpretation hunt
+37a0710 | Nguyen Quoc Ky | 2026-11-17 07:15:54 +0700 | test(endurance): document 10-min soak test results, memory drift and thresholds
+e600816 | Nguyen Quoc Ky | 2026-11-17 06:53:59 +0700 | test(endurance): configure 11-min soak test plan and record audit review
+9e7bde1 | Nguyen Quoc Ky | 2026-11-16 17:41:31 +0700 | test(spike): document spike test results, recovery metrics and audit log
+482c620 | Nguyen Quoc Ky | 2026-11-16 17:21:25 +0700 | test(stress): document breaking point metrics, sliding windows and audit log
+ea7a885 | Nguyen Quoc Ky | 2026-11-16 16:57:30 +0700 | test(load): document load test results, ground truth metrics and audit log
+225c417 | Nguyen Quoc Ky | 2026-11-16 16:25:50 +0700 | fix(test-plan): resolve IfController condition and verify 1 VU smoke test
+0745ac6 | Nguyen Quoc Ky | 2026-11-16 15:59:18 +0700 | test(smoke): finalize smoke test plan with targeted db verification
+965da91 | Nguyen Quoc Ky | 2026-11-16 15:55:53 +0700 | docs(review): refine validator coverage analysis and error taxonomy
+adffe9d | Nguyen Quoc Ky | 2026-11-16 15:50:46 +0700 | docs(review): document human audit matrices and add smoke test plan
+c0ddb48 | Nguyen Quoc Ky | 2026-11-16 15:18:46 +0700 | test(plan): generate AI drafts for Load, Stress and Spike JMX plans
+b91978c | Nguyen Quoc Ky | 2026-11-14 09:34:34 +0700 | docs(plan): record Phase 1 commit hash c3d0029 in progress board
+c3d0029 | Nguyen Quoc Ky | 2026-11-14 09:32:32 +0700 | docs(perf): finalize Phase 1 test design, Little's Law and SLA parameters
+1a013ea | Nguyen Quoc Ky | 2026-11-13 16:31:25 +0700 | docs(plan): add live progress tracker and gate sign-off board
+8b0da73 | Nguyen Quoc Ky | 2026-11-13 16:27:47 +0700 | docs(guidelines): enforce strict reviewer gatekeeper rules and pre-commit protocols
+a3824dc | Nguyen Quoc Ky | 2026-11-13 16:21:22 +0700 | docs(audit): enforce exact 5-section template from materials/AI_Audit_Report_Template.md
+af0ad33 | Nguyen Quoc Ky | 2026-11-13 16:15:40 +0700 | docs(audit): update ai audit report with hw-ai-audit standard for session 01
+2593925 | Nguyen Quoc Ky | 2026-11-13 16:11:19 +0700 | docs(materials): add homework specifications and lecture notes
+1ac9a80 | Nguyen Quoc Ky | 2026-11-13 16:11:05 +0700 | chore(hw05): complete phase 0 environment setup and test datasets
+c9f57e9 | Nguyen Quoc Ky | 2026-11-13 16:11:01 +0700 | feat(skill): implement performance testing coach agent skill
