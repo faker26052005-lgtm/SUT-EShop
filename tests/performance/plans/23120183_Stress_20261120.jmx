@@ -1681,7 +1681,7 @@
             <connectTime>true</connectTime>
           </value>
         </objProp>
-        <stringProp name="filename">../results/23120183_Stress_20261120.jtl</stringProp>
+        <stringProp name="filename">../results/23120183_Stress_${__time(yyyyMMdd_HHmmss)}.jtl</stringProp>
       </ResultCollector>
       <hashTree/>
     </hashTree>
