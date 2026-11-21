@@ -1,3 +1,5 @@
+48bf20c | Nguyen Quoc Ky | 2026-11-21 07:36:06 +0700 | feat(scripts): add automated preconditions and db refresh scripts for demo
+48a3a5d | Nguyen Quoc Ky | 2026-11-17 14:55:09 +0700 | docs(log): refresh git commit log with final report commit
 7c135bf | Nguyen Quoc Ky | 2026-11-17 14:54:49 +0700 | docs(report): finalize main report, critique, commit log and HTML reports
 692973a | Nguyen Quoc Ky | 2026-11-17 14:53:26 +0700 | docs(demo): add detailed action and narration scripts for demo videos
 746dac5 | Nguyen Quoc Ky | 2026-11-17 09:05:05 +0700 | docs(task3): propose continuous perf testing model and trade-offs
