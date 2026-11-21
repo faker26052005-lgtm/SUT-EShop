@@ -849,7 +849,7 @@
             <connectTime>true</connectTime>
           </value>
         </objProp>
-        <stringProp name="filename"></stringProp>
+        <stringProp name="filename">../results/23120183_Spike_20261120.jtl</stringProp>
       </ResultCollector>
       <hashTree/>
     </hashTree>
