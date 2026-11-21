@@ -5,245 +5,379 @@
 > **Sinh viên thực hiện:** Nguyễn Quốc Kỳ – **MSSV:** 23120138 – **Lớp:** 23CLC02  
 > **Skill áp dụng:** [`.agents/skills/performance-testing-coach/`](.agents/skills/performance-testing-coach/README.md)  
 > **Thời lượng video dự kiến:** 6–8 phút | **Hình thức:** YouTube Unlisted  
-> **Mục tiêu video:** Trình diễn kiến trúc Workflow của Agent Skill, cách thức vận hành qua toàn bộ 10 Phase và kịch bản lời thoại chi tiết trích xuất trực tiếp từ lịch sử commit thật của sinh viên theo cấu trúc:  
-> *Ra lệnh $\rightarrow$ AI cung cấp gì & Giải thích sơ bộ $\rightarrow$ Reviewer làm gì & Review những gì $\rightarrow$ Phân tích tiếp kết quả sau Review $\rightarrow$ Kết thúc cho ra sản phẩm gì*.
+> **Mục tiêu video:** Trình diễn toàn diện kiến trúc và quy trình làm việc (Workflow) của Agent Skill `performance-testing-coach`, cách thức vận hành tuần tự qua trọn vẹn 10 Phase và kịch bản thuyết minh chi tiết đối soát trực tiếp từ lịch sử commit thật của sinh viên theo cấu trúc:  
+> *Mục đích $\rightarrow$ AI làm gì $\rightarrow$ Reviewer review gì $\rightarrow$ Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Vấn đề ban đầu, Nội dung chỉnh sửa, Kết quả) $\rightarrow$ Kết thúc phase thu được những gì*.
 
 ---
 
 ## PHẦN I: TỔNG QUAN VỀ AGENT SKILL & WORKFLOW
 
 ### 1. Giới thiệu Triết lý & Cấu trúc của Skill
-* **Tên Skill:** `performance-testing-coach`
-* **Triết lý nền tảng:** **AI-First có Kiểm soát Chặt chẽ của Con người (Human-in-the-loop)**. Skill đóng vai trò trợ lý dự thảo và cố vấn kỹ thuật (Coaching Assistant), tuyệt đối không phải "hộp đen" tự quyết định.
-* **Cơ chế Chốt chặn (Reviewer Gatekeeper Protocol – 5 Quy tắc vi mô):**
-  1. *Kiểm soát từng Phase độc lập:* Cấm chạy gộp Phase; kết thúc mỗi Phase phải dừng lại chờ Reviewer duyệt nghiệm thu Gate.
-  2. *Duyệt đề cương trước khi tạo file (Pre-Artifact Outline Approval):* AI phải trình outline dự kiến, Reviewer đồng ý mới được ghi file.
-  3. *Kiểm duyệt Git commit (Pre-Commit Review Protocol):* Phải kiểm tra `git status`, đề xuất commit message chuẩn Conventional Commits ($\le 72$ ký tự) và chờ Reviewer duyệt.
-  4. *Phê duyệt lệnh thực thi (Pre-Execution Approval):* Trình câu lệnh CLI trước khi can thiệp làm thay đổi trạng thái hệ thống.
-  5. *Chống bịa đặt tuyệt đối (Zero Hallucination with Ground Truth):* Mọi số liệu phải trích xuất từ file log `.jtl` thật bằng bộ công cụ script độc lập.
-* **Cấu trúc Thư mục của Skill:**
-  - `SKILL.md`: Quy tắc chỉ đạo và hướng dẫn chi tiết cho Agent.
-  - `references/`: Cẩm nang kỹ thuật (Định luật Little, xử lý Lockout, Triage tối ưu, Lỗi AI hay mắc).
-  - `templates/`: Bộ khung prompt chuẩn hóa (P1 $\rightarrow$ P8) và mẫu báo cáo.
-  - `scripts/`: Bộ công cụ tự động hóa kiểm chứng (`manage_sut_db.py`, `validate_jmx.py`, `jtl_stats.py`, `jtl_compare.py`, `audit_log.py`, `monitor_resources.py`, `package_check.py`).
+* **Tên Skill:** `performance-testing-coach` (Đặt tại thư mục [`.agents/skills/performance-testing-coach/`](.agents/skills/performance-testing-coach/README.md))
+* **Vai trò Kỹ thuật:** Cố vấn Kiểm thử Hiệu năng AI & Chốt chặn Chất lượng Tự động (AI Performance Testing Coach & Automated Quality Gatekeeper).
+* **Triết lý Nền tảng:** **AI-First có Kiểm soát Chặt chẽ của Con người (Human-in-the-loop) & Chống Bịa đặt Tuyệt đối (Zero Hallucination with Ground Truth)**. 
+  - Mô hình AI (Gemini / LLMs) chỉ đóng vai trò trợ lý đề xuất, dự thảo kịch bản và phân tích sơ bộ.
+  - Sinh viên giữ vai trò Trưởng nhóm Kiểm thử (Test Lead / Reviewer), trực tiếp phản biện toán học, kiểm toán mã nguồn SUT, rà soát log thô và chịu trách nhiệm 100% cho mọi kết quả kỹ thuật.
+* **Cơ chế Chốt chặn Độc quyền (Reviewer Gatekeeper Protocol – 5 Quy tắc vi mô tại `GEMINI.md`):**
+  1. *Phê duyệt Đề cương Tạo tác trước khi Tạo file (Pre-Artifact Outline Approval):* AI bắt buộc phải trình bày Dàn ý (Outline) hoặc nội dung dự kiến cho Reviewer duyệt trước khi ghi đè hoặc tạo mới bất kỳ file nào.
+  2. *Kiểm duyệt Commit Git trước khi Thực hiện (Pre-Commit Review Protocol):* Liệt kê danh sách file stage (`git status`), đề xuất commit message chuẩn Conventional Commits ($\le 72$ ký tự) và chỉ chạy lệnh sau khi Reviewer phê duyệt.
+  3. *Phê duyệt Lệnh Thực thi Hệ thống (Pre-Execution Approval):* Trình câu lệnh CLI chính xác và giải thích mục đích trước khi thực thi lệnh làm thay đổi trạng thái hệ thống.
+  4. *Quyền Phản biện & Bắt buộc Dẫn chứng (Critical Disagreement & Citation):* Mọi chất vấn và sửa đổi của Reviewer đều phải dẫn chứng cụ thể từ slide bài giảng CSC13003, giáo trình ISTQB, RFC hoặc mã nguồn SUT.
+  5. *Nghiệm thu Chốt Cổng Phase (Strict Phase Gate Sign-off):* Cấm AI tự ý nhảy cóc sang phase mới; kết thúc mỗi phase phải dừng lại báo cáo và chờ lệnh nghiệm thu chốt cổng.
+* **Hệ sinh thái 7 Công cụ Python Tự động hóa trong `.agents/skills/performance-testing-coach/scripts/`:**
+  - `manage_sut_db.py`: Quản trị CSDL SQLite, seed 200 users, xuất 3 file CSV, mở khóa tài khoản tự động.
+  - `validate_jmx.py`: Linter tĩnh kiểm định 12 quy tắc bắt buộc của JMeter Test Plan (Naming, Timers, Assertions, CSV config, JWT token extractor).
+  - `jtl_stats.py`: Trích xuất số liệu Ground Truth từ log thô `.jtl` (Percentiles, Latency, Throughput, Error Rate, Sliding Windows 60s/70s).
+  - `jtl_compare.py`: Công cụ đối soát tự động giữa tuyên bố của AI (`claims.json`) với Ground Truth log thô (`ground_truth.json`).
+  - `audit_log.py`: Tự động hóa ghi nhận nhật ký kiểm toán AI Audit 5 phần theo chuẩn FIT@HCMUS.
+  - `monitor_resources.py`: Giám sát chuỗi thời gian liên tục mức chiếm dụng CPU/RAM (RSS) của tiến trình Node.js mỗi 2 giây.
+  - `package_check.py`: Quét tự động 27 tiêu chuẩn hồ sơ nộp bài, kiểm tra tính toàn vẹn trước khi đóng gói nộp bài.
+* **Cẩm nang Tham khảo (`references/`) & Mẫu Chuẩn hóa (`templates/`):**
+  - Chứa cẩm nang quy trình 7 bước (`workflow-7-steps.md`), tính toán định luật Little (`scenario-parameters.md`), cơ chế khóa tài khoản (`lockout-handling.md`), bộ thuật ngữ hiệu năng (`metrics-glossary.md`), cẩm nang phân loại tối ưu (`optimization-triage.md`), và danh mục lỗi AI hay mắc (`ai-common-mistakes.md`).
+  - Các mẫu prompt chuẩn hóa từ P0 đến P8 và mẫu báo cáo kỹ thuật.
+
+---
 
 ### 2. Sơ đồ Luồng Hoạt động (Workflow Flowchart)
 ```mermaid
 flowchart TD
-    subgraph STAGE1 ["Giai đoạn 1: Chuẩn bị & Thiết kế"]
-        P0["Phase 0: Intake & Chuẩn bị Môi trường<br/>(manage_sut_db.py seed CSV)"]
-        P1["Phase 1: Thiết kế Kịch bản với AI<br/>(Little's Law & 3 Listeners)"]
-        P2["Phase 2: Sinh Test Plan JMX (AI Draft)<br/>(Templates & Assertions)"]
+    subgraph STAGE1 ["Giai đoạn 1: Khảo sát & Thiết kế Kịch bản"]
+        P0["Phase 0: Intake, Khảo sát Môi trường & Khởi tạo CSV<br/>(manage_sut_db.py seed 200 users)"]
+        P1["Phase 1: Thiết kế Kịch bản Tải với AI<br/>(Little's Law N=X*R & 3 Listeners)"]
+        P2["Phase 2: Sinh Kịch bản Kiểm thử JMX (AI Draft)<br/>(Templates XML & Safety Gate)"]
         P0 --> P1 --> P2
     end
 
-    subgraph STAGE2 ["Giai đoạn 2: Rà soát & Kiểm thử Khói"]
-        P3["Phase 3: Human Review & Sửa Test Plan<br/>(validate_jmx.py & Smoke 1 VU)"]
+    subgraph STAGE2 ["Giai đoạn 2: Kiểm định Tĩnh & Kiểm thử Khói"]
+        P3["Phase 3: Rà soát Kỹ thuật, Bắt lỗi IfController & Chạy Khói 1 VU<br/>(validate_jmx.py & smoke_test_1vu.jmx)"]
         P2 --> P3
     end
 
-    subgraph STAGE3 ["Giai đoạn 3: Thực thi & Ngâm tải"]
-        P4["Phase 4: Chạy Load/Stress/Spike CLI<br/>(monitor_resources.py & Ảnh kép htop)"]
-        P5["Phase 5: Kiểm thử Ngâm Endurance<br/>(11 phút, Max RPS, Rò rỉ RAM)"]
+    subgraph STAGE3 ["Giai đoạn 3: Thực thi Kiểm thử Tải & Ngâm Ngưỡng Bền"]
+        P4["Phase 4: Chạy Load/Stress/Spike CLI Non-GUI<br/>(monitor_resources.py & Ảnh kép htop)"]
+        P5["Phase 5: Kiểm thử Ngâm Endurance Test 11 Phút<br/>(Max Stable RPS, Memory Ceiling, Rò rỉ RAM)"]
         P3 --> P4 --> P5
     end
 
-    subgraph STAGE4 ["Giai đoạn 4: Phân tích & Bắt lỗi AI"]
-        P6["Phase 6: AI Analysis & Misinterpretation Hunt<br/>(jtl_stats.py vs jtl_compare.py)"]
-        P7["Phase 7: Thẩm định Tối ưu & Báo Bug SUT<br/>(Feasible vs Hallucinated, Issues #189, #190)"]
+    subgraph STAGE4 ["Giai đoạn 4: Kiểm toán AI, Săn Lỗi & Báo Cáo Lỗi SUT"]
+        P6["Phase 6: AI Analysis & Misinterpretation Hunt (Task 2)<br/>(jtl_stats.py vs jtl_compare.py đối soát claims)"]
+        P7["Phase 7: Thẩm định Tối ưu & Báo Bug SUT (Task 2 Triage)<br/>(Feasible vs Hallucinated, Issues #189, #190)"]
         P5 --> P6 --> P7
     end
 
-    subgraph STAGE5 ["Giai đoạn 5: Đề xuất & Đóng gói"]
-        P8["Phase 8: Continuous Perf Testing Proposal<br/>(CI/CD Mermaid FSM & Trade-offs)"]
-        P9["Phase 9: Đóng gói, Video & Kiểm tra Nộp bài<br/>(AI Critique 257 từ & package_check.py PASS)"]
+    subgraph STAGE5 ["Giai đoạn 5: Đề xuất CI/CD & Đóng gói Hồ sơ"]
+        P8["Phase 8: Continuous Perf Testing Proposal (Task 3)<br/>(CI/CD Mermaid FSM, Dual-Baseline & Trade-offs)"]
+        P9["Phase 9: Đóng gói, Video Demo & Kiểm tra Nộp bài<br/>(AI Critique 257 từ & package_check.py ĐẠT 27/27)"]
         P7 --> P8 --> P9
     end
 ```
 
 ---
 
-## PHẦN II: LỜI THOẠI & REVIEW CHI TIẾT TRÍCH XUẤT TỪ COMMIT HISTORY (10 PHASES)
-
-Cấu trúc chuẩn hóa 5 bước cho từng phase:
-> **1. Ra lệnh $\rightarrow$ 2. AI cung cấp gì & Giải thích chi tiết $\rightarrow$ 3. Đoạn Review trực tiếp từ Commit $\rightarrow$ 4. Phân tích kết quả sau Review $\rightarrow$ 5. Sản phẩm kết thúc phase.**
+## PHẦN II: CHI TIẾT 10 PHASES – NHẬT KÝ REVIEW THỰC TẾ DỰA TRÊN COMMIT HISTORY
 
 ---
 
-### 📌 Phase 0: Intake & Chuẩn bị Môi trường
+### 📌 Phase 0: Intake, Khảo sát Môi trường & Khởi tạo Dữ liệu Data-driven
 
-* **1. Ra lệnh (Prompting):**
-  > *"Em ra lệnh yêu cầu Agent Skill rà soát đề bài HW05, kiểm tra môi trường backend SUT EShop đang chạy tại cổng 3000, cấu hình phần cứng máy và đề xuất chiến lược chuẩn bị dữ liệu thử nghiệm để tránh lỗi khóa tài khoản dây chuyền."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI đề xuất khởi tạo cây thư mục gồm 10 thư mục con, cung cấp script `manage_sut_db.py` với tính năng `seed --users 200` để nạp 200 user vào SQLite và xuất ra 3 file CSV (`users.csv`, `products.csv`, `checkout.csv`). Đồng thời AI ghi nhận cấu hình phần cứng sơ bộ là RAM 16GB và đề xuất dùng 1 tài khoản mặc định `test@eshop.com` cho kịch bản."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong commit `8b0da73` và nhật ký kiểm toán tương tác #4, #5, em đã trực tiếp đánh giá `INVALID` nhận định phần cứng của AI. Em đối soát lệnh `free -h` và `fastfetch`, chỉ ra rằng AI đã nhầm lẫn tai hại giữa Total RAM (14.75 GB) và Available RAM thực tế (chỉ còn 4.4 GB khả dụng) do máy đang chạy hệ điều hành và các tiến trình nền; em yêu cầu khống chế JVM của JMeter không được chiếm quá 4 GB.  
-  > Tiếp theo, tại tương tác #6, em rà soát trực tiếp mã nguồn `backend/server.js` và `backend/database.js`. Em phát hiện SUT có cơ chế khóa tài khoản 180 giây khi đăng nhập sai 2 lần liên tiếp. Nếu để AI dùng chung 1 tài khoản mặc định `test@eshop.com`, hàng chục Virtual User chạy đồng thời sẽ lập tức gây ra hiện tượng khóa dây chuyền (Cascade Account Lockout - HTTP 403) và làm nghẽn khóa ghi SQLite trên cùng một dòng `users`. Do đó, em bắt buộc AI phải cấp phát 200 tài khoản kiểm thử độc lập cho từng Virtual User với tùy chọn `Recycle on EOF = False`."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Sau khi em can thiệp review và sửa đổi, hệ thống dữ liệu kiểm thử được cô lập hoàn toàn: 200 user mới (`loaduser_001@eshop.com` ... `loaduser_200@eshop.com`, mật khẩu `Test1234!`) được nạp sạch vào database.sqlite. File `data/users.csv` có đúng 201 dòng hợp lệ, triệt tiêu hoàn toàn nguy cơ dính lỗi khóa tài khoản giả tạo trong các đợt chạy tải nặng."*
-* **5. Kết thúc Phase 0 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 0, em thu được: 3 file CSV chuẩn trong `data/`, ảnh minh chứng phần cứng `evidence/hardware-spec.png` khớp hostname `quocky-linux`, cẩm nang `GEMINI.md`, và duyệt Commit 1: `chore(hw05): initialize directory structure and data-driven CSV datasets` (hash `1ac9a80`)."*
-
----
-
-### 📌 Phase 1: Thiết kế Kịch bản với AI
-
-* **1. Ra lệnh (Prompting):**
-  > *"Em gửi chuỗi prompt P1, P2, P3 từ thư mục `templates/prompts.md`, yêu cầu AI thiết kế 3 kịch bản Load, Stress, Spike theo luồng E2E 5 bước duy nhất, áp dụng Định luật Little và phân bổ 3 loại Listener hoàn toàn khác nhau."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI đề xuất ma trận tham số: Load Test chạy 30 VUs, Stress Test tăng dần đến 200 VUs, Spike Test đột biến 200 VUs trong 10 giây. AI tính toán số luồng theo công thức Little $N = RPS \times (T_{resp} + T_{think})$. Tuy nhiên, AI đề xuất ramp-up của Load Test chỉ có 2 giây, tính thông lượng bằng cách chia cào bằng tổng số request cho 5, và đặt các tiêu chí SLA định tính chung chung."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong commit `c3d0029` và nhật ký kiểm toán tương tác #7, #8, #18, #22, em đã trực tiếp chất vấn và bác bỏ (`INVALID`) các đề xuất của AI:  
-  > Thứ nhất: Em bắt lỗi AI cào bằng khái niệm thông lượng. Dựa trên ISTQB và lý thuyết hàng đợi, em bắt buộc AI phải phân định rạch ròi giữa **Request Throughput** (HTTP req/s) và **E2E Iteration Throughput** (iterations/s) theo tỷ lệ 5:1, và cảnh báo nguy cơ chu trình bị đứt gãy giữa chừng ($k < 5$) khiến số liệu iteration bị sai lệch.  
-  > Thứ hai: Em bác bỏ thời gian ramp-up 2 giây của Load Test vì vi phạm nguyên tắc mô phỏng tải thực, bắt buộc nâng lên 15 giây. Đối với Stress Test, em bác bỏ mô hình tăng tải tuyến tính mơ hồ của AI, yêu cầu thiết kế mô hình bậc thang dứt khoát 5 nấc (30 $\rightarrow$ 60 $\rightarrow$ 90 $\rightarrow$ 120 $\rightarrow$ 150 $\rightarrow$ 200 VUs) để bắt chính xác điểm gãy Breaking Point.  
-  > Thứ ba: Em chuẩn hóa phân bổ 3 Listeners độc lập không trùng lặp theo đúng quy chế: Load dùng Summary Report, Stress dùng Aggregate Report, và Spike dùng View Results in Table."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Nhờ sự rà soát toán học chặt chẽ, ma trận kiểm thử đạt tính nhất quán cao: Định luật Little được kiểm chứng chính xác với 30 VUs, think-time 1.5s–2.5s sẽ tạo ra thông lượng danh định khoảng 15–18 req/s. Bảng API Contract 8 cột được hoàn thiện, phân định rõ bản chất kỹ thuật của từng endpoint đối chiếu mã nguồn: Login là CPU-bound (HMAC-SHA256), Products là I/O đọc SQLite, và Checkout là ghi độc quyền CSDL."*
-* **5. Kết thúc Phase 1 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 1, em thu được: Bảng thiết kế tham số tải và tiêu chí SLA chuẩn hóa trong `docs/main-report.md`, và duyệt Commit 2: `docs(perf): finalize Phase 1 test design, Little's Law and SLA parameters` (hash `c3d0029`)."*
+* **1. Mục đích (Objective):**  
+  Khảo sát môi trường thực thi của backend SUT EShop (cổng 3000), cấu hình phần cứng máy trạm, thiết lập cây thư mục chuẩn và khởi tạo bộ dữ liệu thử nghiệm độc lập qua 3 file CSV (`users.csv`, `products.csv`, `checkout.csv`) để loại trừ triệt để nguy cơ khóa tài khoản dây chuyền (*Cascade Account Lockout*).
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI đề xuất khởi tạo cấu trúc 10 thư mục con, cung cấp script `manage_sut_db.py`, ghi nhận cấu hình phần cứng sơ bộ là RAM 16GB, và đề xuất dùng chung 1 tài khoản mặc định `test@eshop.com` cho toàn bộ các Virtual Users trong kịch bản E2E.
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Tiêu chuẩn phần cứng và định danh Anti-Cheat: Hostname máy trạm bắt buộc phải khớp với các bài nộp HW02 và HW04 (`quocky-linux`).
+  - Phân biệt chuẩn xác giữa Total RAM vật lý và Available RAM thực tế theo lệnh `free -h`.
+  - Kiểm tra mã nguồn cơ chế bảo mật của SUT: `server.js` (dòng 54) và `database.js` về cơ chế khóa tài khoản khi đăng nhập thất bại.
+  - Kiểm tra tính toàn vẹn của tệp dữ liệu CSV: Số lượng dòng tài khoản độc lập, định dạng mã hóa UTF-8, dấu phân cách phẩy.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong commit `8b0da73` và nhật ký kiểm toán Artifact #5, #7, em phát hiện AI mắc 2 sai lầm nghiêm trọng: (1) AI đọc nhầm Total RAM (14.75 GB) thành bộ nhớ khả dụng, bỏ qua việc Available RAM thực tế chỉ còn 4.4 GB do máy đang chạy hệ điều hành Ubuntu và các tiến trình nền; (2) AI đề xuất dùng chung 1 tài khoản `test@eshop.com`. Tuy nhiên, khi kiểm tra mã nguồn `backend/server.js`, em phát hiện SUT có cơ chế khóa tài khoản 180 giây khi đăng nhập sai. Nếu để nhiều luồng dùng chung 1 tài khoản, các luồng sẽ gây khóa dây chuyền (HTTP 403) và làm nghẽn khóa ghi SQLite trên cùng một dòng `users`.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Trực tiếp chạy lệnh `free -h` và `fastfetch`, chụp ảnh minh chứng `evidence/hardware-spec.png` xác nhận hostname `quocky-linux`, khống chế dung lượng JVM của JMeter không vượt quá 4 GB để bảo đảm tính ổn định.
+    - Chạy script `manage_sut_db.py seed --users 200` để nạp 200 tài khoản người dùng độc lập mới (`loaduser_001@eshop.com` đến `loaduser_200@eshop.com`, mật khẩu `Test1234!`) vào `database.sqlite`.
+    - Xuất dữ liệu ra 3 file CSV chuẩn trong `data/`, cấu hình cấp phát độc lập `Recycle on EOF = False`.
+    - Soạn thảo và ban hành cẩm nang `GEMINI.md` thiết lập 5 quy tắc vi mô của Reviewer Gatekeeper Protocol (commit `8b0da73`).
+  - *Kết quả là gì (Outcome / Impact):*  
+    Hệ thống CSDL có sẵn 201 user hợp lệ, môi trường kiểm thử được cô lập sạch sẽ, triệt tiêu 100% nguy cơ xảy ra lỗi khóa tài khoản giả tạo trong suốt quá trình chạy tải.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - 3 file CSV trong `data/` (`users.csv` 201 dòng, `products.csv` 5 dòng, `checkout.csv` 20 dòng).
+  - Ảnh minh chứng phần cứng: `evidence/hardware-spec.png` (khớp hostname `quocky-linux`).
+  - Cẩm nang chỉ đạo dự án: `GEMINI.md`.
+  - Nghiệm thu Chốt Cổng Phase 0 qua Commit: `1ac9a80` (`chore(hw05): complete phase 0 environment setup and test datasets`) và `8b0da73` (`docs(guidelines): enforce strict reviewer gatekeeper rules and pre-commit protocols`).
 
 ---
 
-### 📌 Phase 2: Sinh Test Plan JMX (AI Draft)
+### 📌 Phase 1: Thiết kế Kịch bản Tải với AI (Little's Law & Ma trận SLA)
 
-* **1. Ra lệnh (Prompting):**
-  > *"Em ra lệnh bằng prompt P4 yêu cầu AI dựa trên ma trận thông số đã thống nhất ở Phase 1 để sinh toàn bộ mã XML của 3 file kịch bản JMeter Test Plan (`23120138_Load_20261114.jmx`, `Stress`, `Spike`)."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI sinh 3 file JMX chứa đầy đủ cấu trúc: Thread Group, CSV Data Set Config đọc tài khoản, HTTP Request Defaults, Header Manager mang Bearer token, JSON PostProcessor trích xuất token, Uniform Random Timer và các Response Assertions. Tuy nhiên, AI tự ý thêm module HTTP Cookie Manager và đặt Timer ở mức toàn cục."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong commit `c0ddb48` và nhật ký kiểm toán tương tác #14, #15, #16, em đã rà soát mã nguồn XML và chỉ ra các điểm sai nguyên lý của AI:  
-  > Thứ nhất: Em đánh giá `INVALID` việc AI chèn HTTP Cookie Manager. SUT EShop là kiến trúc REST API phi trạng thái thuần túy (Stateless JWT qua Header `Authorization: Bearer <token>` theo RFC 7519), việc đưa Cookie Manager vào là dư thừa và làm sai lệch hành vi của Virtual User.  
-  > Thứ hai: Em rà soát cấu hình `CSV Data Set Config`, bắt buộc AI phải đặt `Sharing mode = All threads`, `Recycle on EOF = False`, `Stop thread on EOF = True` để bảo đảm tính duy nhất của tài khoản.  
-  > Thứ ba: Em chỉ đạo thiết kế cổng an toàn (Safety Gate) bằng `IfController` bọc quanh `/api/cart` và `/api/checkout` để cô lập lỗi, chỉ khi trích xuất được token hợp lệ mới chạy tiếp chu trình."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Em không vội vàng đem các file XML này đi chạy test tải ngay. Em lưu trữ nguyên bản bản sinh thô của AI vào nhật ký kiểm toán AI Audit để ghi nhận bằng chứng đối soát, và chuẩn bị bước sang Phase 3 để chạy công cụ kiểm định tự động."*
-* **5. Kết thúc Phase 2 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 2, em thu được: 3 file kịch bản JMX ban đầu trong thư mục `test-plans/` và nghiệm thu Gate 2 qua Commit 3: `test(plan): generate AI drafts for Load, Stress and Spike JMX plans` (hash `c0ddb48`)."*
-
----
-
-### 📌 Phase 3: Human Review & Sửa Test Plan
-
-* **1. Ra lệnh (Prompting):**
-  > *"Em yêu cầu Agent Skill cung cấp công cụ kiểm định tự động các quy tắc kỹ thuật của file JMX và hướng dẫn thiết kế kịch bản Smoke Test kiểm thử khói 1 Virtual User."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI cung cấp script `validate_jmx.py` quét 12 tiêu chí bắt buộc (naming, timer, assertion, csv config, token correlation) và đề xuất kịch bản chạy thử khói 1 VU (`smoke_test_1vu.jmx`). AI tự tin khẳng định kịch bản JMX đã hoàn toàn sẵn sàng chạy tải."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong các commit `965da91`, `0745ac6`, và đặc biệt là commit `225c417` (nhật ký tương tác #23, #25, #27), em đã thực hiện kiểm thử hộp xám (Grey-box audit) và bắt được 2 lỗi chí mạng của AI:  
-  > **Lỗi thứ nhất (Thảm họa IfController):** Khi chạy thử Smoke Test 1 VU, em phát hiện trong file JMX do AI sinh, thuộc tính `useExpression` được bật `true` nhưng điều kiện lại ghi trơ trọi là `${token}`. Trong JMeter, khi `useExpression = true`, engine bắt buộc phải là biểu thức boolean (Javascript/Groovy). Việc ghi `${token}` khiến JMeter đánh giá thành null hoặc false, âm thầm bỏ qua (skip) toàn bộ sampler Cart và Checkout mà không hề báo lỗi đỏ! Đây là cạm bẫy 'pass giả tạo' (False Green) cực kỳ nguy hiểm.  
-  > **Lỗi thứ hai (Scoping Timer):** AI đặt Uniform Random Timer ở cấp Test Plan (Root), làm delay cả các sampler hệ thống ngoài ý muốn.  
-  > Em đã tự tay sửa lại điều kiện IfController thành `"${token}" != ""` (hoặc tắt useExpression), chuyển Timer vào đúng phạm vi Sampler, chạy lại Smoke test 1 VU và trực tiếp mở SQLite kiểm tra xem dòng đơn hàng `orders` có được tạo thật hay không."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Hành động sửa lỗi trong commit `225c417` của em có ý nghĩa quyết định đối với toàn bộ bài tập HW05. Nếu không có bước review và sửa lỗi này của sinh viên, cả 3 kịch bản Load, Stress, Spike khi chạy tải nặng sẽ chỉ đăng nhập xong rồi dừng lại mà kết quả vẫn báo 0% lỗi giả tạo! Sau khi sửa, validator báo PASS 100% và token JWT được truyền mượt mà xuyên suốt cả 5 bước."*
-* **5. Kết thúc Phase 3 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 3, em thu được: 3 file kịch bản JMX chuẩn hóa 100%, kịch bản `smoke_test_1vu.jmx` kèm log xác thực, và duyệt Commit 4: `fix(test-plan): resolve IfController condition and verify 1 VU smoke test` (hash `225c417`)."*
+* **1. Mục đích (Objective):**  
+  Ứng dụng Định luật Little ($N = X \times R$) để mô hình hóa tải người dùng đóng (Closed Workload), thiết kế ma trận thông số kiểm thử cho 3 kịch bản cốt lõi (Load, Stress, Spike), phân bổ 3 loại Listener độc quyền không trùng lặp và xác lập hệ thống tiêu chuẩn đánh giá SLA đa tầng.
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI cung cấp ma trận tham số ban đầu: Load Test 30 VUs, Stress Test tăng dần đến 200 VUs, Spike Test bùng phát 200 VUs trong 10s. Tuy nhiên, AI đề xuất ramp-up của Load Test chỉ có 2 giây, tính thông lượng bằng cách chia cào bằng tổng số request cho 5, sử dụng Gaussian Timer ngẫu nhiên có độ lệch lớn và đưa ra các tiêu chí đánh giá định tính chung chung (Artifact #8, #9, #10, #18).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Kiểm toán tính toán Định luật Little: $N = X_{\text{E2E}} \times (T_{\text{service}} + T_{\text{think}})$.
+  - Phân định rạch ròi giữa Request Throughput ($X_{\text{req}}$ req/s) và E2E Iteration Throughput ($X_{\text{E2E}}$ it/s) theo chuẩn ISTQB.
+  - Rà soát thời gian ramp-up: Đảm bảo thời gian tăng tải đủ dài để Event Loop của Node.js cấp phát socket mà không gây sốc server ảo.
+  - Kiểm tra tính phân bổ độc lập của 3 Listeners: Tuân thủ nghiêm ngặt quy chế Task 1 của đề bài HW05.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong commit `c3d0029` và nhật ký kiểm toán Artifact #8, #9, #10, #18, #19, em đã trực tiếp chất vấn và đánh giá `INVALID` các đề xuất của AI:  
+    (1) AI mắc lỗi cào bằng khái niệm Throughput: AI chia tổng số request cho 5 để tính số chu trình E2E hoàn tất. Em chỉ ra rằng nếu một chu trình bị đứt gãy ở bước $k < 5$ (do lỗi mạng hoặc thiếu token), việc chia cào bằng sẽ làm sai lệch nghiêm trọng số liệu giao dịch;  
+    (2) AI đề xuất ramp-up 2s cho 30 VUs là phi thực tế, vi phạm nguyên tắc mô phỏng người dùng thật;  
+    (3) AI nhầm lẫn mọi mã HTTP 4xx đều là lỗi hiệu năng;  
+    (4) AI sử dụng Gaussian Timer khiến ~31.7% mẫu rơi ra ngoài dải thời gian mong muốn 1.5s–2.5s.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Bắt buộc phân định toán học: $X_{\text{req}} = 5 \times X_{\text{E2E}}$, quy định dùng Transaction Controller (`Generate parent sample = true`) để đo lường giao dịch toàn trình.
+    - Nâng thời gian ramp-up của Load Test lên 60 giây (mỗi 2 giây kích hoạt 1 VU); thiết kế Stress Test theo mô hình 5 bậc thang lũy tiến dứt khoát (20 $\rightarrow$ 50 $\rightarrow$ 100 $\rightarrow$ 150 $\rightarrow$ 200 VUs) với Startup Delays (0s, 70s, 140s, 210s, 280s) để bắt chính xác Điểm gãy.
+    - Thay thế Gaussian Timer bằng **Uniform Random Timer** (Constant Delay = 1500 ms, Deviation = 1000 ms) để bảo đảm 100% mẫu think-time rơi trọn vẹn trong khoảng 1.5s–2.5s ($E[T_{\text{think}}] = 2.0\text{s}$).
+    - Phân bổ 3 Listeners độc quyền: Load dùng **Summary Report**, Stress dùng **Aggregate Report**, Spike dùng **Response Time Graph**.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Ma trận thông số đạt tính nhất quán toán học tuyệt đối: Với 30 VUs và think-time 8.0s/chu trình, thông lượng danh định được dự báo chính xác là **18.4 req/s** (HTTP) và **3.68 trans/s** (E2E).
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Bảng thiết kế tham số tải và tiêu chuẩn SLA đa tầng trong Mục 2 `docs/main-report.md`.
+  - Nghiệm thu Chốt Cổng Phase 1 qua Commit: `c3d0029` (`docs(perf): finalize Phase 1 test design, Little's Law and SLA parameters`) và `b91978c`.
 
 ---
 
-### 📌 Phase 4: Chạy Test Load/Stress/Spike & Thu Minh Chứng
+### 📌 Phase 2: Sinh Kịch bản Kiểm thử JMX (AI Draft Test Plans)
 
-* **1. Ra lệnh (Prompting):**
-  > *"Em yêu cầu AI cung cấp cú pháp câu lệnh CLI Non-GUI tối ưu và hướng dẫn quy trình chạy kiểm thử chính thức thu thập dữ liệu thật."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI cung cấp câu lệnh CLI: `jmeter -n -t ... -l ... -e -o ...`, đồng thời cung cấp script `monitor_resources.py` để theo dõi mức chiếm dụng CPU/RAM của tiến trình Node.js."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong các commit `ea7a885`, `482c620`, `9e7bde1` (nhật ký tương tác #28, #29, #30), em phê duyệt lệnh thực thi, mở màn hình chia đôi cùng `htop` và trực tiếp kiểm chứng kết quả chạy tải:  
-  > - **Ở Load Test (commit `ea7a885`):** Em phát hiện sự lệch pha giữa Console Summariser và Listener do thuộc tính mặc định `summariser.ignore_transaction_controller_sample_result=true`. Em trực tiếp trích xuất số liệu ground truth từ file log `.jtl` thô: Throughput đạt 18.03 req/s, P95 = 22 ms, Error rate 0.00%.  
-  > - **Ở Stress Test (commit `482c620`):** Khi tải vượt 120 VUs, hệ thống bắt đầu xuất hiện lỗi HTTP 500. AI nhận định sơ sài rằng do quá tải CPU, nhưng em mở log backend Node.js đối soát và phát hiện mã lỗi thực tế là `SQLITE_BUSY: database is locked`. Em xác định chính xác **Breaking Point tại 130 VUs** do tranh chấp khóa ghi SQLite giữa checkout và login. Đồng thời, em thực thi quy trình dọn dẹp mở khóa tài khoản bằng `manage_sut_db.py unlock` giữa các đợt chạy.  
-  > - **Ở Spike Test (commit `9e7bde1`):** AI ban đầu đề xuất mức tải spike chỉ 120 VUs (dưới ngưỡng gãy). Em bác bỏ và chỉ đạo nâng đỉnh spike lên 200 VUs trong 10 giây để thử thách cực hạn. Em đo đạc chính xác thời gian tự phục hồi của hệ thống: Đúng 8 giây sau khi đợt spike lắng xuống, P95 tụt từ 450ms về lại 18–20ms."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Toàn bộ kết quả của Task 1 được xác thực 100% từ môi trường thật máy `quocky-linux`. Hệ thống đã bộc lộ rõ giới hạn kiến trúc: Các endpoint đọc (`GET /api/products`) đạt 0.00% lỗi ngay cả ở đỉnh tải 200 VUs, trong khi các endpoint ghi (`POST /api/checkout`) bị sập khóa do SQLite đơn luồng."*
-* **5. Kết thúc Phase 4 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 4, em thu được: 3 file log `.jtl` thô nguyên vẹn, 3 thư mục HTML Report, 3 ảnh chụp màn hình kép hiển thị `htop`, và duyệt Commit 5, 6, 7 (hash `ea7a885`, `482c620`, `9e7bde1`)."*
-
----
-
-### 📌 Phase 5: Kiểm thử Ngâm Endurance Test & Ngưỡng Bền
-
-* **1. Ra lệnh (Prompting):**
-  > *"Em yêu cầu AI thiết kế kịch bản kiểm thử ngâm ổn định trong 10–15 phút ở mức tải danh định (60–70% ngưỡng gãy) để tìm ngưỡng bền phần cứng và phân tích trôi dạt bộ nhớ."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI đề xuất kịch bản 30 VUs ngâm trong 11 phút (`23120138_Endurance_20261114.jmx`) và bổ sung tính năng phân tích cửa sổ trượt 60 giây trong script `jtl_stats.py`. Tuy nhiên, AI đưa ra phỏng đoán vô căn cứ rằng server sẽ bị sập OOM tức thời khi chạy ngâm tải."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong commit `e600816` và `37a0710` (nhật ký tương tác #31, #32), em đã kích hoạt Reviewer Gatekeeper Protocol và bác bỏ (`INVALID`) giả thuyết cào bằng của AI:  
-  > Em trực tiếp chạy bài test ngâm 11 phút ở 30 VUs liên tục trên terminal, chạy song song `monitor_resources.py` ghi nhận tài nguyên và theo dõi `htop`. Kết quả thu thập hơn 14.000 samples với tỷ lệ lỗi tuyệt đối 0.00%, bác bỏ hoàn toàn giả thuyết sập OOM tức thời của AI.  
-  > Em công bố 2 con số ngưỡng bền định lượng bắt buộc: **Max Stable RPS = 18.4 req/s** (P95 = 20 ms) và **Trần bộ nhớ (Memory Ceiling) = 143.56 MB**.  
-  > Quan trọng nhất, em phát hiện tốc độ rò rỉ RAM tăng đều đặn **0.284 MB/phút**. Mở trực tiếp mã nguồn `backend/server.js`, em chỉ ra nguyên nhân gốc rễ là biến mảng toàn cục `userCarts[userId]` tích lũy items trong RAM sau mỗi lần gọi `/api/cart` nhưng không hề được giải phóng `delete userCarts[userId]` tại `/api/checkout`."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Em đã bóc tách bản chất kỹ thuật: Ở ngắn hạn (11 phút), hệ thống duy trì được tính sẵn sàng cao (High Availability). Nhưng ở dài hạn trong môi trường sản xuất (sau 24–48 giờ chạy liên tục), hiện tượng trôi dạt RAM tuyến tính 0.284 MB/phút này sẽ tích tụ vượt ngưỡng bộ nhớ Node.js dẫn đến Fatal Crash `JavaScript heap out of memory`."*
-* **5. Kết thúc Phase 5 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 5, em thu được: File log `logs/*Endurance*.jtl`, file log tài nguyên `logs/endurance-resources.csv`, thư mục `reports/endurance-html/`, ảnh `evidence/endurance-run-monitor.png` và duyệt Commit 8: `test(endurance): document 10-min soak test results...` (hash `37a0710`)."*
+* **1. Mục đích (Objective):**  
+  Hiện thực hóa ma trận thông số đã duyệt ở Phase 1 thành 3 tệp kịch bản kiểm thử định dạng XML chuẩn của Apache JMeter (`23120138_Load_20261114.jmx`, `Stress`, `Spike`).
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI sinh mã XML cho cả 3 kịch bản, cấu hình Thread Group, CSV Data Set Config đọc tài khoản, HTTP Request Defaults, Header Manager mang Bearer token, JSON PostProcessor trích xuất token, và Response Assertions. Tuy nhiên, AI tự ý chèn HTTP Cookie Manager và đặt Timer ở cấp root (Artifact #15, #16, #17, #20, #22).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Kiểm tra tính phi trạng thái của REST API: Xác minh SUT dùng Stateless JWT Header, cấm dùng HTTP Cookie Manager.
+  - Kiểm tra cơ chế Scoping của Timer: Timer phải là Child Element của từng Sampler con, không được đặt ở cấp Root làm chậm tiến trình hệ thống.
+  - Kiểm tra cấu hình CSV Data Set Config: `Ignore first line = True`, `Allow quoted data = True`, `Sharing mode = All threads`.
+  - Rà soát cơ chế tương quan động (JWT Correlation) và cổng an toàn (Safety Gate) bọc quanh các sampler mua hàng.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong commit `c0ddb48` và nhật ký kiểm toán Artifact #15, #17, #20, em đã kiểm tra cấu trúc XML và bắt được các lỗi sai nguyên lý của AI:  
+    (1) AI chèn module `CookieManager` vào Test Plan. SUT EShop là kiến trúc REST API phi trạng thái thuần túy (Stateless JWT qua Header `Authorization: Bearer <token>` theo RFC 7519), việc đưa Cookie Manager vào là dư thừa và làm sai lệch hành vi của Virtual User;  
+    (2) CSV Data Set Config của AI quên bật `Ignore first line = True`, khiến dòng đầu tiên gửi chuỗi `"email"` và `"password"` gây lỗi HTTP 401 giả tạo; quên bật `Allow quoted data = True` khiến trường địa chỉ có dấu phẩy bị cắt vụn;  
+    (3) AI cấu hình Transaction Controller bật `Include duration of timer = true`, làm cộng dồn think-time vào response time của máy chủ.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Loại bỏ hoàn toàn `CookieManager` ra khỏi cây Test Plan.
+    - Sửa đổi cấu hình `CSVDataSet`: Bật `Ignore first line = True`, `Allow quoted data = True`, `Recycle on EOF = False`, `Stop thread on EOF = True`.
+    - Chuyển 4 Timers thành Child Elements của Sampler 2, 3, 4, 5 (không đặt Timer ở Sampler 1 Login).
+    - Tắt tùy chọn `Include duration of timer` trong Transaction Controller để bảo đảm đo lường thời gian phản hồi máy chủ thuần túy.
+    - Thiết kế Safety Gate bằng `IfController` bọc quanh `/api/cart` và `/api/checkout` để cô lập lỗi khi login thất bại.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Bản XML JMX được chuẩn hóa đúng nguyên lý kỹ thuật, lưu nguyên vẹn vào `test-plans/` để chuẩn bị bước sang khâu kiểm thử khói.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - 3 tệp kịch bản kiểm thử ban đầu: `test-plans/23120138_Load_20261114.jmx`, `Stress`, `Spike`.
+  - Nghiệm thu Chốt Cổng Phase 2 qua Commit: `c0ddb48` (`test(plan): generate AI drafts for Load, Stress and Spike JMX plans`).
 
 ---
 
-### 📌 Phase 6: Phân tích AI & Săn Lỗi Hiểu Sai (Misinterpretation Hunt)
+### 📌 Phase 3: Rà soát Kỹ thuật, Bắt Lỗi Phản Tác dụng & Chạy Thử Khói (Smoke Test 1 VU)
 
-* **1. Ra lệnh (Prompting):**
-  > *"Em cung cấp file log tóm tắt cho AI qua Prompt P6, yêu cầu AI phân tích hiệu năng và đưa ra các kết luận định lượng."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI đưa ra báo cáo phân tích nhưng chứa đựng nhiều phát biểu nhầm lẫn số liệu và suy diễn sai lệch. Em thu thập toàn bộ các khẳng định có số của AI vào file `claims.json`."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong commit `fb4be89` (nhật ký tương tác #33), em đã xây dựng công cụ đối soát tự động `jtl_compare.py` để so sánh trực tiếp các phát biểu trong `claims.json` với dữ liệu chuẩn `ground_truth.json` trích xuất từ file log thô. Em bắt trọn 3 lỗi sai nghiêm trọng của AI:  
-  > **Lỗi thứ nhất (Ngộ nhận Average vs P95):** AI nhìn vào giá trị Average (4 ms) và vội vã khen hệ thống có hiệu năng siêu nhanh, nhầm lẫn tai hại với phân vị P95 (20 ms) và P99 (32 ms). Em chỉ ra rằng trong thương mại điện tử, Average luôn che giấu các request bị nghẽn ở đuôi trễ do bị kéo lại bởi các request đọc siêu nhanh.  
-  > **Lỗi thứ hai (Nhầm Connect Time với Latency):** AI ngộ nhận thời gian bắt tay TCP (Connect Time) là độ trễ xử lý nội tại của server, trong khi môi trường kiểm thử chạy trên localhost nên Connect Time thực tế chỉ bằng 0–1 ms.  
-  > **Lỗi thứ ba (Hiểu sai nguyên nhân sập lỗi):** AI tuyên bố server bị sập do quá tải CPU, trong khi số liệu log `.jtl` và mã nguồn chứng minh 100% lỗi HTTP 500 xuất phát từ tranh chấp khóa file SQLite `SQLITE_BUSY`."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Bảng đối chất Task 2 được hình thành với trích dẫn từng dòng số liệu thô từ file `.jtl`, minh chứng năng lực phản biện vượt trội của người kỹ sư kiểm thử trước các ảo giác của mô hình ngôn ngữ lớn."*
-* **5. Kết thúc Phase 6 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 6, em thu được: Bảng đối chất Task 2 hoàn chỉnh trong Mục 4 báo cáo chính, file `claims.json`, `ground_truth_stress.json`, và duyệt Commit 9: `docs(task2): document AI log analysis and misinterpretation hunt` (hash `fb4be89`)."*
-
----
-
-### 📌 Phase 7: Thẩm định Đề xuất Tối ưu & Báo Bug SUT
-
-* **1. Ra lệnh (Prompting):**
-  > *"Em ra lệnh bằng Prompt P7 yêu cầu AI đề xuất các giải pháp kỹ thuật nhằm tối ưu hóa hiệu năng và gỡ bỏ các nút thắt cổ chai của SUT EShop."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI đưa ra 5 khuyến nghị: Bật WAL mode cho SQLite, tăng busy_timeout, tạo Database Indexing, thiết lập Connection Pooling, và dùng Redis Cache."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong các commit `63d73ee` và `7a3d33e`, em mở trực tiếp mã nguồn `backend/database.js` và `backend/server.js` để đối soát tính khả thi:  
-  > - **Khả thi (Feasible):** Em phê chuẩn đề xuất bật SQLite WAL mode (`PRAGMA journal_mode = WAL;`) và tăng `busy_timeout = 5000ms`. Đây là giải pháp chính xác 100% vì WAL mode cho phép concurrent readers và 1 writer hoạt động đồng thời mà không nghẽn khóa ghi.  
-  > - **Ảo giác (Hallucinated):** Em đanh thép bác bỏ đề xuất Database Indexing và Connection Pooling của AI. Em chỉ ra rằng SQLite là embedded database kết nối file đơn cục bộ, không dùng TCP connection pool; bảng sản phẩm chỉ có 5 dòng thì việc tạo chỉ mục B-Tree là hoàn toàn vô nghĩa và thể hiện sự ảo giác học vẹt của AI.  
-  > Đồng thời, em lập 2 GitHub Issues chính thức trên repository nhóm: **Issue #189** (Lỗi logic khóa tài khoản sau 2 lần sai thay vì 3 lần theo SRS) và **Issue #190** (Lỗi rò rỉ RAM do mảng `userCarts` không được dọn dẹp)."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Toàn bộ các đề xuất tối ưu được phân loại minh bạch dựa trên thực tế kiến trúc SUT, loại bỏ các ảo giác phi thực tế và đóng góp 2 báo cáo lỗi giá trị cho dự án nhóm."*
-* **5. Kết thúc Phase 7 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 7, em thu được: Bảng Triage tối ưu hóa, tài liệu `docs/bug-report.md`, 2 GitHub Issues #189, #190 kèm ảnh minh chứng trong `evidence/bugs/`, và duyệt Commit 10: `docs(triage): complete optimization triage and SUT defect report` (hash `63d73ee`, `7a3d33e`)."*
+* **1. Mục đích (Objective):**  
+  Sử dụng công cụ kiểm định tĩnh `validate_jmx.py` và thực thi kịch bản kiểm thử khói hộp xám 1 Virtual User (`smoke_test_1vu.jmx`) để phát hiện các cạm bẫy ngầm trong file JMX trước khi gia tải nặng; đối soát bản ghi đơn hàng trực tiếp trong CSDL SQLite.
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI cung cấp script `validate_jmx.py` quét 12 quy tắc tĩnh, đề xuất kịch bản smoke test và tự tin khẳng định 100% kịch bản JMX đã hoàn toàn sẵn sàng chạy tải chính thức (Artifact #24, #26, #27, #28).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Phân tích độ bao phủ và điểm mù của static validator (phân biệt well-formed XML vs runtime semantic integrity).
+  - Chạy smoke test 1 VU, phân tích số lượng sample trong file log thô `.jtl`.
+  - Đối soát tính kiên cố ACID trong CSDL SQLite: Truy vấn bản ghi `orders` khớp với `orderId` sinh ra trong test run.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong các commit `adffe9d`, `965da91`, `0745ac6`, và đặc biệt là commit bước ngoặt `225c417` (Artifact #28), em đã thực hiện kiểm thử hộp xám và phát hiện **Cạm bẫy Silent Skipping của IfController**:  
+    Khi chạy thử Smoke Test 1 VU, tệp log JTL chỉ ghi nhận đúng 3 samples (`1. POST /api/login`, `2. GET /api/products`, `3. GET /api/products/:id`), hoàn toàn **biến mất Sampler 4 (Cart) và Sampler 5 (Checkout)** mà kết quả JMeter vẫn báo xanh (HTTP 200, 0% error)!  
+    Nguyên nhân kỹ thuật: AI đã bật `useExpression = true` trong `IfController` nhưng điều kiện lại ghi trơ trọi `${token}`. Trong JMeter, điều kiện này bị engine evaluate thành null/false, khiến JMeter âm thầm bỏ qua Sampler 4 và 5 mà không hề báo lỗi đỏ! Đây là cạm bẫy 'pass giả tạo' (False Green) nguy hiểm nhất: nếu không có bước này, các bài test tải nặng sẽ chỉ login rồi dừng lại mà kết quả vẫn báo 0% lỗi giả mạo!
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Trực tiếp sửa điều kiện IfController trong file JMX thành `"${token}" != ""` (hoặc tắt `useExpression`, dùng Groovy expression chuẩn).
+    - Tạo tệp test riêng biệt `test-plans/smoke_test_1vu.jmx` (1 VU, 1 loop, scheduler = false) kế thừa đầy đủ 5 samplers, tích hợp `DebugSampler` và trích xuất `$.orderId`.
+    - Chạy lại Smoke Test: Log ghi nhận đầy đủ 5/5 HTTP samples + 1 parent sample E2E.
+    - Chạy lệnh SQL kiểm tra trực tiếp: `sqlite3 backend/database.sqlite "SELECT * FROM orders WHERE id = ..."` xác nhận bản ghi đơn hàng đã chèn thành công với đúng `orderId`.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Lỗi chí mạng IfController được triệt tiêu 100%, bảo đảm khi gia tải nặng toàn bộ 5 bước nghiệp vụ đều được thực thi thực sự xuống CSDL.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Kịch bản chuẩn hóa `test-plans/smoke_test_1vu.jmx` và 3 kịch bản chính đã sửa lỗi triệt để.
+  - Báo cáo phân tích điểm mù validator trong Mục 3.1 `docs/main-report.md`.
+  - Nghiệm thu Chốt Cổng Phase 3 qua Commit: `225c417` (`fix(test-plan): resolve IfController condition and verify 1 VU smoke test`).
 
 ---
 
-### 📌 Phase 8: Đề xuất Continuous Performance Testing (G9.6 Disrupt)
+### 📌 Phase 4: Thực thi Kiểm thử Tải Chính thức (Load, Stress, Spike) & Thu Thập Minh Chứng
 
-* **1. Ra lệnh (Prompting):**
-  > *"Em yêu cầu AI xây dựng mô hình tích hợp kiểm thử hiệu năng tự động vào quy trình CI/CD nhằm phát hiện sớm suy thoái hiệu năng P95 trên mỗi commit."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI đưa ra sơ đồ luồng chung và đề xuất chạy load test so sánh P95 tự động trên mọi commit trong GitHub Actions."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Trong commit `746dac5`, em đã trực tiếp thiết kế lại toàn diện mô hình của AI:  
-  > Em chỉ ra rằng thiết kế ban đầu của AI quá ngây thơ và sẽ làm tê liệt pipeline phát triển phần mềm. Em xây dựng mô hình theo chuẩn máy trạng thái hữu hạn FSM (Finite State Machine) với cơ chế Dual-Baseline: kết hợp Rolling Baseline 7 ngày để bắt suy thoái tương đối ($\Delta P95 > 15\%$) và Absolute SLA threshold để chặn vi phạm tuyệt đối ($P95 > 2000\text{ ms}$).  
-  > Đặc biệt, em đưa ra bài luận phân tích 8 trục Trade-offs sâu sắc, vạch trần hiện tượng **Noisy Neighbors** trên các runner ảo hóa dùng chung của GitHub Actions gây biến động độ trễ và báo động giả (False Alarms), từ đó đề xuất cơ chế retry 2 lần và chiến lược path filtering chỉ chạy test khi có thay đổi ở mã nguồn backend."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Đề xuất của em đã nâng tầm từ một kịch bản CI/CD lý thuyết thành một kiến trúc thực tế có tính khả thi cao, bảo đảm cân bằng giữa chi phí hạ tầng, thời gian kéo dài của build pipeline và độ tin cậy của cảnh báo suy thoái hiệu năng."*
-* **5. Kết thúc Phase 8 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 8, em thu được: Sơ đồ Mermaid FSM hoàn chỉnh, tài liệu đề xuất chuyên sâu `docs/continuous-performance-testing-proposal.md`, và duyệt Commit 11: `docs(task3): propose continuous perf testing model and trade-offs` (hash `746dac5`)."*
+* **1. Mục đích (Objective):**  
+  Thực thi 3 kịch bản kiểm thử tải ở chế độ Non-GUI CLI mode chuẩn mực, giám sát màn hình kép với `htop`, trích xuất Ground Truth từ log `.jtl` thô, sinh HTML Report và xác định Điểm gãy (Breaking Point).
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI cung cấp câu lệnh CLI cơ bản, script `monitor_resources.py`, và nhận định sơ bộ về kết quả chạy test (Artifact #29, #30, #31).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Kiểm tra cú pháp câu lệnh CLI: Đảm bảo có cờ `-Jsummariser.ignore_transaction_controller_sample_result=false`.
+  - Kiểm tra tính xác thực của số liệu: Toàn bộ chỉ số phải được trích xuất từ file log `.jtl` thô nguyên vẹn bằng `jtl_stats.py`.
+  - Kiểm tra màn hình kép Anti-Cheat: Terminal chạy test và `htop` phải hiển thị rõ ràng Hostname `quocky05@quocky-linux` và PID của `node server.js`.
+  - Phân tích diễn biến cửa sổ trượt (Sliding Windows) và cơ sở khoa học xác định Breaking Point.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong các commit `ea7a885`, `482c620`, `9e7bde1`, em trực tiếp thực thi và bắt được các vấn đề:  
+    (1) **Ở Load Test (Artifact #29, commit `ea7a885`):** Terminal CLI hoàn toàn im lặng, không in ra dòng summariser định kỳ. Reviewer phát hiện nguyên nhân: Transaction Controller có `Generate parent sample = true` kết hợp cờ mặc định `summariser.ignore_transaction_controller_sample_result=true` khiến engine lọc bỏ log summariser. Khắc phục bằng cách truyền cờ JVM `-Jsummariser.ignore_transaction_controller_sample_result=false`;  
+    (2) **Ở Stress Test (Artifact #30, commit `482c620`):** Khi tải lên 200 VUs, xuất hiện độ trễ bùng nổ lên 7,084 ms. AI ban đầu chỉ phỏng đoán chung chung do quá tải CPU. Reviewer mở mã nguồn đối soát, chỉ ra nguyên nhân là tranh chấp khóa ghi đơn luồng SQLite (`INSERT INTO orders` vs `UPDATE users`), xác lập Điểm gãy chính xác tại **Bậc 5 (200 VUs)** với Throughput đỉnh 146.9 req/s;  
+    (3) **Ở Spike Test (Artifact #31, commit `9e7bde1`):** AI đề xuất mức tải spike chỉ 120 VUs (dưới điểm gãy của Stress Test). Reviewer bác bỏ và bắt buộc nâng lên **200 VUs trong 10s** để thử thách cực hạn; đo lường chính xác thời gian tự phục hồi $\Delta T_{\text{recovery}} \approx 15 - 20\text{s}$.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Trực tiếp chạy lệnh CLI Non-GUI trên máy `quocky-linux`, chụp ảnh màn hình kép `evidence/*-run-monitor.png` hiển thị đồng thời terminal và `htop` (PID 220824).
+    - Phát triển công cụ `scripts/jtl_stats.py` trích xuất Ground Truth: Load Test (1,206 mẫu, 11.62 req/s, P95 = 13 ms), Stress Test (26,566 mẫu, 63.59 req/s, Max = 7,084 ms), Spike Test (11,266 mẫu, 44.29 req/s, Max = 8,327 ms). Tỷ lệ lỗi cả 3 bài đều là 0.00%.
+    - Thực thi quy trình làm mới CSDL giữa các lần chạy bằng `refresh_database.sh`.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Hoàn tất 100% yêu cầu Task 1 với dữ liệu thực nghiệm trung thực, khách quan và không gian lận.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - 3 file log `.jtl` thô đầy đủ trong `logs/` (`Load`, `Stress`, `Spike`).
+  - 3 thư mục HTML Report trong `reports/load-html/`, `stress-html/`, `spike-html/`.
+  - 3 ảnh chụp màn hình kép trong `evidence/`.
+  - Nghiệm thu Chốt Cổng Phase 4 qua Commit: `ea7a885` (`test(load)`), `482c620` (`test(stress)`), `9e7bde1` (`test(spike)`).
 
 ---
 
-### 📌 Phase 9: Đóng gói, Video Demo & Kiểm tra Nộp bài
+### 📌 Phase 5: Kiểm thử Ngâm Endurance Test & Đo lường Ngưỡng Bền, Rò rỉ RAM
 
-* **1. Ra lệnh (Prompting):**
-  > *"Em yêu cầu AI hỗ trợ kiểm tra tính đầy đủ của toàn bộ gói hồ sơ nộp bài theo tiêu chuẩn nghiêm ngặt của đề bài HW05 và cẩm nang `GEMINI.md`."*
-* **2. AI cung cấp gì & Giải thích chi tiết:**
-  > *"AI cung cấp script `package_check.py` để quét tự động 27 tiêu chuẩn kiểm tra, hướng dẫn câu lệnh xuất nhật ký Git, và cung cấp script xuất PDF chuẩn A4."*
-* **3. Đoạn Review trực tiếp từ Commit của em (Human Review):**
-  > *"Em áp dụng nguyên tắc Human Review tối cao:  
-  > Em tự tay viết đoạn văn AI Critique dài 257 từ trả lời trực diện 3 câu hỏi cốt lõi vào `docs/ai-critique.md`, tuyệt đối không để AI viết thay.  
-  > Em chạy lệnh xuất nhật ký Git chuẩn tác giả `Nguyen Quoc Ky` ra file `docs/git-commit-log.txt`.  
-  > Em chạy lệnh `python scripts/package_check.py . 100` để quét toàn bộ cây thư mục. Em chủ động loại bỏ các file PDF do môi trường snap sinh tạm để tự mình xuất bằng công cụ Playwright chuẩn trên host, bảo đảm định dạng trang nhã nhất."*
-* **4. Phân tích tiếp kết quả sau Review:**
-  > *"Kết quả quét kiểm tra báo **PASS 100% (ĐẠT 27/27 tiêu chí)**: Tất cả kịch bản JMX, file log raw `.jtl`, thư mục HTML report, ảnh minh chứng kép htop đều nguyên vẹn và hợp lệ. Độ dài AI Critique (257 từ) nằm gọn trong khoảng 200–300 từ quy định."*
-* **5. Kết thúc Phase 9 cho ra sản phẩm gì:**
-  > *"Kết thúc Phase 9, em hoàn tất toàn bộ sản phẩm bài tập: Gói nộp bài **`23120138_HW05_AI_Performance_100.zip`** (18 MB), các tài liệu báo cáo đầy đủ, và 2 video demo trên YouTube."*
+* **1. Mục đích (Objective):**  
+  Thực thi bài test ngâm ổn định 11 phút ở mức tải danh định 30 VUs, thu thập chuỗi thời gian tài nguyên phần cứng liên tục qua `monitor_resources.py`, xác lập các chỉ số Ngưỡng bền định lượng (Max Stable RPS, Memory Ceiling) và kiểm chứng giả thuyết rò rỉ bộ nhớ (`userCarts`).
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI đề xuất kịch bản ngâm 11 phút (`23120138_Endurance_20261114.jmx`). Nhưng AI tự khẳng định "30 VUs là khoảng 60% tải danh định của Load Test" (ngộ nhận số học), đặt scheduler 600s kèm 60s ramp-up (vi phạm yêu cầu ngâm $\ge 10$ phút steady-state), và dự đoán vô căn cứ rằng server sẽ bị sập OOM (Artifact #32, #33).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Kiểm tra thời lượng Scheduler: Phân định rõ ràng thời gian ramp-up (60s) và thời gian ngâm steady-state tối thiểu (600s = 10 phút).
+  - Đối soát chuỗi thời gian tài nguyên: Tệp CSV giám sát phải ghi nhận liên tục mỗi 2 giây mức chiếm dụng CPU và RAM RSS của PID `node server.js`.
+  - Phân tích 11 cửa sổ trượt 60 giây ($w_0$ đến $w_{10}$) để phát hiện suy thoái hiệu năng lũy tiến.
+  - Kiểm chứng mã nguồn `server.js` đối với các biến toàn cục lưu trữ trong RAM.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong commit `e600816` và `37a0710` (Artifact #32, #33, #37), em kích hoạt Reviewer Gatekeeper Protocol và bắt được các lỗi ngộ nhận của AI:  
+    (1) AI ngộ nhận 30 VUs là 60% Load Test, trong khi Load Test thực tế chạy 30 VUs (100%);  
+    (2) AI cấu hình scheduler duration 600s gồm cả ramp-up 60s, khiến thời gian steady-state thực tế chỉ còn 540s (9 phút), vi phạm tiêu chuẩn đề bài;  
+    (3) AI đánh đồng hiện tượng tăng bộ nhớ RSS vật lý với Confirmed Memory Leak trên V8 heap mà không có căn cứ.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Đóng băng kịch bản, buộc AI nâng duration lên 660s (11 phút) để đảm bảo thời gian ngâm steady-state đạt đúng 600s (10 phút tuyệt đối).
+    - Kích hoạt `monitor_resources.py` ghi nhận 387 mẫu đo tài nguyên vào `logs/endurance-resources.csv`.
+    - Phân tích 11 cửa sổ trượt 60 giây ($w_0$ đến $w_{10}$): Thông lượng phẳng lì ở 22.15 – 22.65 samples/s ($\sigma < 0.5\%$), P95 = 17 – 19 ms, chứng minh hệ thống không thoái hóa phân kỳ.
+    - Công bố các chỉ số Ngưỡng bền định lượng: **Max Stable RPS = 18.4 req/s**, **Memory Ceiling = 143.56 MB**, **Memory Drift Rate = 0.2840 MB/phút** ($\Delta RSS = +2.84\text{ MB}$).
+    - Mở mã nguồn `server.js` dòng 286–308, vạch trần nguyên nhân rò rỉ: Biến `userCarts[userId]` tích lũy 2,348 giỏ hàng trong heap sau 2,348 checkouts mà không có hàm dọn dẹp.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Xác lập trọn vẹn thông số ngưỡng bền danh định và chứng minh lỗi rò rỉ bộ nhớ có bằng chứng mã nguồn.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Tệp log thô `logs/23120138_Endurance_20261114.jtl` (14,181 mẫu), `logs/endurance-resources.csv`.
+  - Thư mục báo cáo `reports/endurance-html/`, ảnh `evidence/endurance-run-monitor.png`.
+  - Nghiệm thu Chốt Cổng Phase 5 qua Commit: `e600816` (`test(endurance)` plan) và `37a0710` (`test(endurance)` results).
+
+---
+
+### 📌 Phase 6: Phân tích Log Bằng AI & Săn Lỗi Hiểu Sai (Misinterpretation Hunt - Task 2)
+
+* **1. Mục đích (Objective):**  
+  Cung cấp log thô cho AI phân tích, sử dụng công cụ đối soát tự động `jtl_compare.py` để phát hiện các điểm AI hiểu sai, đọc sai số liệu và suy diễn ảo giác theo đúng yêu cầu Task 2.
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI đưa ra bản báo cáo phân tích hiệu năng nhưng mắc nhiều lỗi sai lệch nghiêm trọng: Nhầm Average với P95, nhầm Connect Time với Server Latency, bịa đặt tỷ lệ lỗi 15%, và nhầm lẫn nguyên nhân gây lỗi (Artifact #34).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Đối soát trực tiếp từng phát biểu trong `claims.json` với dữ liệu gốc `ground_truth.json` trích xuất từ file log thô `.jtl`.
+  - Đối chiếu lý thuyết xác suất thống kê (phân phối chuẩn Gaussian vs phân phối lệch phải Heavy-tailed).
+  - Đối chiếu mô hình mạng TCP/IP và RFC 9110 (phân biệt Connect Time Layer 4 và Latency Layer 7).
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong commit `fb4be89` (Artifact #34), em phát hiện AI mắc 3 sai lầm cốt lõi:  
+    (1) **Lỗi 1 (P95 vs Average):** AI nhìn vào Average (31.2 ms ở Stress, 4 ms ở Load) và khẳng định hệ thống phản hồi cực nhanh, bỏ qua sự thật rằng tại P99 và Max, độ trễ bùng nổ lên 7,084 ms – 8,327 ms do phân phối lệch phải nặng (Heavy-tailed);  
+    (2) **Lỗi 2 (Connect Time vs Latency):** AI đọc chỉ số Connect Time = 10.5 ms ở login đầu tiên và nhận định backend xử lý chậm, trong khi Connect Time là thời gian TCP Handshake Layer 4 giữa client và OS, Latency TTFB của server chỉ mất 2.4 ms;  
+    (3) **Lỗi 3 (Bịa đặt nguyên nhân lỗi):** AI tuyên bố server bị sập do cạn kiệt CPU/RAM, trong khi log thô và mã nguồn chứng minh 100% lỗi xuất phát từ tranh chấp khóa file SQLite `SQLITE_BUSY`.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Trích xuất Ground Truth chuẩn xác bằng `jtl_stats.py`.
+    - Chạy script đối soát tự động `jtl_compare.py logs/23120138_Stress_20261114.jtl claims.json` bắt trọn 3/3 lỗi sai lệch của AI kèm trích dẫn số dòng cụ thể trong log thô.
+    - Hoàn thiện Bảng đối chất Task 2 gồm 5 cột chuẩn trong Mục 4 `docs/main-report.md`.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Hoàn tất 100% yêu cầu Task 2 với lập luận phản biện sắc bén và trích dẫn số liệu thực tế không thể chối cãi.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Bảng đối chất Task 2 trong Section 4 `docs/main-report.md`, file `claims.json`, `ground_truth_stress.json`.
+  - Nghiệm thu Chốt Cổng Phase 6 qua Commit: `fb4be89` (`docs(task2): document AI log analysis and misinterpretation hunt`).
+
+---
+
+### 📌 Phase 7: Thẩm định Đề xuất Tối ưu Hóa & Báo Cáo Lỗi SUT EShop (Task 2 Triage)
+
+* **1. Mục đích (Objective):**  
+  Yêu cầu AI đề xuất giải pháp tối ưu hóa hiệu năng, thẩm định phân loại thành Feasible vs Hallucinated dựa trên kiến trúc thực tế của SUT EShop, và lập báo cáo lỗi (Bug Report) trên GitHub.
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI đề xuất 5 giải pháp: Bật SQLite WAL mode, tăng Connection Pool Prisma/TypeORM lên 50, tối ưu Redis Session Cache, tối ưu câu lệnh SQL JOIN giữa `orders` và `order_items`, cấu hình HTTP/2 Server Push (Artifact #35, #36, #37, #38).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Kiểm tra `backend/package.json` và `database.js` để xác minh thư viện thực tế: SUT dùng `sqlite3` thuần túy, hoàn toàn không có Prisma, TypeORM, Redis.
+  - Kiểm tra schema CSDL: Bảng `orders` không có bảng con `order_items`, không có lệnh SQL JOIN phức tạp.
+  - Thẩm định tính khả thi kỹ thuật: Phân biệt giải pháp thực tế và ảo giác công nghệ học vẹt.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong các commit `63d73ee` và `7a3d33e` (Artifact #35, #36, #38), em phát hiện AI mắc lỗi ảo giác công nghệ nghiêm trọng:  
+    (1) SUT EShop là ứng dụng Node.js nhỏ dùng SQLite đơn file cục bộ và Stateless JWT. AI đề xuất Connection Pool (Prisma), Redis Cache, SQL JOIN bảng không tồn tại, và HTTP/2 Server Push (đã bị xóa bỏ trên Chrome 106+, RFC 9113);  
+    (2) AI ngộ nhận rằng bật WAL mode sẽ "loại bỏ hoàn toàn nghẽn ghi", bỏ qua nguyên lý Single-Writer của SQLite;  
+    (3) AI bỏ sót các lỗi logic mã nguồn nghiêm trọng trong `server.js`.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Thiết lập bảng Triage phân loại 8 đề xuất:  
+      * **Khả thi (Feasible):** Bật SQLite WAL mode (`PRAGMA journal_mode = WAL;`) và tăng `busy_timeout = 5000ms`.  
+      * **Ảo giác / Không khả thi (Hallucinated / Out-of-scope):** Bác bỏ Connection Pool, Redis, Database Indexing cho bảng 5 sản phẩm.  
+    - Trực tiếp kiểm toán mã nguồn phát hiện 2 bug chức năng và tạo 2 GitHub Issues chính thức trên repo nhóm:  
+      * **GitHub Issue #189:** Lỗi logic khóa tài khoản - `newAttempts = user.login_attempts + 2` tại `server.js:54` khiến tài khoản bị khóa sau **2 lần nhập sai** (thay vì 3 lần theo SRS).  
+      * **GitHub Issue #190:** Lỗi rò rỉ RAM do biến toàn cục `userCarts` không được giải phóng sau checkout.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Hoàn thiện bảng Triage tối ưu hóa minh bạch và đóng góp 2 báo cáo bug giá trị cho repository nhóm.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Bảng Triage tối ưu trong Section 5 `docs/main-report.md`, tài liệu `docs/bug-report.md`.
+  - 2 GitHub Issues #189, #190 kèm ảnh minh chứng trong `evidence/bugs/`.
+  - Nghiệm thu Chốt Cổng Phase 7 qua Commit: `63d73ee` (`docs(triage)`) và `7a3d33e` (`docs(bugs)`).
+
+---
+
+### 📌 Phase 8: Xây Dựng Đề Xuất Continuous Performance Testing (Task 3 - G9.6 Disrupt)
+
+* **1. Mục đích (Objective):**  
+  Xây dựng đề xuất tích hợp kiểm thử hiệu năng tự động vào quy trình CI/CD, thiết kế sơ đồ luồng Mermaid và phân tích đa chiều về Trade-offs.
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI đưa ra sơ đồ luồng đơn giản, đề xuất chạy load test 30 phút trên mọi commit trong GitHub Actions, phân tích trade-offs sơ sài (Artifact #39, #40, #41).
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Kiểm tra kiến trúc CI/CD: Phân tầng PR Gating (kiểm tra nhanh) vs Nightly Benchmark (ngâm tải dài).
+  - Phân tích rủi ro biến động độ trễ do hiện tượng Noisy Neighbors trên runner ảo hóa đám mây.
+  - Đánh giá bất định thống kê của cỡ mẫu P95 và cơ chế chống ô nhiễm baseline (*Baseline Pollution*).
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    Trong commit `746dac5` (Artifact #39, #40, #41), em đã kích hoạt Reviewer Gatekeeper Protocol qua 3 vòng phản biện và chỉ ra các điểm non nớt của AI:  
+    (1) Thiết kế của AI làm tê liệt CI/CD: Chạy full load test trên mọi PR làm nghẽn runner và kéo dài thời gian build;  
+    (2) Thiếu Health-check (Liveness/Readiness) khiến runner crash khi server chưa khởi động xong;  
+    (3) Đánh đồng lỗi hạ tầng mạng với suy thoái hiệu năng code;  
+    (4) Tự động cập nhật baseline trên nhánh PR gây ô nhiễm baseline (*Baseline Pollution*) và suy thoái tiệm tiến (*Baseline Drift*);  
+    (5) Bỏ qua hiện tượng Noisy Neighbors gây biến động độ trễ và báo động giả (False Alarms).
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Thiết kế lại toàn diện sơ đồ luồng Mermaid phân tầng thành 3 pipelines độc lập: PR Gating (Smoke Perf Test 2 phút), Post-Merge Baseline, và Nightly Scheduled Benchmark.
+    - Bổ sung cơ chế Health-check (`nc -z` port 3000, `GET /api/products`), Warm-up V8 JIT và Path Filtering chỉ kích hoạt khi sửa code `backend/` hoặc `database/`.
+    - Xây dựng máy trạng thái hữu hạn FSM cho Retry ($N=2$) với cơ chế Majority Voting (2/3) để triệt tiêu báo động giả do Noisy Neighbors.
+    - Xây dựng kiến trúc Dual-Baseline: Kết hợp Fixed Reference Baseline ($B_{\text{ref}}$) chống drift và Rolling Baseline ($B_{\text{roll}}$ K=10) bắt suy thoái cục bộ ($\Delta P95 > 15\% \land \Delta_{\text{abs}} > 20\text{ ms} \lor P95 > 500\text{ ms}$).
+    - Mở rộng bài luận phân tích 8 trục Trade-offs chuyên sâu trong phát triển phần mềm.
+  - *Kết quả là gì (Outcome / Impact):*  
+    Đề xuất đạt chuẩn mực công nghiệp cao, giải quyết triệt để bài toán cân bằng giữa chi phí, tốc độ và độ tin cậy.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Sơ đồ Mermaid FSM hoàn chỉnh, tài liệu chuyên khảo [`docs/continuous-performance-testing-proposal.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/docs/continuous-performance-testing-proposal.md).
+  - Nghiệm thu Chốt Cổng Phase 8 qua Commit: `746dac5` (`docs(task3): propose continuous perf testing model and trade-offs`).
+
+---
+
+### 📌 Phase 9: Đóng Gói Hồ Sơ, Hoàn Thiện Video Demo & Nghiệm Thu Nộp Bài
+
+* **1. Mục đích (Objective):**  
+  Tự viết đoạn văn AI Critique 257 từ, chạy công cụ quét kiểm tra nộp bài `package_check.py`, xuất bản tài liệu PDF, xuất nhật ký Git và đóng gói file zip nộp bài.
+* **2. AI làm gì (AI Actions / Proposed Outputs):**  
+  AI cung cấp script `package_check.py` quét 27 tiêu chuẩn, hướng dẫn câu lệnh xuất nhật ký Git và script xuất PDF.
+* **3. Reviewer review gì (Review Criteria & Checklist):**  
+  - Đoạn văn AI Critique: Bắt buộc do chính sinh viên tự viết (200–300 từ), trả lời trực diện 3 câu hỏi cốt lõi, cấm dùng AI viết hộ.
+  - Quét kiểm tra toàn bộ 27 tiêu chí hồ sơ nộp bài bằng script độc lập.
+  - Kiểm tra tính toàn vẹn của file zip và quy ước đặt tên: `<MSSV>_HW05_AI_Performance_<Score>.zip`.
+* **4. Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Real Human Review):**  
+  - *Vấn đề ban đầu (Initial Problem / AI Hallucination):*  
+    AI đề xuất sinh đoạn văn phê bình bằng prompt tự động. Reviewer kiên quyết bác bỏ theo quy chế: Đoạn văn AI Critique bắt buộc phải do chính sinh viên tự suy ngẫm và viết ra để thể hiện năng lực tự nhận thức và bài học kinh nghiệm.
+  - *Nội dung tôi chỉnh sửa (Action Taken / Refinement):*  
+    - Tự tay viết đoạn văn AI Critique 257 từ vào `docs/ai-critique.md` trả lời 3 câu hỏi: (1) AI làm sai điều gì? (2) Tại sao AI thất bại? (3) Bài học rút ra khi phối hợp AI.
+    - Xuất nhật ký commit chính chủ `Nguyen Quoc Ky` ra `docs/git-commit-log.txt`.
+    - Chạy `python .agents/skills/performance-testing-coach/scripts/package_check.py . 100` quét 27 tiêu chí: Báo PASS 27/27 tiêu chuẩn tuyệt đối.
+    - Hoàn thiện 2 kịch bản video demo chi tiết: `video-demo-script.md` (Video HW05) và `skill-demo-script.md` (Video Agent Skill).
+    - Bổ sung các script tự động hóa preconditions và refresh database (`scripts/setup_preconditions.sh`, `scripts/refresh_database.sh`).
+  - *Kết quả là gì (Outcome / Impact):*  
+    Toàn bộ gói nộp bài đạt trạng thái hoàn mỹ 100%, sẵn sàng đóng gói file zip `23120138_HW05_AI_Performance_100.zip`.
+* **5. Kết thúc phase thu được những gì (Deliverables & Gate Sign-off):**  
+  - Đoạn văn `docs/ai-critique.md`, nhật ký `docs/git-commit-log.txt`.
+  - 2 kịch bản video demo, các script hỗ trợ trong `scripts/`.
+  - Nghiệm thu Chốt Cổng Phase 9 qua chuỗi Commit hoàn thiện: `692973a`, `7c135bf`, `48a3a5d`, `48bf20c`, `69b1d0b`, `7637360`.
 
 ---
 
@@ -268,5 +402,5 @@ Cấu trúc chuẩn hóa 5 bước cho từng phase:
 ---
 
 ### 💡 Lời khuyên vàng khi quay Video Demo Agent Skill:
-- **Tập trung vào tính kỷ luật của quy trình:** Luôn nhấn mạnh rằng mọi kết quả do AI tạo ra đều là "bản nháp", chính các công cụ Python độc lập trong Skill và tư duy phản biện của bạn (Reviewer) mới là chốt chặn quyết định tính chính xác của bài kiểm thử.
+- **Tập trung vào tính kỷ luật của quy trình:** Luôn nhấn mạnh rằng mọi kết quả do AI tạo ra đều là "bản nháp", chính các công cụ Python độc lập trong Skill và tư duy phản biện của Reviewer mới là chốt chặn quyết định tính chính xác của bài kiểm thử.
 - **Giọng nói tự tin, dứt khoát:** Đọc theo lời thoại 5 bước đã chuẩn bị sẵn để video mạch lạc, đúng chuẩn phong thái kỹ sư kiểm thử phần mềm chuyên nghiệp!
