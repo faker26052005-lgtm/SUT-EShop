@@ -13,28 +13,24 @@
 ### 1. Tiền điều kiện & Các lệnh chuẩn bị môi trường (Pre-conditions & Setup Commands)
 * **Khởi động dịch vụ SUT Backend:**
   ```bash
-  # Mở 1 terminal riêng để chạy backend SUT:
+  # Mở 1 terminal riêng (Terminal 1) để chạy backend SUT:
   cd ../../../../backend && node server.js
   # Kiểm tra dịch vụ đã sẵn sàng lắng nghe tại cổng 3000:
   curl -I http://localhost:3000/api/products
   ```
-* **Lệnh nạp 200 users & xuất tự động 3 file CSV:**
+* **Lệnh tự động hóa toàn bộ tiền điều kiện (Clear -> Nạp 200 Users & CSVs -> Kiểm tra sẵn sàng):**
   ```bash
-  # Thực thi tại thư mục hw_05:
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py seed --users 200
+  # Thực thi tại thư mục hw_05 (Terminal 2):
+  ./scripts/setup_preconditions.sh
   ```
-  *Kết quả:* Tự động chèn 200 user độc lập vào SQLite (`loaduser_001@eshop.com` ... `loaduser_200@eshop.com`, pass `Test1234!`) và xuất ra 3 file:
-  - `data/users.csv` (201 users gồm 200 user mới + 1 user test mặc định)
-  - `data/products.csv` (5 sản phẩm mẫu ID 1–5)
-  - `data/checkout.csv` (5 bộ địa chỉ giao hàng và tổng tiền mẫu)
-* **Lệnh kiểm tra trạng thái CSDL:**
-  ```bash
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py status
-  ```
-* **Lệnh đảm bảo toàn bộ tài khoản ở trạng thái mở khóa:**
-  ```bash
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py unlock
-  ```
+  *Quy trình tự động hóa 4 bước khép kín được thực thi chỉ trong 1 lệnh duy nhất:*
+  1. **Healthcheck Backend:** Kiểm tra SUT API tại `http://localhost:3000/api/products` (HTTP 200 OK).
+  2. **Clear & Clean State:** Xóa đơn hàng cũ, dọn coupon tạm, mở khóa toàn bộ tài khoản (`login_attempts = 0`, `locked_until = NULL`).
+  3. **Seed Data & Sync CSV:** Nạp 200 user kiểm thử vào SQLite (`loaduser_001` ... `loaduser_200`, pass `Test1234!`) và xuất đồng bộ 3 file:
+     - `data/users.csv` (201 users gồm 200 user mới + 1 user test mặc định)
+     - `data/products.csv` (5 sản phẩm mẫu ID 1–5)
+     - `data/checkout.csv` (5 bộ địa chỉ giao hàng và tổng tiền mẫu)
+  4. **Verify & Status Check:** Kiểm tra số dòng 3 file CSV (`wc -l`) và in bảng trạng thái CSDL (`manage_sut_db.py status`) xác nhận hệ thống sẵn sàng 100%.
 * **Chuẩn bị màn hình:** 
   - Nửa trái: Mở JMeter GUI sẵn sàng.
   - Nửa phải: Một terminal chạy `htop` (lọc tiến trình `node server.js`), một terminal để gõ lệnh.
@@ -92,11 +88,12 @@
 *(Tải bậc thang, Tranh chấp SQLite Lock, Listener Aggregate Report, Script Unlock)*
 
 ### 1. Tiền điều kiện & Các lệnh chuẩn bị (Pre-conditions & Setup Commands)
-* **Lệnh kiểm tra và dọn sạch trạng thái tài khoản trước bài test nặng:**
+* **Lệnh làm mới CSDL & dọn dẹp Account Lockout sau Load Test:**
   ```bash
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py unlock
+  # Thực thi tại Terminal 2 (hw_05):
+  ./scripts/refresh_database.sh
   ```
-  *Mục đích:* Reset triệt để `login_attempts = 0` và `locked_until = NULL` trên toàn bộ 201 user để đảm bảo môi trường ở trạng thái sạch (*clean state*).
+  *Mục đích:* Chạy ở chế độ mặc định (Soft Refresh) để dọn sạch đơn hàng thử nghiệm, mở khóa toàn bộ tài khoản bị lockout sau bài test trước (`locked_until = NULL`, `login_attempts = 0`) và giữ nguyên 200 users sẵn sàng cho bài Stress Test.
 * **Kiểm tra tính toàn vẹn của dữ liệu CSV:**
   ```bash
   # Đảm bảo file users.csv đủ 201 dòng (đủ cho đỉnh tải 200 VUs độc lập):
@@ -121,8 +118,8 @@
    - Rê chuột vào dòng log lỗi `SQLITE_BUSY: database is locked`.
    - Giải thích cơ chế Rollback Journal đơn luồng khóa file của SQLite khi nhiều luồng cùng checkout và login.
 6. **Thực thi quy trình dọn dẹp Account Lockout:** Chuyển sang Terminal 2 (bên phải):
-   - Gõ lệnh: `python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py unlock`
-   - Quan sát đầu ra terminal xác nhận đã dọn sạch các trường `locked_until` và `login_attempts` trong CSDL.
+   - Gõ lệnh: `./scripts/refresh_database.sh`
+   - Quan sát đầu ra terminal xác nhận đã dọn sạch các trường `locked_until`, reset `login_attempts` và xóa đơn hàng tạm thành công.
 
 ### 3. Kết quả mong đợi (Expected Results)
 * Aggregate Report hiển thị chi tiết độ trễ và tỷ lệ lỗi riêng biệt cho từng endpoint trong luồng E2E.
@@ -152,15 +149,14 @@
 *(Sốc tải chớp nhoáng, Listener View Results in Table, Độ trễ hồi phục 8 giây)*
 
 ### 1. Tiền điều kiện & Các lệnh chuẩn bị (Pre-conditions & Setup Commands)
-* **Lệnh xác nhận mở khóa toàn bộ tài khoản sau bài Stress Test:**
+* **Lệnh làm mới CSDL sau bài Stress Test nặng:**
   ```bash
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py unlock
+  # Thực thi tại Terminal 2 (hw_05):
+  ./scripts/refresh_database.sh
   ```
-* **Lệnh kiểm tra trạng thái CSDL sẵn sàng cho sốc tải:**
-  ```bash
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py status
-  ```
-  *Kết quả:* Xác nhận `Locked Users: 0` để đảm bảo khi bơm 200 luồng đồng thời không bị dính lỗi lockout từ trước.
+  *Mục đích:* Dọn sạch toàn bộ các đơn hàng bị dồn ứ và mở khóa toàn bộ tài khoản bị kẹt lockout do điểm gãy 130 VUs của Stress Test gây ra, đưa CSDL về trạng thái sạch sẽ trước khi bơm sốc tải Spike 200 VUs.
+* **Xác nhận trạng thái CSDL sẵn sàng cho sốc tải:**
+  Bảng trạng thái in ra xác nhận `Locked Users: 0` và `Orders: 0` để đảm bảo khi bơm 200 luồng đồng thời không bị dính lỗi lockout từ trước.
 * **File kịch bản & Báo cáo:**
   - File kịch bản: `test-plans/23120138_Spike_20261114.jmx`.
   - File log thô: `logs/23120138_Spike_20261114.jtl`.
@@ -204,19 +200,23 @@
 *(Bài test ngâm 11 phút, Memory Drift 0.284 MB/min, Bảng đối chất Task 2, GitHub Issues #189, #190)*
 
 ### 1. Tiền điều kiện & Các lệnh chuẩn bị (Pre-conditions & Setup Commands)
-* **Lệnh chuẩn bị môi trường chạy ngâm tải 11 phút:**
+* **Lệnh làm mới CSDL trước khi ngâm tải 11 phút:**
   ```bash
-  python3 .agents/skills/performance-testing-coach/scripts/manage_sut_db.py unlock
+  # Thực thi tại Terminal 2 (hw_05):
+  ./scripts/refresh_database.sh
   ```
+  *Mục đích:* Dọn sạch đơn hàng cũ, reset toàn bộ trạng thái lockout của 200 users để bài test ngâm 11 phút diễn ra liên tục, không bị ngắt quãng.
 * **Lệnh kích hoạt công cụ giám sát tài nguyên nền (Node.js RAM/CPU):**
   ```bash
-  # Lệnh dùng để thu thập số liệu trôi dạt bộ nhớ theo thời gian thực:
+  # Thu thập số liệu tiêu thụ RAM/CPU và trôi dạt bộ nhớ theo thời gian thực:
   python3 .agents/skills/performance-testing-coach/scripts/monitor_resources.py --match node --out logs/endurance-resources.csv
   ```
-* **Lệnh khôi phục CSDL về nguyên bản sạch (khi cần reset toàn bộ dữ liệu đơn hàng thử nghiệm):**
+* **Lệnh khôi phục CSDL về nguyên bản xuất xưởng (khi kết thúc buổi kiểm thử):**
   ```bash
-  cd ../../../../backend && node database.js
+  # Hard Reset đưa toàn bộ CSDL về trạng thái ban đầu của nhóm SUT:
+  ./scripts/refresh_database.sh --hard
   ```
+  *Kết quả:* Chạy `node database.js` xóa toàn bộ bảng và khôi phục CSDL sạch (chỉ còn Admin User, Test User mặc định, 5 sản phẩm ban đầu, 0 orders).
 * **Tài liệu & Minh chứng sẵn sàng:**
   - Tab báo cáo HTML: `reports/endurance-html/index.html`.
   - Ảnh tài nguyên: `evidence/endurance-run-monitor.png`.
