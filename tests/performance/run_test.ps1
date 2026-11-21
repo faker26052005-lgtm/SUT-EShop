@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)]
-    [ValidateSet("Load", "Stress", "Spike")]
+    [ValidateSet("Load", "Stress", "Spike", "Endurance")]
     [string]$Scenario,
 
     [string]$JMeterBin = "jmeter"
