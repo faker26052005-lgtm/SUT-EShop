@@ -1,3 +1,6 @@
+c42c8d1 | Nguyen Quoc Ky | 2026-11-21 10:09:34 +0700 | docs(skill): update skill demo script with 10-phase human review history
+7637360 | Nguyen Quoc Ky | 2026-11-21 09:58:58 +0700 | docs(script): refactor spike and endurance test video demo phases
+69b1d0b | Nguyen Quoc Ky | 2026-11-21 07:36:20 +0700 | docs(log): update git commit log with automation scripts commit
 48bf20c | Nguyen Quoc Ky | 2026-11-21 07:36:06 +0700 | feat(scripts): add automated preconditions and db refresh scripts for demo
 48a3a5d | Nguyen Quoc Ky | 2026-11-17 14:55:09 +0700 | docs(log): refresh git commit log with final report commit
 7c135bf | Nguyen Quoc Ky | 2026-11-17 14:54:49 +0700 | docs(report): finalize main report, critique, commit log and HTML reports
