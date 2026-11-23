@@ -1,21 +1,21 @@
 ---
 name: performance-testing
 description: >-
-  End-to-end JMeter performance testing and raw .jtl log analysis workflow.
-  Use when designing, generating, validating, executing, and analyzing Load,
-  Stepped Stress, Spike (Baseline-Burst-Recovery), and Endurance test plans
-  for REST API endpoint groups without overwriting existing test suites.
+  Quy trình kiểm thử hiệu năng bằng JMeter và phân tích log .jtl thô từ đầu đến cuối.
+  Sử dụng khi cần thiết kế, sinh kịch bản, kiểm tra hợp lệ, thực thi và phân tích
+  Load, Stepped Stress, Spike (Baseline-Burst-Recovery) và Endurance cho bất kỳ nhóm
+  REST API endpoint nào mà không ghi đè lên các bộ test hiện có.
 ---
 
-# Performance Testing & JTL Analysis Skill
+# Skill Kiểm thử Hiệu năng & Phân tích Log JTL
 
-## Overview
-This skill standardizes the 6-step AI-assisted performance testing workflow so it can be reused on any REST API endpoint group with built-in Human Review guards and anti-hallucination `.jtl` verification.
+## Tổng quan
+Skill này chuẩn hóa quy trình 6 bước kiểm thử hiệu năng có sự hỗ trợ của AI, giúp tái sử dụng nhanh chóng cho mọi nhóm endpoint mới với đầy đủ các chốt chặn Human Review và script đối chiếu `.jtl` chống ảo giác AI.
 
-All generated artifacts are isolated per suite under `tests/performance/skill-runs/<suite>/` (`data/`, `plans/`, `results/`) so existing suites are never overwritten.
+Toàn bộ artifact sinh ra được cô lập theo từng bộ test trong `tests/performance/skill-runs/<suite>/` (`data/`, `plans/`, `results/`) để không bao giờ ghi đè lên bài kiểm thử chính.
 
-## Quick One-Command End-to-End Execution
-To generate CSVs + 4 `.jmx` plans, validate XML, run JMeter CLI, and produce the Markdown `.jtl` analysis report in **one single command**:
+## Thực thi trọn gói bằng 1 lệnh duy nhất
+Chạy từ thư mục gốc repo để tự động sinh CSV + 4 file `.jmx`, kiểm tra XML, chạy JMeter CLI và xuất báo cáo phân tích `.jtl` dạng Markdown:
 
 ```powershell
 python .agent/skills/performance-testing/scripts/run_skill_e2e.py `
@@ -26,51 +26,43 @@ python .agent/skills/performance-testing/scripts/run_skill_e2e.py `
   --scenarios Load Stress Spike Endurance
 ```
 
-## Workflow (Step-by-Step)
+## Quy trình 6 bước chi tiết
 
-### Step 1: Define the Endpoint Group Spec
-Inspect the SUT source code to confirm exact routes, ports, HTTP methods, auth requirements, response fields, and lockout rules. Create a JSON spec following [examples/read-heavy-catalog.json](./examples/read-heavy-catalog.json).
+### Bước 1: Định nghĩa đặc tả nhóm Endpoint
+Kiểm tra mã nguồn SUT (`server.js`, `database.js`) để xác định chính xác route, port, HTTP method, yêu cầu xác thực, trường JSON trả về và cơ chế khóa tài khoản. Tạo file JSON đặc tả theo mẫu [examples/admin-catalog-crud.json](./examples/admin-catalog-crud.json).
 
-### Step 2: Generate CSV Data & 4 JMeter Plans
-Run `scripts/generate_plans.py` to generate quoted CSV data and all 4 `.jmx` plans (`Load`, `Stress`, `Spike`, `Endurance`):
-- `--profile standard`: `Load` (80u/120s), `Stress` (100→200→400→600u/120s), `Spike` (40u base + 560u burst/120s), `Endurance` (320u/600s).
-- `--profile quick`: Fast 20–40s versions of all 4 scenarios for rapid verification or live demos.
+### Bước 2: Sinh dữ liệu CSV & 4 Test Plan JMeter
+Chạy `scripts/generate_plans.py` để tạo file CSV có quote chuẩn và đủ 4 file `.jmx` (`Load`, `Stress`, `Spike`, `Endurance`):
+- `--profile standard`: `Load` (`40` users / `120s`), `Stress` (`50→100→200→300` users / `120s`), `Spike` (`20` nền + `280` burst / `120s`), `Endurance` (`160` users / `600s`).
+- `--profile quick`: Bản chạy nhanh `20–40s` (mức tải `80%` của `standard`: `32`, `40→240`, `16+224`, `128` users) phục vụ kiểm chứng nhanh hoặc quay video demo trực tiếp.
+
+### Bước 3: Kiểm tra XML & Human Review
+Chạy `scripts/inspect_jmx.py` để kiểm tra tính hợp lệ XML và đối chiếu cấu trúc cây với [references/human-review-checklist.md](./references/human-review-checklist.md):
 
 ```powershell
-python .agent/skills/performance-testing/scripts/generate_plans.py `
-  --spec .agent/skills/performance-testing/examples/read-heavy-catalog.json `
-  --suite read-heavy-catalog `
-  --student-id 23120183 `
-  --profile quick
+python .agent/skills/performance-testing/scripts/inspect_jmx.py tests/performance/skill-runs/admin-catalog-crud/plans
 ```
 
-### Step 3: Validate XML & Human Review
-Run `scripts/inspect_jmx.py` to verify XML well-formedness and review the test tree against [references/human-review-checklist.md](./references/human-review-checklist.md):
+### Bước 4: Chạy JMeter CLI trên SUT sạch
+Đảm bảo backend đang chạy trên database sạch, sau đó chạy JMeter ở chế độ CLI (`-n`) và xuất HTML Dashboard Report (`-e -o`):
 
 ```powershell
-python .agent/skills/performance-testing/scripts/inspect_jmx.py tests/performance/skill-runs/read-heavy-catalog/plans
-```
-
-### Step 4: Execute JMeter CLI Against Clean SUT
-Ensure the SUT is running on a clean database, then run JMeter in non-GUI mode (`-n`) and generate the HTML Dashboard Report (`-e -o`):
-
-```powershell
-Push-Location tests/performance/skill-runs/read-heavy-catalog/plans
+Push-Location tests/performance/skill-runs/admin-catalog-crud/plans
 jmeter -n -t 23120183_Load_<YYYYMMDD>.jmx -l ../results/Load.jtl -e -o ../results/Load_html
 Pop-Location
 ```
 
-### Step 5: Analyze Raw `.jtl` Logs (Anti-Hallucination)
-Run `scripts/analyze_jtl.py` to compute exact `RPS`, `Avg`, `p50`, `p90`, `p95`, `p99`, `Max`, HTTP status breakdown, and SLA `failureMessage` counts (separating HTTP samplers from `TransactionController` summary rows):
+### Bước 5: Phân tích raw `.jtl` tự động (Chống ảo giác AI)
+Chạy `scripts/analyze_jtl.py` để tính chính xác `RPS`, `Avg`, `p50`, `p90`, `p95`, `p99`, `Max`, thống kê mã HTTP và nguyên nhân lỗi SLA (tách riêng HTTP Samplers với dòng tổng hợp `TransactionController`):
 
 ```powershell
 python .agent/skills/performance-testing/scripts/analyze_jtl.py `
-  tests/performance/skill-runs/read-heavy-catalog/results/*.jtl `
-  --out tests/performance/skill-runs/read-heavy-catalog/results/analysis_report.md
+  tests/performance/skill-runs/admin-catalog-crud/results/*.jtl `
+  --out tests/performance/skill-runs/admin-catalog-crud/results/analysis_report.md
 ```
 
-### Step 6: Human Critique & Optimization Audit
-Before finalizing any report:
-1. Verify every claimed error rate against `responseCode` vs `failureMessage` (never confuse `DurationAssertion` SLA breaches with HTTP 5xx/403).
-2. Check tail percentiles (`p95`, `p99`) and `TransactionController` E2E totals rather than relying on `Avg`.
-3. Cross-check every proposed optimization against actual SUT code (`server.js` / `database.js`) to classify each as **feasible** or **hallucinated**.
+### Bước 6: Phản biện AI & Kiểm tra đề xuất tối ưu
+Trước khi chốt báo cáo:
+1. Đối chiếu mọi tỷ lệ lỗi với cột `responseCode` và `failureMessage` (không nhầm lỗi vượt SLA `DurationAssertion` với lỗi HTTP `5xx` hoặc `403`).
+2. Xem xét phân vị đuôi (`p95`, `p99`) và `TransactionController` E2E thay vì chỉ nhìn `Avg`.
+3. Kiểm tra chéo mọi đề xuất tối ưu của AI với mã nguồn thực tế (`server.js` / `database.js`) để phân loại rõ **khả thi (feasible)** hay **ảo giác (hallucinated)**.

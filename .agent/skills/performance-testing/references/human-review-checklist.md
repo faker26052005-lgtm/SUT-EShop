@@ -1,10 +1,10 @@
-# Human Review Checklist for JMeter Test Plans & AI Log Analysis
+# Danh sách kiểm tra Human Review cho Test Plan JMeter & Phân tích Log
 
-1. **Spike Test Structure**: Must include **Baseline** (pre-spike), **Spike Burst**, and **Recovery** (post-spike) phases using `delay` + `duration` ThreadGroups, not a single isolated `loops=N` burst.
-2. **Stepped Stress Load**: Must ramp up in steps (e.g., `100 → 200 → 400 → 600` users) to isolate the exact knee/breaking point.
-3. **Once Only Auth**: Place login inside `OnceOnlyController` so repeated logins do not create an artificial DB bottleneck.
-4. **No Cascading Failures**: Never use valid IDs (like `1`) as extractor defaults; use `NOT_FOUND` / `INVALID_ID` guarded by `IfController` (`__jexl3`).
-5. **No Zero-Sampler Busy-Loop**: When `OnceOnlyController` fails, add a fallback `TestAction` (`Pause 1000ms`) in an `IfController` so threads do not spin at 100% CPU without timers.
-6. **Clean & Quoted Data**: Quote CSV fields (`quotedData=true`), use `${__UUID}` for unique names, and add `DELETE` cleanup steps (or DB reset) to prevent database bloat.
-7. **Strong Assertions**: Combine HTTP `200` checks with `Substring` (`test_type=16`, not Regex `2`) body checks, `DurationAssertion` SLAs, and a `TransactionController` (`includeTimers=false`, `parent=false`).
-8. **Non-Appending Logs**: Append `${__time(yyyyMMdd_HHmmss)}` to Listener `.jtl` filenames so re-runs never mix old and new metrics.
+1. **Cấu trúc Spike Test**: Phải có đủ pha **Baseline** (tải nền trước cú sốc), **Spike Burst** (tăng vọt) và **Recovery** (hạ tải để kiểm tra hồi phục) bằng `delay` + `duration`, không chỉ chạy 1 burst `loops=N` đơn lẻ.
+2. **Stress Test tăng tải theo bậc**: Phải tăng tải theo từng bậc (vd: `50 → 100 → 200 → 300` users) để xác định chính xác điểm gãy (*breaking point*).
+3. **Once Only Auth**: Đưa bước đăng nhập vào `OnceOnlyController` để tránh lặp login ở mọi vòng gây bottleneck giả.
+4. **Chặn lỗi dây chuyền**: Không dùng ID hợp lệ (như `1`) làm giá trị mặc định cho JSON Extractor; dùng `NOT_FOUND` / `INVALID_ID` kết hợp `IfController` (`__jexl3`).
+5. **Chống busy-loop 100% CPU**: Khi `OnceOnlyController` đăng nhập lỗi, bổ sung nhánh `If Auth Token Invalid` chứa `TestAction` (`Pause 1000ms`) để thread không lặp vô hạn khi thiếu Sampler.
+6. **Dữ liệu CSV & Cleanup sạch**: Bật `quotedData=true` cho CSV, dùng `${__UUID}` tránh trùng tên, và thêm bước `DELETE` cleanup (hoặc reset DB) để tránh phình database.
+7. **Assertion chặt chẽ**: Kết hợp kiểm tra HTTP `200`, nội dung body dạng `Substring` (`test_type=16`, không dùng nhầm Regex `2`), `DurationAssertion` cho SLA, và `TransactionController` (`includeTimers=false`, `parent=false`) đo cả flow E2E.
+8. **Tránh ghi nối đè `.jtl`**: Gắn `${__time(yyyyMMdd_HHmmss)}` vào tên file `.jtl` trong Listener để các lần chạy lại không bị trộn lẫn số liệu.
