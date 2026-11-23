@@ -30,23 +30,24 @@ PROFILES = {
         "Endurance": {"groups": [("Endurance Thread Group (10 mins)", 160, 30, 600, 0, 300, 400)], "listener": ("SummaryReport", "Summary Report")},
     },
     "quick": {
-        "Load": {"groups": [("Load Quick (20 Users, 20s)", 20, 5, 20, 0, 200, 300)], "listener": ("SummaryReport", "Summary Report")},
+        "Load": {"groups": [("Load Quick (32 Users, 20s)", 32, 5, 20, 0, 200, 300)], "listener": ("SummaryReport", "Summary Report")},
         "Stress": {
             "groups": [
-                ("Step 1 - 20 Users (0s-40s)", 20, 2, 40, 0, 100, 200),
-                ("Step 2 - +30 Users = 50 Total (10s-40s)", 30, 2, 30, 10, 100, 200),
-                ("Step 3 - +50 Users = 100 Total (20s-40s)", 50, 2, 20, 20, 100, 200),
+                ("Step 1 - 40 Users (0s-40s)", 40, 2, 40, 0, 100, 200),
+                ("Step 2 - +40 Users = 80 Total (10s-40s)", 40, 2, 30, 10, 100, 200),
+                ("Step 3 - +80 Users = 160 Total (20s-40s)", 80, 2, 20, 20, 100, 200),
+                ("Step 4 - +80 Users = 240 Total (30s-40s)", 80, 2, 10, 30, 100, 200),
             ],
             "listener": ("StatVisualizer", "Aggregate Report"),
         },
         "Spike": {
             "groups": [
-                ("01 - Baseline and Recovery (0s-30s)", 10, 2, 30, 0, 200, 200),
-                ("02 - Spike Burst (10s-20s)", 90, 2, 10, 10, 100, 100),
+                ("01 - Baseline and Recovery (0s-30s)", 16, 2, 30, 0, 200, 200),
+                ("02 - Spike Burst (10s-20s)", 224, 2, 10, 10, 100, 100),
             ],
             "listener": ("ViewResultsFullVisualizer", "View Results Tree"),
         },
-        "Endurance": {"groups": [("Endurance Quick (40 Users, 30s)", 40, 5, 30, 0, 200, 200)], "listener": ("SummaryReport", "Summary Report")},
+        "Endurance": {"groups": [("Endurance Quick (128 Users, 30s)", 128, 5, 30, 0, 200, 200)], "listener": ("SummaryReport", "Summary Report")},
     },
 }
 
