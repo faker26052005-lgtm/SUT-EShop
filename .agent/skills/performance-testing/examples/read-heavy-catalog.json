@@ -1,0 +1,49 @@
+{
+  "base_url": {
+    "protocol": "http",
+    "domain": "localhost",
+    "port": 3000
+  },
+  "transaction_name": "E2E Read-Heavy Catalog Workflow",
+  "transaction_sla_ms": 5000,
+  "csv_files": [
+    {
+      "name": "CSV Products",
+      "filename": "catalog_products.csv",
+      "variables": ["product_id", "search_keyword"],
+      "rows": [
+        ["1", "iPhone"],
+        ["2", "Samsung"],
+        ["3", "MacBook"],
+        ["4", "AirPods"],
+        ["5", "Keychron"]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "01 - Read: GET /api/categories",
+      "method": "GET",
+      "path": "/api/categories",
+      "assert_code": "200",
+      "assert_body": "[",
+      "sla_ms": 2000
+    },
+    {
+      "name": "02 - Read: GET /api/products?search",
+      "method": "GET",
+      "path": "/api/products?search=${search_keyword}",
+      "assert_code": "200",
+      "assert_body": "[",
+      "sla_ms": 2000
+    },
+    {
+      "name": "03 - Read: GET /api/products/:id",
+      "method": "GET",
+      "path": "/api/products/${product_id}",
+      "assert_code": "200",
+      "assert_body": "\"id\"",
+      "sla_ms": 2000
+    }
+  ]
+}
