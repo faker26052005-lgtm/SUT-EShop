@@ -33,7 +33,7 @@ def analyze_file(jtl_path: Path, tx_prefix: str = "E2E") -> str:
         ok = r["success"] == "true"
         lbl = r["label"]
         by_label[lbl].append((el, ok))
-        is_tx = (not r["responseCode"]) and tx_prefix in lbl
+        is_tx = r.get("responseMessage", "").startswith("Number of samples in transaction") or lbl.startswith(tx_prefix)
         if not is_tx:
             http_rows.append((el, ok))
             codes[r["responseCode"] or "NONE"] += 1
