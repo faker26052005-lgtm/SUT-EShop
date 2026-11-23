@@ -1,0 +1,314 @@
+8ebc5cb | Nguyen Quoc Ky | 2026-11-23 09:10:20 +0700 | docs: embed final youtube video links for performance testing and skill demo
+8f58054 | Nguyen Quoc Ky | 2026-11-23 06:57:52 +0700 | finish video
+c42c8d1 | Nguyen Quoc Ky | 2026-11-21 10:09:34 +0700 | docs(skill): update skill demo script with 10-phase human review history
+7637360 | Nguyen Quoc Ky | 2026-11-21 09:58:58 +0700 | docs(script): refactor spike and endurance test video demo phases
+69b1d0b | Nguyen Quoc Ky | 2026-11-21 07:36:20 +0700 | docs(log): update git commit log with automation scripts commit
+48bf20c | Nguyen Quoc Ky | 2026-11-21 07:36:06 +0700 | feat(scripts): add automated preconditions and db refresh scripts for demo
+48a3a5d | Nguyen Quoc Ky | 2026-11-17 14:55:09 +0700 | docs(log): refresh git commit log with final report commit
+7c135bf | Nguyen Quoc Ky | 2026-11-17 14:54:49 +0700 | docs(report): finalize main report, critique, commit log and HTML reports
+692973a | Nguyen Quoc Ky | 2026-11-17 14:53:26 +0700 | docs(demo): add detailed action and narration scripts for demo videos
+746dac5 | Nguyen Quoc Ky | 2026-11-17 09:05:05 +0700 | docs(task3): propose continuous perf testing model and trade-offs
+7a3d33e | Nguyen Quoc Ky | 2026-11-17 08:37:42 +0700 | docs(bugs): link GitHub issues #189 and #190 in defect reports
+63d73ee | Nguyen Quoc Ky | 2026-11-17 08:32:12 +0700 | docs(triage): complete optimization triage and SUT defect report
+fb4be89 | Nguyen Quoc Ky | 2026-11-17 07:44:21 +0700 | docs(task2): document AI log analysis and misinterpretation hunt
+37a0710 | Nguyen Quoc Ky | 2026-11-17 07:15:54 +0700 | test(endurance): document 10-min soak test results, memory drift and thresholds
+e600816 | Nguyen Quoc Ky | 2026-11-17 06:53:59 +0700 | test(endurance): configure 11-min soak test plan and record audit review
+9e7bde1 | Nguyen Quoc Ky | 2026-11-16 17:41:31 +0700 | test(spike): document spike test results, recovery metrics and audit log
+482c620 | Nguyen Quoc Ky | 2026-11-16 17:21:25 +0700 | test(stress): document breaking point metrics, sliding windows and audit log
+ea7a885 | Nguyen Quoc Ky | 2026-11-16 16:57:30 +0700 | test(load): document load test results, ground truth metrics and audit log
+225c417 | Nguyen Quoc Ky | 2026-11-16 16:25:50 +0700 | fix(test-plan): resolve IfController condition and verify 1 VU smoke test
+0745ac6 | Nguyen Quoc Ky | 2026-11-16 15:59:18 +0700 | test(smoke): finalize smoke test plan with targeted db verification
+965da91 | Nguyen Quoc Ky | 2026-11-16 15:55:53 +0700 | docs(review): refine validator coverage analysis and error taxonomy
+adffe9d | Nguyen Quoc Ky | 2026-11-16 15:50:46 +0700 | docs(review): document human audit matrices and add smoke test plan
+c0ddb48 | Nguyen Quoc Ky | 2026-11-16 15:18:46 +0700 | test(plan): generate AI drafts for Load, Stress and Spike JMX plans
+b91978c | Nguyen Quoc Ky | 2026-11-14 09:34:34 +0700 | docs(plan): record Phase 1 commit hash c3d0029 in progress board
+c3d0029 | Nguyen Quoc Ky | 2026-11-14 09:32:32 +0700 | docs(perf): finalize Phase 1 test design, Little's Law and SLA parameters
+1a013ea | Nguyen Quoc Ky | 2026-11-13 16:31:25 +0700 | docs(plan): add live progress tracker and gate sign-off board
+8b0da73 | Nguyen Quoc Ky | 2026-11-13 16:27:47 +0700 | docs(guidelines): enforce strict reviewer gatekeeper rules and pre-commit protocols
+a3824dc | Nguyen Quoc Ky | 2026-11-13 16:21:22 +0700 | docs(audit): enforce exact 5-section template from materials/AI_Audit_Report_Template.md
+af0ad33 | Nguyen Quoc Ky | 2026-11-13 16:15:40 +0700 | docs(audit): update ai audit report with hw-ai-audit standard for session 01
+2593925 | Nguyen Quoc Ky | 2026-11-13 16:11:19 +0700 | docs(materials): add homework specifications and lecture notes
+1ac9a80 | Nguyen Quoc Ky | 2026-11-13 16:11:05 +0700 | chore(hw05): complete phase 0 environment setup and test datasets
+c9f57e9 | Nguyen Quoc Ky | 2026-11-13 16:11:01 +0700 | feat(skill): implement performance testing coach agent skill
+18b4167 | Nguyen Quoc Ky | 2026-11-13 10:02:27 +0700 | docs(git): sync git commit log with condensed critique commit
+12d030b | Nguyen Quoc Ky | 2026-11-13 10:02:09 +0700 | docs(audit): condense ai critique to 275 words for compliance
+e5f360c | Nguyen Quoc Ky | 2026-11-13 09:58:59 +0700 | docs(git): update git commit log after completing Phase 9
+afccaba | Nguyen Quoc Ky | 2026-11-13 09:58:54 +0700 | docs(readme): update test summary metrics and deliverables checklist
+9529ef2 | Nguyen Quoc Ky | 2026-11-13 09:58:51 +0700 | docs(report): complete main report, critique, and export pdf deliverables
+1ec49ec | Nguyen Quoc Ky | 2026-11-13 09:37:35 +0700 | docs(git): update git commit log after completing Phase 7
+92eb201 | Nguyen Quoc Ky | 2026-11-13 09:37:31 +0700 | docs(audit): record session 15 for phase 7 bug reporting and issue creation
+657ba51 | Nguyen Quoc Ky | 2026-11-13 09:37:27 +0700 | docs(bug): record genuine sut defects and link github issues #178 #179 #122
+857ac38 | Nguyen Quoc Ky | 2026-11-13 08:43:54 +0700 | docs(git): update git commit log after recording session 14
+e5121dc | Nguyen Quoc Ky | 2026-11-13 08:43:46 +0700 | docs(audit): record session 14 for phase 6 gap analysis refinement
+ca89b9f | Nguyen Quoc Ky | 2026-11-13 08:39:03 +0700 | docs(git): update git commit log after refining gap analysis causes
+c9f7e07 | Nguyen Quoc Ky | 2026-11-13 08:38:56 +0700 | docs(report): refine ai error causes in gap analysis matrix based on human review
+82a9ffd | Nguyen Quoc Ky | 2026-11-13 08:31:53 +0700 | docs(git): update git commit log after updating gap analysis matrix
+2a551f0 | Nguyen Quoc Ky | 2026-11-13 08:31:42 +0700 | docs(report): enrich gap analysis matrix with detailed multi-error commit breakdowns
+2622efc | Nguyen Quoc Ky | 2026-11-13 08:09:52 +0700 | docs(git): update git commit log after completing Phase 5
+bd00ec9 | Nguyen Quoc Ky | 2026-11-13 08:09:44 +0700 | test(report): complete 9 multi-browser runs with authentic execution results
+5eb4224 | Nguyen Quoc Ky | 2026-11-12 23:23:54 +0700 | docs(git): update git commit log after updating ai audit report
+697967f | Nguyen Quoc Ky | 2026-11-12 23:23:47 +0700 | docs(audit): update ai audit report with in-depth review sessions 08-12
+cd68c2d | Nguyen Quoc Ky | 2026-11-12 23:19:19 +0700 | docs(git): update git commit log after completing FR-17 review
+f1cbb39 | Nguyen Quoc Ky | 2026-11-12 23:19:09 +0700 | fix(FR-17): enhance assertions for API validation, auth modes and delete outcomes
+5bf4ccd | Nguyen Quoc Ky | 2026-11-12 23:12:55 +0700 | docs(git): update git commit log after FR-17 review fixes
+b78b48c | Nguyen Quoc Ky | 2026-11-12 23:12:28 +0700 | fix(FR-17): route API coupon validation and auth modes with strict targets
+e0f5628 | Nguyen Quoc Ky | 2026-11-12 23:06:02 +0700 | docs(git): update git commit log after FR-07 review fixes
+567f91f | Nguyen Quoc Ky | 2026-11-12 23:05:58 +0700 | fix(FR-07): refine TC_FR07_01 and TC_FR07_02 with strict assertions and stable identifiers
+c62be7a | Nguyen Quoc Ky | 2026-11-12 23:05:52 +0700 | refactor(FR-07): remove double-click workaround and improve currency parsing in CartPage
+76d9624 | Nguyen Quoc Ky | 2026-11-12 22:53:09 +0700 | docs(git): update git commit log after FR-02 review fixes
+86d8124 | Nguyen Quoc Ky | 2026-11-12 22:53:05 +0700 | fix(FR-02): enforce srs preconditions and robust assertions in login spec
+35234e3 | Nguyen Quoc Ky | 2026-11-12 22:53:02 +0700 | feat(skill): enhance registerFreshUser helper with custom credentials and uuid
+7a657df | Nguyen Quoc Ky | 2026-11-12 22:52:54 +0700 | fix(FR-02): refine boundary data and preconditions in fr02-login.json
+76e97ee | Nguyen Quoc Ky | 2026-11-12 22:28:03 +0700 | docs(git): update commit log after AI draft generation
+80d9486 | Nguyen Quoc Ky | 2026-11-12 22:27:32 +0700 | test(FR-17): generate AI multi-layer spec for coupon management
+5b3149c | Nguyen Quoc Ky | 2026-11-12 22:27:28 +0700 | test(FR-07): generate AI multi-layer spec for cart operations
+b97620a | Nguyen Quoc Ky | 2026-11-12 22:27:24 +0700 | test(FR-02): generate AI multi-layer spec for login and lockout
+c092346 | Nguyen Quoc Ky | 2026-11-12 22:27:21 +0700 | test(data): standardize test data schema with expected objects and layers
+6899e5e | Nguyen Quoc Ky | 2026-11-12 22:27:17 +0700 | feat(skill): update automation coach skill and scripts for 3-state standard
+4b9f2b6 | Nguyen Quoc Ky | 2026-11-12 08:20:15 +0700 | docs(report): complete main report, audit report, critique and bug reports
+7893e01 | Nguyen Quoc Ky | 2026-11-12 08:17:05 +0700 | fix(FR-02): handle html5 client-side validation for empty credentials
+5139c1f | Nguyen Quoc Ky | 2026-11-12 08:16:30 +0700 | fix(FR-17): refine admin selectors and add coupon cleanup teardown
+6a906f3 | Nguyen Quoc Ky | 2026-11-12 08:15:54 +0700 | fix(FR-07): correct cart state assertions and dynamic row subtotal
+45ced00 | Nguyen Quoc Ky | 2026-11-12 08:15:14 +0700 | fix(FR-02): replace fragile locators and isolate users via api helper
+c0d1fa4 | Nguyen Quoc Ky | 2026-11-12 00:30:21 +0700 | test(FR-17): generate AI draft for TC_FR17_01-36
+2cd4cf5 | Nguyen Quoc Ky | 2026-11-12 00:29:42 +0700 | test(FR-07): generate AI draft for TC_FR07_01-20
+8ca29e8 | Nguyen Quoc Ky | 2026-11-12 00:29:05 +0700 | test(FR-02): generate AI draft for TC_FR02_01-24
+ca62be9 | Nguyen Quoc Ky | 2026-11-12 00:27:24 +0700 | test(data): extract test cases from hw02 to json data files
+fc3a5a5 | Nguyen Quoc Ky | 2026-11-12 00:26:55 +0700 | chore(config): initialize playwright typescript project and 3 browser configs
+b10dc9f | Nguyen Quoc Ky | 2026-11-12 00:05:36 +0700 | skill guidelines and update the plan that matches the skill.
+41c5cd8 | Nguyen Quoc Ky | 2026-11-11 23:29:50 +0700 | playright-automation-coach skill create
+417d712 | Nguyen Quoc Ky | 2026-11-11 10:57:47 +0700 | hw04 planning
+777ee28 | Nguyen Quoc Ky | 2026-11-09 16:20:35 +0700 | docs(log): update git-commit-log.txt with latest commit
+6dab1aa | Nguyen Quoc Ky | 2026-11-09 16:19:11 +0700 | docs(readme): expand deliverables section and add dedicated youtube demo link file
+ce79fbf | Nguyen Quoc Ky | 2026-11-09 16:00:52 +0700 | docs(log): update git commit log after refactoring report structure
+fb0c182 | Nguyen Quoc Ky | 2026-11-09 16:00:41 +0700 | refactor(report): move all reports to root directory and remove report folder
+71aadca | Nguyen Quoc Ky | 2026-11-09 15:49:36 +0700 | docs(log): finalize git commit log for submission
+8e66ea2 | Nguyen Quoc Ky | 2026-11-09 15:49:22 +0700 | docs(log): synchronize git commit log with latest commit
+6bd083b | Nguyen Quoc Ky | 2026-11-09 15:49:14 +0700 | docs(report): add PDF reports and export git commit log
+849dcd1 | Nguyen Quoc Ky | 2026-11-09 15:32:19 +0700 | docs(report): embed agent skills demonstration video link and presentation script
+d5ed0b3 | Nguyen Quoc Ky | 2026-11-08 08:33:11 +0700 | docs(readme): update agent skills references to reflect actual developed skills
+1f48a92 | Nguyen Quoc Ky | 2026-11-08 08:32:31 +0700 | docs(report): record student AI critique in Vietnamese and finalize audit conclusion
+9907a77 | Nguyen Quoc Ky | 2026-11-08 08:26:46 +0700 | docs(report): synchronize main report and bug report with empirical test data
+4bff0ae | Nguyen Quoc Ky | 2026-11-08 08:15:44 +0700 | docs(audit): log Task 2 usability evaluation artifacts in AI audit report
+b6a8f16 | Nguyen Quoc Ky | 2026-11-08 08:11:49 +0700 | docs(report): assemble final usability evaluation report
+3741249 | Nguyen Quoc Ky | 2026-11-08 08:09:53 +0700 | docs(bugs): record github issue numbers and link bug drafts
+e289d73 | Nguyen Quoc Ky | 2026-11-08 08:07:44 +0700 | docs(bugs): draft usability bug reports and evidence screenshots
+cd5bc4f | Nguyen Quoc Ky | 2026-11-08 08:01:23 +0700 | docs(usability): score SUS, analyse performance, and rank findings
+385bbc2 | Nguyen Quoc Ky | 2026-11-08 07:58:07 +0700 | test(usability): record session P07
+e05497b | Nguyen Quoc Ky | 2026-11-08 07:57:56 +0700 | test(usability): record session P06
+31f6bed | Nguyen Quoc Ky | 2026-11-08 07:57:42 +0700 | test(usability): record session P05
+f2ef794 | Nguyen Quoc Ky | 2026-11-08 07:57:32 +0700 | test(usability): record session P04
+07b48f5 | Nguyen Quoc Ky | 2026-11-08 07:57:21 +0700 | test(usability): record session P03
+eeaf27f | Nguyen Quoc Ky | 2026-11-08 07:57:10 +0700 | test(usability): record session P02
+fdb9468 | Nguyen Quoc Ky | 2026-11-08 07:56:58 +0700 | test(usability): record session P01
+d008c4d | Nguyen Quoc Ky | 2026-11-08 07:44:46 +0700 | test(usability): record pilot session and refinements
+a1f5912 | Nguyen Quoc Ky | 2026-11-08 07:22:49 +0700 | docs(usability): write task scenario, components, and instruments
+0e33786 | Nguyen Quoc Ky | 2026-11-08 07:22:42 +0700 | docs(usability): define flow, test plan, and objectives
+35b8c5a | Nguyen Quoc Ky | 2026-11-07 23:35:39 +0700 | docs(audit): log Phase 6 execution and Phase 7 bug issues in AI audit report
+458937e | Nguyen Quoc Ky | 2026-11-07 10:53:55 +0700 | docs(summary): compile test summary and cross-platform matrix
+58ed941 | Nguyen Quoc Ky | 2026-11-07 10:53:50 +0700 | docs(bugs): file github issues and record issue numbers
+b5f5bff | Nguyen Quoc Ky | 2026-11-07 10:39:32 +0700 | ai ausit & skill
+224ce3c | Nguyen Quoc Ky | 2026-11-07 10:37:44 +0700 | docs(evidence): add failed-item screenshots
+10242f7 | Nguyen Quoc Ky | 2026-11-07 10:37:32 +0700 | test(checklist): execute checklist on safari
+4ebe5bd | Nguyen Quoc Ky | 2026-11-07 09:52:06 +0700 | test(checklist): execute checklist on firefox
+0fdab5a | Nguyen Quoc Ky | 2026-11-07 09:14:32 +0700 | test(checklist): execute checklist on chrome
+2f9fb17 | Nguyen Quoc Ky | 2026-11-04 00:10:54 +0700 | docs(audit): log Phase 1 screen context modeling in AI audit report
+aeaa772 | Nguyen Quoc Ky | 2026-11-04 00:10:38 +0700 | docs(checklist): add screen context and reference images for cart and checkout
+fc71b64 | Nguyen Quoc Ky | 2026-11-03 23:52:46 +0700 | populate screen map (requirement-to-screen)
+fb18158 | Nguyen Quoc Ky | 2026-11-03 23:34:34 +0700 | docs(audit): record AI audit entries for usability testing skill and tooling
+0cc76a9 | Nguyen Quoc Ky | 2026-11-03 23:31:49 +0700 | Phase 0: create the usability testing skill
+3047dcf | Nguyen Quoc Ky | 2026-11-02 17:29:34 +0700 | docs(audit): record AI audit entries for skill creation and tooling
+6204ecb | Nguyen Quoc Ky | 2026-11-02 17:27:30 +0700 | feat(skill): add github issue automation script
+847576c | Nguyen Quoc Ky | 2026-11-02 17:18:58 +0700 | feat(skill): implement gui-checklist-coach skill
+e8bcc84 | Nguyen Quoc Ky | 2026-11-02 16:45:17 +0700 | Phase 0: complete Phase 0 and audit the entire process
+4f74dc3 | Nguyen Quoc Ky | 2026-11-02 16:44:19 +0700 | Phase 0: create all the submission templates
+dc40a08 | Nguyen Quoc Ky | 2026-11-02 16:26:13 +0700 | Phase 0: complete the general information and create a detailed imlementation plan for completing this assignment
+88fa272 | Nguyen Quoc Ky | 2026-11-02 15:56:30 +0700 | Initial documents for this assignment
+ff79fc5 | Nguyen Quoc Ky | 2026-10-21 09:30:29 +0700 | docs(HW02): finalize submission checklist and presentation scripts
+1dcf2fe | Nguyen Quoc Ky | 2026-10-21 09:27:49 +0700 | docs(HW02): add demo video YouTube link to README and update checklist
+00b56ca | Nguyen Quoc Ky | 2026-10-21 07:40:39 +0700 | feat(FR-17): step 5 - coverage analysis and traceability verification
+bf8cdd3 | Nguyen Quoc Ky | 2026-10-21 07:38:22 +0700 | feat(FR-17): step 4 - design test cases with EP and BVA traceability and exhaustive specification cards
+6ab06b0 | Nguyen Quoc Ky | 2026-10-21 07:33:45 +0700 | feat(FR-17): step 3 - boundary value analysis with On/Off/In point classification
+0545fc0 | Nguyen Quoc Ky | 2026-10-21 07:31:52 +0700 | feat(FR-17): step 2 - define equivalence partitions and single-fault baselines
+d821073 | Nguyen Quoc Ky | 2026-10-21 07:26:01 +0700 | feat(FR-17): step 1 - identify input variables and constraints with 1s datetime precision
+c4b6747 | Nguyen Quoc Ky | 2026-10-21 07:16:51 +0700 | submission
+f80101d | Nguyen Quoc Ky | 2026-10-19 14:24:38 +0700 | docs(HW02): export git_commit_log.txt and update submission checklist
+da7b746 | Nguyen Quoc Ky | 2026-10-19 14:17:51 +0700 | docs(HW02): reconcile 39 bugs in Bug_Report dashboard and fix README table syntax
+1214cab | Nguyen Quoc Ky | 2026-10-19 14:16:08 +0700 | docs(HW02): update Section 5 AI Critique with calibrated 264-word Vietnamese evaluation
+6dc1219 | Nguyen Quoc Ky | 2026-10-19 12:01:32 +0700 | docs(HW02): update Section 6.2 execution metrics with 100% completed stats
+4f1db15 | Nguyen Quoc Ky | 2026-10-19 12:00:55 +0700 | docs(HW02): update final bug count to 39 and 100% test completion in README
+9a3a365 | Nguyen Quoc Ky | 2026-10-19 11:59:58 +0700 | test(FR-20): TC_MOB_28 - pass (Quan sát tác dụng phụ khôi phục lượt dùng coupon khi đơn bị)
+122da40 | Nguyen Quoc Ky | 2026-10-19 11:59:51 +0700 | test(FR-20): TC_MOB_27 - pass (Quan sát tác dụng phụ hoàn trả kho khi đơn hàng bị hủy)
+95d11d6 | Nguyen Quoc Ky | 2026-10-19 11:59:45 +0700 | test(FR-20): TC_MOB_26 - pass (Xáo trộn phương thức HTTP (POST, GET, DELETE tới API cancel))
+399468f | Nguyen Quoc Ky | 2026-10-19 11:59:37 +0700 | test(FR-20): TC_MOB_25 - pass (Gửi đồng thời 2 request hủy trong cùng 1 mili-giây (Race Con)
+550b170 | Nguyen Quoc Ky | 2026-10-19 11:59:29 +0700 | test(FR-20): TC_MOB_24 - pass (Bấm liên tiếp 2 lần cực nhanh nút Hủy trên Mobile (Double-ta)
+e453e79 | Nguyen Quoc Ky | 2026-10-19 11:58:28 +0700 | test(FR-20): TC_MOB_23 - fail (BUG-FR20-03: Kiểm thử hộp thoại xác nhận an toàn khi bấm Hủy trên Mobile)
+53b5843 | Nguyen Quoc Ky | 2026-10-19 11:26:13 +0700 | test(FR-20): TC_MOB_22 - pass (Tấn công SQL Injection qua tham số URL :id)
+67e6f29 | Nguyen Quoc Ky | 2026-10-19 11:25:49 +0700 | test(FR-20): TC_MOB_21 - pass (Tài khoản Admin gọi endpoint hủy của khách hàng)
+1a81b8c | Nguyen Quoc Ky | 2026-10-19 11:25:24 +0700 | test(FR-20): TC_MOB_20 - pass (Tấn công IDOR: User 1 cố tình gửi request hủy đơn 202 của Us)
+d320081 | Nguyen Quoc Ky | 2026-10-19 11:24:55 +0700 | test(FR-20): TC_MOB_19 - pass (Gửi request hủy đơn với Token JWT đã hết hạn (expired))
+b2045c4 | Nguyen Quoc Ky | 2026-10-19 11:24:41 +0700 | test(FR-20): TC_MOB_18 - pass (Gửi request hủy đơn với Token JWT sai chữ ký / giả mạo)
+fd31fa0 | Nguyen Quoc Ky | 2026-10-19 11:24:26 +0700 | test(FR-20): TC_MOB_17 - pass (Gửi request hủy đơn không kèm Header Authorization)
+6f1ccaa | Nguyen Quoc Ky | 2026-10-19 11:24:07 +0700 | test(FR-20): TC_MOB_16 - pass (Gửi request body dạng JSON sai cú pháp ("{broken_json"))
+219d257 | Nguyen Quoc Ky | 2026-10-19 11:23:53 +0700 | test(FR-20): TC_MOB_15 - pass (Body chứa trường lạ {"status": "delivered"} can thiệp dữ liệ)
+a17f115 | Nguyen Quoc Ky | 2026-10-19 11:22:29 +0700 | test(FR-20): TC_MOB_14 - pass (Gửi yêu cầu hủy với ID đơn hàng không tồn tại trong hệ thống)
+e345749 | Nguyen Quoc Ky | 2026-10-19 11:22:15 +0700 | test(FR-20): TC_MOB_13 - pass (Gửi yêu cầu hủy với ID số nguyên cực lớn tràn số 64-bit)
+b79e97c | Nguyen Quoc Ky | 2026-10-19 11:22:01 +0700 | test(FR-20): TC_MOB_12 - pass (User gửi yêu cầu hủy với ID dạng số thập phân (id = 101.5))
+9ecdfb2 | Nguyen Quoc Ky | 2026-10-19 11:21:29 +0700 | test(FR-20): TC_MOB_11 - pass (User gửi yêu cầu hủy với ID chuỗi ký tự phi số (id = "abc"))
+f901bec | Nguyen Quoc Ky | 2026-10-19 11:21:08 +0700 | test(FR-20): TC_MOB_10 - pass (User gửi yêu cầu hủy với ID số nguyên âm (id = -1))
+add9805 | Nguyen Quoc Ky | 2026-10-19 11:20:43 +0700 | test(FR-20): TC_MOB_09 - pass (User gửi yêu cầu hủy đơn có ID bằng 0 (Biên dưới Off-point))
+9e9b662 | Nguyen Quoc Ky | 2026-10-19 11:19:50 +0700 | test(FR-20): TC_MOB_08 - fail (BUG-FR20-02: Đơn hàng có trạng thái dị thường trong DB (corrupted_state))
+9ac21eb | Nguyen Quoc Ky | 2026-10-19 11:16:16 +0700 | test(FR-20): TC_MOB_07 - pass (User gửi yêu cầu hủy lại đơn hàng đã hủy trước đó (N=2))
+b71f035 | Nguyen Quoc Ky | 2026-10-19 11:15:50 +0700 | test(FR-20): TC_MOB_06 - pass (User gửi yêu cầu hủy đơn đã giao hàng thành công (delivered))
+7005e6b | Nguyen Quoc Ky | 2026-10-19 11:15:18 +0700 | test(FR-20): TC_MOB_05 - fail (BUG-FR20-01: User cố tình hủy đơn đang ở shipping qua API (Bypass UI))
+85ca790 | Nguyen Quoc Ky | 2026-10-19 11:09:11 +0700 | test(FR-20): TC_MOB_04 - pass (User hủy đơn hàng có ID liền kề trong miền hợp lệ (id = 2))
+b54220a | Nguyen Quoc Ky | 2026-10-19 11:08:55 +0700 | test(FR-20): TC_MOB_03 - pass (User hủy đơn hàng có ID nhỏ nhất hợp lệ (id = 1))
+dd7d21c | Nguyen Quoc Ky | 2026-10-19 11:08:31 +0700 | test(FR-20): TC_MOB_02 - pass (User hủy đơn hàng ở trạng thái confirmed (Ranh giới hợp lệ c)
+486fb0e | Nguyen Quoc Ky | 2026-10-19 11:08:17 +0700 | test(FR-20): TC_MOB_01 - pass (User hủy đơn hàng hợp lệ ở trạng thái pending (Baseline))
+a433f5e | Nguyen Quoc Ky | 2026-10-19 11:00:05 +0700 | docs(HW02): update final bug count in README summary metrics
+3a8dcdd | Nguyen Quoc Ky | 2026-10-19 10:59:09 +0700 | test(FR-17): TC_FR17_36 - pass (Validate race condition handling when creating duplicate cou)
+d09daf5 | Nguyen Quoc Ky | 2026-10-19 10:58:37 +0700 | test(FR-17): TC_FR17_35 - pass (Validate stored XSS escaping when viewing coupon with HTML t)
+098aff6 | Nguyen Quoc Ky | 2026-10-19 10:57:25 +0700 | test(FR-17): TC_FR17_34 - fail (BUG-FR17-18: Validate system handling when fixed discount exceeds order t)
+1cef918 | Nguyen Quoc Ky | 2026-10-19 10:52:33 +0700 | test(FR-17): TC_FR17_33 - pass (Verify acceptance when user usage count is max_uses_per_user)
+34d05e5 | Nguyen Quoc Ky | 2026-10-19 10:51:39 +0700 | test(FR-17): TC_FR17_32 - pass (Validate rejection when user usage count reaches max_uses_pe)
+6ec2e0f | Nguyen Quoc Ky | 2026-10-19 10:50:00 +0700 | test(FR-17): TC_FR17_31 - pass (Validate rejection when applying expired coupon at checkout)
+8afad94 | Nguyen Quoc Ky | 2026-10-19 10:48:43 +0700 | test(FR-17): TC_FR17_30 - fail (BUG-FR17-17: Verify acceptance when order total equals exact min_order_am)
+eb4cfd2 | Nguyen Quoc Ky | 2026-10-19 10:43:24 +0700 | test(FR-17): TC_FR17_29 - pass (Validate rejection when order total is below min_order_amoun)
+74799b5 | Nguyen Quoc Ky | 2026-10-19 10:42:38 +0700 | test(FR-17): TC_FR17_28 - pass (Verify applying fixed coupon discount arithmetic calculation)
+d4fc638 | Nguyen Quoc Ky | 2026-10-19 10:41:50 +0700 | test(FR-17): TC_FR17_27 - fail (BUG-FR17-16: Verify applying percent coupon discount arithmetic calculati)
+5876244 | Nguyen Quoc Ky | 2026-10-19 10:34:41 +0700 | test(FR-17): TC_FR17_26 - fail (BUG-FR17-15: Validate rejection when deleting coupon with malformed strin)
+5a43bdb | Nguyen Quoc Ky | 2026-10-19 10:29:51 +0700 | test(FR-17): TC_FR17_25 - fail (BUG-FR17-14: Validate rejection when deleting coupon with negative ID -1)
+c7684bc | Nguyen Quoc Ky | 2026-10-19 10:24:35 +0700 | test(FR-17): TC_FR17_24 - fail (BUG-FR17-13: Validate rejection when deleting non-existent coupon ID 9999)
+01c01e5 | Nguyen Quoc Ky | 2026-10-19 10:19:17 +0700 | test(FR-17): TC_FR17_23 - fail (BUG-FR17-12: Validate rejection when regular user with role 'user' calls)
+a308fa4 | Nguyen Quoc Ky | 2026-10-19 10:12:36 +0700 | test(FR-17): TC_FR17_22 - pass (Validate rejection when unauthenticated request calls create)
+5e835c9 | Nguyen Quoc Ky | 2026-10-19 10:11:25 +0700 | test(FR-17): TC_FR17_21 - pass (Validate handling when expired_at is set in the past (Bounda)
+7e4865e | Nguyen Quoc Ky | 2026-10-19 10:09:23 +0700 | test(FR-17): TC_FR17_20 - fail (BUG-FR17-11: Validate rejection when max uses per user is negative (Singl)
+07d274d | Nguyen Quoc Ky | 2026-10-19 10:04:18 +0700 | test(FR-17): TC_FR17_19 - fail (BUG-FR17-10: Validate rejection when max uses per user is 0 (Boundary Off)
+7b8d8ab | Nguyen Quoc Ky | 2026-10-19 09:57:01 +0700 | test(FR-17): TC_FR17_18 - fail (BUG-FR17-09: Validate rejection when min order amount is negative at -1 ()
+99a88a7 | Nguyen Quoc Ky | 2026-10-19 09:53:00 +0700 | test(FR-17): TC_FR17_17 - fail (BUG-FR17-08: Validate rejection when discount value is 0 for fixed type ()
+a51d316 | Nguyen Quoc Ky | 2026-10-19 09:47:17 +0700 | test(FR-17): TC_FR17_16 - fail (BUG-FR17-07: Validate rejection when discount value exceeds 100% at 101%)
+4ad1cb8 | Nguyen Quoc Ky | 2026-10-19 09:40:58 +0700 | test(FR-17): TC_FR17_15 - fail (BUG-FR17-06: Validate rejection when discount value is negative for perce)
+9a3c039 | Nguyen Quoc Ky | 2026-10-19 09:33:21 +0700 | test(FR-17): TC_FR17_14 - fail (BUG-FR17-05: Validate rejection when discount value is 0 for percent type)
+4974f6b | Nguyen Quoc Ky | 2026-10-19 09:27:17 +0700 | test(FR-17): TC_FR17_13 - fail (BUG-FR17-04: Validate rejection when creating coupon with invalid type en)
+60fb58d | Nguyen Quoc Ky | 2026-10-19 09:23:07 +0700 | test(FR-17): TC_FR17_12 - fail (BUG-FR17-03: Validate rejection when coupon code contains only whitespace)
+6d1565c | Nguyen Quoc Ky | 2026-10-19 09:18:02 +0700 | test(FR-17): TC_FR17_11 - fail (BUG-FR17-02: Validate rejection when coupon code is empty string (Boundar)
+25bf067 | Nguyen Quoc Ky | 2026-10-19 09:13:31 +0700 | test(FR-17): TC_FR17_10 - fail (BUG-FR17-01: Validate rejection when creating coupon with duplicate code)
+a9ee458 | Nguyen Quoc Ky | 2026-10-19 09:07:05 +0700 | test(FR-17): TC_FR17_09 - pass (Verify deleting an existing coupon by ID via Admin Web & API)
+cc3b716 | Nguyen Quoc Ky | 2026-10-19 09:07:00 +0700 | test(FR-17): TC_FR17_08 - pass (Verify viewing coupon list in Admin management table)
+869ca67 | Nguyen Quoc Ky | 2026-10-19 09:06:55 +0700 | test(FR-17): TC_FR17_07 - pass (Verify creating a coupon with code length exactly 1 char (On)
+756432d | Nguyen Quoc Ky | 2026-10-19 09:06:50 +0700 | test(FR-17): TC_FR17_06 - pass (Verify creating a coupon with minimum max uses per user 1 (O)
+108cf4b | Nguyen Quoc Ky | 2026-10-19 09:06:46 +0700 | test(FR-17): TC_FR17_05 - pass (Verify creating a coupon with zero minimum order amount (On-)
+5d31c55 | Nguyen Quoc Ky | 2026-10-19 09:06:40 +0700 | test(FR-17): TC_FR17_04 - pass (Verify creating a percent coupon at lower boundary 1% (Off-p)
+d1ae27b | Nguyen Quoc Ky | 2026-10-19 09:06:21 +0700 | test(FR-17): TC_FR17_03 - pass (Verify creating a percent coupon at upper boundary 100% (On-)
+b0854a5 | Nguyen Quoc Ky | 2026-10-19 09:06:10 +0700 | test(FR-17): TC_FR17_02 - pass (Verify creating a valid fixed amount coupon on Admin Web & A)
+57a3b95 | Nguyen Quoc Ky | 2026-10-19 09:05:58 +0700 | test(FR-17): TC_FR17_01 - pass (Verify creating a valid percent coupon with standard baselin)
+194b043 | Nguyen Quoc Ky | 2026-10-19 08:56:50 +0700 | docs(hw02): sync testing progress metrics after completing FR-07
+18dc213 | Nguyen Quoc Ky | 2026-10-19 08:54:00 +0700 | test(FR-07): TC_FR07_20 - pass (Verify navigation back to home page via "Tiếp tục mua sắm" b)
+80023ae | Nguyen Quoc Ky | 2026-10-19 08:51:20 +0700 | test(FR-07): TC_FR07_19 - fail (BUG-FR07-11: Validate enforcement of confirmation dialog before product d)
+c3e6a30 | Nguyen Quoc Ky | 2026-10-19 08:49:25 +0700 | test(FR-07): TC_FR07_18 - fail (BUG-FR07-13: Validate total amount UI label matches required "Tổng cộng")
+86fbcb3 | Nguyen Quoc Ky | 2026-10-19 08:46:22 +0700 | test(FR-07): TC_FR07_17 - fail (BUG-FR07-12: Verify empty cart state display upon deleting last remaining)
+358d908 | Nguyen Quoc Ky | 2026-10-19 08:42:58 +0700 | test(FR-07): TC_FR07_16 - fail (BUG-FR07-11: Verify item retention upon cancelling delete dialog (Interac)
+1e28ba3 | Nguyen Quoc Ky | 2026-10-19 08:29:19 +0700 | test(FR-07): TC_FR07_15 - fail (BUG-FR07-11: Verify item removal upon confirming delete dialog (Interacti)
+3cd3790 | Nguyen Quoc Ky | 2026-10-19 08:25:24 +0700 | test(FR-07): TC_FR07_14 - fail (BUG-FR07-10: Validate boundary decrement behavior via '-' button at minim)
+6f999bc | Nguyen Quoc Ky | 2026-10-19 08:21:29 +0700 | test(FR-07): TC_FR07_13 - fail (BUG-FR07-10: Verify quantity decrement via '-' button when quantity excee)
+513ac29 | Nguyen Quoc Ky | 2026-10-19 08:16:43 +0700 | test(FR-07): TC_FR07_12 - pass (Verify arithmetic calculation of line subtotals and cart tot)
+1067a52 | Nguyen Quoc Ky | 2026-10-19 08:13:45 +0700 | test(FR-07): TC_FR07_11 - pass (Validate system robustness against extremely large integer q)
+80ef3a6 | Nguyen Quoc Ky | 2026-10-19 08:11:09 +0700 | test(FR-07): TC_FR07_10 - fail (BUG-FR07-09: Validate API rejection when quantity is omitted or null in p)
+d0e4ed2 | Nguyen Quoc Ky | 2026-10-19 08:06:26 +0700 | test(FR-07): TC_FR07_09 - fail (BUG-FR07-08: Validate rejection of decimal quantity near lower boundary ()
+22effe9 | Nguyen Quoc Ky | 2026-10-19 07:59:07 +0700 | test(FR-07): TC_FR07_08 - pass (Validate rejection of non-numeric string characters in quant)
+e64bf0f | Nguyen Quoc Ky | 2026-10-19 07:55:41 +0700 | test(FR-07): TC_FR07_07 - fail (BUG-FR07-07: Validate rejection of empty or whitespace quantity input (Si)
+3d34844 | Nguyen Quoc Ky | 2026-10-19 07:50:22 +0700 | test(FR-07): TC_FR07_06 - fail (BUG-FR07-06: Validate rejection of negative integer quantity input (Singl)
+8ebc5b3 | Nguyen Quoc Ky | 2026-10-19 07:46:45 +0700 | test(FR-07): TC_FR07_05 - fail (BUG-FR07-05: Validate rejection of quantity zero input on Cart item (Boun)
+88bf525 | Nguyen Quoc Ky | 2026-10-19 07:42:22 +0700 | test(FR-07): TC_FR07_04 - fail (BUG-FR07-04: Validate rejection when submitting malformed product ID via)
+7c139eb | Nguyen Quoc Ky | 2026-10-19 07:38:26 +0700 | test(FR-07): TC_FR07_03 - fail (BUG-FR07-03: Validate rejection when adding well-formed non-existent prod)
+da9085e | Nguyen Quoc Ky | 2026-10-19 07:31:15 +0700 | test(FR-07): TC_FR07_02 - fail (BUG-FR07-02: Verify adding duplicate product increments quantity without)
+6c13728 | Nguyen Quoc Ky | 2026-10-19 07:27:28 +0700 | test(FR-07): TC_FR07_01 - fail (BUG-FR07-01: Verify adding a new valid product to empty cart on Web & API)
+d34b712 | Nguyen Quoc Ky | 2026-10-19 02:00:08 +0700 | test(FR-02): complete test execution for all 24 test cases and record defect tickets
+2c673ab | Nguyen Quoc Ky | 2026-10-19 01:59:06 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_24
+02e43f5 | Nguyen Quoc Ky | 2026-10-19 01:58:41 +0700 | test(FR-02): TC_FR02_24 - pass (Verify acceptance of password with maximum safe OWASP length)
+28807ad | Nguyen Quoc Ky | 2026-10-19 01:57:13 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_23
+7412bb8 | Nguyen Quoc Ky | 2026-10-19 01:56:54 +0700 | test(FR-02): TC_FR02_23 - pass (Validate handling of password exceeding OWASP max length at)
+74d21cb | Nguyen Quoc Ky | 2026-10-19 01:55:38 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_22
+d4e8dbb | Nguyen Quoc Ky | 2026-10-19 01:55:17 +0700 | test(FR-02): TC_FR02_22 - pass (Validate rejection of password below minimum 8 chars length)
+34c200d | Nguyen Quoc Ky | 2026-10-19 01:50:34 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_21
+b365e8e | Nguyen Quoc Ky | 2026-10-19 01:49:57 +0700 | test(FR-02): TC_FR02_21 - pass (Validate rejection of password containing only whitespace ch)
+4bc7874 | Nguyen Quoc Ky | 2026-10-19 01:47:33 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_20
+8225555 | Nguyen Quoc Ky | 2026-10-19 01:47:15 +0700 | test(FR-02): TC_FR02_20 - pass (Validate rejection of empty password field on Web Client & A)
+8066042 | Nguyen Quoc Ky | 2026-10-19 01:44:22 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_19
+2f7e9b9 | Nguyen Quoc Ky | 2026-10-19 01:43:58 +0700 | test(FR-02): TC_FR02_19 - pass (Validate generic error response when submitting non-existent)
+66b8ae4 | Nguyen Quoc Ky | 2026-10-19 01:41:37 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_18
+043cd01 | Nguyen Quoc Ky | 2026-10-19 01:41:12 +0700 | test(FR-02): TC_FR02_18 - pass (Verify acceptance of email with maximum allowable RFC 5321 l)
+ba85c9b | Nguyen Quoc Ky | 2026-10-19 01:38:09 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_17
+62d355f | Nguyen Quoc Ky | 2026-10-19 01:37:54 +0700 | test(FR-02): TC_FR02_17 - fail (BUG-FR02-05: Validate rejection of email exceeding RFC 5321 max length 25)
+02a6883 | Nguyen Quoc Ky | 2026-10-19 01:31:21 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_16
+bcae026 | Nguyen Quoc Ky | 2026-10-19 01:30:56 +0700 | test(FR-02): TC_FR02_16 - fail (BUG-FR02-05: Validate rejection of email containing only whitespace chara)
+0e15d49 | Nguyen Quoc Ky | 2026-10-19 01:28:50 +0700 | docs(FR-02): sync test summary metrics in README for TC_FR02_15
+e6a2d2f | Nguyen Quoc Ky | 2026-10-19 01:28:27 +0700 | test(FR-02): TC_FR02_15 - pass (Validate rejection of empty email field on Web Client & API)
+a81f991 | Nguyen Quoc Ky | 2026-10-19 01:24:33 +0700 | docs(FR-02): update Bug_Report.md with BUG-FR02-05 and sync README metrics
+44b8328 | Nguyen Quoc Ky | 2026-10-19 01:23:17 +0700 | test(FR-02): TC_FR02_14 - fail (BUG-FR02-05: Validate rejection of invalid email format lacking '@' symbo)
+1aa3dce | Nguyen Quoc Ky | 2026-10-19 01:16:30 +0700 | test(FR-02): TC_FR02_13 - pass (Validate rejection of additional login attempt N=4 while alr)
+3840aca | Nguyen Quoc Ky | 2026-10-19 01:16:19 +0700 | test(FR-02): TC_FR02_12 - fail (BUG-FR02-02: Validate lockout duration non-escalation behavior on repeate)
+bad0160 | Nguyen Quoc Ky | 2026-10-19 01:10:49 +0700 | test(FR-02): TC_FR02_11 - pass (Verify login authentication success at boundary offset t=31s)
+8e59d4e | Nguyen Quoc Ky | 2026-10-19 01:08:40 +0700 | test(FR-02): TC_FR02_10 - pass (Verify automatic account unlock transition at exact boundary)
+8397aec | Nguyen Quoc Ky | 2026-10-19 01:06:18 +0700 | test(FR-02): TC_FR02_09 - pass (Validate lockout rejection enforcement at boundary offset t=)
+11cc853 | Nguyen Quoc Ky | 2026-10-19 01:02:21 +0700 | test(FR-02): TC_FR02_08 - pass (Validate lockout timer non-reset behavior when submitting wr)
+1d59ef7 | Nguyen Quoc Ky | 2026-10-19 00:59:23 +0700 | docs(bug-report): record BUG-FR02-04 (Issue #7) with lockout bypass evidence and timezone root cause
+aaed09c | Nguyen Quoc Ky | 2026-10-19 00:58:22 +0700 | test(FR-02): TC_FR02_07 - fail (BUG-FR02-04: Validate login rejection when submitting correct password du)
+2e06140 | Nguyen Quoc Ky | 2026-10-19 00:53:10 +0700 | docs(bug-report): record BUG-FR02-03 (Issue #6) with counter jump evidence and root cause analysis
+9394744 | Nguyen Quoc Ky | 2026-10-19 00:52:13 +0700 | test(FR-02): TC_FR02_06 - fail (BUG-FR02-03: Validate account lockout activation upon reaching threshold)
+3929814 | Nguyen Quoc Ky | 2026-10-19 00:47:52 +0700 | test(FR-02): TC_FR02_06 - fail (BUG-FR02-01: Validate account lockout activation upon reaching threshold)
+afcb35b | Nguyen Quoc Ky | 2026-10-19 00:45:02 +0700 | test(FR-02): TC_FR02_05 - pass (Verify failure counter reset to 0 upon submitting correct pa)
+68107d9 | Nguyen Quoc Ky | 2026-10-19 00:39:07 +0700 | docs(bug-report): record BUG-FR02-02 (Issue #5) with premature lockout evidence and 180s root cause
+0ac06ab | Nguyen Quoc Ky | 2026-10-19 00:37:40 +0700 | test(FR-02): TC_FR02_04 - fail (BUG-FR02-02: Validate consecutive failure counter increment on attempt N=)
+e4bc0ea | Nguyen Quoc Ky | 2026-10-19 00:21:30 +0700 | docs(bug-report): update BUG-FR02-01 link to faker26052005-lgtm/SUT-EShop#4
+3a3631f | Nguyen Quoc Ky | 2026-10-19 00:12:35 +0700 | docs(bug-report): record BUG-FR02-01 (Issue #11) with evidence and root cause analysis
+dc4edad | Nguyen Quoc Ky | 2026-10-19 00:10:35 +0700 | test(FR-02): TC_FR02_03 - fail (BUG-FR02-01: Validate consecutive failure counter increment on attempt N=)
+5101e09 | Nguyen Quoc Ky | 2026-10-19 00:02:36 +0700 | TC_FR02_02: passed
+be3030d | Nguyen Quoc Ky | 2026-10-18 23:56:45 +0700 | TC_FR02_01: passed
+f03993c | Nguyen Quoc Ky | 2026-10-18 23:39:23 +0700 | docs(audit): update AI Audit Report for Phase 3 planning and test-execution-partner skill session
+928dbf4 | Nguyen Quoc Ky | 2026-10-18 22:08:53 +0700 | refactor(FR-02): step 4 - expand to 100% individual detailed specification cards for all 24 test cases
+3cb4b2c | Nguyen Quoc Ky | 2026-10-18 18:34:56 +0700 | docs(audit): update AI Audit Report for FR-20 mobile cancel order session
+b6e73a3 | Nguyen Quoc Ky | 2026-10-18 18:28:04 +0700 | feat(FR-20): step 6 - ai gap analysis and mobile defect hypotheses
+f8101cf | Nguyen Quoc Ky | 2026-10-18 18:22:12 +0700 | feat(FR-20): step 5 - coverage analysis and state machine verification
+c819077 | Nguyen Quoc Ky | 2026-10-18 18:18:21 +0700 | feat(FR-20): step 4 - design test cases with EP and BVA traceability and exhaustive specification cards
+9b466e8 | Nguyen Quoc Ky | 2026-10-18 18:11:41 +0700 | feat(FR-20): step 3 - boundary value analysis on state transition thresholds
+2130e8f | Nguyen Quoc Ky | 2026-10-18 18:10:28 +0700 | feat(FR-20): step 2 - define equivalence partitions for order states
+44ddb21 | Nguyen Quoc Ky | 2026-10-18 18:03:09 +0700 | feat(FR-20): step 1 - identify state variables and transition constraints
+339b40b | Nguyen Quoc Ky | 2026-10-18 17:55:03 +0700 | docs(audit): update AI Audit Report for FR-17 coupon CRUD session
+2f8a0ec | Nguyen Quoc Ky | 2026-10-18 17:47:30 +0700 | feat(FR-17): step 6 - ai gap analysis and exploratory defect hypotheses
+2716cac | Nguyen Quoc Ky | 2026-10-18 17:44:18 +0700 | feat(FR-17): step 5 - coverage analysis and traceability verification
+57a9c7a | Nguyen Quoc Ky | 2026-10-18 17:40:43 +0700 | feat(FR-17): step 4 - design test cases with EP and BVA traceability and exhaustive specification cards
+f27cc74 | Nguyen Quoc Ky | 2026-10-18 17:24:38 +0700 | feat(FR-17): step 3 - boundary value analysis with On/Off/In point classification
+519894f | Nguyen Quoc Ky | 2026-10-18 17:22:30 +0700 | feat(FR-17): step 2 - define equivalence partitions and single-fault baselines
+9af25ed | Nguyen Quoc Ky | 2026-10-18 17:09:29 +0700 | feat(FR-17): step 1 - identify variables and input domain constraints
+ab6247b | Nguyen Quoc Ky | 2026-10-18 16:55:38 +0700 | docs(hw02): audit AI session for FR-07 Shopping Cart test design
+a847db7 | Nguyen Quoc Ky | 2026-10-18 16:45:46 +0700 | feat(FR-07): step 6 - ai gap analysis and exploratory defect hypotheses
+4fcfff1 | Nguyen Quoc Ky | 2026-10-18 16:43:55 +0700 | feat(FR-07): step 5 - coverage analysis and traceability verification
+47b1e4d | Nguyen Quoc Ky | 2026-10-18 16:42:13 +0700 | feat(FR-07): step 4 - design test cases with EP and BVA traceability
+c0b6d46 | Nguyen Quoc Ky | 2026-10-18 16:30:58 +0700 | feat(FR-07): step 2 - define equivalence partitions and single-fault baselines
+c482892 | Nguyen Quoc Ky | 2026-10-18 16:13:28 +0700 | feat(FR-07): step 2 - define equivalence partitions and single-fault baselines
+458b702 | Nguyen Quoc Ky | 2026-10-18 16:09:43 +0700 | feat(FR-07): step 1 - identify variables and input domain constraints
+b17f1b2 | Nguyen Quoc Ky | 2026-10-18 15:57:20 +0700 | docs(audit): update AI Audit Report with session ae909230 (artifacts #6-#9)
+0a9e15f | Nguyen Quoc Ky | 2026-10-18 15:46:49 +0700 | feat(FR-02): step 6 - ai gap analysis and exploratory defect hypotheses
+ab1a697 | Nguyen Quoc Ky | 2026-10-18 15:44:06 +0700 | feat(FR-02): step 5 - coverage analysis and traceability verification
+1bd9378 | Nguyen Quoc Ky | 2026-10-18 15:41:46 +0700 | feat(FR-02): step 4 - design test cases with EP and BVA traceability
+dfaf72a | Nguyen Quoc Ky | 2026-10-18 11:47:52 +0700 | feat(FR-02): step 3 - boundary value analysis with On/Off/In point classification
+9d00431 | Nguyen Quoc Ky | 2026-10-18 11:41:24 +0700 | feat(FR-02): step 2 - define equivalence partitions and single-fault baselines
+8d19096 | Nguyen Quoc Ky | 2026-10-18 10:56:05 +0700 | feat(FR-02): step 1 - identify input variables and constraints
+88bb2ca | Nguyen Quoc Ky | 2026-10-18 10:52:02 +0700 | hw02: audit the setup session
+c93a0c1 | Nguyen Quoc Ky | 2026-10-18 10:28:27 +0700 | hw02: setup report templates and workflow for this assigment.
+c8f1a9b | Nguyen Quoc Ky | 2026-10-18 09:54:20 +0700 | hw02: create AI Audit and Domain Testing skills.
+b16465a | Nguyen Quoc Ky | 2026-10-16 22:01:14 +0700 | Merge branch 'main' into QuocKy-Phase2
+e021d17 | Nguyen Quoc Ky | 2026-10-16 21:56:34 +0700 | sumit-phase2
+f620bd4 | Nguyen Quoc Ky | 2026-10-16 20:34:46 +0700 | Merge branch 'QuocKy-Phase2'
+4d55803 | Nguyen Quoc Ky | 2026-10-15 20:16:13 +0700 | docs(karate): test suite execution guide
+0d3fde9 | Nguyen Quoc Ky | 2026-10-15 20:12:03 +0700 | feat(karate): add auth-cart-checkout.feature for e2e stateful workflow (K3)
+58cb232 | Nguyen Quoc Ky | 2026-10-15 09:48:22 +0700 | feat(karate): add products.feature for data-driven tests (K2)
+002a5cd | Nguyen Quoc Ky | 2026-10-15 09:34:20 +0700 | feat(karate): add products.feature for smoke tests (K1)
+563a22b | Nguyen Quoc Ky | 2026-10-15 09:11:25 +0700 | feat(karate): initial and setup karate project
+c9583f8 | Nguyen Quoc Ky | 2026-10-15 07:56:32 +0700 | feat(karate): create a implementation plan for Karate tasks
+cbec9d0 | Nguyen Quoc Ky | 2026-10-14 23:54:35 +0700 | docs(root): update landing page README and repository guide
+dfefabc | Nguyen Quoc Ky | 2026-10-14 23:53:18 +0700 | feat(tests): scaffold test suites for postman, pact, karate, and ai-agent
+c703918 | Nguyen Quoc Ky | 2026-10-14 23:51:36 +0700 | docs(deliverables): organize seminar requirements, research reports, and meeting logs
+afb31f4 | Nguyen Quoc Ky | 2026-10-14 23:50:49 +0700 | docs(specs): relocate api specification to specs directory
+b52c01e | Nguyen Quoc Ky | 2026-10-14 23:35:58 +0700 | chore(sut): sanitize gitignore and fix run_servers script paths

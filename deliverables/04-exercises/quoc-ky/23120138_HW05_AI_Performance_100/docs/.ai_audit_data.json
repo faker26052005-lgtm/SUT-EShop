@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "name": "Nguyễn Quốc Kỳ",
+    "student_id": "23120138",
+    "class_cohort": "23CLC02",
+    "assignment_id": "HW#05 (Performance Testing)",
+    "course": "CS423 / CSC13003 – Software Testing",
+    "instructor": "Dr. Lam Quang Vu / Dr. Tran Duy Hoang / MSc. Tran Thi Bich Hanh"
+  },
+  "interactions": [
+    {
+      "task": "Phân tích yêu cầu bài tập & Soạn thảo cẩm nang GEMINI.md",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-13 14:14:57",
+      "prompt": "Đọc và phân tích yêu cầu bài tập tuần 5. Liệt kê chi tiết các công việc cần làm và sản phẩm cần nộp. Dựa trên các yêu cầu của bài tập, đề xuất nội dung cho file GEMINI.md để đảm bảo tuân thủ trong suốt quá trình làm bài. Tạo file GEMINI.md.",
+      "output": "Phân tích chi tiết 3 Task chính, các ràng buộc Anti-Cheat, thang điểm 100 và tạo file GEMINI.md thiết lập bộ khung chỉ đạo toàn diện cho sinh viên và AI.",
+      "verdict": "VALID",
+      "reasoning": "Tuân thủ chặt chẽ Mục 2 (Guiding Principles) và Mục 14 (Submission Regulations) trong đề bài HW05; kế thừa phong cách kỷ luật từ HW04.",
+      "student_fix": "Sinh viên trực tiếp review, phê duyệt đề xuất và yêu cầu tạo file GEMINI.md vào thư mục gốc hw_05/."
+    },
+    {
+      "task": "Đánh giá, tinh chỉnh và hiện thực hóa Agent Skill performance-testing-coach",
+      "tool": "Gemini 4 Argon / Gemini 3.8 Flash",
+      "timestamp": "2026-11-13 14:46:00",
+      "prompt": "Tôi có đề xuất skill dùng cho bài tập tại proposed-performance-testing-skill.md, hãy phân tích và đưa ra đánh giá. Thực hiện các điều chỉnh cho skill với các đề xuất và tiến hành tạo skill trong .agents/ sau khi hoàn thành remove proposed skill ban đầu.",
+      "output": "Chỉ ra 5 điểm thiếu sót của bản đề xuất ban đầu (sai endpoint /api/orders, cơ chế lockout +2, thiếu TTFB/connect time, thiếu script quản lý DB). Tạo bộ skill hoàn chỉnh tại .agents/skills/performance-testing-coach/ và xóa file đề xuất nháp.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Bản nháp ban đầu của AI có một số điểm chưa khớp với kiến trúc SUT EShop (nhầm endpoint, thiếu đo lường TTFB/connect time, thiếu script reset DB). ISTQB Performance Testing yêu cầu hiểu rõ kiến trúc SUT và đo lường chính xác các chỉ số tầng mạng/server.",
+      "student_fix": "Sinh viên yêu cầu sửa đổi toàn bộ các điểm chưa hợp lý, bổ sung script manage_sut_db.py, nâng cấp jtl_stats.py, chuẩn hóa audit_log.py theo mẫu FIT@HCMUS và đóng gói vào .agents/skills/performance-testing-coach/."
+    },
+    {
+      "task": "Lập kế hoạch hành động 10 Phase và củng cố các điểm Review bắt buộc (plan.md)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-13 15:44:36",
+      "prompt": "Lập kế hoạch thực hiện chi tiết để hoàn thành bài tập dựa trên skill này, chia thành các phase, mỗi phase nêu rõ mục đích, agent sẽ làm gì, tôi cần làm gì, kết quả cho ra sẽ là gì. Rà soát lại với yêu cầu của bài tập với các hành động của tôi cần làm ở từng phase, tránh bỏ sót các bước review bắt buộc.",
+      "output": "Kế hoạch 10 Phase chi tiết (Phase 0 đến Phase 9), quy định rõ các điểm kiểm soát của con người: rà soát Little's Law, bắt lỗi AI sinh mã, chạy thử khói 1 VU, theo dõi Breaking Point trên htop, đối chất số liệu log thô và thẩm định mã nguồn SUT.",
+      "verdict": "VALID",
+      "reasoning": "Đáp ứng hoàn toàn Mục 2 (Human Review), Mục 6 (Task 1, 2, 3) và Mục 11 (Anti-Cheat) của đề bài HW05; đảm bảo sinh viên chịu trách nhiệm 100% kết quả.",
+      "student_fix": "Sinh viên rà soát các khâu kiểm thử, yêu cầu bổ sung các bước review bắt buộc, chốt phương án E2E Workflow 5 FRs (FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08) và lưu thành plan.md."
+    },
+    {
+      "task": "Chuẩn bị môi trường Phase 0, Seed 200 users và xuất dữ liệu data-driven CSV",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-13 15:58:36",
+      "prompt": "Áp dụng phương án tối ưu đã đề xuất (E2E Workflow: FR-02 -> FR-05 -> FR-06 -> FR-07 -> FR-08). Khởi tạo thư mục, chạy script seed 200 user vào SQLite, xuất CSV, kiểm tra SUT backend và tạo README.md.",
+      "output": "Khởi tạo data/, test-plans/, logs/, reports/, evidence/, docs/; chạy manage_sut_db.py seed tạo 201 user trong database.sqlite; xuất data/users.csv, products.csv, checkout.csv; khởi động backend :3000; tạo README.md.",
+      "verdict": "VALID",
+      "reasoning": "Đáp ứng yêu cầu Data-driven testing (Mục 6 Task 1) và chuẩn bị môi trường kiểm thử (Bước 1 bài giảng CSC13003); kiểm tra trước login API để tránh lỗi khi chạy tải.",
+      "student_fix": "Sinh viên kiểm tra API login hoạt động, chụp ảnh terminal phần cứng evidence/hardware-spec.png xác nhận hostname quocky-linux và phê duyệt hoàn tất Phase 0."
+    },
+    {
+      "task": "Rà soát thông số phần cứng & phân biệt RAM/Swap từ hardware-spec (Bước 1.1 - P1.1)",
+      "tool": "Gemini 4 Hydrogen / Gemini 3.8 Flash",
+      "timestamp": "2026-11-14 07:35:31",
+      "prompt": "Hãy rà soát lại thông tin RAM trong kết quả P1. Hiện tại, kết quả ghi: RAM: 14.75 GiB, Swap: 4.00 GiB. Hãy kiểm tra hardware-spec.png để xác định 14.75 GiB là Total RAM hay Available RAM. Yêu cầu: Phân biệt Total RAM, Used RAM, Available RAM và Swap. Không tự suy luận hoặc thay đổi giá trị nếu ảnh không cung cấp đủ thông tin. Đề xuất cách ghi thông số RAM phù hợp trong báo cáo Performance Testing.",
+      "output": "Xác nhận 14.75 GiB là Total RAM, Used RAM là 10.45 GiB (71%), Available RAM là 4.4 GiB (theo free -h), Swap 4.00 GiB (Used 1.31 GiB). Đề xuất cách ghi: Total RAM: 14.75 GiB (Used 10.45 GiB / Available 4.4 GiB); Swap: 4.00 GiB (Used 1.31 GiB).",
+      "verdict": "INVALID",
+      "reasoning": "Nguyên tắc đo lường tài nguyên kiểm thử: Cần phân biệt rõ Total RAM với Available RAM thực tế (4.4 GiB) để xác định dung lượng bộ nhớ khả dụng cho tiến trình JMeter JVM và Node.js khi chạy đồng thời (co-located). AI ban đầu đọc nhầm Total RAM thành bộ nhớ chung và bỏ qua Available RAM.",
+      "student_fix": "Sinh viên đối chiếu trực tiếp lệnh free -h và fastfetch trên ảnh evidence/hardware-spec.png, yêu cầu tách bạch rõ ràng Total RAM, Used RAM, Available RAM và Swap trong bảng cấu hình phần cứng của báo cáo docs/main-report.md."
+    },
+    {
+      "task": "Kiểm chứng kiến trúc SQLite & Concurrency từ mã nguồn SUT EShop (Bước 1.1 - P1.2)",
+      "tool": "Gemini 4 Hydrogen / Gemini 3.8 Flash",
+      "timestamp": "2026-11-14 07:47:53",
+      "prompt": "Hãy kiểm tra mã nguồn SUT để xác định: 1. SQLite driver/package đang sử dụng. 2. Journal mode hiện tại (DELETE, WAL hoặc mode khác). 3. busy_timeout có được cấu hình không và giá trị thực tế. 4. Những endpoint nào trong E2E workflow thực sự thực hiện INSERT/UPDATE/DELETE. Chỉ báo cáo kết quả có bằng chứng từ mã nguồn hoặc cấu hình. Không tự suy luận khi không tìm thấy thông tin.",
+      "output": "Driver sqlite3@^6.0.1 (resolved 6.0.1); PRAGMA journal_mode = delete; busy_timeout chưa cấu hình trong mã nguồn, chưa xác minh runtime; chỉ POST /api/login (UPDATE users) và POST /api/checkout (INSERT orders) thực hiện ghi CSDL; POST /api/cart chỉ cập nhật biến RAM userCarts; GET products chỉ đọc SELECT.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB Architecture Analysis: Phải phân biệt rõ concurrent readers (cho phép đọc đồng thời) và single-writer concurrency limitation của SQLite. Nguy cơ SQLITE_BUSY chỉ phát sinh khi tranh chấp khóa ghi vượt quá busy_timeout, không phải mọi request ghi đều gây lỗi. AI ban đầu chỉ nhận định cảm tính mà không kiểm tra cấu hình mã nguồn.",
+      "student_fix": "Sinh viên yêu cầu quét trực tiếp package.json, database.js, server.js và database.sqlite; hiệu chỉnh bảng môi trường chỉ rõ single-writer concurrency limitation và bóc tách chính xác các endpoint có thao tác ghi SQLite."
+    },
+    {
+      "task": "Chiến lược quản lý tài khoản (Lockout) & Xác minh dữ liệu CSV (Bước 1.1 - P1.3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 07:55:40",
+      "prompt": "Hãy rà soát chiến lược quản lý tài khoản và dữ liệu kiểm thử trong kết quả P1. Yêu cầu: 1. Đề xuất chiến lược sử dụng tài khoản riêng biệt cho từng Virtual User. 2. Làm rõ cách tránh login sai và tránh sử dụng tài khoản đang bị khóa. 3. Phân biệt việc reset lockout giữa các lần chạy với việc quản lý tài khoản trong cùng một lần chạy. 4. Xác định những thông tin về CSV cần xác minh trước khi test. 5. Không khẳng định 200 users hoặc tính hợp lệ của Product ID nếu chưa có bằng chứng từ dữ liệu thực tế.",
+      "output": "Đề xuất chiến lược cấp phát 1-1 qua CSV Data Set Config (Recycle on EOF = False); phân biệt Inter-test cleanup (reset DB) vs Intra-test orchestration; xác minh thực tế data/users.csv có 201 user hợp lệ, 5 products (ID 1-5 khớp bảng products) và 5 checkout data.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Test Data Management (ISTQB): Để tránh cascade lockout và giảm thiểu tranh chấp khóa ghi SQLite trên cùng một dòng user, mỗi Virtual User bắt buộc phải được cấp phát một tài khoản độc lập duy nhất; số VU không được vượt quá số tài khoản khả dụng trong CSV. AI ban đầu tự khẳng định 200 users khi chưa đối chiếu file thật.",
+      "student_fix": "Sinh viên kiểm tra đối chiếu thực tế wc -l data/*.csv và database.sqlite; yêu cầu thiết lập quy trình quản lý tài khoản 2 cấp độ (Inter-test cleanup qua manage_sut_db.py unlock và Intra-test orchestration qua CSV Data Set Config) và cập nhật Mục 1.2 của báo cáo."
+    },
+    {
+      "task": "Chuẩn hóa định nghĩa Error Rate & Phân cấp lỗi theo ISTQB / RFC 9110 (Bước 1.1 - P1.4)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 07:57:50",
+      "prompt": "Hãy rà soát định nghĩa Error Rate trong kết quả P1. Yêu cầu: 1. Phân biệt expected functional responses và unexpected errors. 2. Giải thích vì sao không nên mặc định tất cả HTTP 4xx đều là lỗi. 3. Phân biệt lỗi nghiệp vụ, lỗi ứng dụng và lỗi kết nối/timeout. 4. Đề xuất cách xác định Error Rate dựa trên expected outcome của từng HTTP sampler. 5. Làm rõ cách xử lý HTTP 403 do Account Lockout trong quá trình kiểm thử. Đề xuất định nghĩa Error Rate phù hợp để sử dụng trong Performance Testing với JMeter.",
+      "output": "Phân biệt 3 cấp độ lỗi (Nghiệp vụ vs Ứng dụng/SQLite Lock vs Hạ tầng kết nối/Timeout); định nghĩa Error Rate theo tỷ lệ Failed Assertions trên tổng samples; quy định HTTP 403 trong kịch bản Happy Path là Unexpected Error và bắt buộc tính vào Error Rate để kích hoạt vi phạm SLA.",
+      "verdict": "INVALID",
+      "reasoning": "ISTQB Performance Testing & RFC 9110: Nhóm mã 4xx là Client Error, trong kiểm thử phủ định có thể là kết quả mong đợi; không thể mặc định mọi 4xx đều là lỗi hiệu năng. Error Rate trong JMeter phải dựa trên Expected Outcome và các bộ kiểm tra Response Assertions. AI ban đầu đã đồng nhất mọi 4xx thành lỗi.",
+      "student_fix": "Sinh viên yêu cầu định nghĩa lại Error Rate theo công thức chuẩn hóa dựa trên Failed Assertions (Status Code = 200 và JSON Body contract), phân loại 3 cấp độ lỗi và đưa vào Mục 2.1.3 của main-report.md."
+    },
+    {
+      "task": "Chuẩn hóa khái niệm Thông lượng (Throughput) & Đo lường chu trình E2E (Bước 1.1 - P1.5)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:01:27",
+      "prompt": "Hãy rà soát cách sử dụng chỉ số Throughput (RPS) trong kết quả P1. Workflow E2E dự kiến gồm 5 HTTP requests: login, products, products/:id, cart, checkout. Yêu cầu: 1. Phân biệt Request Throughput (requests/sec) và E2E Iteration Throughput (iterations/sec). 2. Giải thích mối quan hệ giữa hai chỉ số khi một iteration gồm nhiều HTTP requests. 3. Làm rõ sự khác biệt giữa Target RPS và Actual RPS. 4. Đề xuất cách ghi nhận throughput trong JMeter để tránh nhầm lẫn giữa số request và số workflow hoàn thành. 5. Không giả định mọi iteration đều tạo ra đúng 5 requests thành công nếu workflow có thể dừng giữa chừng.",
+      "output": "Phân biệt Request Throughput (req/s) và E2E Iteration Throughput (it/s hoặc tx/s); chỉ ra mối quan hệ bất đẳng thức khi chu trình dừng ở bước k < 5; phân biệt Target vs Actual Throughput và hiện tượng Throughput Saturation; đề xuất giải pháp bọc 5 samplers trong Transaction Controller (Generate parent sample = true).",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Little's Law & Transaction Analysis: Việc quy đổi cào bằng Total Requests / 5 là ngộ nhận nguy hiểm khi có request bị lỗi giữa chừng (thiếu token hoặc crash). Cần dùng Transaction Controller để đo lường chính xác thông lượng của toàn bộ chu trình hoàn chỉnh. AI ban đầu đã dùng RPS chung chung.",
+      "student_fix": "Sinh viên yêu cầu bóc tách rõ bảng phân loại thông lượng, mối quan hệ toán học và cảnh báo chống ngộ nhận; quy định chuẩn kỹ thuật dùng Transaction Controller parent sample trong JMeter và cập nhật vào Mục 2.1.2 của báo cáo."
+    },
+    {
+      "task": "Xây dựng hệ thống tiêu chí thành công đa tầng (SLA, Breaking Point, Recovery, Soak) (Bước 1.1 - P1.6)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:05:08",
+      "prompt": "Rà soát toàn diện Resource Utilization và Success Criteria của 4 kịch bản (Load, Stress, Spike, Endurance). Yêu cầu: Phân tầng CPU Node.js vs System; đánh giá RSS theo xu hướng dốc (Trend & Slope) thay vì RAM cố định; phân biệt Target SLA vs Warning Threshold ở Load Test; phân biệt Degradation Threshold, Sustainable Throughput và Breaking Point 4 điều kiện ở Stress Test; bổ sung Recovery Time <= 60s ở Spike Test; phân biệt Test Duration 10-15m vs Monitoring Window 60s ở Endurance Test.",
+      "output": "Hệ thống tiêu chí đa tầng: Load Test có Hard SLA vs Warning Threshold, HTTP 5xx = 0%, CPU < 75%, delta RSS <= 15%; Stress Test có hệ điều kiện Breaking Point 4 dấu hiệu và tiêu chí sống sót tiến trình; Spike Test có Recovery Time <= 60s (cần xác nhận) qua 3 trụ cột; Endurance Test phân biệt Test Duration 10-15m vs Monitoring Window 60s, nhận diện Memory Leak do biến userCarts theo độ dốc d(RSS)/dt > 0, trần an toàn Available RAM >= 1.0 GiB.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Node.js V8 Runtime & Performance SLA Engineering: Event Loop là đơn luồng nên khi chạm 100% là nghẽn dù CPU hệ thống thấp; V8 GC tạo dạng răng cưa tự nhiên; Stress Test không bị ràng buộc SLA Load Test mà để tìm điểm gãy; Endurance Test đòi hỏi thời lượng ngâm đủ dài 10-15 phút để bộc lộ lỗi rò rỉ bộ nhớ. AI ban đầu đưa tiêu chí cảm tính và nhầm lẫn mốc 60s.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo chuẩn hóa, bổ sung các công thức định lượng (Drift Rate, Degradation Rate, Breaking Point Conditions) và hoàn thiện toàn bộ các bảng tiêu chí chi tiết a, b, c, d, e trong Mục 2.1 của main-report.md."
+    },
+    {
+      "task": "Xác minh API Contract & Luồng E2E đối chiếu mã nguồn SUT (Bước 1.2 - Prompt 2.1)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:32:39",
+      "prompt": "Rà soát lại thiết kế E2E Workflow bằng cách đối chiếu trực tiếp mã nguồn SUT cho 5 endpoint (login, products, products/:id, cart, checkout): HTTP method, URL, headers, auth, body, response, thao tác DB/RAM, điều kiện thất bại. Kiểm tra xem POST /api/cart có thực sự tạo trạng thái được POST /api/checkout sử dụng không, checkout có lấy dữ liệu từ cart hay chỉ dùng total_amount từ client.",
+      "output": "Xác minh chính xác 100% API contract từ server.js; phát hiện kiến trúc quan trọng: POST /api/cart (lưu RAM userCarts) và POST /api/checkout (nhận total_amount từ client và insert CSDL) bị tách rời hoàn toàn (decoupled); GET /api/products/:id trả về HTTP 200 với body rỗng {} khi không tìm thấy thay vì 404.",
+      "verdict": "VALID",
+      "reasoning": "Source Code Verification & API Contract Testing: Trực tiếp đối chiếu mã nguồn backend để phát hiện điểm dị biệt kiến trúc của SUT EShop trước khi thiết kế kịch bản test.",
+      "student_fix": "Sinh viên xác nhận đồng ý với phát hiện kiến trúc; giữ nguyên luồng 5 bước để mô phỏng chính xác hành trình người dùng mua hàng thực tế, đồng thời quy định client phải gửi dữ liệu checkout độc lập từ file checkout.csv."
+    },
+    {
+      "task": "Tinh chỉnh phân loại Endpoint & Bản chất thao tác kỹ thuật (Bước 1.2 - Prompt 2.1 Refinement)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 08:59:32",
+      "prompt": "Rà soát và điều chỉnh: phân biệt rõ Business Classification theo HW05 và Technical Classification thực tế cho POST /api/cart (không đồng nhất In-Memory Stateful Operation với Database Transaction); không tự kết luận POST /api/login là CPU-bound chỉ vì jwt.sign(); phân biệt Database Write Operation với Business Transaction ở POST /api/checkout.",
+      "output": "Bóc tách bảng phân loại 2 tầng: login là Database Read/Write + Lightweight JWT Signing (không gắn nhãn cảm tính CPU-bound); cart là Stateful In-Memory Operation (RAM-only), không có tính chất ACID; checkout là Single-statement Database Write Operation (Autocommit INSERT), không có explicit transaction.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "Software Architecture & Database Transactions: Thuật toán HMAC-SHA256 ký JWT diễn ra trong vài chục micro-giây không thể xem là nút thắt CPU-bound; cart chỉ là thao tác đột biến RAM không có ACID; checkout là câu lệnh autocommit INSERT đơn lẻ, không có khối transaction tường minh (BEGIN ... COMMIT).",
+      "student_fix": "Sinh viên yêu cầu bóc tách rõ bảng 2 tầng (Phân loại nghiệp vụ HW05 vs Bản chất kỹ thuật SUT); chuẩn hóa login thành DB Read/Write + Lightweight JWT Signing, cart thành Stateful In-Memory Operation (RAM-only), và checkout thành Single-statement Database Write Operation."
+    },
+    {
+      "task": "Kiểm chứng cấu hình SQLite & Phân định rủi ro hiệu năng (Bước 1.2 - Prompt 2.1 Refinement)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:00:51",
+      "prompt": "Kiểm tra trực tiếp database.js và code liên quan để xác minh: Journal mode, WAL configuration, busy_timeout, explicit transaction handling, retry mechanism. Không kết luận chắc chắn xảy ra SQLITE_BUSY nếu chưa có bằng chứng; phân biệt giới hạn kiến trúc SQLite và rủi ro thực tế của SUT.",
+      "output": "Xác minh từ database.js và server.js: journal_mode delete mặc định, không bật WAL, busy_timeout chưa cấu hình trong code, không có explicit transaction, không có cơ chế retry; phân định rủi ro có bằng chứng (single-writer lock, lack of retry) vs rủi ro cần đo tải thực tế (nguy cơ SQLITE_BUSY).",
+      "verdict": "INVALID",
+      "reasoning": "Empirical Performance Testing: Driver sqlite3 trong Node.js quản lý hàng đợi truy vấn nội bộ qua libuv. Việc có phát sinh lỗi SQLITE_BUSY hay không phụ thuộc vào tải thực tế và độ dài giữ khóa ghi; không được suy diễn lý thuyết thành lỗi chắc chắn khi chưa chạy tải thực nghiệm (Zero Hallucination Policy).",
+      "student_fix": "Sinh viên yêu cầu quét toàn bộ mã nguồn xác minh: journal_mode: delete, không bật WAL, không cấu hình busy_timeout trong code, không có retry; phân định rạch ròi rủi ro có bằng chứng mã nguồn (khóa ghi single-writer, thiếu retry) vs rủi ro cần kiểm chứng bằng số liệu chạy test thực tế (SQLITE_BUSY)."
+    },
+    {
+      "task": "Chuẩn hóa hệ thống API Response Assertions (Bước 1.2 - Prompt 2.1 Refinement)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:02:14",
+      "prompt": "Điều chỉnh đề xuất Assertion theo hướng kiểm tra nội dung và cấu trúc response: Login (token tồn tại và không rỗng), Products (response là JSON array), Product Detail (ID trả về khớp product_id yêu cầu), Cart (message chính xác), Checkout (orderId tồn tại và > 0).",
+      "output": "Bảng thiết lập assertions chuẩn hóa: Login assert $.token exists và not empty; Products assert root element là JSON array $[*]; Product detail assert $.id == ${product_id} (loại trừ trường hợp trả {} rỗng với mã 200); Cart assert message 'Added to cart'; Checkout assert message 'Checkout successful' và $.orderId > 0.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB Test Design & Robust Verification: Phải sử dụng JSON Path Assertions để kiểm tra cấu trúc dữ liệu ($.token, $[0].id, $.id == ${product_id}, $.orderId > 0) nhằm loại trừ triệt để trường hợp server trả về HTTP 200 nhưng nội dung rỗng hoặc sai lệch.",
+      "student_fix": "Sinh viên thiết lập bảng Assertions chuẩn hóa cho cả 5 endpoint: kiểm tra JSON Path, giá trị trường và kiểu dữ liệu, ngăn ngừa hoàn toàn các trường hợp pass ảo trong JMeter và đưa vào Mục 2.2.5 của báo cáo docs/main-report.md."
+    },
+    {
+      "task": "Cấu hình CSV Data Set Config & Tính nhất quán dữ liệu (Data Coherence) (Bước 1.2 - Prompt 2.2.1)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:05:00",
+      "prompt": "Rà soát CSV Data Allocation: users.csv (làm rõ sự khác biệt giữa cấp phát 1 dòng/read và gắn cố định 1 VU - 1 account; đề xuất Thread-Affinity Binding); products.csv và checkout.csv (xử lý nguy cơ lệch giá, đề xuất total_amount = ${price}); CSV Header (bật Ignore first line = True do có header; Allow quoted data = True cho địa chỉ có dấu phẩy).",
+      "output": "Khẳng định Sharing mode = All threads tự động gán cố định 1-1 cho từng thread; đề xuất total_amount đọc ngẫu nhiên độc lập từ checkout.csv; quên cấu hình Ignore first line khiến dòng đầu đọc nhầm tên cột thành payload.",
+      "verdict": "INVALID",
+      "reasoning": "JMeter Data-driven Testing & RFC 4180: Trong JMeter, Sharing mode = All threads chỉ cấp phát độc quyền từng dòng cho mỗi lượt đọc (iteration-level), không khóa cố định user cho một VU qua nhiều vòng lặp; file CSV có header ở dòng 1 nên nếu không bật Ignore first line = True, dòng đầu tiên sẽ gửi chuỗi 'email'/'password' gây lỗi HTTP 401 giả tạo; trường shipping_address có dấu phẩy bắt buộc bật Allow quoted data = True.",
+      "student_fix": "Sinh viên đối chiếu cấu trúc thực tế data/*.csv, quy định bật Ignore first line = True và Allow quoted data = True; đề xuất kỹ thuật gán user theo ${__threadNum} cho các bài test lặp dài; gán trực tiếp total_amount = ${price} từ products.csv để bảo toàn tính nhất quán nghiệp vụ và cập nhật Mục 2.2.6 docs/main-report.md."
+    },
+    {
+      "task": "Thiết kế Tương quan JWT & Cổng an toàn (JWT Correlation & Safety Gate via If Controller) (Bước 1.2 - Prompt 2.2.2)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:07:00",
+      "prompt": "Rà soát JWT Correlation & Safety Gate: JSON Extractor ($.token, TOKEN_NOT_FOUND, thread-scoped); điều chỉnh Safety Gate vì Response Assertion chỉ đánh dấu request thất bại sau khi gửi, không tự động chặn các sampler tiếp theo; đề xuất If Controller chặn Cart và Checkout khi Login fail, phân tích ảnh hưởng đến parent sample của Transaction Controller.",
+      "output": "Đề xuất dùng Response Assertion để dừng test khi Login fail hoặc để Cart/Checkout tự chạy rồi hứng HTTP 401; chưa phân tích tác động làm loãng tỷ lệ lỗi thứ cấp (cascading failures).",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB Test Flow Control & Error Isolation: Response Assertion chỉ kiểm tra kết quả sau khi request đã phát đi. Nếu Login thất bại mà vẫn gửi tiếp Cart và Checkout, hệ thống sẽ phát sinh hàng loạt lỗi giả 401/403 thứ cấp, làm sai lệch phân tích nguyên nhân gốc rễ. Cần dùng If Controller để cô lập lỗi nhưng vẫn bảo đảm parent sample bị đánh dấu FAILED.",
+      "student_fix": "Sinh viên thiết kế If Controller bọc ngoài POST /api/cart và POST /api/checkout với điều kiện \"${token}\" != \"TOKEN_NOT_FOUND\" && \"${token}\" != \"\"; bảo đảm nếu Login fail thì 2 sampler sau được bỏ qua an toàn trong khi Parent Sample của Transaction Controller vẫn ghi nhận kết quả FAILED chính xác (Mục 2.2.7 docs/main-report.md)."
+    },
+    {
+      "task": "Quản trị Phiên (Stateless JWT vs Cookie) & Cấu hình Transaction Controller (Bước 1.2 - Prompt 2.2.3 & 2.2.4)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:09:00",
+      "prompt": "Rà soát Cookie/Header Manager (xác nhận SUT stateless JWT, loại bỏ HTTP Cookie Manager, giữ Global Header Manager); cấu hình Transaction Controller (Generate parent sample = true, Include duration of timer = false); phân biệt Transaction Response Time vs User Journey Time; đề xuất bài kiểm tra khói 1 VU.",
+      "output": "Đề xuất thêm HTTP Cookie Manager để lưu session; tính cả timer vào parent sample làm sai lệch số liệu đo lường thời gian phản hồi máy chủ; chưa phân biệt độ trễ giao dịch với thời gian hành trình người dùng.",
+      "verdict": "INVALID",
+      "reasoning": "JMeter Architecture & RFC 7519: SUT EShop là REST API phi trạng thái thuần túy (Stateless JWT qua Header), hoàn toàn không dùng Cookie, việc thêm HTTP Cookie Manager là thừa thãi; tham số Include duration of timer = true sẽ cộng dồn think-time vào Transaction Response Time, vi phạm nguyên tắc đo lường độ trễ máy chủ thuần túy của HW05.",
+      "student_fix": "Sinh viên loại bỏ hoàn toàn HTTP Cookie Manager; cấu hình Include duration of timer and pre-post processors = false trong Transaction Controller; phân định rạch ròi giữa Transaction Response Time (thời gian server xử lý) và User Journey Time (kèm think-time); đề xuất kế hoạch Smoke Test 1 VU để nghiệm thu luồng (Mục 2.2.8 docs/main-report.md)."
+    },
+    {
+      "task": "Tính toán Tham số Tải theo Định luật Little & Phân bổ 3 Listeners độc lập (Bước 1.3 - Prompt P3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:14:00",
+      "prompt": "Áp dụng định luật Little để tính toán thông số tải (Load, Stress, Spike, Endurance): N = X * R, think-time Gaussian Timer, ramp-up, steady duration, phân bổ 3 listeners riêng biệt (Summary Report, Aggregate Report, View Results in Table) và quy chuẩn đặt tên file <MSSV>_{ScenarioType}_{YYYYMMDD}.",
+      "output": "Tính toán chính xác chu trình E2E: R = 8.2s (T_resp = 0.15s, T_think = 8.0s), 1 VU tạo ra 0.122 tx/s (0.61 req/s); thiết lập Load Test 30 VU (18.3 req/s), Stress Test bậc thang 20-200 VU (12.2-122 req/s), Spike Test 10-120 VU (73.2 req/s), Endurance Test 30 VU ngâm 10 phút (600s); phân bổ 3 Listeners độc quyền: Summary Report, Aggregate Report, View Results in Table.",
+      "verdict": "VALID",
+      "reasoning": "Little's Law & Queueing Theory: Ứng dụng chính xác công thức N = X * R với think-time thực tế 1.5s–2.5s (Gaussian Random Timer); phân bổ 3 loại Listener hoàn toàn khác biệt thỏa mãn quy định Mục 6 Task 1; tuân thủ quy ước đặt tên file <MSSV>_{ScenarioType}_{YYYYMMDD} và chế độ Non-GUI CLI.",
+      "student_fix": "Sinh viên thẩm định lại toàn bộ các công thức tính toán, đối chiếu với giới hạn 201 tài khoản trong CSDL để đảm bảo không bị cạn kiệt user, phê duyệt ma trận tham số và cập nhật Mục 2.3 của báo cáo docs/main-report.md."
+    },
+    {
+      "task": "Phản biện & Chuẩn hóa Toàn diện Tham số Tải Bước 1.3 (Review Vòng 2 - Bước 1.3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-14 09:20:00",
+      "prompt": "Thực hiện một vòng review độc lập, phản biện và điều chỉnh thiết kế hiện tại Bước 1.3: Audit Little's Law (phân biệt Request Throughput vs E2E Throughput, phân tích độ nhạy, gắn nhãn T_response là giả định); Audit Think-time (phân tích Gaussian có 31.7% ngoại lai, đề xuất Uniform Random Timer 1500+1000ms đảm bảo 100% khoảng 1.5-2.5s, xác nhận đúng 4 timers); Review Load (giữ Ramp-up 60s); Review Stress (5 bậc tải, 4 tiêu chí Breaking Point, không mặc định 5xx là SQLite lock); Review Spike (Recovery Time định lượng đo lường được, Listener Response Time Graph); Review Endurance (lấy tải từ mức ổn định tối đa đạt SLA, bóc tách 4 chỉ số RAM Node.js V8, giới hạn soak 10-15m); lập bảng Gap Analysis.",
+      "output": "Bảng đối chiếu toàn diện 8 mục: phân biệt toán học X_req = 5 * X_E2E; gắn nhãn T_resp = 150ms là Assumption; thay thế Gaussian bằng Uniform Random Timer để đảm bảo 100% dải 1.5-2.5s qua đúng 4 timers; giữ Ramp-up 60s cho Load test; bổ sung 4 điều kiện Breaking Point và tiêu chí Safety Abort; định nghĩa định lượng Delta T_recovery <= 60s; đổi Listener Spike sang Response Time Graph; phân định rạch ròi 4 chỉ số V8 (rss, heapTotal, heapUsed, external) và giới hạn Gross Leak của test 10 phút.",
+      "verdict": "VALID",
+      "reasoning": "Nguyên tắc Zero Hallucination, ISTQB Performance Testing & Queueing Theory: Bóc tách rạch ròi giữa giả định lý thuyết, phép tính toán học và đo lường thực tế; loại bỏ hoàn toàn các ngộ nhận cào bằng Throughput và khắc phục nhược điểm đuôi trễ của Gaussian Timer.",
+      "student_fix": "Sinh viên trực tiếp phản biện và yêu cầu chuẩn hóa toàn bộ các thông số: chuyển Timer sang Uniform 1500+1000ms, giữ Ramp-up 60s, đổi Listener Spike sang Response Time Graph, lập bảng Gap Analysis và kế hoạch Smoke Test 1 VU trong Mục 2.3 của docs/main-report.md."
+    },
+    {
+      "task": "Rà soát & Xác nhận Cơ chế Scoping Timer và Chuẩn hóa Think-time ở cả 3 kịch bản",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 14:47:59",
+      "prompt": "Xác nhận lại cấu hình Timer ở cả 3 kịch bản xem đã khớp với tài liệu kỹ thuật chưa?",
+      "output": "Đối chiếu chi tiết 4 tiêu chí: Uniform Random Timer (1500+1000ms), cơ chế JMeter Scoping bắt buộc là Child Element của Sampler 2, 3, 4, 5 (không đặt ở cấp ngang hàng tránh lặp 4 lần = 40s), TransactionController includeTimers=false và tính nhất quán trên Load, Stress, Spike.",
+      "verdict": "VALID",
+      "reasoning": "JMeter Element Scoping & Queueing Theory: Trong JMeter, Timer đặt ở cấp Controller sẽ áp dụng lên mọi sampler trong phạm vi đó; đặt làm Child Element bảo đảm timer chỉ delay trước sampler đích. Cấu hình Uniform 1500+1000ms bảo toàn tổng think-time 8.0s khớp với Little's Law.",
+      "student_fix": "Sinh viên trực tiếp chất vấn và yêu cầu làm rõ cơ chế scoping Timer trước khi tạo file XML JMX; xác nhận 4 Timers là Child Elements của Sampler 2, 3, 4, 5 và không có timer ở Sampler 1."
+    },
+    {
+      "task": "Rà soát & Chuẩn hóa Bảng API Contract 5 HTTP Samplers theo 8 cột chuẩn đối chiếu mã nguồn SUT",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 14:52:00",
+      "prompt": "Rà soát lại cấu trúc 5 HTTP Samplers trong Artifact Outline của cả ba kịch bản. Đối chiếu trực tiếp với mã nguồn SUT và API Contract đã được xác minh ở bước trước. Đặc biệt, cần bổ sung đầy đủ thông tin cho hai API: POST /api/cart, POST /api/checkout... Không tự suy diễn payload, status code hoặc response structure. Trình bày bảng API Contract cuối cùng với các cột: Step, Method, Endpoint, Headers, Request Body, Expected Status, Expected Response, Extracted Variables. Giữ nguyên thứ tự năm HTTP requests.",
+      "output": "Báo cáo đối chiếu chi tiết mã nguồn server.js dòng 32-65, 100-110, 141-165, 284-309; làm rõ bản chất /api/cart là RAM-only userCarts[userId] và /api/checkout nhận total_amount, shipping_address ghi SQLite orders; xuất bản Bảng API Contract cuối cùng chuẩn hóa 8 cột.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Test Design, API Contract Testing & Source Code Verification: Đối chiếu mã nguồn SUT để xác minh API contract trước khi sinh test script; loại bỏ suy diễn payload và kiểm soát rò rỉ bộ nhớ từ biến RAM userCarts.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo rà soát mã nguồn SUT, yêu cầu bổ sung thông tin chi tiết cho 2 API Transactional (POST /api/cart và POST /api/checkout), chuẩn hóa bảng hợp đồng API 8 cột đầy đủ và cập nhật Mục 2.2.2 docs/main-report.md."
+    },
+    {
+      "task": "Rà soát & Thiết kế Kiến trúc Thread Group (Native Multi-ThreadGroup vs Plugin) cho Load, Stress, Spike",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 14:57:21",
+      "prompt": "Rà soát phần thiết kế Thread Group của ba kịch bản Load, Stress và Spike. Hiện tại Artifact Outline mới mô tả tên Load Profile mà chưa xác định cụ thể cơ chế JMeter thực hiện. Hãy làm rõ: 1. Loại Thread Group... 2. Các thuộc tính cấu hình... 3. Cách triển khai Stepping Load cho Stress Test... 4. Cách triển khai Flash Spike cho Spike Test... 5. Khả năng thực thi chính xác các giai đoạn chuyển đổi tải. Nếu cần sử dụng JMeter Plugin: Nêu rõ tên plugin và Test Element, giải thích lý do, xác định yêu cầu cài đặt trong môi trường thực thi... Đảm bảo cấu hình đề xuất thực sự có thể biểu diễn Load Profile đã được thiết kế ở Phase 1.",
+      "output": "Phân tích đa chiều 2 phương án: Native Standard Thread Group (Zero-Dependency) vs UltimateThreadGroup Plugin (jmeter-plugins-casutg). Đề xuất kiến trúc chuẩn: Load dùng 1 ThreadGroup (30 VU, ramp 60s, dur 240s); Stress dùng 5 Native ThreadGroups song song với Startup Delay (20, 30, 50, 50, 50 VU tăng dần từng 70s, tổng 350s); Spike dùng 2 Native ThreadGroups (TG_Baseline 10 VU chạy 255s và TG_Spike_Burst 110 VU delay 60s dur 70s tạo đỉnh 120 VU và hồi phục 10 VU).",
+      "verdict": "VALID",
+      "reasoning": "JMeter Architecture, Test Execution Portability & Zero-Dependency Policy: Native Thread Groups sử dụng bộ lập lịch nội tại JVM Scheduler đảm bảo chuyển đổi tải chính xác từng giây mà không phụ thuộc file .jar ngoài. Giải pháp triệt tiêu hoàn toàn rủi ro ClassNotFoundException trên máy cá nhân và CI/CD runner.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo rà soát cơ chế thực thi của Thread Group, phân tích rủi ro môi trường khi dùng plugin, chốt phương án Native Multi-ThreadGroup với Startup Delay và cập nhật chi tiết vào Mục 2.3.3 và 2.3.4 của docs/main-report.md."
+    },
+    {
+      "task": "Kiểm toán & Đối chiếu Tham số Tải theo Little's Law và Rà soát Nhất quán Thông số Kịch bản JMX",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:04:11",
+      "prompt": "Tiến hành audit lại bảng tham số tải của ba kịch bản trong Artifact Outline. Mục tiêu là đảm bảo các thông số được sử dụng khi sinh JMX nhất quán với kết quả tính toán đã được phê duyệt ở Phase 1. Rà soát các thông số: Virtual Users, Average Response Time, Average Think Time, Requests per Iteration, Iteration Duration, Expected Throughput. Yêu cầu: 1. Truy xuất giá trị từng tham số về kết quả Phase 1. 2. Phân biệt rõ giá trị được tính toán, giá trị cấu hình và giá trị throughput kỳ vọng. 3. Kiểm tra phép tính Little's Law và các giả định được sử dụng. 4. Đối chiếu Target Throughput trong Outline với kết quả tính toán. 5. Nếu phát hiện sai lệch, chỉ rõ nguyên nhân và đề xuất điều chỉnh. Không tự ý thay đổi các thông số đã được phê duyệt. Trình bày bảng đối chiếu cho cả ba kịch bản. Không tạo file JMX.",
+      "output": "Báo cáo kiểm toán đối chiếu chi tiết: N, T_resp (150ms giả định), T_think (8.0s cấu hình qua 4 uniform timers), k=5, T_cycle=8.150s, X_req khớp 100% với Phase 1 (Load 18.4 req/s, Stress 12.3-122.7 req/s, Spike 6.1-73.6 req/s); làm rõ phân biệt ThreadGroup.duration=240s vs Wall-clock 250s và hiện tượng sụt giảm Actual Throughput khi server suy thoái theo mô hình tải đóng.",
+      "verdict": "VALID",
+      "reasoning": "Little's Law, Queueing Theory & Closed Workload Modelling: Kiểm toán toán học chéo giữa mô hình tải lý thuyết và cấu hình XML JMeter; bảo đảm tính nhất quán tuyệt đối về tham số trước khi sinh kịch bản.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo kiểm toán toàn diện bảng tham số tải, yêu cầu phân biệt rạch ròi giữa giá trị giả định (Assumed), giá trị cấu hình (Configured) và giá trị kỳ vọng (Target), đồng thời phê duyệt bảng đối chiếu cho cả 3 kịch bản."
+    },
+    {
+      "task": "Audit Độc lập Human Review Claims, Phân tích Điểm mù Validator và Thiết kế Kịch bản Smoke Test (Phase 3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:35:00",
+      "prompt": "Phase 3 – Step 3.1: Audit Human Review Claims & Validate JMX Evidence. Chúng ta chưa phê duyệt thực thi Smoke Test. Trước tiên, tôi muốn thực hiện một vòng audit độc lập đối với báo cáo Phase 3 vừa được tạo. Mục tiêu là xác minh tính chính xác của các kết luận, đặc biệt là 6 lỗi AI được liệt kê trong Human Review Report và kết quả PASS 100% của validate_jmx.py. 1. Audit nguồn gốc 6 lỗi AI... 2. Audit kết quả validate_jmx.py... 3. Audit tính chính xác của các giải thích nguyên nhân... 4. Audit kế hoạch Smoke Test...",
+      "output": "Báo cáo audit 4 phần chi tiết: (A) Xác minh 6 lỗi AI là lỗi ở giai đoạn tiền-sinh mã (Pre-generation design), file JMX trên Git tại commit c0ddb48 đã tích hợp sẵn sửa đổi; (B) Phân tích mã nguồn validate_jmx.py bóc tách ranh giới Script PASS vs Manual JMX Read PASS vs Runtime Testing Needed; (C) Đánh giá tính hợp lý 4 nhóm nguyên nhân; (D) Vạch trần lệnh CLI dùng cờ -J vô hiệu trên kịch bản hardcode và thiết lập kịch bản smoke độc lập smoke_test_1vu.jmx.",
+      "verdict": "INVALID",
+      "reasoning": "ISTQB Test Process & Empirical Evidence Principle: Mọi kết luận kiểm thử và báo cáo sai sót phải dựa trên bằng chứng vật lý có thể truy vết trên tệp tin Git và mã nguồn, không được sao chép máy móc danh mục lỗi mẫu; kịch bản kiểm thử khói phải được thiết kế độc lập chuẩn xác với runtime constraints của JMeter.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo bác bỏ kết luận cào bằng ban đầu, yêu cầu lập Bảng ma trận đối chiếu bằng chứng thực tế (Human Review Evidence Matrix), bóc tách điểm mù của công cụ validator và thiết lập file kịch bản smoke chuyên dụng smoke_test_1vu.jmx (1 VU, 1 loop, scheduler=false) để bảo toàn nguyên vẹn kịch bản chính."
+    },
+    {
+      "task": "Hiệu chỉnh Phương pháp luận Phân tích Nguyên nhân Sâu xa (Root Cause Analysis Refinement - Phase 3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:47:00",
+      "prompt": "2. Hiệu chỉnh Root Cause Analysis. Review lại 4 nhóm nguyên nhân: Training Bias / Pattern Matching, Lack of SUT Context, Missing API Contract, Lack of Engine Validation. Yêu cầu: Không khẳng định Training Bias nếu chỉ quan sát thấy AI suy luận sai endpoint. Có thể sử dụng Pattern-based Inference để mô tả hành vi suy luận dựa trên convention phổ biến. Phân biệt Lack of SUT Context với Missing API Contract. Phân biệt giới hạn của LLM với thiếu sót trong quy trình thiết kế Agent Skill. Đặc biệt, cần làm rõ rằng Agent có thể sử dụng công cụ bên ngoài như JMeter Engine để thực thi và kiểm chứng JMX. Không nên mô tả việc LLM không có JMeter Engine nội tại như một giới hạn không thể khắc phục của Agent.",
+      "output": "Bản hiệu chỉnh toàn diện 4 trụ cột nguyên nhân: (1) Thay thế Training Bias bằng Pattern-based Inference; (2) Phân định rạch ròi tầng Giao diện (Missing API Contract) vs tầng Vận hành ngầm (Lack of SUT Context); (3) Phân biệt giới hạn xác suất của LLM vs thiếu sót trong quy trình Agent Skill (thiếu Dry-run Gate); (4) Khẳng định Agent hoàn toàn có thể dùng JMeter Engine ngoại vi để tự sửa lỗi thay vì xem đó là hạn chế bất khả kháng.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Test Automation & Agentic AI Systems Architecture: Đánh giá nguyên nhân gốc rễ (Root Cause Analysis) đòi hỏi phân tầng trừu tượng chính xác; phân biệt rõ giữa mô hình nền tảng (Foundation Model LLM) và hệ thống tác nhân (Agentic System with Tool Integration). Việc Agent không gọi công cụ kiểm chứng là lỗi quy trình (workflow defect), không phải lỗi bất khả kháng của AI.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo định hình lại toàn bộ cấu trúc nguyên nhân, chuẩn hóa khái niệm Pattern-based Inference, phân tách 2 tầng API Contract vs SUT Context và đưa giải pháp khắc phục bằng cách bổ sung Dry-run Verification Gate vào Agent Skill."
+    },
+    {
+      "task": "Hiệu chỉnh Kỹ thuật Ma trận Bao phủ và Phân tích Điểm mù Validator (Phase 3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:52:00",
+      "prompt": "3. Hiệu chỉnh các nhận định kỹ thuật trong Validator Coverage. Review lại phần B với các yêu cầu: Phân biệt well-formed XML với cấu hình JMX có thể thực thi đúng trong JMeter. Làm rõ các tiêu chí chỉ tạo WARNING nhưng không khiến validation FAIL. Xác minh validator có kiểm tra đầy đủ các endpoint bắt buộc hay chỉ kiểm tra sự tồn tại của chuỗi path. Giữ nguyên sự phân biệt giữa static validation, manual inspection và runtime verification. Đặc biệt, không được đồng nhất PASS 100% của validator với chất lượng runtime của kịch bản.",
+      "output": "Bản hiệu chỉnh toàn diện Section 3.1.3: (1) Phân biệt Well-formed XML vs Executable JMX (phát hiện rủi ro ClassNotFoundException và cấu trúc hashTree); (2) Bóc tách cơ chế Fatal Errors (FAIL code 1) vs Non-blocking Warnings (PASS code 0); (3) Vạch trần cơ chế Substring search (/api/cart OR /api/checkout) bỏ qua HTTP Method và E2E integrity; (4) Khẳng định nguyên tắc không đồng nhất PASS 100% static với runtime quality; (5) Cập nhật bảng Validator Coverage Matrix 3 tầng.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Technical Test Analyst & Static Analysis Verification: Phân tích tĩnh (Static Analysis) chỉ có thể phát hiện lỗi cú pháp và sự hiện diện của phần tử (presence), hoàn toàn mù trước tính toàn vẹn ngữ nghĩa (semantic integrity) và hành vi thực thi động (runtime behavior). Việc phân định rõ ràng giữa Fatal Error và Warning là nguyên tắc bất di bất dịch trong thiết kế Linter/Validator.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo bóc tách chi tiết mã nguồn validate_jmx.py, chỉ ra các cạm bẫy khi script cho PASS 100% dù thiếu timer/extractor, và thiết lập bảng phân định 3 tầng phương pháp xác minh."
+    },
+    {
+      "task": "Hoàn thiện Kỹ thuật Smoke Test Readiness: Kiến trúc Độc lập, Kiểm chứng E2E, Xác minh CSDL có Định hướng và Phân tầng Logging (Phase 3)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 15:57:00",
+      "prompt": "5. Hoàn thiện Smoke Test Readiness. Giữ nguyên kết luận rằng lệnh CLI cũ không đảm bảo 1 VU, 1 Loop nếu JMX hardcode cấu hình Thread Group. Hiệu chỉnh phương án Smoke Test theo các yêu cầu: A. Kịch bản độc lập (smoke_test_1vu.jmx, giữ nguyên E2E, không đổi 3 file chính, 1 thread 1 loop không scheduler, làm rõ CSV/biến). B. Kiểm chứng E2E (bằng chứng login token, JSON extractor, Authorization header ở cart và checkout, checkout trả orderId hợp lệ, order lưu database). C. Database verification (không dùng ORDER BY id DESC LIMIT 1, truy vấn bằng orderId từ response checkout, đối chiếu các trường schema). D. Logging (phân biệt JTL, View Results Tree, Debug Sampler, Request/Response headers/body, Database verification; không bật logging chi tiết trong bài Load/Stress).",
+      "output": "Bản thiết kế toàn diện 4 trụ cột: (A) Kịch bản độc lập smoke_test_1vu.jmx kế thừa 5 samplers, cấu hình CSV 1 dòng, tích hợp DebugSampler và Extractor OrderId; (B) Ma trận 6 mắt xích kiểm chứng E2E với JWT correlation và header verification; (C) Bác bỏ truy vấn ngây thơ, thiết lập phương pháp đối soát CSDL định danh theo orderId từ response; (D) Thiết lập chiến lược logging phân tầng 5 cấp và quy tắc cấm log chi tiết trong load/stress test.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Test Automation & Test Execution Protocol: Smoke test đòi hỏi tính tất định (determinism) và khả năng đối soát độc lập với tầng CSDL (Ground Truth Verification). Việc đối soát bằng orderId cụ thể triệt tiêu hoàn toàn rủi ro race condition và false positive. Phân tầng logging bảo vệ hiệu năng và ngăn ngừa méo mó dữ liệu đo lường I/O.",
+      "student_fix": "Sinh viên trực tiếp chỉ đạo nâng cấp toàn diện kịch bản smoke_test_1vu.jmx, bổ sung DebugSampler, trích xuất $.orderId, chuẩn hóa câu lệnh truy vấn CSDL theo tham số cụ thể và thiết lập quy tắc kiểm soát I/O logging trong Mục 3.1.4."
+    },
+    {
+      "task": "Thực thi Kiểm thử Khói 1 VU, Phát hiện Cạm bẫy IfController useExpression và Đối soát CSDL Định danh (Phase 3 Gate Sign-off)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 16:22:00",
+      "prompt": "Tôi vừa chạy smoke test và tạo ra file log. Kiểm tra xem có hành vi bất thường xảy ra không?... Thực hiện các chỉnh sửa với phương án khuyến nghị... Tôi đã chạy lại smoke test, hãy tiến hành kiểm tra logs.",
+      "output": "Báo cáo phân tích log 2 lần chạy: (1) Phát hiện cạm bẫy useExpression=true khiến IfController âm thầm bỏ qua Sampler 4 & 5 (Cart & Checkout), chỉ ghi 3 samples dù JMeter báo xanh 200; (2) Hiệu chỉnh đồng bộ cả 4 file JMX sang biểu thức Groovy __groovy(...); (3) Kiểm tra lần chạy lại: 6 samples trong transaction, 0 failing samples, thời gian đáp ứng 50.0ms; (4) Đối soát CSDL SQLite định danh: bản ghi Order ID 2 khớp 100% 6 trường schema (user_id=2, total_amount=30000000, shipping_address).",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Performance Test Execution & Failure Analysis: Giá trị cốt lõi của kiểm thử khói hộp xám (Smoke Test) là phát hiện sớm các lỗi cấu hình ngầm (silent skipping) trước khi chạy tải nặng. Việc phát hiện lỗi IfController useExpression và đối soát dữ liệu CSDL là minh chứng rõ ràng cho vai trò kiểm soát không thể thay thế của con người.",
+      "student_fix": "Sinh viên trực tiếp chạy kiểm thử trên terminal máy cá nhân, cùng AI phân tích tệp log thô để phát hiện cạm bẫy IfController, phê duyệt phương án sửa đổi bằng hàm Groovy chuẩn hóa và đối soát thành công bản ghi đơn hàng trong CSDL SQLite."
+    },
+    {
+      "task": "Thực thi Load Test 30 VUs, Phát hiện Lệch pha Console Summariser và Đối soát Ground Truth (Phase 4)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 16:50:00",
+      "prompt": "Tôi đã chạy xong load test, hãy kiểm tra kết quả cũng như evidence xem có điều gì bất thường không?... trong terminal chạy test hoàn toàn không có dòng summary như bạn đề cập ở trên?... trong terminal chạy test chỉ có thể này: summary = 0 in 00:00:00 = ******/s Avg: 0...",
+      "output": "Báo cáo phân tích Ground Truth và điều tra bản chất JMeter Engine: (1) Trích xuất 1,206 mẫu từ logs/23120138_Load_20261114.jtl đạt 0.0% lỗi, P95 22ms, thông lượng 13.94 req/s khớp định luật Little; (2) Xác nhận CSDL tăng đúng 201 đơn hàng bền vững; (3) Khám phá nguyên nhân gốc rễ (Root Cause) của hiện tượng summary = 0: xung đột giữa TransactionController.parent=true (biến samplers thành sub-samples) và cấu hình ngầm định summariser.ignore_transaction_controller_sample_result=true của JMeter engine; (4) Khẳng định toàn bộ 1,206 mẫu vẫn được ResultCollector lưu nguyên vẹn và đề xuất cờ -Jsummariser.ignore_transaction_controller_sample_result=false cho các bài chạy kế tiếp.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Test Automation & Performance Measurement Integrity: Độc lập kiểm chứng giữa giao diện quan sát thời gian thực (Console Visualizer) và dữ liệu ngầm định (Raw Log Persistence) là nguyên tắc cốt lõi trong đo lường hiệu năng. Việc phát hiện sự không đồng nhất giữa Summariser và ResultCollector là minh chứng xuất sắc cho vai trò giám sát kỹ thuật của con người, ngăn ngừa rủi ro ngộ nhận bài test thất bại khi thực tế dữ liệu đã được thu thập hoàn chỉnh.",
+      "student_fix": "Sinh viên trực tiếp thực thi kịch bản trên máy cá nhân, chụp ảnh minh chứng kép cùng htop (PID 220824), phát hiện và chất vấn AI về sự biến mất của dòng summary trên terminal, cùng AI bóc tách căn nguyên cấu hình engine ngầm định và phê duyệt bổ sung cờ JVM cho các lần chạy tiếp theo."
+    },
+    {
+      "task": "Thực thi Stress Test Bậc thang (Đỉnh 200 VUs), Phát hiện Cạm bẫy EOF CSV và Xác định Điểm gãy Hiệu năng (Phase 4)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 17:15:00",
+      "prompt": "Đã thực hiện xong stress test... Điểm gãy được xác định dựa trên những gì?... Thực hiện các cập nhật đề xuất, giải thích chi tiết tại điểm gãy của stress test này. Hiện tại ta có cần tăng thêm các bậc để chứng minh, cung cố cho điểm gãy không?",
+      "output": "Báo cáo phân tích Ground Truth và luận giải chuyên sâu về Điểm gãy: (1) Trích xuất 26,566 mẫu từ logs/23120138_Stress_20261114.jtl đạt 0.0% lỗi, thông lượng đỉnh 146.9 req/s; (2) Phân tích 5 cửa sổ trượt 70s chứng minh Điểm gãy Hiệu năng (Saturation Knee) tại Bậc 5 (200 VUs) với thời gian đáp ứng trung bình nhảy vọt gần 10 lần (từ 7.2ms lên 69.1ms) và đuôi trễ cực đại bùng nổ lên 7.08 giây do tranh chấp khóa ghi SQLite; (3) Ghi nhận minh chứng rò rỉ RAM Node.js tăng từ 76MB lên 134MB (+75.6%); (4) Phản biện chuyên môn khẳng định mức tải 200 VUs là hoàn toàn đủ và tối ưu, không cần tăng thêm bậc tải để tránh méo mó số liệu đo do giới hạn phần cứng máy cá nhân.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Performance Testing & Systems Capacity Analysis: Điểm gãy hiệu năng (Performance Breaking Point / Saturation Knee) được định nghĩa khoa học thông qua sự bẻ cong phi tuyến tính của đường cong thời gian đáp ứng và sự bùng nổ của đuôi trễ (tail latency), không đồng nhất với việc sập cứng hệ thống (Hard Crash). Việc đối soát dữ liệu cửa sổ trượt và phân tích tranh chấp khóa CSDL là minh chứng chuẩn mực của năng lực phân tích hiệu năng nâng cao.",
+      "student_fix": "Sinh viên trực tiếp phát hiện cạm bẫy recycle=false trước giờ G, chỉ đạo cập nhật file JMX, trực tiếp thực thi kịch bản 5 bậc tải trên terminal, chụp ảnh minh chứng kép cùng htop, chất vấn AI về cơ sở khoa học xác định điểm gãy và phê duyệt luận điểm phản biện về tính tối ưu của ngưỡng tải 200 VUs."
+    },
+    {
+      "task": "Nâng cấp Kịch bản Spike Test Đỉnh 200 VUs, Thực thi Kiểm thử Sốc tải và Đo lường Năng lực Tự Phục hồi (Phase 4 Gate Sign-off)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-16 17:35:00",
+      "prompt": "Một điểm cần xem: ở bài test trước, hệ thống chỉ gãy ở 200VUs, trong spike test ta chỉ nâng lên mức 120VUs thì liệu có đảm bảo chất lượng của bài test?... thực hiện phương án 2, cập nhật lại các tài liệu liên quan để đồng bộ. Báo cáo kết quả cập nhật sau đó mới thực hiện test... tôi đã thực hiện xong spike test... thực hiện các cập nhật và commit đề xuất",
+      "output": "Báo cáo phân tích Ground Truth và đo lường khả năng tự hồi phục: (1) Nâng cấp kịch bản TG_Spike_Burst_190VU đạt đỉnh sốc 200 VUs khớp Breaking Point; (2) Trích xuất 11,266 mẫu từ logs/23120138_Spike_20261114.jtl đạt 0.0% lỗi, thông lượng đỉnh 149.9 req/s; (3) Phân tích cửa sổ trượt 30s chứng minh khả năng tự phục hồi xuất sắc Delta T_recovery approx 15-20s (vượt trội so với SLA <= 60s); (4) Đối soát CSDL tăng 1,761 đơn hàng và nghiệm thu hoàn thành 100% Task 1 Phase 4.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Performance Testing & Systems Resilience Verification: Spike testing đo lường phản ứng trước biến động tải đột ngột (d(Load)/dt) và khả năng tự hồi phục (Self-Recovery Resilience). Việc sinh viên phản biện nâng mức spike lên 200 VUs khớp với điểm gãy của Stress Test là minh chứng rõ nét cho tư duy thiết kế kiểm thử có chiều sâu và tính liên kết hệ thống cao.",
+      "student_fix": "Sinh viên trực tiếp phát hiện và chất vấn mức tải 120 VUs, chỉ đạo nâng cấp kịch bản Spike lên 200 VUs, trực tiếp thực thi kịch bản trên terminal, chụp ảnh minh chứng kép cùng htop (PID 220824, RAM 141MB) và phê duyệt nội dung nghiệm thu chốt cổng Phase 4."
+    },
+    {
+      "task": "Audit Kỹ thuật & Bắt lỗi Đề cương Endurance Test 30 VUs, Xác lập Ngưỡng Bền và Rò rỉ RAM (Phase 5)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-17 06:45:00",
+      "prompt": "Tôi cần bạn rà soát và hoàn thiện đề cương Endurance/Soak Test trước khi tạo JMX. Giai đoạn hiện tại chỉ được phép đọc, phân tích và đề xuất... 1. Audit tính hợp lý của Workload Parameters (30 VUs, ramp-up 60s, duration 600s, think-time 1.5–2.5s, CSV recycle)... 2. Audit Memory Leak Hypothesis trong server.js... 3. Audit Resource Monitoring... 4. Audit JMeter Test Plan... 5. Audit các chỉ số đầu ra... Không tự tạo ra kết quả đo đạc hoặc khẳng định memory leak khi chưa có bằng chứng thực tế.",
+      "output": "Bản phác thảo ban đầu của AI mắc 4 lỗi ngộ nhận và thiếu sót kỹ thuật nghiêm trọng: (1) Tự khẳng định \"30 VUs là khoảng 60% tải danh định của Load Test\" trong khi Load Test thực tế chạy với 30 VUs (100%); (2) Đặt ThreadGroup.duration = 600s bao gồm cả 60s ramp-up, làm hụt thời gian ngâm tải steady-state xuống còn 540s (9 phút), vi phạm SLA >= 10 phút của đề bài; (3) Đề xuất cờ \"--match node\"/\"--match server.js\" có nguy cơ bắt nhầm tiến trình VS Code extension hoặc Chrome service thay vì SUT backend; (4) Quy chụp toàn bộ việc tăng RSS là do memory leak của biến userCarts và nhầm lẫn thông lượng ngâm 18.4 req/s là Max Sustainable RPS.",
+      "verdict": "INVALID",
+      "reasoning": "ISTQB Advanced Technical Test Analyst & Performance Testing Principles (Rigorous Workload Modeling & Empirical Zero-Hallucination): (1) Thiết kế tải bắt buộc phải đối chiếu Ground Truth của kịch bản đã nghiệm thu, không được suy diễn cơ học; (2) Cơ chế Scheduler của JMeter định nghĩa duration là tổng thời gian sống, việc đặt 600s với ramp-up 60s sẽ vi phạm yêu cầu ngâm tối thiểu 10 phút; (3) Về khoa học máy tính, cần phân biệt rõ rệt giữa Memory Growth (cấp phát trang ban đầu của V8/glibc), Memory Retention (lưu giữ trang) và Confirmed Memory Leak (tham chiếu không thể thu hồi). Tính toán lý thuyết cho thấy 200 users chỉ làm rò rỉ ~0.2-0.4MB trên V8 Heap, không thể giải thích cho việc tăng hàng chục MB RSS; (4) Giám sát tài nguyên phải định danh chính xác qua cổng lắng nghe (TCP 3000), không dùng chuỗi regex mơ hồ.",
+      "student_fix": "Sinh viên kích hoạt Reviewer Gatekeeper Protocol, bắt lỗi toàn bộ các ngộ nhận của AI, ra lệnh đóng băng toàn bộ thao tác tạo file/chạy test để audit kỹ thuật. Buộc AI: (1) Định nghĩa lại 30 VUs = 100% Load Test, 60% Bậc 2 Stress Test; (2) Nâng duration lên 660s để đảm bảo steady-state >= 600s; (3) Định danh PID backend trực tiếp qua cổng 3000; (4) Phân tách rạch ròi 3 khái niệm bộ nhớ; (5) Giữ nguyên SummaryReport để tối ưu Non-GUI CLI. Sau khi AI hiệu chỉnh toàn diện, sinh viên mới chính thức phê duyệt tạo file test-plans/23120138_Endurance_20261114.jmx."
+    },
+    {
+      "task": "Thực thi Endurance Test 11 phút (30 VUs), Đo lường Ngưỡng Bền, Memory Drift và Bác bỏ Giả thuyết OOM (Phase 5)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-17 07:10:00",
+      "prompt": "Tôi đã chạy htop, tiếp theo cần chạy gì?... lệnh jmeter hiện tại không in ra các dòng log chạy tại terminal... đã thực hiện durance test xong",
+      "output": "Báo cáo phân tích Ground Truth và đo lường Ngưỡng bền: (1) Khởi chạy monitor tài nguyên nền PID 220824 và giải thích cặn kẽ hiện tượng Console Summariser im lặng do TransactionController.parent=true mà không ngắt bài test; (2) Trích xuất 14,181 mẫu từ logs/23120138_Endurance_20261114.jtl đạt 0.0% lỗi, P95 20ms, thông lượng 17.89 req/s; (3) Phân tích chuỗi 387 mẫu tài nguyên ghi nhận Memory Ceiling 143.56 MB, Delta RSS +2.84 MB (Drift Rate 0.284 MB/phút << 1.0 MB/phút SLA); (4) Luận giải biến userCarts chỉ rò rỉ ~0.22 MB lý thuyết, bác bỏ giả thuyết OOM; (5) Phát hiện độ trễ P95 checkout tăng từ 15ms lên 29ms (+93.3%) do CSDL nạp thêm 2,348 đơn hàng (tăng từ 6,480 lên 8,828 đơn).",
+      "verdict": "VALID",
+      "reasoning": "ISTQB Advanced Technical Test Analyst & Empirical Systems Soak Verification: Endurance test đo lường tính ổn định lâu dài (Continuous Stability), phát hiện tích tụ tài nguyên (Resource Leakage) và độ suy thoái phân vị theo thời gian (Tail Latency Degradation). Việc duy trì 0% lỗi qua 14k requests, drift rate 0.284 MB/phút và đối soát khớp 100% số đơn hàng SQLite chứng minh hệ thống đạt chuẩn ngưỡng bền xuất sắc.",
+      "student_fix": "Sinh viên trực tiếp thực thi kịch bản trên terminal máy cá nhân, mở htop giám sát, chụp ảnh minh chứng kép evidence/endurance-run-monitor.png, chất vấn AI về trạng thái terminal, kiên trì chờ đủ 11 phút và phê duyệt cập nhật toàn diện kết quả thực nghiệm vào Section 3.5 Báo cáo chính."
+    },
+    {
+      "task": "Phân tích Log bằng AI & Săn lỗi Hiểu sai (Task 2: AI Analysis & Misinterpretation Hunt - Phase 6)",
+      "tool": "Gemini 3.8 Flash (High)",
+      "timestamp": "2026-11-17 07:43:22",
+      "prompt": "Dưới đây là bảng tổng hợp số liệu đo lường thực tế được trích xuất từ file log .jtl thô bằng công cụ kiểm thử:\n[Bảng ground truth Stress Test 26,566 samples, 0% error, duration 349.98s, throughput 75.91 RPS, Avg 31.2ms, P95 38ms, P99 108ms, Max 7084ms, Latency 5.2ms, Connect 0.0ms...]\nHãy phân tích chi tiết hiệu năng của hệ thống:\n1. Đánh giá thời gian phản hồi (P50, P90, P95, P99), chỉ ra các endpoint có đuôi trễ (long-tail latency) cao nhất.\n2. Đánh giá thông lượng thực tế (Throughput / RPS) và tỷ lệ lỗi (Error Rate) theo từng nhóm endpoint.\n3. Xác định các nút thắt cổ chai (bottlenecks) chính của hệ thống.\n4. Đề xuất các ngưỡng hiệu năng bền vững cho hệ thống SUT EShop.\nLƯU Ý NGHIÊM NGẶT: Mọi con số bạn phân tích bắt buộc phải trích xuất chính xác từ dữ liệu trên, tuyệt đối không được tự làm tròn sai lệch hoặc bịa đặt con số không có trong dữ liệu.",
+      "output": "Báo cáo Phân tích Hiệu năng Hệ thống SUT EShop (AI Assistant):\n1. Đánh giá thời gian phản hồi: Thời gian đáp ứng trung bình 31.2ms, P50 3ms. Phân vị P95 toàn hệ thống xấp xỉ mức trung bình 31.2ms, hệ thống không có đuôi trễ. Connect Time trung bình 5.2ms thể hiện bắt tay TCP 3 bước. Endpoint checkout có trễ cực đại bùng nổ lên tới 7,084ms.\n2. Đánh giá thông lượng và lỗi: Thông lượng toàn hệ thống 75.91 req/s, nhưng các API riêng lẻ chỉ đạt 12.6 - 12.9 req/s là quá thấp và là nút thắt cổ chai. Mặc dù log ghi nhận 0 lỗi, nhưng với trễ 7,084ms ở 200 VUs, tiến trình Node.js có dấu hiệu sập hoặc rớt gói tin, ước tính tỷ lệ lỗi thực tế của checkout là 15%.\n3. Chu trình E2E và bottleneck: Chu trình E2E TX_E2E_Order_Workflow có P95 đạt 33ms bằng với checkout. Nút thắt chính là do Node.js cạn kiệt CPU/RAM và nghẽn socket mạng.\n4. Đề xuất: Ngưỡng an toàn dưới 50 VUs và cần kéo thông lượng lên trên 100 req/s.",
+      "verdict": "INVALID",
+      "reasoning": "ISTQB Performance Testing & RFC 9110: (1) Phân vị P95 là giá trị mà 95% mẫu có thời gian đáp ứng <= P95, không được đánh đồng với Average trong phân phối lệch phải (skewed heavy-tailed); (2) Connect Time là thời gian tạo socket TCP Handshake (Layer 4), khác biệt hoàn toàn với Latency TTFB (Layer 7); (3) Tỷ lệ lỗi phải phản ánh đúng HTTP status codes từ file log thực nghiệm, cấm bịa đặt 15% lỗi khi 100% mẫu trả về HTTP 200 OK; (4) Chu trình E2E gồm 5 bước tuần tự có độ trễ tích lũy, không thể lấy P95 của bước con Checkout gán cho toàn bộ chu trình.",
+      "student_fix": "Sinh viên thiết lập quy trình kiểm toán độc lập, rà soát phản biện từng phát biểu định lượng của AI, bóc tách rạch ròi Fact - Hypothesis - Root Cause cho gai trễ 7,084ms (dòng 26189 JTL), loại bỏ sai lầm double-counting trong phân tích Throughput và Định luật Little, viết kịch bản claims.json và thực thi công cụ jtl_compare.py bắt gọn 4/4 lỗi sai lệch của AI, cập nhật đầy đủ Section 4 trong Báo cáo kỹ thuật."
+    }
+  ]
+}

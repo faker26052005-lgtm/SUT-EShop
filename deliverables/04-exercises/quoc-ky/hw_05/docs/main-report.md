@@ -209,15 +209,7 @@ Endurance Test được thiết kế để ngâm tải liên tục trong **10 đ
 ### 2.2. Luồng End-to-End (E2E) Workflow & Hợp đồng API (Endpoint Contract)
 
 #### 2.2.1. Thiết kế Luồng Nghiệp vụ Người dùng (User Journey)
-Kịch bản kiểm thử mô phỏng một hành trình người dùng hoàn chỉnh (Virtual User) từ lúc xác thực vào hệ thống đến khi đặt hàng thành công qua chuỗi 5 HTTP Samplers tuần tự:
-
-```mermaid
-flowchart LR
-    S1["1. POST /api/login<br/>(Auth-heavy)"] -->|Trích xuất $.token| S2["2. GET /api/products<br/>(Read-heavy)"]
-    S2 --> S3["3. GET /api/products/:id<br/>(Read-heavy)"]
-    S3 -->|Bearer ${token}| S4["4. POST /api/cart<br/>(Transactional nghiệp vụ)"]
-    S4 -->|Bearer ${token}| S5["5. POST /api/checkout<br/>(Transactional nghiệp vụ)"]
-```
+Kịch bản kiểm thử mô phỏng một hành trình người dùng hoàn chỉnh (Virtual User) từ lúc xác thực vào hệ thống đến khi đặt hàng thành công qua chuỗi 5 HTTP Samplers tuần tự.
 
 *Đặc thù kiến trúc SUT phát hiện từ mã nguồn:*
 - Thao tác thêm vào giỏ (`POST /api/cart`) và thanh toán (`POST /api/checkout`) hoàn toàn độc lập (*decoupled*). `POST /api/cart` chỉ đẩy dữ liệu vào biến RAM `userCarts[userId]`, trong khi `POST /api/checkout` nhận trực tiếp `total_amount` và `shipping_address` từ request body của client và ghi vào bảng `orders` mà không đọc hay xóa dữ liệu trong `userCarts`.
