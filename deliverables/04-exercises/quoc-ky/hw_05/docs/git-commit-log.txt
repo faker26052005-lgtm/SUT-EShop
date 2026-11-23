@@ -1,3 +1,4 @@
+8ebc5cb | Nguyen Quoc Ky | 2026-11-23 09:10:20 +0700 | docs: embed final youtube video links for performance testing and skill demo
 8f58054 | Nguyen Quoc Ky | 2026-11-23 06:57:52 +0700 | finish video
 c42c8d1 | Nguyen Quoc Ky | 2026-11-21 10:09:34 +0700 | docs(skill): update skill demo script with 10-phase human review history
 7637360 | Nguyen Quoc Ky | 2026-11-21 09:58:58 +0700 | docs(script): refactor spike and endurance test video demo phases
