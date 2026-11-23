@@ -2,6 +2,7 @@
 
 > **Môn học:** Kiểm thử Phần mềm (CS423 / CSC13003) – FIT@HCMUS  
 > **Sinh viên:** Nguyễn Quốc Kỳ – **MSSV:** 23120138 – **Lớp:** 23CLC02  
+> **Link Video YouTube (Unlisted):** [https://www.youtube.com/watch?v=GQcR1Jhtmk4](https://www.youtube.com/watch?v=GQcR1Jhtmk4)  
 > **Thời lượng video:** $\ge 6$ phút (Dự kiến: 7–8 phút) | **Hình thức:** YouTube Unlisted  
 > **Bố cục khung hình:** Màn hình chia đôi (Nửa trái: JMeter GUI / Trình duyệt HTML Report; Nửa phải: Terminal chạy `htop` + Terminal gõ lệnh).
 

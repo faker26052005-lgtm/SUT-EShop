@@ -306,7 +306,9 @@ flowchart TD
 * **Kết quả đầu ra (Deliverables):**
   * File zip duy nhất nộp Moodle: **`23120138_HW05_AI_Performance_100.zip`**.
   * Báo cáo PDF đầy đủ chữ ký số.
-  * 2 Link Video YouTube Unlisted hoạt động tốt.
+  * 2 Link Video YouTube Unlisted hoạt động tốt:
+    - Video Demo Kiểm thử: [https://www.youtube.com/watch?v=GQcR1Jhtmk4](https://www.youtube.com/watch?v=GQcR1Jhtmk4)
+    - Video Demo Agent Skill: [https://www.youtube.com/watch?v=V3zvWtElmCA](https://www.youtube.com/watch?v=V3zvWtElmCA)
   * **Git Commit 9:** `docs(report): finalize main report, AI audit appendix, AI critique and submission package`.
 * **Cổng nghiệm thu (Gate 9):** `package_check.py` báo PASS, gói zip đầy đủ 13 hạng mục sản phẩm quy định.
 
@@ -316,18 +318,18 @@ flowchart TD
 
 Gói file zip duy nhất nộp bài: **`23120138_HW05_AI_Performance_100.zip`**
 
-- [ ] `README.md` (Chứa Bảng Tự Đánh Giá 100đ, Báo cáo tóm tắt, số liệu ngưỡng bền, link GitHub, link 2 video YouTube)
+- [x] `README.md` (Chứa Bảng Tự Đánh Giá 100đ, Báo cáo tóm tắt, số liệu ngưỡng bền, link GitHub, link 2 video YouTube)
 - [ ] `docs/main-report.md` và `docs/main-report.pdf`
 - [ ] `docs/ai-audit-report.md` và `docs/ai-audit-report.pdf` (Mẫu chuẩn 5 phần FIT@HCMUS)
-- [ ] `docs/ai-critique.md` (Đoạn văn 200–300 từ)
-- [ ] `docs/git-commit-log.txt` (Trích xuất từ git log tác giả `Nguyen Quoc Ky`)
-- [ ] `docs/bug-report.md` kèm ảnh chứng minh trong `evidence/bugs/`
-- [ ] 3 file kịch bản JMX chính + 1 kịch bản Endurance trong `test-plans/`
-- [ ] File dữ liệu kiểm thử trong `data/*.csv` (`users.csv`, `products.csv`, `checkout.csv`)
-- [ ] 4 file log `.jtl` thô nguyên vẹn trong `logs/`
-- [ ] 4 thư mục HTML report hoàn chỉnh trong `reports/` (`load-html/`, `stress-html/`, `spike-html/`, `endurance-html/`)
-- [ ] Ảnh minh chứng phần cứng: `evidence/hardware-spec.png` (hostname khớp HW02/HW04)
-- [ ] 4 ảnh chụp màn hình kép tool + `htop`: `evidence/{load,stress,spike,endurance}-run-monitor.png`
-- [ ] Thư mục Agent Skill: `.agents/skills/performance-testing-coach/` đầy đủ
-- [ ] Link YouTube Video Demo kiểm thử ($\ge 6$ phút, thuyết minh tiếng Việt chính chủ)
-- [ ] Link YouTube Video Demo Agent Skill
+- [x] `docs/ai-critique.md` (Đoạn văn 200–300 từ)
+- [x] `docs/git-commit-log.txt` (Trích xuất từ git log tác giả `Nguyen Quoc Ky`)
+- [x] `docs/bug-report.md` kèm ảnh chứng minh trong `evidence/bugs/`
+- [x] 3 file kịch bản JMX chính + 1 kịch bản Endurance trong `test-plans/`
+- [x] File dữ liệu kiểm thử trong `data/*.csv` (`users.csv`, `products.csv`, `checkout.csv`)
+- [x] 4 file log `.jtl` thô nguyên vẹn trong `logs/`
+- [x] 4 thư mục HTML report hoàn chỉnh trong `reports/` (`load-html/`, `stress-html/`, `spike-html/`, `endurance-html/`)
+- [x] Ảnh minh chứng phần cứng: `evidence/hardware-spec.png` (hostname khớp HW02/HW04)
+- [x] 4 ảnh chụp màn hình kép tool + `htop`: `evidence/{load,stress,spike,endurance}-run-monitor.png`
+- [x] Thư mục Agent Skill: `.agents/skills/performance-testing-coach/` đầy đủ
+- [x] Link YouTube Video Demo kiểm thử: [https://www.youtube.com/watch?v=GQcR1Jhtmk4](https://www.youtube.com/watch?v=GQcR1Jhtmk4)
+- [x] Link YouTube Video Demo Agent Skill: [https://www.youtube.com/watch?v=V3zvWtElmCA](https://www.youtube.com/watch?v=V3zvWtElmCA)

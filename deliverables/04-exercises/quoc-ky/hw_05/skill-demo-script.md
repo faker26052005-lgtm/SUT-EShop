@@ -4,6 +4,7 @@
 > **Môn học:** Kiểm thử Phần mềm (CS423 / CSC13003) – FIT@HCMUS  
 > **Sinh viên thực hiện:** Nguyễn Quốc Kỳ – **MSSV:** 23120138 – **Lớp:** 23CLC02  
 > **Skill áp dụng:** [`.agents/skills/performance-testing-coach/`](.agents/skills/performance-testing-coach/README.md)  
+> **Link Video YouTube (Unlisted):** [https://www.youtube.com/watch?v=V3zvWtElmCA](https://www.youtube.com/watch?v=V3zvWtElmCA)  
 > **Thời lượng video dự kiến:** 6–8 phút | **Hình thức:** YouTube Unlisted  
 > **Mục tiêu video:** Trình diễn toàn diện kiến trúc và quy trình làm việc (Workflow) của Agent Skill `performance-testing-coach`, cách thức vận hành tuần tự qua trọn vẹn 10 Phase và kịch bản thuyết minh chi tiết đối soát trực tiếp từ lịch sử commit thật của sinh viên theo cấu trúc:  
 > *Mục đích $\rightarrow$ AI làm gì $\rightarrow$ Reviewer review gì $\rightarrow$ Tôi đã thực hiện review thực tế những gì ở phase này dựa trên lịch sử commit (Vấn đề ban đầu, Nội dung chỉnh sửa, Kết quả) $\rightarrow$ Kết thúc phase thu được những gì*.

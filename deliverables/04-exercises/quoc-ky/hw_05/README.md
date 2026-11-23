@@ -34,8 +34,8 @@
 | **Trần bộ nhớ RAM (Memory Ceiling)** | **143.56 MB (Tốc độ trôi dạt: 0.284 MB/phút)** | Đo liên tục trên PID 220824 bằng monitor_resources.py |
 | **Thời gian đáp ứng P95 ở tải chuẩn** | **20 ms (Endurance) / 22 ms (Load Test)** | Thấp hơn 100 lần so với giới hạn SLA (< 2000ms) |
 | **Số lỗi / Vấn đề hiệu năng phát hiện** | **3 lỗi chính** | Lỗi lockout sau 2 lần sai, rò rỉ RAM `userCarts`, nghẽn khóa ghi `SQLITE_BUSY` |
-| **Link Video Demo Kiểm thử (YouTube)** | [YouTube Unlisted Video](https://youtu.be/23120138_HW05_Demo) | Video Unlisted $\ge 6$ phút, thuyết minh tiếng Việt, hiển thị tool + `htop` |
-| **Link Video Demo Agent Skill (YouTube)** | [YouTube Video Demo Skill](https://youtu.be/23120138_Skill_Demo) | Video demo chạy skill từ đầu đến cuối trên nhóm Read-heavy |
+| **Link Video Demo Kiểm thử (YouTube)** | [YouTube Unlisted Video](https://www.youtube.com/watch?v=GQcR1Jhtmk4) | Video Unlisted $\ge 6$ phút, thuyết minh tiếng Việt, hiển thị tool + `htop` |
+| **Link Video Demo Agent Skill (YouTube)** | [YouTube Video Demo Skill](https://www.youtube.com/watch?v=V3zvWtElmCA) | Video demo chạy skill từ đầu đến cuối trên nhóm Read-heavy |
 | **Link GitHub Repository** | [faker26052005-lgtm/SUT-EShop](https://github.com/faker26052005-lgtm/SUT-EShop) | Thư mục: `deliverables/04-exercises/quoc-ky/hw_05/` |
 
 ---

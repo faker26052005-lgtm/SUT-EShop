@@ -4,8 +4,8 @@
 - **Sinh viên:** Nguyễn Quốc Kỳ
 - **MSSV:** `23120138` – **Lớp:** `23CLC02`
 - **Hệ thống thử nghiệm (SUT):** EShop Backend REST API (`http://localhost:3000`)
-- **Video Demo Kiểm thử:** [YouTube Unlisted Video](https://youtu.be/23120138_HW05_Demo)
-- **Video Demo Agent Skill:** [YouTube Video Demo Skill](https://youtu.be/23120138_Skill_Demo)
+- **Video Demo Kiểm thử:** [YouTube Unlisted Video](https://www.youtube.com/watch?v=GQcR1Jhtmk4)
+- **Video Demo Agent Skill:** [YouTube Video Demo Skill](https://www.youtube.com/watch?v=V3zvWtElmCA)
 - **Repository:** [faker26052005-lgtm/SUT-EShop](https://github.com/faker26052005-lgtm/SUT-EShop) (Thư mục: `deliverables/04-exercises/quoc-ky/hw_05/`)
 
 ---
@@ -1895,7 +1895,13 @@ Tuân thủ quy chuẩn phân loại khuyết tật của ISTQB, các phát hi�
 ---
 
 ## 6. Đóng gói & Hiện thực hóa Agent Skill (Agent Skill)
-`[Sẽ thực hiện tại Phase 9 – Đóng gói Skill performance-testing-coach & Bổ sung Link Video Demo YouTube]`
+
+Toàn bộ quy trình kiểm thử hiệu năng và phân tích log đã được đóng gói thành Agent Skill hoàn chỉnh tại thư mục [`.agents/skills/performance-testing-coach/`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/.agents/skills/performance-testing-coach/README.md).
+
+- **Tệp chỉ đạo kỹ thuật cốt lõi:** [SKILL.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/.agents/skills/performance-testing-coach/SKILL.md).
+- **Video Demo Trình diễn Agent Skill (YouTube Unlisted):** [https://www.youtube.com/watch?v=V3zvWtElmCA](https://www.youtube.com/watch?v=V3zvWtElmCA).
+- **Kịch bản thao tác và thuyết minh chi tiết:** [skill-demo-script.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_05/skill-demo-script.md).
+- **Bộ công cụ tự động hóa bổ trợ:** Gồm 7 script Python độc lập (`manage_sut_db.py`, `validate_jmx.py`, `jtl_stats.py`, `jtl_compare.py`, `audit_log.py`, `monitor_resources.py`, `package_check.py`).
 
 ---
 
