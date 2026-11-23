@@ -131,7 +131,18 @@ def build_sampler(step: dict) -> str:
 {chr(10).join(children)}
             </hashTree>'''
     if step.get("once_only"):
-        return f'''          <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="Once Only Auth" enabled="true"/>
+        sampler = f'''          <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="Once Only Auth" enabled="true"/>
+          <hashTree>
+{sampler}
+          </hashTree>'''
+    if step.get("guard_var"):
+        gvar = escape(step["guard_var"])
+        gbad = escape(step.get("guard_invalid", "NOT_FOUND"))
+        sampler = f'''          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If {gvar} Valid" enabled="true">
+            <stringProp name="IfController.condition">${{__jexl3(&quot;${{{gvar}}}&quot; != &quot;{gbad}&quot;)}}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
           <hashTree>
 {sampler}
           </hashTree>'''

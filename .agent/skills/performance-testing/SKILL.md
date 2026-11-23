@@ -14,7 +14,19 @@ This skill standardizes the 6-step AI-assisted performance testing workflow so i
 
 All generated artifacts are isolated per suite under `tests/performance/skill-runs/<suite>/` (`data/`, `plans/`, `results/`) so existing suites are never overwritten.
 
-## Workflow
+## Quick One-Command End-to-End Execution
+To generate CSVs + 4 `.jmx` plans, validate XML, run JMeter CLI, and produce the Markdown `.jtl` analysis report in **one single command**:
+
+```powershell
+python .agent/skills/performance-testing/scripts/run_skill_e2e.py `
+  --spec .agent/skills/performance-testing/examples/admin-catalog-crud.json `
+  --suite admin-catalog-crud `
+  --student-id 23120183 `
+  --profile quick `
+  --scenarios Load Stress Spike Endurance
+```
+
+## Workflow (Step-by-Step)
 
 ### Step 1: Define the Endpoint Group Spec
 Inspect the SUT source code to confirm exact routes, ports, HTTP methods, auth requirements, response fields, and lockout rules. Create a JSON spec following [examples/read-heavy-catalog.json](./examples/read-heavy-catalog.json).
