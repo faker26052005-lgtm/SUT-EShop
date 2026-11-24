@@ -23,6 +23,8 @@
 | **RAM** | `8.0 GB` (`7.8 GB` khả dụng) |
 | **Runtime & Database** | Node.js + Express + SQLite3 (`backend/database.sqlite`) |
 
+![Hardware Configuration (dxdiag)](./screenshots/Hardware-config.png)
+
 ---
 
 ## 2. Phạm vi & Lựa chọn Luồng Endpoint (Scope — Endpoint Selection)
@@ -104,6 +106,17 @@ Trong quá trình dẫn dắt AI sinh file `.jmx` từng bước, **8 lỗi thi�
 * **Quan sát Resource Monitor (`Task Manager`)**:
   * Tiến trình **`node.exe` (Backend SUT)**: CPU chỉ dao động ở mức **`4% – 6%`** và **Memory Ceiling (RAM đỉnh) giữ ổn định ở `1% – 2%` (`~90 – 150 MB` trên `8 GB` RAM)** xuyên suốt 10 phút — chứng minh **không có Memory Leak** và Node.js (Single-Thread Event Loop trên CPU 8 luồng logic) bị giới hạn bởi **I/O Wait & khóa ghi file SQLite** chứ không nghẽn CPU.
   * Tiến trình **`Java(TM) Platform SE binary` (JMeter)**: Chiếm phần lớn CPU và RAM do phải quản lý 320–600 Java threads, parse JSON, tính JEXL3 và ghi log `.jtl` (`49.1 MB`) trên cùng máy localhost (*client-side resource contention*).
+
+### 3.6. Hình ảnh Bằng chứng Thực thi (JMeter + Resource Monitor)
+
+* **Kịch bản 1 — Load Test (`80` users)**:
+  ![Load Test Running](./screenshots/Load-test-running.png)
+* **Kịch bản 2 — Stress Test (`100 → 200 → 400 → 600` users)**:
+  ![Stress Test Running](./screenshots/Stress-test-running.png)
+* **Kịch bản 3 — Spike Test (`40 + 560 = 600` users)**:
+  ![Spike Test Running](./screenshots/Spike-test-running.png)
+* **Kịch bản 4 — Endurance Test (`320` users, 10 phút)**:
+  ![Endurance Test Running](./screenshots/Endurance-test-running.png)
 
 ---
 
