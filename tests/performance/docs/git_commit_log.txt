@@ -1,4 +1,24 @@
-﻿commit 094943fc110bb76faf1ad6a4f58d6fc50862a38c
+﻿commit 5db7c0cbb0ca996226797e728d1cc978d451d7f2
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 18:17:34 +0700
+
+    docs(hw05): add exported PDF versions of Main Report, AI Critique, and AI Audit Report
+
+ tests/performance/docs/AI_Audit_Report.pdf | Bin 0 -> 173017 bytes
+ tests/performance/docs/AI_Critique.pdf     | Bin 0 -> 81877 bytes
+ tests/performance/docs/Main_Report.pdf     | Bin 0 -> 4949396 bytes
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+
+commit d0b914dc95689fee8bcf62273bc3c9b67fc8c705
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 18:02:47 +0700
+
+    docs(hw05): update git_commit_log.txt with screenshot commit
+
+ tests/performance/docs/git_commit_log.txt | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+commit 094943fc110bb76faf1ad6a4f58d6fc50862a38c
 Author: 23120183 <faker26052005@gmail.com>
 Date:   2026-11-24 18:02:46 +0700
 
