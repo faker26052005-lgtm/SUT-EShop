@@ -1,4 +1,27 @@
-﻿commit b190cfed139165b71976ecd64a09c686ccb99371
+﻿commit 094943fc110bb76faf1ad6a4f58d6fc50862a38c
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 18:02:46 +0700
+
+    docs(hw05): add hardware and execution monitor screenshots to Main Report
+
+ tests/performance/docs/Main_Report.md                 |  13 +++++++++++++
+ .../docs/screenshots/Endurance-test-running.png       | Bin 0 -> 1171662 bytes
+ .../performance/docs/screenshots/Hardware-config.png  | Bin 0 -> 45015 bytes
+ .../docs/screenshots/Load-test-running.png            | Bin 0 -> 1278764 bytes
+ .../docs/screenshots/Spike-test-running.png           | Bin 0 -> 283225 bytes
+ .../docs/screenshots/Stress-test-running.png          | Bin 0 -> 1481077 bytes
+ 6 files changed, 13 insertions(+)
+
+commit e18e896bd137a65e624aef17691a2f9607926105
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 17:41:30 +0700
+
+    docs(hw05): export Git commit log for HW05 procedure
+
+ tests/performance/docs/git_commit_log.txt | 427 ++++++++++++++++++++++++++++++
+ 1 file changed, 427 insertions(+)
+
+commit b190cfed139165b71976ecd64a09c686ccb99371
 Author: 23120183 <faker26052005@gmail.com>
 Date:   2026-11-24 17:41:29 +0700
 
