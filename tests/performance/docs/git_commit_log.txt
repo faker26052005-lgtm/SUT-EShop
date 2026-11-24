@@ -1,0 +1,427 @@
+﻿commit b190cfed139165b71976ecd64a09c686ccb99371
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 17:41:29 +0700
+
+    docs(hw05): add Main Report, AI Critique, AI Audit Report, and self-assessment README
+
+ tests/performance/README.md               |  65 ++++++++++++
+ tests/performance/docs/AI_Audit_Report.md |  78 ++++++++++++++
+ tests/performance/docs/AI_Critique.md     |   3 +
+ tests/performance/docs/Main_Report.md     | 166 ++++++++++++++++++++++++++++++
+ 4 files changed, 312 insertions(+)
+
+commit d4d7eeab06bbbd48cc0c288b07d25db1a98f3f23
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 17:17:07 +0700
+
+    perf(hw05): add admin-product-demo 6-step endpoint spec for Skill demo
+
+ .../examples/admin-product-demo.json               | 103 +++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+
+commit 9b6768f761b8af392f880c48d49308807f85d73d
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 00:17:04 +0700
+
+    perf(hw05): translate Agent Skill docs and checklist to Vietnamese
+
+ .agent/skills/performance-testing/SKILL.md         | 72 ++++++++++------------
+ .../references/human-review-checklist.md           | 18 +++---
+ 2 files changed, 41 insertions(+), 49 deletions(-)
+
+commit 14401c9f0ee9c79edd9ea827d403518a4fcfe0a0
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 00:08:09 +0700
+
+    perf(hw05): set Skill quick profile to 80% of standard profile (32/240/240/128)
+
+ .../skills/performance-testing/scripts/generate_plans.py  | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+commit 8a73e4a759639a4ab2e8bab18822c617a26d1f19
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 00:04:44 +0700
+
+    perf(hw05): set Skill standard profile to 50% of manual test loads (40/300/300/160)
+
+ .../performance-testing/scripts/generate_plans.py  | 30 +++++++++++-----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+commit 4dadc3416fa211399338341f0ccc56ef109d9364
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-24 00:01:58 +0700
+
+    perf(hw05): increase skill virtual user profiles by +50%
+
+ .../performance-testing/scripts/generate_plans.py  | 30 +++++++++++-----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+commit d11f1ddf506739a22cb2a71f1c5fbe1a5d3295e4
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-23 23:43:35 +0700
+
+    perf(hw05): add single-command run_skill_e2e.py and admin-catalog-crud spec
+
+ .agent/skills/performance-testing/SKILL.md         |  14 ++-
+ .../examples/admin-catalog-crud.json               | 113 +++++++++++++++++++++
+ .../performance-testing/scripts/generate_plans.py  |  13 ++-
+ .../performance-testing/scripts/run_skill_e2e.py   |  73 +++++++++++++
+ 4 files changed, 211 insertions(+), 2 deletions(-)
+
+commit 2711c00af9279031ad0f5f8510ffcf45581a8972
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-23 23:31:59 +0700
+
+    perf(hw05): fix TransactionController detection in analyze_jtl.py
+
+ .agent/skills/performance-testing/scripts/analyze_jtl.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 07b4d232af8a5aa781ce33a61bd845cb8b94468d
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-23 23:31:04 +0700
+
+    perf(hw05): add reusable performance-testing Agent Skill with scripts and examples
+
+ .agent/skills/performance-testing/SKILL.md         |  64 +++++
+ .../examples/read-heavy-catalog.json               |  49 ++++
+ .../references/human-review-checklist.md           |  10 +
+ .../performance-testing/scripts/analyze_jtl.py     |  92 +++++++
+ .../performance-testing/scripts/generate_plans.py  | 292 +++++++++++++++++++++
+ .../performance-testing/scripts/inspect_jmx.py     |  68 +++++
+ 6 files changed, 575 insertions(+)
+
+commit 96bc7b5a74e3665fc648d53b24b7a9c6665ed5bb
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-23 22:54:38 +0700
+
+    perf(hw05): update Task 2 and Task 3 docs with latest 2026-11-23 JTL metrics
+
+ .../performance/docs/Task2_AI_Analysis_Critique.md | 40 +++++++++++-----------
+ .../docs/Task3_Continuous_Perf_Proposal.md         |  8 ++---
+ 2 files changed, 24 insertions(+), 24 deletions(-)
+
+commit 108d9b99e9a38e809113f42f50937c8b360ed41b
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-23 20:52:36 +0700
+
+    perf(hw05): double virtual user load levels again (Load 80, Stress 100-600, Spike 600, Endurance 320)
+
+ .../performance/plans/23120183_Endurance_20261121.jmx  |  6 +++---
+ tests/performance/plans/23120183_Load_20261120.jmx     |  4 ++--
+ tests/performance/plans/23120183_Spike_20261120.jmx    |  4 ++--
+ tests/performance/plans/23120183_Stress_20261120.jmx   | 18 +++++++++---------
+ 4 files changed, 16 insertions(+), 16 deletions(-)
+
+commit 93325f15d579df10e56ee175a9926f598a5a6e75
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-23 20:40:06 +0700
+
+    perf(hw05): double virtual user load levels across Load, Stress, Spike, and Endurance plans
+
+ .../performance/plans/23120183_Endurance_20261121.jmx  |  6 +++---
+ tests/performance/plans/23120183_Load_20261120.jmx     |  4 ++--
+ tests/performance/plans/23120183_Spike_20261120.jmx    |  4 ++--
+ tests/performance/plans/23120183_Stress_20261120.jmx   | 18 +++++++++---------
+ 4 files changed, 16 insertions(+), 16 deletions(-)
+
+commit 370fe3c2d06997f9636499b887b79aec4ec768e1
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 21:44:16 +0700
+
+    perf(hw05): add Task 3 Continuous Performance Testing proposal
+
+ .../docs/Task3_Continuous_Perf_Proposal.md         | 59 ++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+
+commit 76f85d99f24dc60030ee2b4806f6b9ed6fa32302
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 21:12:35 +0700
+
+    perf(hw05): add Task 2 AI log analysis and misinterpretation hunt
+
+ .../performance/docs/Task2_AI_Analysis_Critique.md | 48 ++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+commit 4bb3df182f1eb52a5e31ffa497cd62b61cb20bb2
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 20:49:19 +0700
+
+    perf(hw05): add 10-minute Endurance/Soak test plan (80 users sustained)
+
+ .../plans/23120183_Endurance_20261121.jmx          | 507 +++++++++++++++++++++
+ tests/performance/run_test.ps1                     |   2 +-
+ 2 files changed, 508 insertions(+), 1 deletion(-)
+
+commit 623e6792788cdb6d83a419234e2bf74296e935a1
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 20:16:59 +0700
+
+    perf(hw05): fix ResponseAssertion test_type from regex (2) to substring (16) for literal JSON checks
+
+ tests/performance/plans/23120183_Load_20261120.jmx | 14 +++---
+ .../performance/plans/23120183_Spike_20261120.jmx  | 28 +++++------
+ .../performance/plans/23120183_Stress_20261120.jmx | 56 +++++++++++-----------
+ 3 files changed, 49 insertions(+), 49 deletions(-)
+
+commit d4d08686ab1273967fd769f5e5565225206064f4
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 20:00:18 +0700
+
+    perf(hw05): human review - add timestamp to .jtl filenames and CLI runner script
+
+ tests/performance/plans/23120183_Load_20261120.jmx |  2 +-
+ .../performance/plans/23120183_Spike_20261120.jmx  |  2 +-
+ .../performance/plans/23120183_Stress_20261120.jmx |  2 +-
+ tests/performance/run_test.ps1                     | 34 ++++++++++++++++++++++
+ 4 files changed, 37 insertions(+), 3 deletions(-)
+
+commit 48d88889abbc1388306b479a9d5aea7721e2ccbe
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:57:12 +0700
+
+    perf(hw05): human review - add Flow Control Action pause on auth failure to prevent busy-loop
+
+ tests/performance/plans/23120183_Load_20261120.jmx | 13 ++++++
+ .../performance/plans/23120183_Spike_20261120.jmx  | 26 +++++++++++
+ .../performance/plans/23120183_Stress_20261120.jmx | 52 ++++++++++++++++++++++
+ 3 files changed, 91 insertions(+)
+
+commit b2088f184b7a3c91f94e11d3cd391deeb17eabb9
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:55:23 +0700
+
+    perf(hw05): human review - add Bearer Authorization header to DELETE /api/products/:id
+
+ tests/performance/plans/23120183_Load_20261120.jmx |  9 ++++++
+ .../performance/plans/23120183_Spike_20261120.jmx  | 18 +++++++++++
+ .../performance/plans/23120183_Stress_20261120.jmx | 36 ++++++++++++++++++++++
+ 3 files changed, 63 insertions(+)
+
+commit 54c20c67194612861083f6aebd32a114aea40924
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:47:41 +0700
+
+    perf(hw05): human review - configure standardized .jtl output path on all listeners
+
+ tests/performance/plans/23120183_Load_20261120.jmx   | 2 +-
+ tests/performance/plans/23120183_Spike_20261120.jmx  | 2 +-
+ tests/performance/plans/23120183_Stress_20261120.jmx | 2 +-
+ tests/performance/results/.gitkeep                   | 0
+ 4 files changed, 3 insertions(+), 3 deletions(-)
+
+commit e8cf0acd55b145329086ed1c39e0d9f6eace637a
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:40:42 +0700
+
+    perf(hw05): human review - add body assertions, SLA DurationAssertion, and TransactionController E2E
+
+ tests/performance/plans/23120183_Load_20261120.jmx |  535 ++---
+ .../performance/plans/23120183_Spike_20261120.jmx  | 1070 +++++-----
+ .../performance/plans/23120183_Stress_20261120.jmx | 2140 +++++++++++---------
+ 3 files changed, 2163 insertions(+), 1582 deletions(-)
+
+commit a71fb4762e62cc22664189b1bbe9438e8a5ea321
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:36:53 +0700
+
+    perf(hw05): human review - quote CSV data, use UUID category names, add body assertions and DELETE cleanup
+
+ tests/performance/data/categories.csv              |  22 +-
+ tests/performance/data/products.csv                |  22 +-
+ tests/performance/data/users.csv                   |   4 +-
+ tests/performance/plans/23120183_Load_20261120.jmx |  89 +++++-
+ .../performance/plans/23120183_Spike_20261120.jmx  | 172 ++++++++++-
+ .../performance/plans/23120183_Stress_20261120.jmx | 338 ++++++++++++++++++++-
+ 6 files changed, 607 insertions(+), 40 deletions(-)
+
+commit cc24e52edf4d0a77261b78a7817ce77e6478f23b
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:32:05 +0700
+
+    perf(hw05): human review - guard downstream requests with IfController and replace default category_id=1 with INVALID_ID
+
+ tests/performance/plans/23120183_Load_20261120.jmx |  282 ++---
+ .../performance/plans/23120183_Spike_20261120.jmx  |  564 +++++-----
+ .../performance/plans/23120183_Stress_20261120.jmx | 1128 ++++++++++----------
+ 3 files changed, 1036 insertions(+), 938 deletions(-)
+
+commit 6675713dd5fc6427b73a8cab08b3deb188a73b4c
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:29:37 +0700
+
+    perf(hw05): human review - wrap Login in OnceOnlyController across all plans
+
+ tests/performance/plans/23120183_Load_20261120.jmx | 143 +++++------
+ .../performance/plans/23120183_Spike_20261120.jmx  | 134 ++++++-----
+ .../performance/plans/23120183_Stress_20261120.jmx | 268 +++++++++++----------
+ 3 files changed, 283 insertions(+), 262 deletions(-)
+
+commit 1d1b56eb90ae1c456de084a1155681e738d63bd0
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:26:42 +0700
+
+    perf(hw05): human review - convert Stress test to stepped load (25-50-100-150 users)
+
+ .../performance/plans/23120183_Stress_20261120.jmx | 655 +++++++++++++++++++--
+ 1 file changed, 614 insertions(+), 41 deletions(-)
+
+commit 015f8e074000f15f52524aa3ffaee7603f35a99e
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-21 19:23:18 +0700
+
+    perf(hw05): human review - add Baseline and Recovery phases to Spike test
+
+ .../performance/plans/23120183_Spike_20261120.jmx  | 279 +++++++++++++++++----
+ 1 file changed, 235 insertions(+), 44 deletions(-)
+
+commit f67d4cccd1dc8935baf9fa8e59ebd7ca45183ed8
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-20 20:43:03 +0700
+
+    perf(hw05): add CSV data and initial AI-generated Load, Stress, Spike JMeter plans
+
+ tests/performance/data/categories.csv              |  11 +
+ tests/performance/data/products.csv                |  11 +
+ tests/performance/data/users.csv                   |   2 +
+ tests/performance/plans/23120183_Load_20261120.jmx | 304 +++++++++++++++++++++
+ .../performance/plans/23120183_Spike_20261120.jmx  | 304 +++++++++++++++++++++
+ .../performance/plans/23120183_Stress_20261120.jmx | 304 +++++++++++++++++++++
+ 6 files changed, 936 insertions(+)
+
+commit 336fd7d80037de06a68514b1724356e04f418fab
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 19:55:56 +0700
+
+    docs(evidence): add 16 Playwright failure screenshots for GitHub Issues
+
+ tests/playwright/evidence/issues/BUG-FR01-01.png | Bin 0 -> 27516 bytes
+ tests/playwright/evidence/issues/BUG-FR01-02.png | Bin 0 -> 24987 bytes
+ tests/playwright/evidence/issues/BUG-FR01-03.png | Bin 0 -> 18011 bytes
+ tests/playwright/evidence/issues/BUG-FR01-04.png | Bin 0 -> 18011 bytes
+ tests/playwright/evidence/issues/BUG-FR01-05.png | Bin 0 -> 18011 bytes
+ tests/playwright/evidence/issues/BUG-FR01-06.png | Bin 0 -> 18011 bytes
+ tests/playwright/evidence/issues/BUG-FR01-07.png | Bin 0 -> 18011 bytes
+ tests/playwright/evidence/issues/BUG-FR01-08.png | Bin 0 -> 18011 bytes
+ tests/playwright/evidence/issues/BUG-FR09-01.png | Bin 0 -> 30266 bytes
+ tests/playwright/evidence/issues/BUG-FR09-02.png | Bin 0 -> 30634 bytes
+ tests/playwright/evidence/issues/BUG-FR15-01.png | Bin 0 -> 32131 bytes
+ tests/playwright/evidence/issues/BUG-FR15-02.png | Bin 0 -> 34706 bytes
+ tests/playwright/evidence/issues/BUG-FR15-03.png | Bin 0 -> 34708 bytes
+ tests/playwright/evidence/issues/BUG-FR15-04.png | Bin 0 -> 34692 bytes
+ tests/playwright/evidence/issues/BUG-FR15-05.png | Bin 0 -> 35553 bytes
+ tests/playwright/evidence/issues/BUG-FR15-06.png | Bin 0 -> 35982 bytes
+ 16 files changed, 0 insertions(+), 0 deletions(-)
+
+commit e7711e977cd2406a944e9388e3fe506bb78bc35b
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 17:09:41 +0700
+
+    docs(audit): record Stage 5 multi-browser execution and final verification
+
+ tests/playwright/docs/AI_Audit_Report.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+commit 64e888e98c4a2328b1fba905df44f57dfba81033
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 16:56:29 +0700
+
+    refactor(tests): standardize anti-cheat and defect annotations across FR-01, FR-09, FR-15 specs
+
+ tests/playwright/tests/fr01-register.spec.ts |  9 ++++++---
+ tests/playwright/tests/fr09-coupons.spec.ts  |  9 ++++++---
+ tests/playwright/tests/fr15-products.spec.ts |  9 ++++++---
+ tests/playwright/utils/testHelpers.ts        | 17 +++++++++++++++++
+ 4 files changed, 35 insertions(+), 9 deletions(-)
+
+commit 43ec92fa554a7ba103333e3963f9854df74abca6
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 16:54:30 +0700
+
+    fix(fr15): await DOM commit on row 0 before checking TC-FR15-12 isolation
+
+ tests/playwright/tests/fr15-products.spec.ts | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+commit afcb4015103958d8c8a36cb70a35f7209df5e1fd
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 16:37:35 +0700
+
+    fix(fr15): fix async CRUD false positives, WebKit login race & add cleanup
+
+ tests/playwright/docs/AI_Audit_Report.md     |  16 ++++
+ tests/playwright/pages/AdminProductPage.ts   |   6 +-
+ tests/playwright/tests/fr15-products.spec.ts | 119 +++++++++++++++++++++------
+ 3 files changed, 116 insertions(+), 25 deletions(-)
+
+commit 1cf21e27737f751a429b83af5cf5e131fe30ef90
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 16:17:42 +0700
+
+    test(fr15): add AI-generated admin product CRUD spec
+
+ tests/playwright/tests/fr15-products.spec.ts | 151 +++++++++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+
+commit 482a5462c290e9c6c421a66f31cff49350baa823
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 16:12:00 +0700
+
+    fix(fr09): resolve WebKit auth hydration race & add API response sync
+
+ tests/playwright/docs/AI_Audit_Report.md     | 15 +++++++++++++++
+ tests/playwright/pages/CheckoutCouponPage.ts |  4 +++-
+ tests/playwright/tests/fr09-coupons.spec.ts  | 18 ++++++++++++++++--
+ 3 files changed, 34 insertions(+), 3 deletions(-)
+
+commit 484d170bdfb6800765758728cadf79589f43d802
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 16:02:02 +0700
+
+    test(fr09): add AI-generated coupon spec
+
+ tests/playwright/tests/fr09-coupons.spec.ts | 78 +++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+
+commit caa6df04192cc3fa184e64466587fd659b3034ca
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 13:24:25 +0700
+
+    fix(fr01): refine assertions, network guards & add HTML anti-cheat banner
+
+ tests/playwright/docs/AI_Audit_Report.md        | 15 ++++++++
+ tests/playwright/playwright.config.ts           |  1 +
+ tests/playwright/reporters/antiCheatReporter.ts | 47 +++++++++++++++++++++++++
+ tests/playwright/tests/fr01-register.spec.ts    | 46 ++++++++++++++++++------
+ 4 files changed, 98 insertions(+), 11 deletions(-)
+
+commit e44451f5db73236589c8c1e3a42e51c4f8da4fe3
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 13:10:28 +0700
+
+    test(fr01): add AI-generated registration spec
+
+ tests/playwright/package.json                |  2 +
+ tests/playwright/tests/fr01-register.spec.ts | 74 ++++++++++++++++++++++++++++
+ 2 files changed, 76 insertions(+)
+
+commit 5f57eb14140e1db1ed7386bdb7bccb56ff83b681
+Author: 23120183 <faker26052005@gmail.com>
+Date:   2026-11-12 11:44:28 +0700
+
+    chore(hw04): init playwright suite, DOM survey, POMs and data-driven JSONs
+
+ tests/playwright/docs/AI_Audit_Report.md      |  23 +++
+ tests/playwright/docs/DOM_Survey.md           |  55 +++++++
+ tests/playwright/package-lock.json            |  93 +++++++++++
+ tests/playwright/package.json                 |  21 +++
+ tests/playwright/pages/AdminProductPage.ts    |  90 +++++++++++
+ tests/playwright/pages/CheckoutCouponPage.ts  |  71 +++++++++
+ tests/playwright/pages/RegisterPage.ts        |  44 ++++++
+ tests/playwright/playwright.config.ts         |  78 ++++++++++
+ tests/playwright/test-data/fr01-register.json | 211 +++++++++++++++++++++++++
+ tests/playwright/test-data/fr09-coupons.json  | 188 ++++++++++++++++++++++
+ tests/playwright/test-data/fr15-products.json | 215 ++++++++++++++++++++++++++
+ tests/playwright/tsconfig.json                |  13 ++
+ tests/playwright/utils/dataLoader.ts          |  60 +++++++
+ 13 files changed, 1162 insertions(+)
