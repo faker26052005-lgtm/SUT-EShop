@@ -1,0 +1,6 @@
+label,samples,errors,avg_ms,p90_ms,p95_ms,p99_ms,max_ms
+01 POST /api/login,6294,0,3.9,8,11,23,111
+02 GET /api/users/me,6277,0,3.7,8,10,21,125
+03 GET /api/orders/my-orders,6255,0,3.8,8,11,25,129
+04 POST /api/cart,6234,0,2.2,5,6,12,77
+05 POST /api/apply-coupon,6211,0,4.6,10,13,29,182
