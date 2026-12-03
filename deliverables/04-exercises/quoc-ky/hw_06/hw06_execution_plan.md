@@ -50,7 +50,7 @@ flowchart LR
          ├── GEMINI.md                         # Quy tắc tuân thủ xuyên suốt bài làm
          ├── hw06_execution_plan.md            # Kế hoạch thực thi chi tiết
          ├── README.md                         # Bảng Self-Assessment + Test Summary tổng hợp
-         ├── .agent/skills/eshop-api-test-gen/ # Agent Skill tái sử dụng (SKILL.md)
+         ├── .agent/skills/eshop-api-test-generator/ # Agent Skill tái sử dụng (SKILL.md)
          ├── generator/                        # Sơ đồ tự vẽ (.png) + Pseudocode (.md/.py)
          ├── postman/                          # Collection JSON, Environment JSON, Data CSV/JSON
          ├── newman-reports/                   # Báo cáo HTML xuất từ Newman
@@ -64,7 +64,7 @@ flowchart LR
    - Lưu ý cơ chế reset DB: `backend/database.js` gọi `initDatabase()` mỗi lần khởi động `server.js`, nên restart server sẽ tự reset sạch dữ liệu seed.
    - Kiểm tra cài đặt `newman` và `newman-reporter-htmlextra` trên máy local.
 3. **Kích hoạt cơ chế ghi nhận AI Audit ngay từ phút đầu:**
-   - Sử dụng **skill `hw-ai-audit`** xuyên suốt mọi phiên tương tác AI (bao gồm các bước chạy `eshop-api-test-gen`) để ghi đủ **Tên công cụ, Ngày giờ, Prompt, và AI Output**.
+   - Sử dụng **skill `hw-ai-audit`** xuyên suốt mọi phiên tương tác AI (bao gồm các bước chạy `eshop-api-test-generator`) để ghi đủ **Tên công cụ, Ngày giờ, Prompt, và AI Output**.
    - Khởi tạo sẵn `ai-audit/AI_Audit_Report.md` với câu khai báo bắt buộc: *"I use AI tools for the following tasks,"* và liệt kê các công cụ sử dụng.
 4. **Git Commit #1:** `chore(hw06): initialize workspace, compliance rules and audit setup` (chỉ stage trong `deliverables/04-exercises/quoc-ky/hw_06/`).
 
@@ -91,7 +91,7 @@ flowchart LR
 2. **Viết Pseudocode chi tiết (`generator/pseudocode.md` hoặc `generator/test_generator.py`):**
    - Trình bày rõ cấu trúc dữ liệu (`EndpointSpec`, `TestCase`, `AuditFlag`), hàm phân rã spec, vòng lặp sinh test qua 5 stages, hàm kiểm chứng (validator) và hàm xuất kết quả.
 3. **Hiện thực hóa thành Agent Skill tái sử dụng:**
-   - Tự viết file `.agent/skills/eshop-api-test-gen/SKILL.md` (không copy từ repo mẫu để tuân thủ quy định chống sao chép ở Mục 17).
+   - Tự viết file `.agent/skills/eshop-api-test-generator/SKILL.md` (không copy từ repo mẫu để tuân thủ quy định chống sao chép ở Mục 17).
    - Quy định rõ trong `SKILL.md`:
      - Quy trình bắt buộc 5 bước tuần tự (không được bỏ qua bước nào hoặc gộp thành 1 lần sinh).
      - Định dạng cột output chuẩn phục vụ trực tiếp cho Bước Audit ở GĐ 3 (`TC_ID`, `Category`, `Technique`, `Precondition`, `Request`, `Expected_Status`, `Expected_Body_Schema`, `Side_Effect_Check`).
@@ -123,7 +123,7 @@ flowchart LR
 Thực hiện vòng lặp 5 bước dưới đây lần lượt cho **API 1 (Pool A)** $\to$ **API 2 (Pool B)** $\to$ **API 3 (Pool C)**:
 
 #### Bước 3.1: Generate with AI bằng Agent Skill đã thiết kế ở GĐ 1 (Target: ≥ 35 TC / API)
-Kích hoạt `.agent/skills/eshop-api-test-gen/SKILL.md` kèm đoạn trích [api_specification.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/specs/api_specification.md) và [system_requirements_specification.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/specs/system_requirements_specification.md) của API tương ứng, chạy qua 5 chặng của Skill:
+Kích hoạt `.agent/skills/eshop-api-test-generator/SKILL.md` kèm đoạn trích [api_specification.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/specs/api_specification.md) và [system_requirements_specification.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/specs/system_requirements_specification.md) của API tương ứng, chạy tuần tự qua các bước có CHECKPOINT của Skill:
 1. **Stage 1 (Test Basis Analysis):** Skill trích xuất toàn bộ Input parameters (headers, path, query, body), kiểu dữ liệu, ràng buộc nghiệp vụ, preconditions và Response schema dự kiến.
 2. **Stage 2 (Domain Partitions – EP & BVA):** Skill lập bảng Phân vùng tương đương (Valid/Invalid) và Giá trị biên cho từng trường (rỗng, null, sai kiểu, vượt độ dài 255, âm/0/dương, sai format email/phone...) rồi sinh ~12–15 TC.
 3. **Stage 3 (State Transitions & Side-effects):** Skill dựng bảng chuyển trạng thái (Valid/Invalid transitions theo `FR-10`, hoặc trạng thái giỏ hàng/khóa tài khoản) và sinh ~8–10 TC kèm cách kiểm chứng side-effect.

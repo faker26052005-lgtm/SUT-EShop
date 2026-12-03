@@ -1,0 +1,41 @@
+name: API Tests (Newman)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      # TODO: khởi chạy SUT EShop (docker compose / npm start) và chờ sẵn sàng.
+      # Điều chỉnh theo README của repo eshop-sut.
+      - name: Start SUT
+        run: |
+          echo "Start EShop SUT here"
+          # docker compose up -d
+          # npx wait-on http://localhost:3000/health
+
+      - name: Run Newman
+        run: |
+          newman run postman/<api_id>.postman_collection.json \
+            -e postman/<api_id>.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export reports/newman-report.html
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: reports/newman-report.html

@@ -22,7 +22,7 @@ These rules govern all AI-assisted and manual work inside `deliverables/04-exerc
 
 ## 2. Disciplined AI-First Workflow (No Black-Box Prompting)
 
-- **Step-by-step generation only:** Never generate all test cases for an API in a single generic prompt. Always use `.agent/skills/eshop-api-test-gen/SKILL.md` sequentially across all 5 stages:
+- **Step-by-step generation only:** Never generate all test cases for an API in a single generic prompt. Always use `.agent/skills/eshop-api-test-generator/SKILL.md` sequentially across its checkpointed steps (Step 0 Intake $\to$ Step 1 EP/BVA $\to$ Step 2 FUNC $\to$ Step 3 STATE $\to$ Step 4 SEC-01..07 $\to$ Step 5 SCHEMA $\to$ Step 6 Coverage Check $\to$ Step 7 Export):
   1. Test Basis Extraction (strictly from `specs/api_specification.md` and `specs/system_requirements_specification.md`)
   2. Domain Partitions (EP + BVA on every parameter)
   3. State Transitions (`FR-10` state machine, lockout counters, usage limits) + side-effects

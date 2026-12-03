@@ -2,7 +2,7 @@
 
 - **Student ID:** `23120138`
 - **Declaration:** *"I use AI tools for the following tasks,"*
-  - Designing and refining the step-by-step API test generation workflow (`eshop-api-test-gen` Agent Skill).
+  - Designing and refining the step-by-step API test generation workflow (`eshop-api-test-generator` Agent Skill).
   - Step-by-step test case generation from the EShop API Specification and SRS for 3 selected APIs (`POST /api/login`, `POST /api/apply-coupon`, `PUT /api/admin/orders/:id/status`).
   - Assisting with Postman/Newman JavaScript assertion templates and GitHub Actions YAML scaffolding.
 - **Note on Human Responsibility:** All AI-generated outputs are manually reviewed, labeled (`VALID` / `INVALID` / `INCOMPLETE`), corrected, extended with human-designed cases, and verified against actual local execution on EShop (`http://localhost:3000`).
