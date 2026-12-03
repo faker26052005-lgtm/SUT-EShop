@@ -1,0 +1,44 @@
+{
+  "ISTQB-EP": {
+    "code": "ISTQB FL §4.2.1",
+    "name": "Equivalence Partitioning",
+    "description": "Requires partitioning input domains into valid and invalid equivalence partitions where all members are treated equivalently.",
+    "sample_reasoning": "ISTQB FL §4.2.1 Equivalence Partitioning requires covering all identified valid and invalid partitions. AI omitted invalid partition for negative numbers."
+  },
+  "ISTQB-BVA-2": {
+    "code": "ISTQB FL §4.2.2 (2-value)",
+    "name": "2-Value Boundary Value Analysis",
+    "description": "Requires testing the boundary value (On-point) and its closest adjacent value on the other side of the boundary (Off-point).",
+    "sample_reasoning": "ISTQB FL §4.2.2 2-value Boundary Value Analysis requires testing On-point and Off-point. AI only tested inside the boundary and missed the immediate adjacent off-point."
+  },
+  "ISTQB-BVA-3": {
+    "code": "ISTQB FL §4.2.2 (3-value)",
+    "name": "3-Value Boundary Value Analysis",
+    "description": "Requires testing the boundary value (On-point) and both adjacent values (one on each side: Off-point and In-point).",
+    "sample_reasoning": "ISTQB FL §4.2.2 3-value Boundary Value Analysis requires testing On, Off, and In points across the partition boundary."
+  },
+  "ISTQB-DT": {
+    "code": "ISTQB FL §4.2.3",
+    "name": "Decision Table Testing",
+    "description": "Requires systematically exploring combinations of conditions and corresponding actions in complex business rules.",
+    "sample_reasoning": "ISTQB FL §4.2.3 Decision Table Testing requires covering combinatorial condition rules. AI skipped contradictory input combinations."
+  },
+  "ISTQB-STATE": {
+    "code": "ISTQB FL §4.2.4",
+    "name": "State Transition Testing",
+    "description": "Requires verifying valid state transitions, invalid transitions, and transition sequences according to the state machine.",
+    "sample_reasoning": "ISTQB FL §4.2.4 State Transition Testing requires testing invalid transitions. AI failed to test illegal transition from Cancelled to Shipped."
+  },
+  "RFC-5322": {
+    "code": "RFC 5322 §3.4.1",
+    "name": "Internet Message Format (Email)",
+    "description": "Defines valid and invalid email address syntax standards.",
+    "sample_reasoning": "AI allowed invalid domain format without top-level domain, violating RFC 5322 §3.4.1 email specifications."
+  },
+  "RFC-3966": {
+    "code": "RFC 3966",
+    "name": "Telecommunication Uniform Resource Identifiers (Phone)",
+    "description": "Defines standard global phone number formats.",
+    "sample_reasoning": "AI ignored RFC 3966 international format and national prefix parsing."
+  }
+}
