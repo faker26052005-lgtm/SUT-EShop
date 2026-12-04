@@ -1489,5 +1489,253 @@
     "source": "AI",
     "verdict": "OUT OF SCOPE",
     "reviewer_note": "Đây là performance assertion đơn request, không phải schema test và không chứng minh SLA P95 < 2000ms. Loại khỏi bộ API functional/schema; chỉ chuyển sang performance suite nếu có SLA được xác nhận và thiết kế đo phân phối đủ mẫu."
+  },
+  {
+    "id": "COUPON-EXT-001",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "EXT",
+    "technique": "Boundary / Time",
+    "sec_id": "FR-09 C2",
+    "title": "Expiration boundary: expired_at đúng bằng thời điểm gửi request",
+    "precondition": "Có coupon fixture BOUNDARY_EXP đang active; expired_at được cấu hình đúng bằng timestamp kiểm thử; user JWT hợp lệ, user_id khớp fixture; usage_count < max_uses_per_user; total_amount đạt min_order_amount. Ghi nhận timezone và clock của SUT.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "BOUNDARY_EXP",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Ghi nhận request-time, timezone, HTTP status, response body và kết quả accept/reject. Không áp đặt inclusive/exclusive vì semantics của expired_at tại equality chưa được xác nhận.",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C2; expiration boundary/timezone chưa được xác định",
+    "priority": "High",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Test mở rộng mới. Cần fixture timestamp có thể kiểm soát và xác nhận cách SUT lưu/so sánh date-time; exploratory cho đến khi xác định timezone và quy tắc biên.",
+    "ai_miss_reason": "Bộ test ban đầu chỉ có coupon EXPIRED với expired_at = 2020-01-01 và coupon còn hạn rất xa (2099-12-31); không có trường hợp expired_at đúng bằng thời điểm request. Có thể AI đã kiểm tra hai trạng thái rõ ràng (đã hết hạn/còn hạn) nhưng chưa phân rã C2 thành boundary equality. Đây là khoảng trống về phân tích biên thời gian, không phải thiếu test dữ liệu expired thông thường."
+  },
+  {
+    "id": "COUPON-EXT-002",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "EXT",
+    "technique": "Robustness / Numeric precision",
+    "sec_id": "FR-09",
+    "title": "Total amount vượt ngưỡng Number.MAX_SAFE_INTEGER",
+    "precondition": "User JWT hợp lệ; SAVE10 active/còn hạn/còn quota; coupon min_order_amount được đáp ứng; xác minh API nhận JSON number và ghi lại raw request/response.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 9007199254740992,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không để request gây crash/HTTP 500 hoặc trả về giá trị số bị âm/NaN/Infinity. Ghi nhận việc reject/accept và độ chính xác của discount_amount/final_amount; giới hạn total_amount tối đa chưa được spec xác định.",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09; maximum numeric domain/precision chưa được quy định",
+    "priority": "Medium",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Test robustness, không khẳng định giá trị lớn này thuộc domain hợp lệ. Cần kiểm tra JSON parser, numeric representation và persistence; không dùng kết quả làm contract assertion khi max chưa rõ.",
+    "ai_miss_reason": "Ở Bước 1, giá trị vượt Number.MAX_SAFE_INTEGER đã được nêu như robustness/BVA candidate, nhưng không được chuyển thành test case trong bộ 48 ca. Điều này cho thấy khoảng cách giữa bảng phân tích EP/BVA và bước sinh test case: AI đã ưu tiên các giá trị phổ biến (0, âm, sai kiểu) mà bỏ sót rủi ro precision/giới hạn biểu diễn số ở runtime."
+  },
+  {
+    "id": "COUPON-EXT-003",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "EXT",
+    "technique": "Boundary / Numeric type",
+    "sec_id": "FR-09",
+    "title": "Total amount là số thập phân (300000.5)",
+    "precondition": "User JWT hợp lệ; SAVE10 active/còn hạn/còn quota; total_amount đạt ngưỡng tối thiểu nếu so sánh theo giá trị số; xác minh request body giữ kiểu JSON number, không phải string.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 300000.5,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Ghi nhận API chấp nhận hay từ chối decimal và cách tính discount/final amount. Không tự giả định amount phải là integer hoặc quy tắc làm tròn; không assert một kết quả làm tròn cụ thể.",
+    "expected_schema": "",
+    "spec_ref": "API contract khai báo total_amount là number; integer/decimal và rounding chưa được làm rõ",
+    "priority": "Medium",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Tách kiểm tra decimal input type khỏi rounding của phép tính. Đây là exploratory để làm rõ miền dữ liệu amount; giữ coupon/user ở trạng thái hợp lệ.",
+    "ai_miss_reason": "Bước 1 đã ghi nhận khả năng total_amount là số thập phân khi kiểu integer/float chưa rõ, nhưng bộ test ban đầu chỉ kiểm tra sai kiểu bằng string và các ngưỡng nguyên. Có thể AI đã đồng nhất 'number' với các giá trị nguyên thường gặp, chưa tách numeric type/domain khỏi rounding của phép tính discount."
+  },
+  {
+    "id": "COUPON-EXT-004",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "EXT",
+    "technique": "Cross-parameter / Calculation",
+    "sec_id": "FR-09",
+    "title": "Fixed discount lớn hơn total_amount",
+    "precondition": "Tạo coupon fixture FIXED_OVER_TOTAL: active, còn hạn, discount_type=fixed, discount_value=400000, min_order_amount=100000; user JWT hợp lệ và quota còn; gửi total_amount=150000. Xác minh fixture trước request.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "FIXED_OVER_TOTAL",
+      "total_amount": 150000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Ghi nhận discount_amount và final_amount. Đặc biệt kiểm tra final_amount có âm, bị giới hạn về 0, hay request bị từ chối. Công thức tổng quát đã nêu nhưng quy tắc cap/không cho final âm chưa được xác nhận; không tự chọn một behavior.",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 calculation rules; discount cap/final_amount lower bound chưa được xác định",
+    "priority": "High",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Exploratory calculation edge case. Phụ thuộc synthetic coupon fixture; không dùng coupon seed hiện tại vì fixed discount của seed thấp hơn min_order_amount.",
+    "ai_miss_reason": "Review Bước 1 đã nêu rõ trường hợp fixed discount lớn hơn total_amount là SPEC-UNCLEAR cần khảo sát. Tuy vậy các test ban đầu chủ yếu kiểm tra min_order_amount và phép tính với coupon seed có discount nhỏ hơn đơn hàng. AI có thể đã bám theo dữ liệu seed/nominal examples và chưa tạo synthetic coupon fixture để kiểm tra giới hạn dưới của final_amount hoặc discount cap."
+  },
+  {
+    "id": "COUPON-EXT-005",
+    "api": "POST /api/apply-coupon",
+    "fr": "SEC-02",
+    "group": "EXT",
+    "technique": "JWT algorithm security",
+    "sec_id": "SEC-02",
+    "title": "JWT dùng thuật toán none / token không có chữ ký",
+    "precondition": "Tạo JWT có alg=none, payload chứa claims hợp lệ và chưa hết hạn, không có chữ ký; không sử dụng token thật của người dùng. Body dùng coupon/user hợp lệ để cô lập authentication.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{unsigned_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Token không có chữ ký không được coi là JWT hợp lệ nếu SUT yêu cầu xác thực chữ ký. Kỳ vọng security là request bị từ chối; HTTP status cụ thể 401/403 chưa được xác nhận. Ghi nhận không có discount được áp dụng.",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (JWT authentication); kiểm tra thuật toán được chấp nhận chưa được đặc tả chi tiết",
+    "priority": "High",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Security test. Chỉ dùng token unsigned được tạo riêng cho test; không thử nghiệm với token production. Cần xác minh JWT middleware có allowlist thuật toán.",
+    "ai_miss_reason": "Các ca SEC ban đầu đã kiểm tra token thiếu, sai định dạng, chữ ký bị sửa và hết hạn, nhưng chưa kiểm tra chính sách chấp nhận thuật toán ở JWT header. Có thể AI đã mô hình hóa JWT validity chủ yếu theo cấu trúc/chữ ký/exp, chưa xem 'algorithm selection/allowlist' là một chiều bảo mật độc lập. Vì vậy alg=none không được sinh thành ca riêng."
+  },
+  {
+    "id": "COUPON-EXT-006",
+    "api": "POST /api/apply-coupon",
+    "fr": "SEC-02",
+    "group": "EXT",
+    "technique": "JWT temporal claims",
+    "sec_id": "SEC-02",
+    "title": "JWT có claim nbf ở thời điểm tương lai",
+    "precondition": "Tạo JWT được ký bằng cơ chế test hợp lệ, exp còn hiệu lực, nhưng nbf đặt sau thời điểm gửi request; các claim khác hợp lệ. Dùng user fixture và coupon hợp lệ.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{nbf_future_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Ghi nhận SUT có từ chối token chưa đến thời điểm hiệu lực hay không. Nếu nbf được validate, request phải bị từ chối; không áp đặt HTTP status cụ thể. Nếu SUT không hỗ trợ/không kiểm tra claim này, ghi nhận là behavior cần xác minh theo cấu hình JWT.",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02; validation policy cho nbf chưa được xác nhận",
+    "priority": "Medium",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Exploratory security test phụ thuộc cấu hình JWT issuer/validator. Không kết luận lỗi nếu hệ thống không phát hành hoặc không sử dụng nbf, trừ khi security policy yêu cầu.",
+    "ai_miss_reason": "SEC ban đầu chỉ có test JWT hết hạn (exp); chưa bao phủ các temporal claims khác như nbf. Có thể AI đã tập trung vào token hết hiệu lực theo thời gian đã biết từ checklist phổ biến và chưa phân tích đầy đủ các claim điều khiển thời điểm token bắt đầu có hiệu lực. Test này phụ thuộc việc hệ thống có phát hành/validate nbf."
+  },
+  {
+    "id": "COUPON-EXT-007",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "EXT",
+    "technique": "Unicode normalization",
+    "sec_id": "FR-09",
+    "title": "Coupon code dùng Unicode NFD thay vì NFC",
+    "precondition": "Tạo coupon fixture với code NFC là GIẢM10, active/còn hạn/còn quota. Gửi code tương đương về mặt hiển thị nhưng ở dạng Unicode NFD; giữ nguyên total_amount và user hợp lệ. Xác nhận hai chuỗi có biểu diễn code point khác nhau.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "GIẢM10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Ghi nhận hệ thống có normalize Unicode trước khi lookup hay so sánh byte/code point trực tiếp. Không mặc định NFD phải được chấp nhận; behavior normalization chưa có trong contract.",
+    "expected_schema": "",
+    "spec_ref": "FR-09 coupon code lookup; Unicode normalization chưa được quy định",
+    "priority": "Medium",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Khác với test Unicode tổng quát: test này kiểm tra canonical equivalence NFC/NFD. Cần fixture NFC và ghi lại chuỗi NFD chính xác để tái lập.",
+    "ai_miss_reason": "Bộ test ban đầu có kiểm tra Unicode nói chung và case sensitivity/trim, nhưng không so sánh hai chuỗi Unicode tương đương về mặt hiển thị nhưng khác biểu diễn code point (NFC/NFD). Có thể AI đã xem Unicode như bài kiểm tra ký tự/encoding đầu vào, chưa xét canonical normalization trước khi lookup coupon. Đây là blind spot sâu hơn so với test Unicode tổng quát."
+  },
+  {
+    "id": "COUPON-EXT-008",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "EXT",
+    "technique": "Concurrency / Stateful",
+    "sec_id": "FR-09 C5",
+    "title": "Hai request apply-coupon đồng thời khi user còn đúng một lượt quota",
+    "precondition": "User có usage_count = max_uses_per_user - 1 cho coupon fixture; xác minh usage_count ngay trước test. Gửi hai request giống nhau đến POST /api/apply-coupon gần như đồng thời; ghi nhận correlation/request time và usage_count sau khi hoàn tất. Không chạy chung với test khác dùng cùng user/coupon.",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Ghi nhận response của cả hai request và usage_count trước/sau. Chưa thể khẳng định endpoint phải cho một hay hai request thành công vì chưa xác định apply-coupon có mutate quota hay không. Nếu endpoint mutate quota, cần điều tra atomicity và không để usage vượt max; nếu read-only, xác minh không phát sinh side effect.",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C5; atomicity/concurrency và side effect của apply-coupon chưa được xác định",
+    "priority": "High",
+    "source": "PHASE3-EXTEND",
+    "verdict": "PENDING REVIEW",
+    "reviewer_note": "Exploratory concurrency probe. Phải chạy riêng, có reset/fixture và ghi nhận usage_count. Chỉ kết luận race condition sau khi xác minh endpoint có ghi quota hoặc có bước commit liên quan.",
+    "ai_miss_reason": "Bộ STATE ban đầu kiểm tra quota theo chuỗi tuần tự (usage_count = 0, max-1, max) và cách ly User A/B, nhưng không có hai request chạy đồng thời. Đáng chú ý, concurrency × quota đã được đề cập ở Cross-Parameter Bước 1 nhưng không được hiện thực hóa thành test case. Có thể AI đã chuyển hóa stateful rules thành kiểm tra tuần tự, bỏ sót race condition/atomicity khi hai request cùng quan sát một lượt quota còn lại."
   }
 ]
