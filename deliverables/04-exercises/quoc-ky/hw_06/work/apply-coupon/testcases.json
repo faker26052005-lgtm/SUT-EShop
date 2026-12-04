@@ -26,8 +26,8 @@
     "spec_ref": "api_specification.md §5.1 (L153-163); SRS FR-09 (L124, L132)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Phép tính 10% của 500.000 = 50.000, final = 450.000 là nhất quán với dữ liệu seed. Cần xác định/reset user và xác minh usage_count trước khi chạy; kiểm tra user_token ↔ user_id. HTTP 200 chỉ là hypothesis, không phải contract đã xác nhận."
   },
   {
     "id": "COUPON-FUNC-002",
@@ -56,8 +56,8 @@
     "spec_ref": "api_specification.md §5.1 (L153-163); SRS FR-09 (L125, L133)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Phép tính fixed 50.000; final = 550.000 hợp lý. Bổ sung cách tạo/reset user và xác minh quota BIGBUY trước request. Giữ HTTP status là SPEC-UNCLEAR."
   },
   {
     "id": "COUPON-FUNC-003",
@@ -86,8 +86,8 @@
     "spec_ref": "api_specification.md §5.1 (L153-163); SRS FR-09 (L125, L134)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Phép tính fixed 100.000; final = 250.000 hợp lý. Bổ sung cách xác minh usage_count < 2 và baseline user; giữ HTTP status là SPEC-UNCLEAR."
   },
   {
     "id": "COUPON-FUNC-004",
@@ -116,8 +116,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L133)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Đúng mục tiêu kiểm tra C3: 350.000 < min BIGBUY 500.000. Đây là business rejection, không phải input domain-invalid. Expected HTTP status/error schema chưa có contract; precondition cần xác minh BIGBUY active/còn hạn và quota không phải yếu tố gây fail."
   },
   {
     "id": "COUPON-FUNC-005",
@@ -146,8 +146,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L132)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Giá trị 299.999 phù hợp BVA dưới ngưỡng SAVE10. Business outcome từ C3 là không đủ min_order_amount; HTTP status/body lỗi cụ thể chưa được quy định. Xác minh coupon active/còn hạn và quota hợp lệ để cô lập C3."
   },
   {
     "id": "COUPON-FUNC-006",
@@ -176,8 +176,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L124, L132)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Giá trị đúng ngưỡng 300.000 phù hợp BVA; C3 dùng điều kiện >= nên business outcome là đủ ngưỡng. Phép tính 10% = 30.000. Cần đảm bảo usage_count còn lượt; HTTP 200 vẫn chỉ là hypothesis."
   },
   {
     "id": "COUPON-FUNC-007",
@@ -206,8 +206,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L124, L132)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "Giá trị 300.001 đúng BVA trên ngưỡng. Phép tính tạo 30.000,1 nên không thể assertion một giá trị discount/final cụ thể khi rounding chưa rõ. Ghi nhận raw response và kiểu số; tách rounding behavior thành SPEC-UNCLEAR/điều tra riêng."
   },
   {
     "id": "COUPON-FUNC-008",
@@ -236,8 +236,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L133)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Giá trị 499.999 phù hợp BVA dưới ngưỡng BIGBUY. Business outcome là không đủ min_order_amount theo C3; không áp đặt HTTP status/error schema. Xác minh các điều kiện coupon khác đều hợp lệ."
   },
   {
     "id": "COUPON-FUNC-009",
@@ -266,8 +266,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L125, L133)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Giá trị đúng ngưỡng BIGBUY 500.000; C3 >= cho phép qua điều kiện minimum. Fixed discount 50.000, final 450.000. Xác minh quota và coupon state; HTTP 200 chưa được spec xác nhận."
   },
   {
     "id": "COUPON-FUNC-010",
@@ -296,8 +296,8 @@
     "spec_ref": "SRS FR-09 C3 (L118, L125, L133)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Giá trị 500.001 phù hợp BVA trên ngưỡng. Fixed discount 50.000 và final 450.001 nhất quán. Xác minh quota/state; HTTP 200 chưa phải contract."
   },
   {
     "id": "COUPON-FUNC-011",
@@ -326,8 +326,8 @@
     "spec_ref": "SRS FR-09 C1 (L116)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Mục tiêu kiểm tra coupon không tồn tại là hợp lý. Đảm bảo NOTFOUND thực sự không tồn tại trước test và không bị tạo bởi test khác. Chỉ assert business rejection; phân biệt message/status với coupon inactive vẫn SPEC-UNCLEAR."
   },
   {
     "id": "COUPON-FUNC-012",
@@ -337,7 +337,7 @@
     "technique": "NEG",
     "sec_id": "",
     "title": "Mã giảm giá tồn tại nhưng không hoạt động (is_active = 0)",
-    "precondition": "User đăng nhập hợp lệ; có mã INACTIVE_CODE trong CSDL với is_active = 0",
+    "precondition": "User đăng nhập hợp lệ; fixture/setup tái lập tạo mã INACTIVE_CODE trong CSDL với is_active = 0 và xác minh trạng thái is_active = 0 trước khi gọi request (lưu ý: API spec §6.4 không có endpoint set is_active=0, cần DB fixture hoặc đánh dấu blocked nếu không setup được)",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -351,13 +351,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối áp dụng vì mã không hoạt động (phân biệt với NOTFOUND là SPEC-UNCLEAR)",
+    "expected_body": "Từ chối áp dụng vì mã không hoạt động (C1); giữ việc phân biệt response với NOTFOUND dưới dạng observation, không giả định backend phân biệt",
     "expected_schema": "",
     "spec_ref": "SRS FR-09 C1 (L116)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "INACTIVE_CODE không có trong seed được nêu. Cần fixture/setup có thể tái lập để tạo coupon tồn tại nhưng is_active=0, rồi xác minh trạng thái trước request. Không giả định backend phân biệt response với NOTFOUND; giữ phần phân biệt như observation."
   },
   {
     "id": "COUPON-FUNC-013",
@@ -386,8 +386,8 @@
     "spec_ref": "SRS FR-09 C2 (L117, L135)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "EXPIRED 2020-01-01 là dữ liệu đủ cũ để kiểm tra coupon đã hết hạn. Xác minh ngày hiện tại/timezone và coupon còn tồn tại/active; đây không phải expiration-boundary test. HTTP/error schema chưa rõ."
   },
   {
     "id": "COUPON-FUNC-014",
@@ -416,8 +416,8 @@
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "Case sensitivity chưa được quy định. Test phù hợp để quan sát normalization; không đặt expected pass/fail cố định. Ghi nhận response và đối chiếu với code/implementation sau khi chạy."
   },
   {
     "id": "COUPON-FUNC-015",
@@ -446,8 +446,8 @@
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "Trim khoảng trắng chưa được quy định. Giữ như exploratory; không mặc định phải trim hoặc reject. Đảm bảo chỉ thay đổi whitespace, các điều kiện coupon khác hợp lệ."
   },
   {
     "id": "COUPON-FUNC-016",
@@ -476,8 +476,8 @@
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Chuỗi rỗng là input robustness/validation case hợp lý. Spec hiện chỉ mô tả code là string, chưa xác nhận required/non-empty hay error status. Expected nên là quan sát không crash/không xử lý nhầm thành coupon hợp lệ, không tự áp đặt schema lỗi."
   },
   {
     "id": "COUPON-FUNC-017",
@@ -506,8 +506,8 @@
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Null khác với empty string và missing; giữ thành case riêng. Spec chưa nói nullable/required. Chỉ assert xử lý an toàn, không 500 nếu đó là robustness objective; status/body cụ thể chưa rõ."
   },
   {
     "id": "COUPON-FUNC-018",
@@ -535,8 +535,8 @@
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Missing code là trường hợp khác null/empty. Requiredness chưa được contract xác nhận rõ; đánh dấu validation hypothesis/observation, không khẳng định status hoặc error body."
   },
   {
     "id": "COUPON-FUNC-019",
@@ -565,8 +565,8 @@
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Sai kiểu code (number thay string) là robustness/type validation probe. Contract mô tả string nên kỳ vọng không xử lý như mã hợp lệ; status/error schema chưa xác định."
   },
   {
     "id": "COUPON-FUNC-020",
@@ -575,7 +575,7 @@
     "group": "FUNC",
     "technique": "NEG",
     "sec_id": "",
-    "title": "Coupon code chứa Unicode tiếng Việt và chuỗi quá dài (> 255 ký tự)",
+    "title": "Coupon code chứa ký tự Unicode tiếng Việt (GIẢM_GIÁ_10)",
     "precondition": "User đăng nhập hợp lệ",
     "method": "POST",
     "path": "/api/apply-coupon",
@@ -585,18 +585,48 @@
       "X-Student-Id": "{{student_id}}"
     },
     "body": {
-      "code": "GIẢM_GIÁ_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "code": "GIẢM_GIÁ_10",
       "total_amount": 500000,
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không crash 500; từ chối hợp lệ",
+    "expected_body": "Không crash 500; từ chối mã không tồn tại/không hợp lệ một cách an toàn",
     "expected_schema": "",
     "spec_ref": "api_specification.md §5.1 (L159)",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Đang gộp Unicode và oversized string thành hai mục tiêu. Tách thành hai test cases. Không dùng >255 như boundary vì spec không quy định max length; oversized chỉ là robustness probe với độ dài được ghi rõ, không khẳng định 255 là giới hạn."
+  },
+  {
+    "id": "COUPON-FUNC-030",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Robustness probe: Coupon code là chuỗi quá dài (300 ký tự)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Robustness probe với độ dài 300 ký tự (spec không quy định max length): không crash 500, từ chối hoặc xử lý an toàn",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "Low",
+    "source": "AI",
+    "verdict": "REVISE (Split from COUPON-FUNC-020)",
+    "reviewer_note": "Tách từ COUPON-FUNC-020 theo review: kiểm tra oversized string 300 ký tự như robustness probe, không khẳng định 255 là giới hạn spec."
   },
   {
     "id": "COUPON-FUNC-021",
@@ -625,8 +655,8 @@
     "spec_ref": "api_specification.md §5.1 (L160)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "total_amount=0 là boundary/domain probe. Spec hiện mô tả number và C3 min order; không có quy tắc positivity được xác nhận riêng. Nên phân biệt fail do C3 với validation domain; không khẳng định zero bị reject bởi schema nếu chưa có căn cứ."
   },
   {
     "id": "COUPON-FUNC-022",
@@ -655,8 +685,8 @@
     "spec_ref": "api_specification.md §5.1 (L160)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "total_amount=-1 là negative-domain probe. Không thấy contract xác nhận positivity/range; giữ như exploratory validation. Đảm bảo mục tiêu không bị lẫn với C3 (min order) và ghi nhận behavior thực tế."
   },
   {
     "id": "COUPON-FUNC-023",
@@ -680,13 +710,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối hoặc xử lý nhất quán theo spec (SPEC-UNCLEAR)",
+    "expected_body": "Quan sát backend thực hiện strict type rejection (từ chối chuỗi \"500000\") hay implicit type coercion (ép kiểu sang 500000) — ghi nhận hành vi thực tế",
     "expected_schema": "",
     "spec_ref": "api_specification.md §5.1 (L160)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "String \"500000\" khác number 500000; hợp lý để kiểm tra type coercion. Expected hiện để mở là phù hợp, nhưng nên xác định rõ test quan sát strict rejection hay coercion, không chấp nhận cả hai như một pass criterion duy nhất."
   },
   {
     "id": "COUPON-FUNC-024",
@@ -714,8 +744,8 @@
     "spec_ref": "api_specification.md §5.1 (L160)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Missing total_amount là trường hợp riêng với null/wrong type. Spec mô tả field nhưng requiredness/error contract cần xác nhận; expected không 500 có thể là robustness assertion, còn status/body để observation."
   },
   {
     "id": "COUPON-FUNC-025",
@@ -744,8 +774,8 @@
     "spec_ref": "api_specification.md §5.1 (L161)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "user_id=0 là giá trị boundary nhưng miền ID hợp lệ chưa được đặc tả là số dương. Không gắn nhãn chắc chắn ngoài domain; ghi nhận behavior. Nên tách type/domain validation khỏi identity consistency."
   },
   {
     "id": "COUPON-FUNC-026",
@@ -754,8 +784,8 @@
     "group": "FUNC",
     "technique": "NEG",
     "sec_id": "",
-    "title": "user_id không tồn tại trong CSDL (999999)",
-    "precondition": "User đăng nhập hợp lệ; user_id 999999 không tồn tại",
+    "title": "user_id không tồn tại trong CSDL (999999) — cô lập existence check với JWT mismatch",
+    "precondition": "User đăng nhập hợp lệ ({{user_token}} thuộc user đang tồn tại, ví dụ id=1); user_id 999999 được xác minh không tồn tại trong CSDL. Lưu ý: nếu backend ràng buộc user_id === JWT user, kết quả có thể phản ánh identity mismatch thay vì existence check",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -769,13 +799,13 @@
       "user_id": 999999
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Quan sát xử lý user_id không tồn tại (SPEC-UNCLEAR)",
+    "expected_body": "Quan sát xử lý user_id không tồn tại và phân biệt với lỗi lệch danh tính JWT (SPEC-UNCLEAR)",
     "expected_schema": "",
     "spec_ref": "api_specification.md §5.1 (L161)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "User không tồn tại cần cô lập với JWT mismatch. Hiện precondition chỉ nói user_id 999999 không tồn tại nhưng JWT user vẫn là {{user_token}}; xác minh token thuộc một user khác đang tồn tại và nêu rõ mục tiêu là existence check. Nếu backend ràng buộc user_id với JWT, kết quả có thể bị nhiễu bởi identity mismatch."
   },
   {
     "id": "COUPON-FUNC-027",
@@ -800,8 +830,8 @@
     "spec_ref": "api_specification.md §5.1",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Sai Content-Type là request parsing/media-type probe hợp lý. Body đang là raw JSON text nhưng headers cần thể hiện chính xác text/plain; expected không 500/không xử lý sai là robustness, status cụ thể chưa được contract xác nhận."
   },
   {
     "id": "COUPON-FUNC-028",
@@ -820,14 +850,14 @@
       "X-Student-Id": "{{student_id}}"
     },
     "body": "{\"code\":\"SAVE10\",\"total_amount\":500000,",
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Trả về lỗi cú pháp JSON (400), không lộ stack trace",
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 400)",
+    "expected_body": "Từ chối JSON sai cú pháp (Hypothesis: 400); không crash 500 và không lộ stack trace",
     "expected_schema": "",
     "spec_ref": "api_specification.md §5.1",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Malformed JSON là parser-level case; body hiện không hợp lệ có chủ đích. Expected ghi HTTP 400 như chắc chắn nhưng status/error contract chưa được xác nhận. Chuyển 400 thành hypothesis hoặc observation; giữ assertion không crash/không lộ stack trace nếu phù hợp."
   },
   {
     "id": "COUPON-FUNC-029",
@@ -858,8 +888,8 @@
     "spec_ref": "api_specification.md §5.1; SRS FR-09",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "Extra properties không mặc định phải bị reject; mục tiêu kiểm tra server không tin discount_value/final_amount do client gửi là hợp lý. Expected calculation chỉ hợp lệ nếu request được chấp nhận và server dùng rule SAVE10. Xác định đây là mass-assignment/client-controlled-field probe, không phải contract assertion."
   },
   {
     "id": "COUPON-STATE-001",
@@ -869,7 +899,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Kiểm tra side-effect bộ đếm khi chỉ gọi apply-coupon (chưa checkout)",
-    "precondition": "1. Reset/seed user mới có usage_count = 0 với SAVE10 (max=1); 2. Gọi POST /api/apply-coupon lần 1 với SAVE10",
+    "precondition": "1. Reset/seed user mới và xác minh usage_count = 0 với SAVE10 (max=1) trước test; 2. Gửi POST /api/apply-coupon lần 1 với SAVE10; 3. Kiểm tra lại usage_count (hoặc gửi lần 2 cùng SAVE10) và đọc lại usage_count sau request",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -883,13 +913,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Quan sát lần 2 vẫn thành công (chỉ checkout mới tăng lượt) hay bị từ chối (apply-coupon tự tăng lượt) — chốt SPEC-UNCLEAR",
+    "expected_body": "Quan sát và xác minh bằng dữ liệu thực tế: apply-coupon có tự tăng usage_count hay giữ nguyên (chỉ POST /api/checkout mới tăng lượt)",
     "expected_schema": "",
     "spec_ref": "api_specification.md §5.1 (L155); SRS FR-09 C5 (L120)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Lỗi cấu trúc: precondition chỉ gọi lần 1 nhưng expected yêu cầu quan sát lần 2. Bổ sung chuỗi: đọc usage_count trước → request 1 → đọc lại → request 2 → đọc lại. Không kết luận trước apply-coupon hay checkout là nơi tăng usage; phải xác minh side effect bằng nguồn dữ liệu đáng tin cậy."
   },
   {
     "id": "COUPON-STATE-002",
@@ -899,7 +929,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Từ chối SAVE10 (max = 1) khi user đã dùng hết lượt qua checkout",
-    "precondition": "1. Đăng nhập user, thêm SP vào giỏ (POST /api/cart); 2. Thanh toán đơn có dùng SAVE10 (POST /api/checkout) -> usage_count = 1",
+    "precondition": "1. Reset/seed dữ liệu sạch; 2. Thêm SP vào giỏ (POST /api/cart) và gọi POST /api/checkout dùng SAVE10; 3. Xác minh checkout thành công và usage_count thực tế = 1 (đạt max_uses_per_user = 1) trước khi gọi apply-coupon",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -918,8 +948,8 @@
     "spec_ref": "SRS FR-09 C5 (L120, L132)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Precondition giả định checkout thành công làm usage_count=1 nhưng không có bước xác minh. Bổ sung kiểm tra checkout result và usage_count trước/sau; cô lập trạng thái quota=1 trước khi gọi apply-coupon. Xác minh endpoint /api/checkout và quy trình reset/seed có tồn tại."
   },
   {
     "id": "COUPON-STATE-003",
@@ -929,7 +959,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Chấp nhận VIP100 (max = 2) tại biên usage_count = max - 1 (1 < 2)",
-    "precondition": "1. User hoàn tất 1 đơn dùng VIP100 (POST /api/checkout) -> usage_count = 1",
+    "precondition": "1. Xác minh VIP100 active/còn hạn; 2. User hoàn tất 1 đơn dùng VIP100 (POST /api/checkout) và xác minh checkout thành công, usage_count thực tế = 1 (< 2) trước khi gọi apply-coupon",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -948,8 +978,8 @@
     "spec_ref": "SRS FR-09 C5 (L120, L134)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Cần chứng minh checkout lần đầu đã thành công và usage_count thực tế =1 trước request. Nếu usage count chỉ tăng ở checkout, đây là setup dependency; không ghi giá trị như giả định. VIP100 phải active/còn hạn và các điều kiện khác hợp lệ."
   },
   {
     "id": "COUPON-STATE-004",
@@ -959,7 +989,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Từ chối VIP100 (max = 2) khi đã dùng đủ 2/2 lượt",
-    "precondition": "1. User hoàn tất 2 đơn dùng VIP100 (POST /api/checkout x 2) -> usage_count = 2",
+    "precondition": "1. Reset/seed dữ liệu sạch; 2. User hoàn tất 2 đơn riêng biệt dùng VIP100 (POST /api/checkout x 2, tránh duplicate/rollback) và xác minh cả 2 checkout thành công, usage_count thực tế = 2 trước khi gọi apply-coupon",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -978,8 +1008,8 @@
     "spec_ref": "SRS FR-09 C5 (L120, L134)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Cần chứng minh hai checkout thành công và usage_count thực tế =2 trước request. Kiểm soát rollback/duplicate checkout và reset data; nếu không, kết quả không tái lập. HTTP status vẫn chưa rõ."
   },
   {
     "id": "COUPON-STATE-005",
@@ -1008,8 +1038,8 @@
     "spec_ref": "SRS FR-09 C5 (L120)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Mục tiêu kiểm tra quota per-user là hợp lý. Precondition phải xác minh A thực sự đã dùng hết và B có usage_count=0; userB_token và userB_id phải cùng một identity. Tránh suy ra kết quả chỉ từ lịch sử A; giữ status 200 là hypothesis."
   },
   {
     "id": "COUPON-STATE-006",
@@ -1019,7 +1049,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Từ chối coupon sau khi Admin xóa (Active -> Deleted)",
-    "precondition": "1. Admin tạo mã tạm TMPCOUPON (POST /api/admin/coupons); 2. Admin xóa mã TMPCOUPON (DELETE /api/admin/coupons/:id)",
+    "precondition": "1. Đối chiếu api_specification.md §6.4 (L202-214): Admin tạo mã tạm TMPCOUPON (POST /api/admin/coupons); 2. Admin xóa mã TMPCOUPON (DELETE /api/admin/coupons/:id); 3. Xác minh mã đã ở trạng thái deleted/không còn trong danh sách (GET /api/coupons) trước khi gọi apply-coupon",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -1038,8 +1068,8 @@
     "spec_ref": "api_specification.md §6.4 (L202-214); SRS FR-09 C1",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Dependency POST/DELETE /api/admin/coupons chưa được chứng minh chỉ từ workbook. Đối chiếu API spec §6.4 trước khi thực thi; nếu endpoint không có hoặc không được phép dùng, giữ exploratory/dependency-blocked và tạo fixture qua cách được hỗ trợ. Xác minh deleted state trước apply request."
   },
   {
     "id": "COUPON-SEC-001",
@@ -1067,8 +1097,8 @@
     "spec_ref": "SRS FR-09 C4 (L119), SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Thiếu Authorization là auth negative case đúng hướng. Business data/token placeholders cần được setup nhưng không gửi Authorization. 401/403 chỉ là các khả năng, không phải expected status đã xác nhận; assert request không được xử lý như authenticated."
   },
   {
     "id": "COUPON-SEC-002",
@@ -1077,8 +1107,8 @@
     "group": "SEC",
     "technique": "SEC",
     "sec_id": "SEC-02",
-    "title": "Header Authorization sai scheme hoặc Bearer rỗng",
-    "precondition": "Gửi Authorization: Bearer (rỗng)",
+    "title": "Header Authorization có Bearer rỗng (Authorization: Bearer )",
+    "precondition": "Gửi Authorization: Bearer  (thiếu token sau Bearer)",
     "method": "POST",
     "path": "/api/apply-coupon",
     "headers": {
@@ -1091,14 +1121,44 @@
       "total_amount": 500000,
       "user_id": "{{user_id}}"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối truy cập (401/403), không lộ stack trace",
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 401/403)",
+    "expected_body": "Từ chối truy cập (Hypothesis: 401/403), không lộ stack trace",
     "expected_schema": "",
     "spec_ref": "SRS SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Title nói sai scheme hoặc Bearer rỗng nhưng header thực tế chỉ test Bearer rỗng. Tách thành hai cases: Authorization: Basic ... và Authorization: Bearer (empty). Expected status 401/403 để hypothesis/observation, không gộp hai biến thể."
+  },
+  {
+    "id": "COUPON-SEC-010",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Header Authorization sai scheme (Authorization: Basic dGVzdDp0ZXN0)",
+    "precondition": "Gửi Authorization với scheme Basic thay vì Bearer",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dGVzdDp0ZXN0",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 401/403)",
+    "expected_body": "Từ chối truy cập sai auth scheme (Hypothesis: 401/403), không lộ stack trace",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "REVISE (Split from COUPON-SEC-002)",
+    "reviewer_note": "Tách từ COUPON-SEC-002 theo review: kiểm tra riêng biến thể sai scheme (Basic) độc lập với Bearer rỗng."
   },
   {
     "id": "COUPON-SEC-003",
@@ -1127,8 +1187,8 @@
     "spec_ref": "SRS SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Token malformed là case độc lập hợp lý. Dùng token rác cố định, đảm bảo không vô tình hợp lệ; 401/403 là hypothesis vì status chưa được contract xác nhận. Ghi nhận không được xử lý như user authenticated."
   },
   {
     "id": "COUPON-SEC-004",
@@ -1157,8 +1217,8 @@
     "spec_ref": "SRS SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Tampered signature là case hợp lý và khác malformed token. Đảm bảo chỉ sửa signature/payload theo cách có kiểm soát, giữ cấu trúc token parseable để cô lập kiểm tra chữ ký. 401/403 chưa được xác nhận."
   },
   {
     "id": "COUPON-SEC-005",
@@ -1187,8 +1247,8 @@
     "spec_ref": "SRS SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Expired JWT là auth case hợp lý. Cần tạo token hết hạn thực sự theo clock server, lưu ý clock skew; 401/403 chỉ là hypothesis. Không để coupon/quota failure che khuất auth result."
   },
   {
     "id": "COUPON-SEC-006",
@@ -1217,8 +1277,8 @@
     "spec_ref": "SRS SEC-02 (L279), FR-09 C4/C5",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "Quan trọng cho BOLA/IDOR nhưng user_id trong body và identity source chưa được làm rõ. Thiết lập A và B tồn tại, cả hai có quota state được biết; ghi nhận liệu A có thể tiêu thụ quota/áp dụng dưới danh tính B. Không kết luận policy hoặc status trước khi xác minh contract/implementation."
   },
   {
     "id": "COUPON-SEC-007",
@@ -1242,13 +1302,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối mã không hợp lệ (400/404), không trả 500 hoặc echo HTML thô",
+    "expected_body": "Probe XSS (SRS SEC-04 L281 xác nhận yêu cầu escape trên UI): không trả 500, không xử lý như mã hợp lệ, và không phản chiếu HTML thô nguy hiểm nếu có echo trong response",
     "expected_schema": "",
     "spec_ref": "SRS SEC-04 (L281)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Cần xác minh SEC-04 trong SRS thực sự là requirement liên quan XSS trước khi giữ mapping. Payload code là probe, không đủ để kết luận XSS nếu API chỉ trả text và không có rendering context. Không khẳng định 400/404; kiểm tra không thực thi/không phản chiếu HTML nguy hiểm ở consumer nếu có."
   },
   {
     "id": "COUPON-SEC-008",
@@ -1277,8 +1337,8 @@
     "spec_ref": "SRS SEC-05 (L282)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "SQLi probe phù hợp SEC-05 theo mapping workbook. Expected nên là không bypass lookup/eligibility và không rò rỉ DB error; status không cần cố định. Đảm bảo payload được gửi đúng JSON string và kết quả không bị nhầm với coupon-not-found thông thường."
   },
   {
     "id": "COUPON-SEC-009",
@@ -1302,13 +1362,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trích xuất dữ liệu CSDL khác; không lỗi 500 SQL syntax",
+    "expected_body": "Khác SEC-008 (tautology thuần): kiểm tra payload gắn prefix hợp lệ kèm comment SQL (--). Không trích xuất dữ liệu CSDL, không bypass kiểm tra mã và không lỗi 500 SQL syntax",
     "expected_schema": "",
     "spec_ref": "SRS SEC-05 (L282)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "reviewer_note": "Probe comment/tautology hữu ích nhưng gần mục tiêu SEC-008; nêu rõ khác biệt payload và attack surface để tránh trùng lặp. Không trích xuất dữ liệu/không bypass là security oracle; không khẳng định một status cụ thể."
   },
   {
     "id": "COUPON-SCHEMA-001",
@@ -1332,13 +1392,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
-    "expected_body": "tv4.validate(json, schema) === true; final_amount === total_amount - discount_amount",
-    "expected_schema": "{\"type\":\"object\",\"required\":[\"discount_amount\",\"final_amount\"],\"properties\":{\"discount_amount\":{\"type\":\"number\",\"minimum\":0},\"final_amount\":{\"type\":\"number\",\"minimum\":0}},\"additionalProperties\":true}",
+    "expected_body": "Spec xác nhận JSON chứa discount_amount và final_amount (number) và final_amount === total_amount - discount_amount (FR-09, SAVE10 trên 500000 cho số nguyên). Các ràng buộc minimum: 0 và additionalProperties: true là hypothesis cần đối chiếu thêm",
+    "expected_schema": "{\"type\":\"object\",\"required\":[\"discount_amount\",\"final_amount\"],\"properties\":{\"discount_amount\":{\"type\":\"number\"},\"final_amount\":{\"type\":\"number\"}}}",
     "spec_ref": "api_specification.md §5.1 (L155); SRS FR-09 (L124-126)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Schema tự định nghĩa required fields, minimum=0 và additionalProperties=true chưa được xác nhận bởi API contract. Chỉ assertion những field/type/relationship được spec xác nhận; các phần khác phải đánh dấu hypothesis. Công thức final_amount cần kiểm tra theo rule và rounding đã xác nhận, không mặc định áp dụng cho mọi trường hợp."
   },
   {
     "id": "COUPON-SCHEMA-002",
@@ -1367,8 +1427,8 @@
     "spec_ref": "api_specification.md §5.1; GEMINI.md §3",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "EXPLORATORY",
+    "reviewer_note": "Response Content-Type check hữu ích nhưng workbook chưa chỉ ra contract áp dụng cho mọi success/error response. Giữ như API consistency/security observation; không coi application/json cho mọi lỗi là requirement nếu GEMINI.md chỉ là hướng dẫn harness."
   },
   {
     "id": "COUPON-SCHEMA-003",
@@ -1392,13 +1452,13 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Body là JSON object hợp lệ, không chứa key stack, trace, sql, password, secret",
+    "expected_body": "Tách 3 kiểm tra: (1) Nếu response là JSON thì phải parse được hợp lệ; (2) Không rò rỉ stack, trace, sql, password, secret; (3) Error schema cụ thể chưa được spec định nghĩa (không giả định bắt buộc phải là JSON object)",
     "expected_schema": "",
     "spec_ref": "SRS SEC-05 (L282); GEMINI.md §2",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Trộn JSON parseability, error schema và information disclosure. Tách assertions: parseable response (nếu JSON được trả), không lộ stack/SQL/secrets, và schema structure chỉ khi contract có định nghĩa. \"Body là JSON object\" chưa được chứng minh bởi spec."
   },
   {
     "id": "COUPON-SCHEMA-004",
@@ -1422,12 +1482,12 @@
       "user_id": "{{user_id}}"
     },
     "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
-    "expected_body": "pm.response.responseTime < 2000 (ngưỡng từng request trong Postman)",
+    "expected_body": "[OUT OF SCOPE - loại khỏi bộ functional/schema] Performance assertion đơn request không chứng minh SLA P95 < 2000ms; chỉ chuyển sang performance suite nếu có SLA chính thức",
     "expected_schema": "",
     "spec_ref": "GEMINI.md §3",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "OUT OF SCOPE",
+    "reviewer_note": "Đây là performance assertion đơn request, không phải schema test và không chứng minh SLA P95 < 2000ms. Loại khỏi bộ API functional/schema; chỉ chuyển sang performance suite nếu có SLA được xác nhận và thiết kế đo phân phối đủ mẫu."
   }
 ]
