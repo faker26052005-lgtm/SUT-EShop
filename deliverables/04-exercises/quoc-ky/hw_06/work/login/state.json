@@ -7,8 +7,8 @@
   "sec": ["SEC-01", "SEC-02", "SEC-05"],
   "student_id": "23120138",
   "base_url": "http://localhost:3000",
-  "approved_steps": [0, 1],
-  "current_step": 2,
+  "approved_steps": [0, 1, 2, 3],
+  "current_step": 4,
   "spec_unclear": [
     "Input: Email case sensitivity and leading/trailing whitespace trimming",
     "Input: Password leading/trailing whitespace trimming",

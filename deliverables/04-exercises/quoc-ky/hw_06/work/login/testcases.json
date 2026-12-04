@@ -1,1 +1,863 @@
-[]
+[
+  {
+    "id": "LOGIN-FUNC-001",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Đăng nhập thành công với tài khoản user seed",
+    "precondition": "Tài khoản test@eshop.com tồn tại và đang ở trạng thái Normal (không bị khóa)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Trả về JWT token và object user (không lộ password). Side-effect: dùng token gọi GET /api/users/me thành công",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §1.2 (L32); SRS §1 (L24), FR-02 (L43)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-002",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Đăng nhập thành công với tài khoản admin seed",
+    "precondition": "Tài khoản admin@eshop.com tồn tại và đang ở trạng thái Normal (không bị khóa)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!"
+    },
+    "expected_status": 200,
+    "expected_body": "Trả về JWT token và object user có role admin (không lộ password). Side-effect: dùng token gọi GET /api/users/me thành công",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §1.2 (L32); SRS §1 (L23), FR-02 (L43)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-003",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Đăng nhập thất bại khi email đúng định dạng nhưng chưa đăng ký",
+    "precondition": "Email notfound@eshop.com chưa tồn tại trong CSDL",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "notfound@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối đăng nhập, không trả token, thông báo lỗi không lộ việc email chưa tồn tại",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-004",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Đăng nhập thất bại khi email tồn tại nhưng sai mật khẩu (lần 1)",
+    "precondition": "Tài khoản test@eshop.com đang ở trạng thái Normal (failed_attempts = 0)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPass123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối đăng nhập, không trả token, không lộ nguyên nhân. Side-effect: bộ đếm sai tăng +1 đơn vị (1), chưa bị khóa",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L41-42) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-005",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Kiểm chứng xử lý email viết hoa toàn bộ (TEST@ESHOP.COM)",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "TEST@ESHOP.COM",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "SPEC-UNCLEAR (kiểm chứng case-sensitivity của email trên SUT)",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-006",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Kiểm chứng xử lý email có khoảng trắng đầu/cuối",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": " test@eshop.com ",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "SPEC-UNCLEAR (kiểm chứng trim email trên SUT)",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-007",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Kiểm chứng xử lý password có khoảng trắng đầu/cuối",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": " Test1234! "
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "SPEC-UNCLEAR (kiểm chứng password không bị trim sai hoặc hành vi thực tế của SUT)",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-008",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Email sai định dạng: thiếu ký tự @",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "testeshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L44) / SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-009",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Email sai định dạng: thiếu phần domain (test@)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L44) / SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-010",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Email sai định dạng: chứa 2 dấu @",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L44) / SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-011",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Thiếu trường bắt buộc email trong JSON body",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §1.2 (L28) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-012",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Thiếu trường bắt buộc password trong JSON body",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §1.2 (L29) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-013",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Trường email là chuỗi rỗng (empty input)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-014",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Trường password là chuỗi rỗng (empty input)",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": ""
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-015",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Trường email có giá trị null",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": null,
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-016",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Trường password có giá trị null",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": null
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-017",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Trường email sai kiểu dữ liệu (number)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": 12345,
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-018",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Trường password sai kiểu dữ liệu (boolean)",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": true
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-019",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Robustness: email chuỗi quá dài (> 255 ký tự)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không crash 500, không lộ stack trace",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Low",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-020",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Unicode tiếng Việt trong email và password",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "nguyễn@eshop.com",
+      "password": "MậtKhẩu123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không lỗi encoding 500",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Low",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-021",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Body chứa trường thừa (role: admin) khi login user thường",
+    "precondition": "Tài khoản test@eshop.com tồn tại với role user",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!",
+      "role": "admin"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Nếu cho login phải giữ nguyên role user, không bị leo thang quyền",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-022",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Sai Content-Type (text/plain) khi gửi JSON body",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "text/plain",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": "{\"email\":\"test@eshop.com\",\"password\":\"Test1234!\"}",
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Kiểm chứng parser xử lý sai media type",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §1.2 (L25) / SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-FUNC-023",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "JSON body malformed (cú pháp JSON không hợp lệ)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": "{\"email\":\"test@eshop.com\",\"password\":",
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Trả lỗi parser, không crash 500 kèm stack trace",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-001",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Đăng nhập đúng sau 2 lần sai liên tiếp (chưa chạm ngưỡng khóa 3)",
+    "precondition": "1. Reset DB / test@eshop.com ở Normal (0); 2. Gọi sai mật khẩu lần 1; 3. Gọi sai mật khẩu lần 2",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Trả về token và user (chứng minh ngưỡng khóa là >= 3, chưa khóa ở lần 2)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L41-42)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-002",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Chạm ngưỡng khóa tài khoản sau đúng 3 lần sai liên tiếp",
+    "precondition": "1. test@eshop.com ở Normal (0); 2. Sai mật khẩu lần 1; 3. Sai mật khẩu lần 2",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPass123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối, không lộ nguyên nhân. Side-effect: tài khoản chuyển sang trạng thái Locked trong 30 giây",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L41-42) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-003",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Đăng nhập với mật khẩu ĐÚNG trong thời gian đang bị khóa (giây 5-10)",
+    "precondition": "1. Đưa test@eshop.com vào Locked (3 lần sai liên tiếp); 2. Chờ ~5 giây (trong cửa sổ 30s)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 200 OK và không cấp token trong lúc đang bị khóa",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-004",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Gửi thêm mật khẩu SAI trong thời gian đang bị khóa 30s",
+    "precondition": "1. Đưa test@eshop.com vào Locked; 2. Trong cửa sổ 30s, chuẩn bị gửi tiếp request sai mật khẩu",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPass123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Vẫn từ chối; quan sát có gia hạn thêm 30s hay giữ nguyên mốc khóa ban đầu",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-005",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Tự mở khóa sau khi hết thời gian tạm khóa 30 giây",
+    "precondition": "1. Đưa test@eshop.com vào Locked; 2. Chờ > 30 giây (31-32s)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Kiểm chứng tự mở khóa sau 30s và đăng nhập thành công (200 OK + token)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-006",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Kiểm chứng reset bộ đếm sau khi hết 30s mở khóa",
+    "precondition": "1. Đưa test@eshop.com vào Locked và chờ > 30s",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPass123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Kiểm chứng lần sai này tính lại từ 1 hay bị khóa lại ngay",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-007",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Kiểm chứng reset bộ đếm khi đăng nhập đúng trước ngưỡng khóa",
+    "precondition": "1. test@eshop.com ở Normal (0); 2. Sai 2 lần -> Đúng 1 lần (200 OK)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPass123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Kiểm chứng lần sai sau khi login đúng có reset về 1 hay cộng dồn thành 3 gây khóa",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-STATE-008",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Kiểm chứng phạm vi Lockout (Account vs IP)",
+    "precondition": "1. Đưa test@eshop.com vào trạng thái Locked",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Kiểm chứng admin@eshop.com vẫn 200 OK (khóa theo account) hay bị chặn (khóa theo IP)",
+    "expected_schema": "",
+    "spec_ref": "SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  }
+]
