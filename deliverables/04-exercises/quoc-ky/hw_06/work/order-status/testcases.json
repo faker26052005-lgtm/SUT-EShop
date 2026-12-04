@@ -24,8 +24,8 @@
     "spec_ref": "api_specification.md §6.2 (L181-182); SRS FR-10, FR-18",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Transition pending→confirmed thuộc tập hợp hợp lệ trong FR-10. Test có precondition và oracle kiểm tra trạng thái lưu. Giữ expected_status=SPEC-UNCLEAR vì spec chưa chốt HTTP code; cần bảo đảm fixture order_pending_id thực sự ở pending và GET xác minh đúng order ID, không chỉ kiểm tra một danh sách chung."
   },
   {
     "id": "ORDER-FUNC-002",
@@ -52,8 +52,8 @@
     "spec_ref": "api_specification.md §6.2 (L181-182); SRS FR-10, FR-18",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Transition confirmed→shipping hợp lệ theo FR-10. Cần fixture order_confirmed_id ở đúng trạng thái trước test; xác minh đúng record sau cập nhật. HTTP status/response body vẫn SPEC-UNCLEAR, không tự gán mã cụ thể."
   },
   {
     "id": "ORDER-FUNC-003",
@@ -80,8 +80,8 @@
     "spec_ref": "api_specification.md §6.2 (L181-182); SRS FR-10, FR-18",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Transition shipping→delivered hợp lệ theo FR-10. Oracle persistence phù hợp. Cần fixture shipping ổn định và xác minh đúng order ID sau request; HTTP status/response schema chưa được spec xác định."
   },
   {
     "id": "ORDER-FUNC-004",
@@ -108,8 +108,8 @@
     "spec_ref": "api_specification.md §6.2 (L181-182); SRS FR-10, FR-18",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Transition pending→canceled được liệt kê hợp lệ trong FR-10. Cần xác nhận fixture và kiểm tra trạng thái DB sau request. Không nên coi nội dung thông báo lỗi/thành công hoặc HTTP code là đã được đặc tả."
   },
   {
     "id": "ORDER-FUNC-005",
@@ -136,18 +136,18 @@
     "spec_ref": "api_specification.md §6.2 (L181-182); SRS FR-10, FR-18",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Transition confirmed→canceled được liệt kê hợp lệ trong FR-10. Cần fixture confirmed riêng hoặc reset trạng thái trước mỗi lần chạy để tránh phụ thuộc thứ tự test; giữ HTTP status là SPEC-UNCLEAR."
   },
   {
     "id": "ORDER-FUNC-006",
     "api": "PUT /api/admin/orders/:id/status",
     "fr": "FR-18",
     "group": "FUNC",
-    "technique": "BVA",
+    "technique": "NEG",
     "sec_id": "",
-    "title": "Candidate boundary :id = 0 (ngoài biên dưới giả định)",
-    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}})",
+    "title": ":id = 0 (Robustness / validation probe)",
+    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); xác nhận đơn hàng id=0 không tồn tại trong DB",
     "method": "PUT",
     "path": "/api/admin/orders/0/status",
     "headers": {
@@ -159,23 +159,23 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối với thông báo lỗi phù hợp; không phát sinh bản ghi mới trong DB",
+    "expected_body": "Từ chối với thông báo lỗi phù hợp (không crash 500); xác minh không cập nhật nhầm record nào và không có side-effect trong DB",
     "expected_schema": "",
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Giá trị 0 chỉ là candidate boundary vì spec chưa xác nhận kiểu/minimum của :id; không đủ căn cứ gọi là ngoài biên. Precondition thiếu xác nhận order 0 không tồn tại và expected 'không phát sinh bản ghi' chưa phải oracle phù hợp nhất. Đổi tên thành robustness/validation probe; xác minh không cập nhật nhầm record và không có side effect."
   },
   {
     "id": "ORDER-FUNC-007",
     "api": "PUT /api/admin/orders/:id/status",
     "fr": "FR-18, FR-10",
     "group": "FUNC",
-    "technique": "BVA",
+    "technique": "EP",
     "sec_id": "",
-    "title": "Candidate boundary :id = 1 (biên dưới giả định)",
-    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); kiểm tra trạng thái đơn id=1 trước khi chạy",
+    "title": "Cập nhật với fixture :id = 1 ở trạng thái pending (Data-dependent probe, không phải BVA)",
+    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); seed hoặc xác nhận trước khi chạy rằng đơn hàng id=1 tồn tại ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/1/status",
     "headers": {
@@ -187,23 +187,23 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Xử lý hợp lệ nếu đơn #1 tồn tại ở pending, hoặc báo lỗi không tìm thấy nếu #1 không tồn tại",
+    "expected_body": "Cập nhật thành công khi đơn #1 ở trạng thái pending; GET /api/admin/orders xác nhận đơn #1 chuyển sang confirmed",
     "expected_schema": "",
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "ID=1 không phải biên dưới đã được xác nhận. Expected hiện phụ thuộc dữ liệu thực tế và còn giả định chỉ hợp lệ nếu order đang pending, trong khi body cố định confirmed. Chọn fixture ID có trạng thái đã biết; nếu giữ ID=1 thì đây là data-dependent probe, không phải BVA."
   },
   {
     "id": "ORDER-FUNC-008",
     "api": "PUT /api/admin/orders/:id/status",
     "fr": "FR-18, FR-10",
     "group": "FUNC",
-    "technique": "BVA",
+    "technique": "EP",
     "sec_id": "",
-    "title": "Candidate boundary :id = 2 (sát trong biên dưới giả định)",
-    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); kiểm tra trạng thái đơn id=2 trước khi chạy",
+    "title": "Cập nhật với fixture :id = 2 ở trạng thái pending (Candidate value probe, không phải BVA)",
+    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); seed hoặc xác nhận trước khi chạy rằng đơn hàng id=2 tồn tại ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/2/status",
     "headers": {
@@ -215,13 +215,13 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Xử lý tương tự :id=1 theo trạng thái thực tế của đơn #2",
+    "expected_body": "Cập nhật thành công khi đơn #2 ở trạng thái pending; GET /api/admin/orders xác nhận đơn #2 chuyển sang confirmed",
     "expected_schema": "",
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "ID=2 cũng chỉ là candidate value, không chứng minh là sát trong biên. Expected 'xử lý tương tự theo trạng thái thực tế' không xác định oracle. Cần fixture và trạng thái ban đầu cụ thể; nếu không có miền ID được đặc tả, bỏ nhãn BVA."
   },
   {
     "id": "ORDER-FUNC-009",
@@ -248,8 +248,8 @@
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Phân biệt đúng ID đúng cú pháp nhưng không tồn tại với ID sai định dạng. Precondition phải bảo đảm 999999 không tồn tại tại thời điểm chạy (không chỉ giả định). Expected từ chối và không tạo/cập nhật record là hợp lý; HTTP code cụ thể vẫn SPEC-UNCLEAR."
   },
   {
     "id": "ORDER-FUNC-010",
@@ -276,8 +276,8 @@
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Giá trị âm là robustness/format probe, không phải EP có biên đã biết. Oracle 'không crash/không side effect' phù hợp ở mức robustness; cần xác minh path được gửi nguyên vẹn và không làm thay đổi bất kỳ order nào. Không áp đặt rằng response nhất thiết phải là 4xx nếu chưa có contract."
   },
   {
     "id": "ORDER-FUNC-011",
@@ -287,7 +287,7 @@
     "technique": "NEG",
     "sec_id": "",
     "title": ":id số thập phân (1.5) (Robustness)",
-    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}})",
+    "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); xác nhận URL /api/admin/orders/1.5/status được gửi nguyên vẹn không bị client chuẩn hóa",
     "method": "PUT",
     "path": "/api/admin/orders/1.5/status",
     "headers": {
@@ -299,13 +299,13 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (không crash 500); không làm thay đổi đơn hàng id=1",
+    "expected_body": "Từ chối (không crash 500); xác minh không cập nhật bất kỳ đơn hàng nào trong DB (bao gồm đơn #1)",
     "expected_schema": "",
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Path chứa dấu chấm có thể được router/path parser xử lý khác dự kiến; cần xác nhận URL thực tế được gửi và không bị client chuẩn hóa. Oracle 'không làm thay đổi order id=1' chưa đủ nếu request có thể map sang route khác. Ghi rõ kiểm tra không cập nhật bất kỳ order nào; phân loại robustness."
   },
   {
     "id": "ORDER-FUNC-012",
@@ -332,8 +332,8 @@
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "ID dạng chữ là probe định dạng hữu ích. Cần xác minh request tới đúng endpoint và không có side effect; không suy diễn mã lỗi cụ thể hoặc thông báo cụ thể."
   },
   {
     "id": "ORDER-FUNC-013",
@@ -360,8 +360,8 @@
     "spec_ref": "api_specification.md §6.2 (L181); SPEC-UNCLEAR",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Số rất lớn là robustness/overflow probe, không phải BVA vì max ID chưa biết. Giá trị hiện tại phù hợp để thử parser/DB boundary; expected nên tập trung không crash, không overflow ngoài kiểm soát và không thay đổi dữ liệu."
   },
   {
     "id": "ORDER-FUNC-014",
@@ -388,8 +388,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Giá trị completed nằm ngoài enum năm trạng thái được nêu trong API spec; precondition pending giúp kiểm tra persistence. Expected từ chối là phù hợp, nhưng status code và error schema vẫn chưa xác định."
   },
   {
     "id": "ORDER-FUNC-015",
@@ -416,8 +416,8 @@
     "spec_ref": "api_specification.md §6.2 (L182); SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Thiếu field status là trường hợp request-schema/field validation riêng biệt. Oracle từ chối và giữ nguyên trạng thái phù hợp; cần xác minh request body chính xác là {} và không nhầm với body rỗng."
   },
   {
     "id": "ORDER-FUNC-016",
@@ -444,8 +444,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Empty string là lớp dữ liệu riêng với missing/null. Giữ case này; xác minh order vẫn pending nếu request bị từ chối. Không khẳng định HTTP code cụ thể."
   },
   {
     "id": "ORDER-FUNC-017",
@@ -472,8 +472,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Whitespace-only khác empty string và hữu ích để kiểm tra trim/validation. Hành vi chính xác còn phụ thuộc normalization chưa được đặc tả; ghi nhận quan sát SUT, không đặt trước kết quả cụ thể ngoài việc không cập nhật sai trạng thái nếu bị từ chối."
   },
   {
     "id": "ORDER-FUNC-018",
@@ -500,8 +500,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Null là JSON value có kiểu riêng, cần giữ tách biệt với missing field và empty string. Oracle persistence phù hợp; HTTP code/error schema chưa được xác định."
   },
   {
     "id": "ORDER-FUNC-019",
@@ -528,8 +528,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Number là sai kiểu so với status string; test hữu ích cho request validation. Cần giữ body JSON number đúng như thiết kế và kiểm tra không thay đổi order."
   },
   {
     "id": "ORDER-FUNC-020",
@@ -556,8 +556,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Boolean là sai kiểu độc lập với number; test hữu ích. Xác minh không có side effect; không suy diễn status code."
   },
   {
     "id": "ORDER-FUNC-021",
@@ -584,8 +584,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Array là JSON composite type không phù hợp với trường status string. Giữ riêng với object để kiểm tra parser/schema behavior; xác minh DB không đổi."
   },
   {
     "id": "ORDER-FUNC-022",
@@ -612,8 +612,8 @@
     "spec_ref": "api_specification.md §6.2 (L182)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Object là JSON composite type không phù hợp với trường status string. Giữ riêng với array; expected từ chối và không thay đổi trạng thái là phù hợp."
   },
   {
     "id": "ORDER-FUNC-023",
@@ -640,8 +640,8 @@
     "spec_ref": "api_specification.md §6.2 (L182); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Case variation là exploratory test cho case-sensitivity chưa được đặc tả. Expected hiện đã để mở, phù hợp; cần ghi lại kết quả quan sát (accept/reject) và trạng thái sau request thay vì mặc định invalid."
   },
   {
     "id": "ORDER-FUNC-024",
@@ -668,8 +668,8 @@
     "spec_ref": "api_specification.md §6.2 (L182); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Leading/trailing whitespace là exploratory test cho trimming chưa được đặc tả. Expected để mở là đúng; cần quan sát SUT và xác minh persistence tương ứng, không khẳng định chắc chắn phải reject."
   },
   {
     "id": "ORDER-FUNC-025",
@@ -696,8 +696,8 @@
     "spec_ref": "api_specification.md §6.2 (L182); SPEC-UNCLEAR",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Chuỗi dài 300 ký tự là robustness probe; giới hạn độ dài chưa được spec xác nhận nên không gọi là BVA. Oracle không crash/không side effect hợp lý; nên lưu ý payload 300 ký tự là giá trị thử nghiệm, không phải max boundary."
   },
   {
     "id": "ORDER-FUNC-026",
@@ -706,7 +706,7 @@
     "group": "FUNC",
     "technique": "NEG",
     "sec_id": "",
-    "title": "status chuỗi Unicode tiếng Việt (Robustness)",
+    "title": "status chuỗi Unicode tiếng Việt có dấu (Robustness / Encoding & Normalization probe)",
     "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); đơn {{order_pending_id}} ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_pending_id}}/status",
@@ -719,13 +719,13 @@
       "status": "đã xác nhận"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (không crash 500); đơn {{order_pending_id}} giữ nguyên pending trong DB",
+    "expected_body": "Từ chối như invalid enum và xử lý UTF-8 an toàn (không crash 500, không lỗi encoding); đơn {{order_pending_id}} giữ nguyên pending trong DB",
     "expected_schema": "",
     "spec_ref": "api_specification.md §6.2 (L182); SPEC-UNCLEAR",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Unicode tiếng Việt chỉ là một biến thể của chuỗi không thuộc enum; giá trị này không kiểm tra Unicode handling sâu nếu chỉ gửi một chuỗi hợp lệ về encoding nhưng invalid domain. Có thể giữ ở Security/Robustness với mục tiêu encoding/normalization rõ ràng, hoặc gộp với invalid enum để tránh test trùng lặp."
   },
   {
     "id": "ORDER-FUNC-027",
@@ -734,7 +734,7 @@
     "group": "FUNC",
     "technique": "NEG",
     "sec_id": "",
-    "title": "Thiếu header Content-Type khi gửi raw JSON",
+    "title": "[HTTP-METADATA] Thiếu header Content-Type khi gửi raw JSON",
     "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); đơn {{order_pending_id}} ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_pending_id}}/status",
@@ -744,13 +744,13 @@
     },
     "body": "{\"status\":\"confirmed\"}",
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Kiểm tra xử lý thiếu Content-Type (không crash 500)",
+    "expected_body": "Ghi nhận hành vi parser của server (parse/ignore/reject, không crash 500); nếu request bị từ chối thì xác minh đơn {{order_pending_id}} giữ nguyên pending trong DB",
     "expected_schema": "",
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Thiếu Content-Type là HTTP metadata test, không nên nằm trong FUNC nếu taxonomy có thể phân loại riêng. Expected hiện chỉ nói 'không crash' nên chưa đủ oracle: cần ghi nhận server parse/ignore/reject và xác minh DB không đổi nếu không xử lý thành công. Không mặc định thiếu header bắt buộc phải bị reject khi contract chưa nói rõ."
   },
   {
     "id": "ORDER-FUNC-028",
@@ -775,8 +775,8 @@
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "text/plain với raw JSON là content-type mismatch hữu ích. Giữ expected ở mức quan sát parser behavior, không crash/không side effect; không yêu cầu cụ thể 415 nếu chưa có contract. Nên phân loại Request Metadata thay vì FUNC thuần."
   },
   {
     "id": "ORDER-FUNC-029",
@@ -801,8 +801,8 @@
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Body rỗng khác JSON object rỗng và malformed JSON; đây là parser/body-presence case riêng. Cần đảm bảo công cụ gửi đúng zero-byte body (không tự gửi {}). Oracle không partial update và trạng thái giữ nguyên phù hợp."
   },
   {
     "id": "ORDER-FUNC-030",
@@ -827,8 +827,8 @@
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "JSON malformed là parser-level test, tách biệt schema validation. Payload hiện thiếu dấu đóng } nên là malformed rõ ràng. Kiểm tra không có partial update và không lộ stack trace; HTTP code chưa được spec xác định."
   },
   {
     "id": "ORDER-FUNC-031",
@@ -855,8 +855,8 @@
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "JSON array là JSON hợp lệ về cú pháp nhưng sai top-level shape nếu API yêu cầu object. Đây là test tốt cho schema/parser layer; nên bổ sung riêng JSON scalar/null nếu muốn coverage top-level non-object đầy đủ, không gộp nhầm với malformed JSON."
   },
   {
     "id": "ORDER-FUNC-032",
@@ -884,8 +884,8 @@
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Exploratory mass-assignment/extra-property probe có giá trị. Expected cho phép quan sát reject hoặc ignore, nhưng cần snapshot total_amount trước/sau và kiểm tra các field khác không bị thay đổi; không được biến kết quả reject thành yêu cầu spec nếu chưa có contract."
   },
   {
     "id": "ORDER-STATE-001",
@@ -894,8 +894,64 @@
     "group": "STATE",
     "technique": "STATE",
     "sec_id": "",
-    "title": "Chuỗi chuyển đổi hợp lệ toàn trình pending -> confirmed -> shipping -> delivered",
-    "precondition": "1. User POST /api/cart + POST /api/checkout tạo đơn mới (pending). 2. Admin gọi PUT .../status lần lượt confirmed, shipping, delivered",
+    "title": "Chuỗi hợp lệ (Bước 1/3): pending -> confirmed",
+    "precondition": "User POST /api/cart + POST /api/checkout tạo đơn mới {{order_flow_id}} ở trạng thái pending",
+    "method": "PUT",
+    "path": "/api/admin/orders/{{order_flow_id}}/status",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{admin_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "status": "confirmed"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Cập nhật thành công; GET /api/admin/orders xác nhận {{order_flow_id}} chuyển sang confirmed",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-10 (L145-156), FR-18 (L221)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "REVISE",
+    "reviewer_note": "Chuỗi hợp lệ bao phủ các transition pending→confirmed→shipping→delivered, nhưng test case chỉ có một method/path/body (body cuối delivered) trong khi precondition mô tả ba request. Cần tách thành ba step/request có expected riêng hoặc chuyển thành test procedure nhiều bước; xác minh trạng thái sau từng bước, không chỉ trạng thái cuối."
+  },
+  {
+    "id": "ORDER-STATE-015",
+    "api": "PUT /api/admin/orders/:id/status",
+    "fr": "FR-18, FR-10",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Chuỗi hợp lệ (Bước 2/3): confirmed -> shipping",
+    "precondition": "Sau Bước 1/3 (ORDER-STATE-001), đơn {{order_flow_id}} đang ở trạng thái confirmed",
+    "method": "PUT",
+    "path": "/api/admin/orders/{{order_flow_id}}/status",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{admin_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "status": "shipping"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Cập nhật thành công; GET /api/admin/orders xác nhận {{order_flow_id}} chuyển sang shipping",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-10 (L145-156), FR-18 (L221)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "REVISE",
+    "reviewer_note": "Chuỗi hợp lệ bao phủ các transition pending→confirmed→shipping→delivered, nhưng test case chỉ có một method/path/body (body cuối delivered) trong khi precondition mô tả ba request. Cần tách thành ba step/request có expected riêng hoặc chuyển thành test procedure nhiều bước; xác minh trạng thái sau từng bước, không chỉ trạng thái cuối."
+  },
+  {
+    "id": "ORDER-STATE-016",
+    "api": "PUT /api/admin/orders/:id/status",
+    "fr": "FR-18, FR-10",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Chuỗi hợp lệ (Bước 3/3): shipping -> delivered",
+    "precondition": "Sau Bước 2/3 (ORDER-STATE-015), đơn {{order_flow_id}} đang ở trạng thái shipping",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_flow_id}}/status",
     "headers": {
@@ -907,13 +963,13 @@
       "status": "delivered"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Mỗi bước trong chuỗi thành công; GET /api/admin/orders xác nhận trạng thái lưu tuần tự confirmed, shipping, delivered",
+    "expected_body": "Cập nhật thành công; GET /api/admin/orders xác nhận {{order_flow_id}} chuyển sang delivered",
     "expected_schema": "",
     "spec_ref": "SRS FR-10 (L145-156), FR-18 (L221)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Chuỗi hợp lệ bao phủ các transition pending→confirmed→shipping→delivered, nhưng test case chỉ có một method/path/body (body cuối delivered) trong khi precondition mô tả ba request. Cần tách thành ba step/request có expected riêng hoặc chuyển thành test procedure nhiều bước; xác minh trạng thái sau từng bước, không chỉ trạng thái cuối."
   },
   {
     "id": "ORDER-STATE-002",
@@ -940,8 +996,8 @@
     "spec_ref": "SRS FR-10 (L145-156, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "pending→shipping là transition nhảy bước không có trong FR-10; expected reject và giữ pending phù hợp. Cần bảo đảm fixture pending và kiểm tra DB sau request."
   },
   {
     "id": "ORDER-STATE-003",
@@ -968,8 +1024,8 @@
     "spec_ref": "SRS FR-10 (L145-156, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "pending→delivered là transition nhảy bước không hợp lệ theo State Machine. Oracle giữ pending phù hợp; HTTP status/error schema vẫn SPEC-UNCLEAR."
   },
   {
     "id": "ORDER-STATE-004",
@@ -996,8 +1052,8 @@
     "spec_ref": "SRS FR-10 (L145-156, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "confirmed→delivered bỏ qua shipping nên không thuộc transition hợp lệ đã nêu. Precondition có bước tạo và xác nhận đơn; cần đảm bảo fixture được reset hoặc tạo riêng để test độc lập."
   },
   {
     "id": "ORDER-STATE-005",
@@ -1024,8 +1080,8 @@
     "spec_ref": "SRS FR-10 (L145-156, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "confirmed→pending là transition ngược chiều không được liệt kê. Oracle giữ confirmed phù hợp; nên ghi rõ trạng thái ban đầu được xác minh trước request."
   },
   {
     "id": "ORDER-STATE-006",
@@ -1052,8 +1108,8 @@
     "spec_ref": "SRS FR-10 (L145-156, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "shipping→confirmed là transition ngược chiều không được liệt kê. Oracle giữ shipping phù hợp; fixture cần đi qua confirmed→shipping hoặc được seed trực tiếp có kiểm soát."
   },
   {
     "id": "ORDER-STATE-007",
@@ -1080,8 +1136,8 @@
     "spec_ref": "SRS FR-10 (L145-156, L162)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "shipping→pending là transition ngược chiều/nhảy lùi không được liệt kê. Oracle giữ shipping phù hợp; giữ test riêng nếu mục tiêu phân biệt các target invalid."
   },
   {
     "id": "ORDER-STATE-008",
@@ -1108,8 +1164,8 @@
     "spec_ref": "SRS FR-10 (L160, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "delivered→shipping kiểm tra terminal-state invariant được nêu trong FR-10. Expected giữ delivered phù hợp; xác minh fixture terminal state trước request."
   },
   {
     "id": "ORDER-STATE-009",
@@ -1136,8 +1192,8 @@
     "spec_ref": "SRS FR-10 (L160, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "delivered→canceled kiểm tra không chuyển từ terminal state delivered. Expected giữ delivered phù hợp theo quy tắc terminal state; không nhầm với ambiguity shipping→canceled."
   },
   {
     "id": "ORDER-STATE-010",
@@ -1164,8 +1220,8 @@
     "spec_ref": "SRS FR-10 (L160, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "canceled→pending kiểm tra terminal-state invariant. Oracle giữ canceled phù hợp; đảm bảo order đã canceled trước khi test."
   },
   {
     "id": "ORDER-STATE-011",
@@ -1192,8 +1248,8 @@
     "spec_ref": "SRS FR-10 (L160, L162)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "canceled→confirmed kiểm tra terminal-state invariant. Oracle giữ canceled phù hợp; đảm bảo order đã canceled trước khi test."
   },
   {
     "id": "ORDER-STATE-012",
@@ -1220,8 +1276,8 @@
     "spec_ref": "SRS FR-10 (L145-156 vs L161); SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Đây là test characterization/ambiguity, không phải pass/fail theo spec hiện tại. Hai nhánh expected được nêu minh bạch và không ép kết luận. Khi execution, ghi nhận hành vi SUT và giữ lại làm evidence để giải quyết mâu thuẫn FR-10; không dùng kết quả đơn lẻ để tự sửa spec."
   },
   {
     "id": "ORDER-STATE-013",
@@ -1248,8 +1304,8 @@
     "spec_ref": "SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Idempotency confirmed→confirmed là SPEC-UNCLEAR và test được thiết kế dạng characterization phù hợp. Dù response thành công hay lỗi, trạng thái cuối vẫn confirmed; cần ghi riêng response và persistence, không gọi đây là transition hợp lệ đã được spec xác nhận."
   },
   {
     "id": "ORDER-STATE-014",
@@ -1276,8 +1332,8 @@
     "spec_ref": "SRS FR-10 (L160); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "delivered→delivered kiểm tra tương tác giữa idempotency và terminal-state rule. Expected để mở là đúng; trạng thái cuối delivered phải được xác minh. Cần tránh kết luận 'terminal không được chuyển' tất yếu đồng nghĩa cùng trạng thái bị reject."
   },
   {
     "id": "ORDER-SEC-001",
@@ -1303,8 +1359,8 @@
     "spec_ref": "api_specification.md §6 (L173); SRS FR-12 (L178), SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Thiếu Authorization là negative authentication test rõ ràng. Oracle không truy cập/không side effect phù hợp; HTTP 401 chỉ là giả thuyết thông dụng, chưa được API spec chốt nên giữ SPEC-UNCLEAR."
   },
   {
     "id": "ORDER-SEC-002",
@@ -1331,8 +1387,8 @@
     "spec_ref": "SRS FR-12 (L178), SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Header rỗng hoặc chỉ có Bearer là hai giá trị gần nhau nhưng có thể được gộp nếu mục tiêu không cần phân biệt parser behavior. Nếu giữ chung, execution data phải xác định rõ chạy hai biến thể riêng; hiện title đang gộp hai ca trong một test case."
   },
   {
     "id": "ORDER-SEC-003",
@@ -1359,8 +1415,8 @@
     "spec_ref": "api_specification.md §6 (L173); SRS SEC-02 (L279)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Sai authentication scheme Basic thay Bearer là test cần thiết. Oracle từ chối và không side effect phù hợp; không áp đặt mã lỗi cụ thể."
   },
   {
     "id": "ORDER-SEC-004",
@@ -1387,8 +1443,8 @@
     "spec_ref": "SRS FR-12 (L178), SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "JWT tampered signature kiểm tra tính toàn vẹn chữ ký. Cần tạo token có payload/format hợp lý nhưng chữ ký bị sửa, tránh dùng token malformed khiến test chỉ kiểm tra parser; không side effect."
   },
   {
     "id": "ORDER-SEC-005",
@@ -1415,8 +1471,8 @@
     "spec_ref": "SRS FR-12 (L178), SEC-02 (L279)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Expired token là authentication negative test phù hợp. Cần đảm bảo exp thực sự ở quá khứ và tính đến clock skew của môi trường; không side effect."
   },
   {
     "id": "ORDER-SEC-006",
@@ -1443,8 +1499,8 @@
     "spec_ref": "SRS SEC-02 (L279); SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "nbf trong tương lai là trường hợp JWT chưa có hiệu lực. Cần đặt nbf vượt clock tolerance của SUT để tránh flaky; token phải có chữ ký hợp lệ và role admin để cô lập điều kiện nbf."
   },
   {
     "id": "ORDER-SEC-007",
@@ -1471,8 +1527,8 @@
     "spec_ref": "SRS SEC-02 (L279), SEC-03 (L280)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "alg=none là JWT algorithm-confusion/security probe có giá trị. Cần bảo đảm token được dựng đúng cấu trúc unsecured JWT và không vô tình malformed; kỳ vọng không được chấp nhận là phù hợp với yêu cầu JWT hợp lệ."
   },
   {
     "id": "ORDER-SEC-008",
@@ -1499,8 +1555,8 @@
     "spec_ref": "SRS FR-12 (L176-180), SEC-03 (L280)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "User token hợp lệ nhưng role=user kiểm tra function-level authorization theo FR-12/SEC-03. Cần bảo đảm token hợp lệ, không hết hạn và có role=user để cô lập điều kiện role."
   },
   {
     "id": "ORDER-SEC-009",
@@ -1527,8 +1583,8 @@
     "spec_ref": "SRS SEC-03 (L280); SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Token thiếu claim role là case riêng với role=user. Cần xác định token vẫn được ký hợp lệ và các claim bắt buộc khác hợp lệ; expected từ chối quyền truy cập phù hợp, không suy diễn status code."
   },
   {
     "id": "ORDER-SEC-010",
@@ -1537,7 +1593,7 @@
     "group": "SEC",
     "technique": "SEC",
     "sec_id": "SEC-03",
-    "title": "Cross-Parameter AuthZ x Resource ID: User thường gọi :id không tồn tại (999999)",
+    "title": "[EXPLORATORY] Cross-Parameter AuthZ x Resource ID: User thường gọi :id không tồn tại (999999)",
     "precondition": "User test@eshop.com ({{user_token}}); đơn 999999 không tồn tại",
     "method": "PUT",
     "path": "/api/admin/orders/999999/status",
@@ -1550,13 +1606,13 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Xác minh thứ tự ưu tiên kiểm tra AuthZ trước hay Resource Existence trước (SPEC-UNCLEAR); không phát sinh side-effect",
+    "expected_body": "[Characterization] Ghi nhận response thực tế để xác định thứ tự kiểm tra AuthZ vs Resource Existence; không dùng làm pass/fail cứng cho đến khi chốt precedence; xác minh không có side-effect trong DB",
     "expected_schema": "",
     "spec_ref": "SRS FR-12, SEC-03; SPEC-UNCLEAR",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Đây là precedence/authorization-disclosure characterization test, không có một expected response xác định theo spec. Nên đánh dấu exploratory và ghi nhận response thực tế; đồng thời xác minh không side effect. Không dùng nó như test pass/fail cho đến khi thứ tự AuthZ/Resource Existence được chốt."
   },
   {
     "id": "ORDER-SEC-011",
@@ -1583,8 +1639,8 @@
     "spec_ref": "SRS SEC-05 (L282)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "SQLi path probe có giá trị security, nhưng path chứa dấu nháy/khoảng trắng phải URL-encode đúng trong client để tránh client-side normalization hoặc request không tới server. Oracle chính là không truy vấn/cập nhật hàng loạt, không lộ DB error; không chỉ kiểm tra status code."
   },
   {
     "id": "ORDER-SEC-012",
@@ -1611,8 +1667,8 @@
     "spec_ref": "SRS SEC-05 (L282)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "SQLi-like string trong status được xem như invalid enum/security payload. Cần gửi JSON escaping hợp lệ; kiểm tra không side effect và không lộ DB error. Không có căn cứ để kỳ vọng một HTTP code cụ thể."
   },
   {
     "id": "ORDER-SEC-013",
@@ -1621,7 +1677,7 @@
     "group": "SEC",
     "technique": "SEC",
     "sec_id": "SEC-04",
-    "title": "XSS payload vô hại trên body status (<script>alert(1)</script>)",
+    "title": "[EXPLORATORY] XSS payload probe trên body status (<script>alert(1)</script>)",
     "precondition": "Admin token hợp lệ ({{admin_token}}); đơn {{order_pending_id}} ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_pending_id}}/status",
@@ -1634,13 +1690,13 @@
       "status": "<script>alert(1)</script>"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (không lưu vào DB, không phản xạ HTML/script chưa escape trong response)",
+    "expected_body": "[Exploratory] Từ chối invalid enum, không lưu payload vào DB và không phản xạ HTML/script chưa escape trong response (không tự kết luận lỗ hổng XSS nếu không có ngữ cảnh render HTML)",
     "expected_schema": "",
     "spec_ref": "SRS SEC-04 (L281)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "XSS payload trong status chủ yếu là invalid enum; stored/reflected XSS chỉ được chứng minh nếu dữ liệu được lưu hoặc phản xạ rồi render trong một client có ngữ cảnh HTML. Endpoint status không tự chứng minh XSS chỉ bằng response. Giữ như exploratory probe, kiểm tra không lưu payload/không phản xạ nguy hiểm; không overclaim lỗ hổng."
   },
   {
     "id": "ORDER-SCHEMA-001",
@@ -1649,7 +1705,7 @@
     "group": "SCHEMA",
     "technique": "SCHEMA",
     "sec_id": "",
-    "title": "Kiểm tra JSON Schema mở và không lộ trường nhạy cảm ở response thành công",
+    "title": "[EXPLORATORY] Quan sát cấu trúc JSON response thành công và kiểm tra không lộ trường nhạy cảm",
     "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); đơn {{order_pending_id}} ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_pending_id}}/status",
@@ -1662,13 +1718,13 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Body là JSON object hợp lệ khớp Schema 1 (tv4); không chứa password, password_hash, salt",
-    "expected_schema": "{\"type\":\"object\",\"additionalProperties\":true}",
+    "expected_body": "[Exploratory] Quan sát shape JSON thực tế (chưa có schema nguồn được đặc tả nên chưa assert tv4 cứng); kiểm tra không rò rỉ password, password_hash, salt",
+    "expected_schema": "",
     "spec_ref": "api_specification.md §6.2 (L181-182); SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Schema hiện tại chỉ là {type:object, additionalProperties:true}, quá mở nên gần như không xác nhận contract; đồng thời response schema chưa được đặc tả. Không thể khẳng định schema này là Schema 1 hay dựa vào tv4 nếu chưa có schema nguồn. Chuyển thành exploratory response-shape/security observation hoặc chờ contract/schema thực tế."
   },
   {
     "id": "ORDER-SCHEMA-002",
@@ -1677,7 +1733,7 @@
     "group": "SCHEMA",
     "technique": "SCHEMA",
     "sec_id": "",
-    "title": "Kiểm tra JSON Schema mở và không rò rỉ stack trace ở response lỗi",
+    "title": "[EXPLORATORY] Quan sát cấu trúc JSON response lỗi và kiểm tra không lộ stack trace/HTML",
     "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); đơn {{order_pending_id}} ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_pending_id}}/status",
@@ -1690,13 +1746,13 @@
       "status": "completed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Body là JSON object hợp lệ khớp Schema 2 (tv4); không trả HTML và không lộ stack hoặc lỗi nội bộ SQLite",
-    "expected_schema": "{\"type\":\"object\",\"additionalProperties\":true}",
+    "expected_body": "[Exploratory] Quan sát shape JSON lỗi thực tế (chưa có error schema được đặc tả); tách riêng security assertion: không trả HTML và không lộ stack trace hoặc lỗi nội bộ SQLite",
+    "expected_schema": "",
     "spec_ref": "SRS FR-10 (L162); SPEC-UNCLEAR",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Tương tự SCHEMA-001: schema object mở không kiểm tra cấu trúc lỗi, required fields hay types; response error contract chưa có. Tách assertion không lộ stack trace/HTML thành security assertion độc lập và chỉ kiểm tra schema khi có schema được phê duyệt."
   },
   {
     "id": "ORDER-SCHEMA-003",
@@ -1723,8 +1779,8 @@
     "spec_ref": "api_specification.md §6.2; SKILL.md Bước 5",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "PASS WITH NOTE",
+    "reviewer_note": "Kiểm tra response Content-Type là header-level contract assertion hữu ích, nhưng API spec được cung cấp chưa nêu response header. Giữ như compatibility/observational check theo skill, không coi là requirement đã xác nhận; cần kiểm tra cả success và error response nếu mục tiêu là thống nhất."
   },
   {
     "id": "ORDER-SCHEMA-004",
@@ -1733,7 +1789,7 @@
     "group": "SCHEMA",
     "technique": "SCHEMA",
     "sec_id": "",
-    "title": "Kiểm tra SLA thời gian phản hồi < 2000ms",
+    "title": "[OUT OF SCOPE - PERF] Đo thời gian phản hồi đơn lẻ < 2000ms (không phải Schema test)",
     "precondition": "Admin đăng nhập hợp lệ ({{admin_token}}); đơn {{order_pending_id}} ở trạng thái pending",
     "method": "PUT",
     "path": "/api/admin/orders/{{order_pending_id}}/status",
@@ -1746,12 +1802,12 @@
       "status": "confirmed"
     },
     "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Thời gian phản hồi dưới 2000ms",
+    "expected_body": "[Out of scope cho SCHEMA] Ghi nhận latency tham chiếu < 2000ms cho 1 request đơn lẻ (không chứng minh SLA/P95); đánh giá SLA đầy đủ cần chuyển sang performance test suite với workload và số mẫu rõ ràng",
     "expected_schema": "",
     "spec_ref": "GEMINI.md §3",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "REVISE",
+    "reviewer_note": "Đây là performance/SLA assertion, không phải API response schema test. Ngưỡng <2000ms cần gắn với requirement và loại metric (mỗi request hay percentile như P95), workload, warm-up và số mẫu. Một request đơn lẻ dưới 2000ms không chứng minh SLA; chuyển sang performance test suite hoặc xác định rõ measurement protocol."
   }
 ]
