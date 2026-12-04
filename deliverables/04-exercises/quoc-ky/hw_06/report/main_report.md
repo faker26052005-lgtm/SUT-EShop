@@ -1,0 +1,281 @@
+# HW06 – Báo Cáo Kiểm Thử API (EShop SUT)
+
+| Thông tin | Chi tiết |
+| :--- | :--- |
+| **Sinh viên thực hiện** | Quốc Kỳ — `23120138` |
+| **Môn học** | Kiểm thử Phần mềm (Software Testing) — FIT@HCMUS |
+| **Hệ thống kiểm thử (SUT)** | EShop (`http://localhost:3000`) — [eshop-sut](https://github.com/ttbhanh/eshop-sut) |
+| **Public GitHub Repository** | [faker26052005-lgtm/SUT-EShop](https://github.com/faker26052005-lgtm/SUT-EShop) (`deliverables/04-exercises/quoc-ky/hw_06/`) |
+| **Video Demo Agent Skill** | _TBD (YouTube Link)_ |
+| **Công cụ sử dụng** | Postman, Newman (`newman-reporter-htmlextra`), GitHub Actions, Antigravity AI |
+
+---
+
+## 1. Tóm Tắt Điều Hành & Tự Đánh Giá (Executive Summary)
+
+### 1.1. Bảng Tổng Hợp Kết Quả Kiểm Thử (Test Summary)
+
+| Chỉ số | API 1 (`POST /api/login`) | API 2 (`POST /api/apply-coupon`) | API 3 (`PUT /api/admin/orders/:id/status`) | Tổng cộng |
+| :--- | :---: | :---: | :---: | :---: |
+| Số TC do AI/Skill sinh (mục tiêu ≥ 35) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Audit: `VALID` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Audit: `INVALID` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Audit: `INCOMPLETE` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Số TC tự bổ sung — Extend (mục tiêu ≥ 5) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Tổng số TC đã thực thi | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Passed | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Failed (Defects / Assertions) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Số Bug thật đã báo cáo (GitHub Issues) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+### 1.2. Bảng Tự Đánh Giá (Self-Assessment)
+
+| STT | Tiêu chí | Điểm tối đa | Điểm tự đánh giá |
+| :---: | :--- | :---: | :---: |
+| 1 | API 1 (`POST /api/login`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | _TBD_ |
+| 2 | API 2 (`POST /api/apply-coupon`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | _TBD_ |
+| 3 | API 3 (`PUT /api/admin/orders/:id/status`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | _TBD_ |
+| 4 | Agent Skills (AI-driven test generator) | 10 | _TBD_ |
+| | **Tổng cộng** | **100** | **_TBD_** |
+
+---
+
+## 2. Kiến Trúc SUT, Chiến Lược & Bộ 3 API Đã Chọn
+
+### 2.1. Tổng Quan SUT EShop & Môi Trường Thực Thi
+
+- **Backend Stack:** Node.js + Express + SQLite, chạy mặc định tại `http://localhost:3000`.
+- **Cơ chế xác thực:** JWT Token gửi qua header `Authorization: Bearer <token>`.
+- **Tài khoản seed mặc định:**
+  - User thường: `test@eshop.com` / `Test1234!`
+  - Admin: `admin@eshop.com` / `Admin123!`
+- **Cơ chế reset dữ liệu:** `backend/database.js` gọi `initDatabase()` mỗi khi khởi động `server.js`, giúp đưa cơ sở dữ liệu về trạng thái seed sạch giữa các đợt chạy kiểm thử.
+
+### 2.2. Danh Sách 3 API Đã Chọn (Pool A / B / C)
+
+Bộ 3 API được chọn trải đều trên 3 Pool theo đúng quy định và đã đối chiếu với các thành viên trong nhóm để đảm bảo **không trùng bộ 3 API**:
+
+| Pool | Feature ID | Endpoint | Yêu cầu bảo mật liên quan | Lý do chiến lược |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pool A** *(Auth, Profile, Products)* | `FR-02` | `POST /api/login` | `SEC-01`, `SEC-05` | Có cơ chế trạng thái **khóa tài khoản sau ≥ 3 lần sai liên tiếp (30 giây)**, kiểm tra SQL Injection (`SEC-05`), bảo mật dữ liệu mật khẩu (`SEC-01`), thông báo lỗi không rò rỉ nguyên nhân. |
+| **Pool B** *(Cart, Checkout, Coupon, Orders)* | `FR-09` | `POST /api/apply-coupon` | `SEC-02`, `SEC-05` | Giàu **Domain Partitions & Boundary Values** theo 5 điều kiện `C1–C5`, biên ngưỡng `>=`, hai công thức tính giảm giá (`percent` / `fixed`), kiểm tra JWT (`C4`, `SEC-02`) và nguy cơ IDOR qua `user_id`. |
+| **Pool C** *(Web Admin)* | `FR-18`, `FR-10`, `FR-12` | `PUT /api/admin/orders/:id/status` | `SEC-02`, `SEC-03` | Bao phủ trọn vẹn **Order State Machine 5×5** (`FR-10`, với `delivered`/`canceled` là trạng thái kết thúc) và kiểm soát phân quyền **Admin Role (`SEC-03`)** chống leo thang đặc quyền. |
+
+### 2.3. Tóm Tắt Test Basis Theo Đặc Tả Gốc
+
+Chi tiết đầy đủ được đối chiếu từ `specs/api_specification.md` và `specs/system_requirements_specification.md` (lưu tham khảo tại `report/selected_apis.md`):
+
+- **API 1 — `POST /api/login` (`FR-02`):**
+  - Input: `{ "email", "password" }`.
+  - Quy tắc: Sai mỗi lần tăng bộ đếm đúng 1 đơn vị; sai liên tiếp ≥ 3 lần tạm khóa 30 giây; thông báo lỗi không để lộ chi tiết nguyên nhân; đăng nhập thành công trả về `token` JWT và `user` (không lộ mật khẩu); truy vấn SQL dùng Parameterized Query (`SEC-05`).
+- **API 2 — `POST /api/apply-coupon` (`FR-09`):**
+  - Input: `{ "code", "total_amount", "user_id" }` + Header `Authorization: Bearer <token>`.
+  - 5 điều kiện bắt buộc: **C1** mã tồn tại & `is_active = 1`, **C2** còn hạn (`expired_at`), **C3** `total_amount >= min_order_amount`, **C4** JWT hợp lệ, **C5** số lượt đã dùng `< max_uses_per_user`.
+  - Công thức: `percent` (`total × discount_value / 100`), `fixed` (`discount_value`), `final_amount = total - discount_amount`.
+  - Mã seed mẫu: `SAVE10` (10%, ngưỡng 300k, max 1), `BIGBUY` (50k, ngưỡng 500k, max 1), `VIP100` (100k, ngưỡng 300k, max 2), `EXPIRED` (20%, hạn 2020-01-01).
+- **API 3 — `PUT /api/admin/orders/:id/status` (`FR-18`, `FR-10`, `FR-12`):**
+  - Header: `Authorization: Bearer <token>` với `role = 'admin'`. Input: `{ "status" }` thuộc `{pending, confirmed, shipping, delivered, canceled}`.
+  - Quy tắc chuyển trạng thái (`FR-10`):
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending
+    pending --> confirmed : Admin xác nhận
+    pending --> canceled : User / Admin hủy
+    confirmed --> shipping : Admin giao hàng
+    confirmed --> canceled : User / Admin hủy
+    shipping --> delivered : Admin hoàn tất
+    delivered --> [*] : Final State
+    canceled --> [*] : Final State
+```
+
+---
+
+## 3. Thiết Kế AI-Driven Test Generator & Agent Skill (G9.5)
+
+### 3.1. Sơ Đồ Kiến Trúc (Self-Drawn Diagram)
+
+![AI-Driven API Test Generator Architecture](../generator/architecture_diagram.png)
+
+*(Sơ đồ kiến trúc tự thiết kế và tự vẽ, mô tả luồng xử lý từ đặc tả đầu vào qua các tầng phân rã, sinh test đa chặng có checkpoint, cổng kiểm chứng Human-in-the-loop và xuất Postman/Excel.)*
+
+### 3.2. Pseudocode & Triển Khai Agent Skill
+
+- **Pseudocode chi tiết:** Xem [pseudocode.md](../generator/pseudocode.md) — định nghĩa rõ cấu trúc dữ liệu (`EndpointSpec`, `TestCase`, `AuditFlag`), quy trình sinh test tuần tự theo từng kỹ thuật và cơ chế kiểm chứng chống hallucination.
+- **Agent Skill tái sử dụng:** Triển khai tại `.agent/skills/eshop-api-test-generator/SKILL.md`, ép buộc quy trình từng chặng có checkpoint duyệt của người dùng:
+  1. Intake & Test Basis Extraction
+  2. Domain Partitions (EP & BVA)
+  3. Functional Cases
+  4. State Transitions & Side-effects
+  5. Security (`SEC-01..07` & OWASP API Top 10)
+  6. Contract & JSON Schema Validation
+  7. Coverage Gate (≥ 35 TC) & Export
+
+### 3.3. Video Demo & Cải Tiến Skill
+
+- **Video Demo (YouTube):** _TBD_
+- **Cải tiến rút ra sau khi áp dụng thực tế trên 3 API:** _TBD_
+
+---
+
+## 4. Kết Quả Kiểm Thử Chi Tiết Cho 3 API
+
+### 4.1. API 1 — `POST /api/login` (Pool A — `FR-02`)
+
+#### 4.1.1. Generate with AI (Agent Skill)
+_TBD — Bảng phân bố số lượng TC theo từng chặng (EP/BVA, Functional, State/Lockout, Security, Schema)._
+
+#### 4.1.2. Human Review & Audit (G9.3)
+_TBD — Bảng thống kê `VALID` / `INVALID` / `INCOMPLETE`, các lỗi AI tiêu biểu và cách chỉnh sửa._
+
+#### 4.1.3. Extend — Human-Designed Test Cases (G9.4)
+_TBD — Bảng ≥ 5 TC tự bổ sung và phân tích nguyên nhân AI bỏ sót._
+
+#### 4.1.4. Execution (Postman & Newman)
+_TBD — Tóm tắt assertion anatomy, bảng kết quả Pass/Fail và ảnh chụp Newman HTML report._
+
+#### 4.1.5. Defects Discovered
+_TBD — Danh sách bug phát hiện được ở API 1 và link GitHub Issues._
+
+---
+
+### 4.2. API 2 — `POST /api/apply-coupon` (Pool B — `FR-09`)
+
+#### 4.2.1. Generate with AI (Agent Skill)
+_TBD_
+
+#### 4.2.2. Human Review & Audit (G9.3)
+_TBD_
+
+#### 4.2.3. Extend — Human-Designed Test Cases (G9.4)
+_TBD_
+
+#### 4.2.4. Execution (Postman & Newman)
+_TBD_
+
+#### 4.2.5. Defects Discovered
+_TBD_
+
+---
+
+### 4.3. API 3 — `PUT /api/admin/orders/:id/status` (Pool C — `FR-18`, `FR-10`, `FR-12`)
+
+#### 4.3.1. Generate with AI (Agent Skill)
+_TBD_
+
+#### 4.3.2. Human Review & Audit (G9.3)
+_TBD_
+
+#### 4.3.3. Extend — Human-Designed Test Cases (G9.4)
+_TBD_
+
+#### 4.3.4. Execution (Postman & Newman)
+_TBD_
+
+#### 4.3.5. Defects Discovered
+_TBD_
+
+---
+
+## 5. Khai Thác Tính Năng Postman & Bằng Chứng Anti-AI-Cheat
+
+### 5.1. Bằng Chứng Header `X-Student-Id: 23120138`
+
+- Collection-level Pre-request Script tự động gắn `X-Student-Id: 23120138` cho mọi request và ghi log ra Postman Console.
+- Ảnh chụp Postman Console: _TBD_
+
+### 5.2. Tổng Hợp Các Tính Năng Postman Đã Sử Dụng
+
+| Tính năng Postman | Phạm vi áp dụng trong bài | Minh chứng |
+| :--- | :--- | :--- |
+| Workspaces & Collections/Folders | Phân tầng theo 3 API và nhóm kỹ thuật kiểm thử | _TBD_ |
+| Environments & Variables | `base_url`, `student_id`, trích xuất động `user_token`, `admin_token`, `order_id` | _TBD_ |
+| Pre-request & Post-response Scripts | Gắn `X-Student-Id`, assert Status/Body/Headers/Latency/Side-effects | _TBD_ |
+| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng Ajv / `tv4` | _TBD_ |
+| Data-Driven Testing (CSV/JSON) | Chạy bộ dữ liệu Domain Partitions qua Collection Runner & Newman `-d` | _TBD_ |
+| Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | _TBD_ |
+| Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | _TBD_ |
+
+---
+
+## 6. Tích Hợp CI/CD (GitHub Actions + Newman)
+
+- **Workflow file:** `.github/workflows/hw06-newman-ci.yml`
+- **Báo cáo CI/CD chi tiết:** Xem `report/cicd_report.md`
+- **Sample Run 1 (All Passing):** Commit URL & Actions Run URL — _TBD_
+- **Sample Run 2 (1 Failing Test Case):** Commit URL & Actions Run URL — _TBD_
+
+---
+
+## 7. Tổng Hợp Lỗi (Bug Report & GitHub Issues)
+
+- **Báo cáo bug chi tiết:** Xem `report/bug_report.md`
+- **Trang GitHub Issues:** [SUT-EShop Issues](https://github.com/faker26052005-lgtm/SUT-EShop/issues)
+
+| Bug ID | Endpoint | Mức độ (Severity) | Nguồn phát hiện (AI / Human Extend) | Link GitHub Issue |
+| :---: | :--- | :---: | :---: | :--- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+---
+
+## 8. Hướng Dẫn Chạy Lại (Reproducibility)
+
+Hướng dẫn ngắn giúp giảng viên/TA tái lập toàn bộ quá trình thực thi bộ kiểm thử trên máy local:
+
+### Bước 1: Khởi động EShop SUT Backend
+```bash
+cd backend
+npm install
+node server.js
+```
+Xác nhận server lắng nghe tại `http://localhost:3000` (mỗi lần restart sẽ tự động reset DB SQLite về dữ liệu seed mặc định).
+
+### Bước 2: Import vào Postman (Chạy tương tác & xem Console)
+1. Mở Postman → **Import** file Collection (`postman/HW06_EShop_23120138.postman_collection.json`) và Environment (`postman/HW06_EShop_Local.postman_environment.json`).
+2. Chọn Environment `HW06_EShop_Local` (chứa `base_url = http://localhost:3000`, `student_id = 23120138`).
+3. Mở **Postman Console** (`Ctrl+Alt+C`), chạy Collection hoặc từng folder và kiểm tra header `X-Student-Id: 23120138`.
+
+### Bước 3: Chạy tự động bằng Newman CLI & Xuất HTML Report
+```bash
+# Cài đặt Newman và htmlextra reporter (nếu chưa có)
+npm install -g newman newman-reporter-htmlextra
+
+# Chạy toàn bộ bộ kiểm thử và xuất báo cáo HTML
+newman run postman/HW06_EShop_23120138.postman_collection.json \
+  -e postman/HW06_EShop_Local.postman_environment.json \
+  -r cli,htmlextra \
+  --reporter-htmlextra-export newman-reports/HW06_Newman_Report_23120138.html
+```
+*(Nếu chạy bộ Data-Driven riêng, bổ sung cờ `-d postman/data/<file>.csv` cho folder tương ứng.)*
+
+---
+
+## 9. AI Critique & AI Audit Report (Phụ Lục Bắt Buộc)
+
+### 9.1. AI Critique (200–300 từ)
+
+_TBD — Đồng bộ nguyên văn từ `ai-audit/AI_Critique.md` (đã kiểm đếm số từ chính xác trong khoảng 200–300 từ)._
+
+### 9.2. AI Audit Report
+
+- **Khai báo:** *"I use AI tools for the following tasks,"* — chi tiết danh sách công cụ và nhật ký đầy đủ mọi phiên tương tác (Tool, Ngày giờ, Prompt, AI Output) được lưu tại [AI_Audit_Report.md](../ai-audit/AI_Audit_Report.md) (và bản PDF đính kèm trong gói nộp).
+
+---
+
+## 10. Tài Liệu Tham Khảo & Chỉ Mục Artifacts Đính Kèm
+
+### 10.1. Tài Liệu Tham Khảo
+- ISTQB Foundation Level Syllabus (Latest Edition).
+- Hardman, P. (2025). *A Post-AI Learning Taxonomy*.
+- Anthropic (2025). *Building Reliable AI Test Agents*.
+- EShop SUT Specifications: `specs/api_specification.md` & `specs/system_requirements_specification.md`.
+
+### 10.2. Danh Mục Artifacts Trong Gói Nộp
+- `README.md` — Bảng Self-Assessment & Test Summary.
+- `report/main_report.md` & `report/main_report.pdf` — Báo cáo chính.
+- `report/cicd_report.md` — Báo cáo cấu hình CI/CD & 2 pipeline runs.
+- `report/bug_report.md` & `report/images/issues/` — Báo cáo lỗi & ảnh chụp GitHub Issues.
+- `testcases/HW06_TestCases_23120138.xlsx` — Bảng Test Cases & Summary.
+- `postman/` & `newman-reports/` — Collection JSON, Environment, Data files & Newman HTML Report.
+- `generator/` & `.agent/skills/eshop-api-test-generator/SKILL.md` — Sơ đồ tự vẽ, Pseudocode & Agent Skill.
+- `ai-audit/AI_Critique.{md,pdf}` & `ai-audit/AI_Audit_Report.{md,pdf}` — Phê bình AI & Nhật ký kiểm toán AI.
+- `git-log.txt` — Lịch sử commit Git theo từng bước.
