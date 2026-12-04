@@ -122,3 +122,121 @@
 - **Kết quả thực tế:** Payload JWT chỉ chứa `{"id": 2, "role": "user", "iat": ...}`, không có claim `exp`.
 - **AI có phát hiện không?** **Không** — AI chỉ kiểm tra sự tồn tại và chữ ký token, bỏ qua kiểm tra claim `exp`/vòng đời token (`LOGIN-EXT-001` Manual phát hiện).
 - **GitHub Issue & Screenshot:** [#200](https://github.com/faker26052005-lgtm/SUT-EShop/issues/200) | [evidence_bug_login_005.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_login_005.png)
+
+---
+
+## API 2: `POST /api/apply-coupon` (`FR-09`, `SEC-02`, `SEC-05`)
+
+### [BUG-COUPON-001] Sai công thức tính giảm giá loại `percent` (`discount_amount` âm và `final_amount` tăng gấp 10 lần)
+- **API / FR / SEC:** `POST /api/apply-coupon` / `FR-09`
+- **Test case liên quan:** `COUPON-FUNC-001`, `COUPON-FUNC-007`, `COUPON-FUNC-029`, `COUPON-SCHEMA-001` *(AI)*; `COUPON-EXT-002`, `COUPON-EXT-003` *(Manual)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 21:31`
+- **Mức độ:** **Critical**
+- **Bước tái hiện:**
+  1. Gửi `POST http://localhost:3000/api/apply-coupon` với `Content-Type: application/json`, `Authorization: Bearer {{user_token}}` và body `{"code":"SAVE10","total_amount":500000,"user_id":2}`.
+- **Kết quả mong đợi (theo `SRS FR-09`):** Loại `percent` (`SAVE10` 10%): `discount_amount = 500000 * 10 / 100 = 50000` và `final_amount = 500000 - 50000 = 450000`.
+- **Kết quả thực tế:** Trả về `"discount_amount": -4500000` và `"final_amount": 5000000` (tính sai khiến tiền giảm âm và tổng tiền sau giảm tăng gấp 10 lần; lặp lại tương tự với `300001` và `300000.5`).
+- **Request / Response:**
+  ```http
+  POST /api/apply-coupon HTTP/1.1
+  Content-Type: application/json
+  Authorization: Bearer <user_token>
+  {"code":"SAVE10","total_amount":500000,"user_id":2}
+  ```
+  ```json
+  {
+    "success": true,
+    "coupon_id": 1,
+    "discount_amount": -4500000,
+    "final_amount": 5000000,
+    "message": "Áp dụng thành công! Giảm 10%"
+  }
+  ```
+- **AI có phát hiện không?** **Có** (`COUPON-FUNC-001`, `COUPON-SCHEMA-001`); phần số thập phân `300000.5` và số vượt `Number.MAX_SAFE_INTEGER` do Manual Extend (`COUPON-EXT-003`, `COUPON-EXT-002`) bổ sung.
+- **GitHub Issue & Screenshot:** [#201](https://github.com/faker26052005-lgtm/SUT-EShop/issues/201) | [evidence_bug_coupon_001.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_coupon_001.png)
+
+---
+
+### [BUG-COUPON-002] Sai toán tử so sánh biên `min_order_amount` (dùng `>` thay vì `>=`)
+- **API / FR / SEC:** `POST /api/apply-coupon` / `FR-09 C3`
+- **Test case liên quan:** `COUPON-FUNC-006` (`SAVE10` tại `300,000`), `COUPON-FUNC-009` (`BIGBUY` tại `500,000`) *(AI)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 21:31`
+- **Mức độ:** **High**
+- **Bước tái hiện:**
+  1. Gửi `POST http://localhost:3000/api/apply-coupon` với `{"code":"SAVE10","total_amount":300000,"user_id":2}` (đúng bằng `min_order_amount = 300,000`).
+  2. Gửi tương tự với `{"code":"BIGBUY","total_amount":500000,"user_id":2}` (đúng bằng `min_order_amount = 500,000`).
+- **Kết quả mong đợi (theo `SRS FR-09 C3`):** Tổng đơn hàng `>= min_order_amount` phải được chấp nhận (`SAVE10`: `discount_amount = 30000`, `final_amount = 270000`; `BIGBUY`: `discount_amount = 50000`, `final_amount = 450000`).
+- **Kết quả thực tế:** Cả hai trường hợp ngay tại biên đều bị từ chối với `"Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"` / `"500,000 ₫"`.
+- **Request / Response:**
+  ```http
+  POST /api/apply-coupon HTTP/1.1
+  Content-Type: application/json
+  {"code":"SAVE10","total_amount":300000,"user_id":2}
+  ```
+  ```json
+  {
+    "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+  }
+  ```
+- **AI có phát hiện không?** **Có** (`COUPON-FUNC-006`, `COUPON-FUNC-009` từ phân tích biên BVA).
+- **GitHub Issue & Screenshot:** [#202](https://github.com/faker26052005-lgtm/SUT-EShop/issues/202) | [evidence_bug_coupon_002.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_coupon_002.png)
+
+---
+
+### [BUG-COUPON-003] Bỏ qua hoàn toàn xác thực JWT (`FR-09 C4`, `SEC-02`) và cho phép giả mạo `user_id` (BOLA/IDOR)
+- **API / FR / SEC:** `POST /api/apply-coupon` / `FR-09 C4`, `SEC-02`
+- **Test case liên quan:** `COUPON-SEC-001..006`, `COUPON-SEC-010` *(AI)*; `COUPON-EXT-005`, `COUPON-EXT-006` *(Manual)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 21:31`
+- **Mức độ:** **Critical**
+- **Bước tái hiện:**
+  1. Gửi `POST http://localhost:3000/api/apply-coupon` với `{"code":"SAVE10","total_amount":500000,"user_id":2}` nhưng **không gửi header `Authorization`** (hoặc gửi `Bearer `, `Basic ...`, `Bearer invalid.jwt.token`, token bị sửa chữ ký, token hết hạn, hoặc gửi `user_id` của user khác).
+- **Kết quả mong đợi (theo `SRS FR-09 C4` & `SEC-02`):** Từ chối truy cập (`401`/`403`) khi thiếu/sai JWT và không cho phép dùng `user_id` lệch danh tính token.
+- **Kết quả thực tế:** Tất cả các request thiếu/sai/giả mạo token đều trả về `{"success":true,"coupon_id":1,...}` như đã đăng nhập hợp lệ.
+- **Request / Response:**
+  ```http
+  POST /api/apply-coupon HTTP/1.1
+  Content-Type: application/json
+  (Không có header Authorization)
+  {"code":"SAVE10","total_amount":500000,"user_id":2}
+  ```
+  ```json
+  {
+    "success": true,
+    "coupon_id": 1,
+    "discount_amount": -4500000,
+    "final_amount": 5000000,
+    "message": "Áp dụng thành công! Giảm 10%"
+  }
+  ```
+- **AI có phát hiện không?** **Một phần** — AI phát hiện thiếu/sai/hết hạn JWT (`COUPON-SEC-001..006`), nhưng **bỏ sót** JWT `alg: none` (`COUPON-EXT-005`) và claim `nbf` tương lai (`COUPON-EXT-006`) do Manual Extend bổ sung.
+- **GitHub Issue & Screenshot:** [#203](https://github.com/faker26052005-lgtm/SUT-EShop/issues/203) | [evidence_bug_coupon_003.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_coupon_003.png)
+
+---
+
+### [BUG-COUPON-004] Gửi `Content-Type: text/plain` hoặc Malformed JSON gây lỗi HTML và rò rỉ Stack Trace
+- **API / FR / SEC:** `POST /api/apply-coupon` / `FR-09`
+- **Test case liên quan:** `COUPON-FUNC-027`, `COUPON-FUNC-028`, `COUPON-SCHEMA-003` *(AI)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 21:31`
+- **Mức độ:** **Major**
+- **Bước tái hiện:**
+  1. Gửi `POST http://localhost:3000/api/apply-coupon` với `Content-Type: text/plain` và raw body JSON.
+  2. Hoặc gửi `Content-Type: application/json` với JSON lỗi cú pháp `{"code":"SAVE10","total_amount":500000,`.
+- **Kết quả mong đợi (theo `api_specification.md §5.1` & chuẩn HTTP):** Trả về JSON (`400`/`415`), `Content-Type: application/json`, không trả HTML và không lộ stack trace nội bộ.
+- **Kết quả thực tế:** Trả về trang HTML (`<!DOCTYPE html>...`) kèm stack trace lộ đường dẫn server `TypeError: Cannot destructure property 'code' of 'req.body' as it is undefined. at .../backend/server.js:364:11`.
+- **AI có phát hiện không?** **Có** (`COUPON-FUNC-027`, `COUPON-FUNC-028`).
+- **GitHub Issue & Screenshot:** [#204](https://github.com/faker26052005-lgtm/SUT-EShop/issues/204) | [evidence_bug_coupon_004.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_coupon_004.png)
+
+---
+
+### [BUG-COUPON-005] Không kiểm tra `user_id` tồn tại và ép kiểu ngầm `total_amount` dạng chuỗi
+- **API / FR / SEC:** `POST /api/apply-coupon` / `FR-09`
+- **Test case liên quan:** `COUPON-FUNC-023`, `COUPON-FUNC-025`, `COUPON-FUNC-026` *(AI)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 21:31`
+- **Mức độ:** **Medium**
+- **Bước tái hiện:**
+  1. Gửi `POST http://localhost:3000/api/apply-coupon` với `user_id: 0` hoặc `user_id: 999999` (không tồn tại trong CSDL).
+  2. Hoặc gửi `total_amount: "500000"` (kiểu chuỗi).
+- **Kết quả mong đợi:** Từ chối `user_id` không tồn tại và kiểm tra chặt kiểu dữ liệu `total_amount`.
+- **Kết quả thực tế:** Cả 3 trường hợp đều được chấp nhận và trả về `{"success":true,"coupon_id":1,...}`.
+- **AI có phát hiện không?** **Có** (`COUPON-FUNC-023`, `COUPON-FUNC-025`, `COUPON-FUNC-026`).
+- **GitHub Issue & Screenshot:** [#205](https://github.com/faker26052005-lgtm/SUT-EShop/issues/205) | [evidence_bug_coupon_005.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_coupon_005.png)
