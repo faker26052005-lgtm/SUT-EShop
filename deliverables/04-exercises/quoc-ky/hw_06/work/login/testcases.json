@@ -859,5 +859,229 @@
     "source": "AI",
     "verdict": "",
     "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-001",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "SQL Injection bypass tại email (' OR '1'='1)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "' OR '1'='1",
+      "password": "any"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối (400/401), không trả 200 OK/token và không lộ SQL error",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-002",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "SQL Injection comment bypass nhắm tài khoản admin (admin@eshop.com' --)",
+    "precondition": "Tài khoản admin@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "admin@eshop.com' --",
+      "password": "wrong"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối (400/401), không đăng nhập được vào admin@eshop.com",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-003",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "SQL Injection bypass tại password (' OR '1'='1)",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "' OR '1'='1"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối (400/401), không trả 200 OK/token và không lộ SQL error",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-004",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-01",
+    "title": "Kiểm tra không rò rỉ password / password_hash trong response 200 OK",
+    "precondition": "Tài khoản test@eshop.com tồn tại ở Normal",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Object user và response không chứa password, password_hash, salt",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-01 (L278); api_specification.md §1.2",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-005",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-01",
+    "title": "Chống User Enumeration: đối chiếu message lỗi sai email vs sai password",
+    "precondition": "So sánh với LOGIN-FUNC-003 (email chưa tồn tại) và LOGIN-FUNC-004 (sai password)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPassword!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Status và message lỗi không để lộ chi tiết nguyên nhân (email không tồn tại vs sai mật khẩu)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-02 (L42)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-006",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Kiểm tra tính toàn vẹn chữ ký JWT Token phát hành",
+    "precondition": "Đăng nhập thành công lấy JWT token",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Token có 3 phần header.payload.signature (không dùng alg: none); khi sửa 1 ký tự signature và gọi GET /api/users/me phải bị từ chối (401/403)",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279), FR-02 (L43)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-007",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-04",
+    "title": "XSS payload vô hại trong email (<script>alert(1)</script>@eshop.com)",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "<script>alert(1)</script>@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối (400/401), không 500, không phản hồi nguyên văn thẻ <script> chưa escape",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-04 (L281)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SEC-008",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "Chống rò rỉ SQLite Stack Trace khi gửi ký tự đặc biệt SQL",
+    "precondition": "Không",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "'\"\\;--",
+      "password": "'\"\\;--"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối (400/401), không trả 500 kèm stack trace hay tên bảng SQLite",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282), FR-02 (L42)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
   }
 ]
