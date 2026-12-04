@@ -1083,5 +1083,117 @@
     "source": "AI",
     "verdict": "",
     "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SCHEMA-001",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra JSON Schema response thành công 200 OK (tv4)",
+    "precondition": "Tài khoản test@eshop.com ở trạng thái Normal",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "tv4.validate(json, successSchema) === true",
+    "expected_schema": "{\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{\"type\":\"object\",\"not\":{\"anyOf\":[{\"required\":[\"password\"]},{\"required\":[\"password_hash\"]},{\"required\":[\"salt\"]}]}}}}",
+    "spec_ref": "api_specification.md §1.2 (L32); SRS SEC-01",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SCHEMA-002",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra header Content-Type: application/json ở response 200 OK",
+    "precondition": "Tài khoản test@eshop.com ở trạng thái Normal",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Header Content-Type chứa application/json",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §1.2; GEMINI.md §3",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SCHEMA-003",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra cấu trúc JSON response lỗi không rò rỉ stack trace",
+    "precondition": "Tài khoản test@eshop.com tồn tại",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPass123!"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Body là JSON object hợp lệ (Content-Type: application/json), không chứa stack hoặc SQL query",
+    "expected_schema": "{\"type\":\"object\",\"not\":{\"required\":[\"stack\"]}}",
+    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "LOGIN-SCHEMA-004",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra độ trễ phản hồi (Latency SLA < 2000ms)",
+    "precondition": "Tài khoản test@eshop.com ở trạng thái Normal",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "pm.response.responseTime < 2000",
+    "expected_schema": "",
+    "spec_ref": "GEMINI.md §2 & §3",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
   }
 ]
