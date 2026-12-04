@@ -1266,5 +1266,249 @@
     "source": "AI",
     "verdict": "INVALID",
     "reviewer_note": "Assertion responseTime <2000 cho từng request không tương đương SLA P95 <2000ms đã nêu trong context. Đây là ngưỡng per-request nghiêm hơn và sai metric; cần thay bằng kiểm tra P95 trên tập mẫu đủ lớn hoặc bỏ khỏi functional testcase."
+  },
+  {
+    "id": "LOGIN-EXT-001",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Kiểm tra claim exp trong JWT được phát hành",
+    "precondition": "Tài khoản test@eshop.com ở trạng thái Normal",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Có token; giải mã payload JWT kiểm tra các claim id, role, iat, exp (nếu có yêu cầu TTL thì exp phải là Unix timestamp > iat)",
+    "expected_schema": null,
+    "spec_ref": "SRS SEC-02 (JWT lifecycle); characterization",
+    "priority": "Medium",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI chỉ kiểm tra token tồn tại và chữ ký, không phân tích sâu cấu trúc claims và chính sách TTL/exp của token."
+  },
+  {
+    "id": "LOGIN-EXT-002",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Từ chối JWT sử dụng thuật toán alg: none",
+    "precondition": "Đăng nhập POST /api/login lấy JWT hợp lệ; sửa header thành {\"alg\":\"none\",\"typ\":\"JWT\"} với chữ ký rỗng",
+    "method": "GET",
+    "path": "/api/users/me",
+    "headers": {
+      "Authorization": "Bearer {{alg_none_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": null,
+    "expected_status": 403,
+    "expected_body": "Từ chối xác thực với HTTP 403 {\"error\":\"Forbidden\"} (hoặc 401), không trả dữ liệu user",
+    "expected_schema": null,
+    "spec_ref": "SRS SEC-02; SUT probe (GET /api/users/me)",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI mới kiểm tra sửa 1 ký tự signature, chưa tách riêng tấn công JWT algorithm confusion (alg: none)."
+  },
+  {
+    "id": "LOGIN-EXT-003",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Từ chối JWT có chữ ký rỗng",
+    "precondition": "Đăng nhập POST /api/login lấy JWT hợp lệ; giữ header.payload và xóa phần signature (header.payload.)",
+    "method": "GET",
+    "path": "/api/users/me",
+    "headers": {
+      "Authorization": "Bearer {{empty_sig_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": null,
+    "expected_status": 403,
+    "expected_body": "Từ chối xác thực với HTTP 403 {\"error\":\"Forbidden\"} (hoặc 401), không trả dữ liệu user",
+    "expected_schema": null,
+    "spec_ref": "SRS SEC-02; SUT probe (GET /api/users/me)",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI mới kiểm tra sửa 1 ký tự signature, chưa kiểm tra trường hợp signature bị loại bỏ hoàn toàn."
+  },
+  {
+    "id": "LOGIN-EXT-004",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": null,
+    "title": "Robustness: Root JSON body là Array [] thay vì Object",
+    "precondition": "Server đang hoạt động; gửi raw JSON body là []",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": [],
+    "expected_status": 400,
+    "expected_body": "Từ chối an toàn (400/401) với Content-Type: application/json, không trả 500 TypeError, không lộ stack trace",
+    "expected_schema": null,
+    "spec_ref": "api_specification.md §1.2; Robustness",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: Phân vùng tham số của AI chỉ tập trung vào field email/password trong JSON object, bỏ qua kiểu dữ liệu của chính root body (liên quan lỗi destructuring req.body)."
+  },
+  {
+    "id": "LOGIN-EXT-005",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": null,
+    "title": "Robustness: Root JSON body là null",
+    "precondition": "Server đang hoạt động; gửi raw JSON body là null",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": "null",
+    "expected_status": 400,
+    "expected_body": "Từ chối an toàn (400/401) với Content-Type: application/json, không phát sinh 500 TypeError, không lộ stack trace",
+    "expected_schema": null,
+    "spec_ref": "api_specification.md §1.2; Robustness",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI chưa kiểm tra trường hợp JSON hợp lệ về cú pháp nhưng giá trị root là null (khác malformed JSON ở FUNC-023)."
+  },
+  {
+    "id": "LOGIN-EXT-006",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "Input type & operator probe: email và password là Object lồng nhau ($gt)",
+    "precondition": "Server đang hoạt động",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": {
+        "$gt": ""
+      },
+      "password": {
+        "$gt": ""
+      }
+    },
+    "expected_status": 401,
+    "expected_body": "Từ chối đăng nhập (400/401), không trả token, không phát sinh 500 hoặc lỗi nội bộ",
+    "expected_schema": null,
+    "spec_ref": "api_specification.md §1.2; SRS SEC-05",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI có kiểm tra null và primitive type nhưng bỏ qua object/operator lồng nhau có thể gây lỗi tầng xử lý truy vấn."
+  },
+  {
+    "id": "LOGIN-EXT-007",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-01",
+    "title": "Không trả về các trường quản trị nội bộ trong user (login_attempts, locked_until, reset_token)",
+    "precondition": "Tài khoản test@eshop.com ở trạng thái Normal",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Response 200 có token và user; object user không được chứa login_attempts, locked_until, reset_token, password, password_hash, salt",
+    "expected_schema": null,
+    "spec_ref": "SRS SEC-01 (Data minimization)",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI chỉ kiểm tra password/password_hash/salt, bỏ sót các trường trạng thái bảo mật nội bộ (login_attempts, locked_until, reset_token) đang bị lộ trong SUT."
+  },
+  {
+    "id": "LOGIN-EXT-008",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": null,
+    "title": "Phân biệt Fixed Lockout Window và Sliding Lockout Window (sai ở giây 25, đúng ở giây 32)",
+    "precondition": "Reset test@eshop.com về Normal; (1) sai 3 lần kích hoạt khóa 30s; (2) ở giây 25 gửi thêm 1 lần sai; (3) ở giây 32 gửi mật khẩu đúng",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "Test1234!"
+    },
+    "expected_status": 200,
+    "expected_body": "Nếu Fixed Window: giây 32 mở khóa thành công 200. Nếu Sliding Window: giây 32 vẫn bị khóa 403. Ghi nhận timestamp từng request và hành vi thực tế.",
+    "expected_schema": null,
+    "spec_ref": "SRS FR-02 (Lockout 30s policy)",
+    "priority": "Medium",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: AI chỉ kiểm tra trước/trong/sau 30s, chưa kiểm tra tác động của request sai phát sinh khi đang khóa lên mốc hết hạn."
+  },
+  {
+    "id": "LOGIN-EXT-009",
+    "api": "POST /api/login",
+    "fr": "FR-02",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": null,
+    "title": "Race Condition khi gửi đồng thời 3 request sai mật khẩu chạm ngưỡng khóa",
+    "precondition": "Tài khoản test@eshop.com ở trạng thái Normal (login_attempts = 0); gửi đồng thời 3 request sai mật khẩu (qua pm.sendRequest/Promise.all hoặc script song song)",
+    "method": "POST",
+    "path": "/api/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "email": "test@eshop.com",
+      "password": "WrongPassword!"
+    },
+    "expected_status": 401,
+    "expected_body": "Cả 3 request đều bị từ chối (401/403), không trả token, không lỗi 500; kiểm tra ngay sau đó tài khoản phải ở trạng thái Locked (403), không bị lost update.",
+    "expected_schema": null,
+    "spec_ref": "SRS FR-02 (Lockout atomicity)",
+    "priority": "High",
+    "source": "Manual",
+    "verdict": "VALID",
+    "reviewer_note": "Lý do AI bỏ sót: Test tuần tự của AI không phát hiện được lỗi lost update khi nhiều request đồng thời cùng đọc/ghi login_attempts."
   }
 ]

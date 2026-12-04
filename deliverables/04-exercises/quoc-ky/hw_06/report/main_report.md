@@ -133,10 +133,28 @@ stateDiagram-v2
 | **Tổng cộng** | | **43** | Đạt chỉ tiêu `≥ 35` TC/API |
 
 #### 4.1.2. Human Review & Audit (G9.3)
-_TBD — Bảng thống kê `VALID` / `INVALID` / `INCOMPLETE`, các lỗi AI tiêu biểu và cách chỉnh sửa._
+Kết quả rà soát 43 test cases do AI/Skill sinh ra ([login_testcases_reviewed.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/login_testcases_reviewed.xlsx)):
+
+| Nhãn Audit (`verdict`) | Số lượng | Tỷ lệ | Nguyên nhân chính & Cách hiệu chỉnh |
+| :--- | :---: | :---: | :--- |
+| **`VALID`** | **4** | 9.3% | `LOGIN-FUNC-001`, `LOGIN-STATE-001`, `LOGIN-SEC-004`, `LOGIN-SCHEMA-002` — đúng contract và assertion đầy đủ |
+| **`INCOMPLETE`** | **38** | 88.4% | 35 ca còn `SPEC-UNCLEAR` ở `expected_status`/hành vi SUT; một số ca gộp đa bước (`SEC-005`, `SEC-006`), thiếu precondition (`FUNC-020`), chưa kiểm tra role thực tế (`FUNC-021`), hoặc payload bị email validator chặn trước tầng DB/sink (`SEC-001/002/007`). Đã probe SUT thực tế (`http://localhost:3000/api/login`) để chốt `401`/`403` và tinh chỉnh toàn bộ cấu trúc testcase (giữ nguyên các assertion bắt bug tiềm ẩn). |
+| **`INVALID`** | **1** | 2.3% | `LOGIN-SCHEMA-004`: AI nhầm `responseTime < 2000ms` đơn lẻ với SLA P95 `< 2000ms`. Đã đổi mục tiêu sang *smoke check độ trễ đơn lẻ* theo `GEMINI.md` §3. |
 
 #### 4.1.3. Extend — Human-Designed Test Cases (G9.4)
-_TBD — Bảng ≥ 5 TC tự bổ sung và phân tích nguyên nhân AI bỏ sót._
+Bổ sung **9 test cases Manual** (`LOGIN-EXT-001` $\to$ `LOGIN-EXT-009`, nâng tổng số lên **52 test cases**: 43 AI + 9 Manual):
+
+| ID | Nhóm | Nội dung kiểm thử | Lý do AI/Skill bỏ sót |
+| :--- | :---: | :--- | :--- |
+| `LOGIN-EXT-001` | `SEC` | Kiểm tra JWT claim `exp` (thời hạn token) | AI chỉ kiểm tra sự tồn tại và chữ ký token, chưa phân tích chính sách TTL/claims |
+| `LOGIN-EXT-002` | `SEC` | Từ chối JWT với thuật toán `alg: none` | AI mới kiểm tra sửa 1 ký tự signature, bỏ qua tấn công algorithm confusion |
+| `LOGIN-EXT-003` | `SEC` | Từ chối JWT có chữ ký rỗng (`header.payload.`) | Chưa tách riêng trường hợp signature bị xóa hoàn toàn |
+| `LOGIN-EXT-004` | `FUNC` | Root JSON body là Array `[]` thay vì Object | Phân vùng của AI chỉ xét field trong JSON object, bỏ qua kiểu root body (dễ gây lỗi destructuring `req.body`) |
+| `LOGIN-EXT-005` | `FUNC` | Root JSON body là `null` | Chưa kiểm tra JSON hợp lệ về cú pháp nhưng root là `null` (khác malformed JSON) |
+| `LOGIN-EXT-006` | `SEC` | Nested object/operator (`{"$gt": ""}`) trong `email`/`password` | AI chỉ thử `null`/primitive type, bỏ qua object/operator lồng nhau |
+| `LOGIN-EXT-007` | `SEC` | Không rò rỉ trường nội bộ (`login_attempts`, `locked_until`, `reset_token`) trong `user` | AI chỉ kiểm tra `password`/`password_hash`/`salt`, bỏ sót các trường trạng thái bảo mật nội bộ |
+| `LOGIN-EXT-008` | `STATE` | Phân biệt Fixed vs Sliding Lockout Window (sai ở giây 25, đúng ở giây 32) | AI chỉ test trước/trong/sau 30s, chưa kiểm tra tác động gia hạn timer khi sai trong lúc đang khóa |
+| `LOGIN-EXT-009` | `STATE` | Race Condition khi gửi đồng thời 3 request sai chạm ngưỡng khóa | Bộ test tuần tự của AI không bộc lộ lỗi lost update ở bộ đếm `login_attempts` |
 
 #### 4.1.4. Execution (Postman & Newman)
 _TBD — Tóm tắt assertion anatomy, bảng kết quả Pass/Fail và ảnh chụp Newman HTML report._
