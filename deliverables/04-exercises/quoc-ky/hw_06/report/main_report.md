@@ -18,14 +18,14 @@
 | Chỉ số | API 1 (`POST /api/login`) | API 2 (`POST /api/apply-coupon`) | API 3 (`PUT /api/admin/orders/:id/status`) | Tổng cộng |
 | :--- | :---: | :---: | :---: | :---: |
 | Số TC do AI/Skill sinh (mục tiêu ≥ 35) | **43** | _TBD_ | _TBD_ | _TBD_ |
-| Audit: `VALID` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Audit: `INVALID` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Audit: `INCOMPLETE` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Số TC tự bổ sung — Extend (mục tiêu ≥ 5) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Tổng số TC đã thực thi | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Passed | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Failed (Defects / Assertions) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Số Bug thật đã báo cáo (GitHub Issues) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Audit: `VALID` | **4** | _TBD_ | _TBD_ | _TBD_ |
+| Audit: `INVALID` | **1** | _TBD_ | _TBD_ | _TBD_ |
+| Audit: `INCOMPLETE` | **38** | _TBD_ | _TBD_ | _TBD_ |
+| Số TC tự bổ sung — Extend (mục tiêu ≥ 5) | **9** | _TBD_ | _TBD_ | _TBD_ |
+| Tổng số TC đã thực thi | **52** (`226` assertions) | _TBD_ | _TBD_ | _TBD_ |
+| Passed | **194** assertions | _TBD_ | _TBD_ | _TBD_ |
+| Failed (Defects / Assertions) | **32** assertions | _TBD_ | _TBD_ | _TBD_ |
+| Số Bug thật đã báo cáo (GitHub Issues) | **5** (`#196`–`#200`) | _TBD_ | _TBD_ | _TBD_ |
 
 ### 1.2. Bảng Tự Đánh Giá (Self-Assessment)
 
@@ -183,7 +183,15 @@ Bổ sung **9 test cases Manual** (`LOGIN-EXT-001` $\to$ `LOGIN-EXT-009`, nâng 
   2. **Lỗi khóa dây chuyền do bug `FR-02` của SUT:** SUT không reset `login_attempts` về `0` sau khi đăng nhập thành công (`200 OK`) hoặc sau khi hết khóa `30s`, nên ngay sau `LOGIN-SEC-003`, tài khoản `test@eshop.com` bị khóa `403` liên tiếp cho các ca sau đó (`SEC-005` dính `403` vs `401`, cụm `FUNC` và `STATE`).
 
 #### 4.1.5. Defects Discovered
-_TBD — Danh sách bug phát hiện được ở API 1 và link GitHub Issues._
+Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md):
+
+| Bug ID | Tóm tắt lỗi | Mức độ | Phát hiện bởi | GitHub Issue |
+| :--- | :--- | :---: | :--- | :--- |
+| `BUG-LOGIN-001` | Response `200 OK` lộ `user.password` plaintext & trường nội bộ (`login_attempts`, `locked_until`, `reset_token`) | Critical | AI (`SEC-004`, `SCHEMA-001`) + **Manual (`EXT-007`)** | [#196](https://github.com/faker26052005-lgtm/SUT-EShop/issues/196) |
+| `BUG-LOGIN-002` | `Content-Type: text/plain` trả `500` HTML kèm stack trace `TypeError` | Major | AI (`FUNC-022`) | [#197](https://github.com/faker26052005-lgtm/SUT-EShop/issues/197) |
+| `BUG-LOGIN-003` | Malformed JSON & root `null` trả `400` HTML kèm stack trace `SyntaxError` | Major | AI (`FUNC-023`) + **Manual (`EXT-005`)** | [#198](https://github.com/faker26052005-lgtm/SUT-EShop/issues/198) |
+| `BUG-LOGIN-004` | Không reset `login_attempts` về `0` sau `200 OK` / hết khóa `30s` | Major | AI (`STATE-*`, `SEC-005`) | [#199](https://github.com/faker26052005-lgtm/SUT-EShop/issues/199) |
+| `BUG-LOGIN-005` | JWT token phát hành thiếu claim thời hạn `exp` | Minor | **Manual (`EXT-001`)** *(AI bỏ sót)* | [#200](https://github.com/faker26052005-lgtm/SUT-EShop/issues/200) |
 
 ---
 
