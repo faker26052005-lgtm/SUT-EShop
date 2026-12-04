@@ -17,15 +17,15 @@
 
 | Chỉ số | API 1 (`POST /api/login`) | API 2 (`POST /api/apply-coupon`) | API 3 (`PUT /api/admin/orders/:id/status`) | Tổng cộng |
 | :--- | :---: | :---: | :---: | :---: |
-| Số TC do AI/Skill sinh (mục tiêu ≥ 35) | **43** | _TBD_ | _TBD_ | _TBD_ |
-| Audit: `VALID` | **4** | _TBD_ | _TBD_ | _TBD_ |
-| Audit: `INVALID` | **1** | _TBD_ | _TBD_ | _TBD_ |
-| Audit: `INCOMPLETE` | **38** | _TBD_ | _TBD_ | _TBD_ |
-| Số TC tự bổ sung — Extend (mục tiêu ≥ 5) | **9** | _TBD_ | _TBD_ | _TBD_ |
-| Tổng số TC đã thực thi | **52** (`226` assertions) | _TBD_ | _TBD_ | _TBD_ |
-| Passed | **194** assertions | _TBD_ | _TBD_ | _TBD_ |
-| Failed (Defects / Assertions) | **32** assertions | _TBD_ | _TBD_ | _TBD_ |
-| Số Bug thật đã báo cáo (GitHub Issues) | **5** (`#196`–`#200`) | _TBD_ | _TBD_ | _TBD_ |
+| Số TC do AI/Skill sinh (mục tiêu ≥ 35) | **43** | _TBD_ | **63** (65 sau tách bước) | _TBD_ |
+| Audit: `VALID` / `PASS WITH NOTE` | **4** | _TBD_ | **51** (`PASS WITH NOTE`) | _TBD_ |
+| Audit: `INVALID` | **1** | _TBD_ | **0** | _TBD_ |
+| Audit: `INCOMPLETE` / `REVISE` | **38** | _TBD_ | **14** (`REVISE`) | _TBD_ |
+| Số TC tự bổ sung — Extend (mục tiêu ≥ 5) | **9** | _TBD_ | **15** | _TBD_ |
+| Tổng số TC đã thực thi | **52** (`226` assertions) | _TBD_ | **80** (`149` req / `396` assertions) | _TBD_ |
+| Passed | **194** assertions | _TBD_ | **369** assertions | _TBD_ |
+| Failed (Defects / Assertions) | **32** assertions | _TBD_ | **27** assertions | _TBD_ |
+| Số Bug thật đã báo cáo (GitHub Issues) | **5** (`#196`–`#200`) | _TBD_ | **4** (`#206`–`#209`) | _TBD_ |
 
 ### 1.2. Bảng Tự Đánh Giá (Self-Assessment)
 
@@ -217,19 +217,43 @@ _TBD_
 ### 4.3. API 3 — `PUT /api/admin/orders/:id/status` (Pool C — `FR-18`, `FR-10`, `FR-12`)
 
 #### 4.3.1. Generate with AI (Agent Skill)
-_TBD_
+Áp dụng tuần tự `eshop-api-test-generator` qua các bước có checkpoint (`Bước 0 Intake` $\to$ `Bước 1 EP/BVA` $\to$ `Bước 2 FUNC` $\to$ `Bước 3 STATE` $\to$ `Bước 4 SEC-01..07` $\to$ `Bước 5 SCHEMA` $\to$ `Bước 6 Coverage Check`):
+- **Tổng số TC AI/Skill sinh ban đầu:** **63** (`FUNC`: 32, `STATE`: 14, `SEC`: 13, `SCHEMA`: 4), đạt $\ge 35$ TC.
+- Bảo toàn danh sách **9 mục `SPEC-UNCLEAR`** (mã HTTP thành công/lỗi, schema response, thứ tự Auth/AuthZ/Existence, data integrity khi fail, ambiguity `shipping -> canceled`, kiểu `:id`, idempotency, case/whitespace `status`, và request metadata).
 
 #### 4.3.2. Human Review & Audit (G9.3)
-_TBD_
+Toàn bộ 63 TC được rà soát thủ công tại [order-status_testcases_reviewed.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/order-status_testcases_reviewed.xlsx):
+- **Phân bố Verdict:** `PASS WITH NOTE`: **51** | `REVISE`: **12** (sau khi tách `ORDER-STATE-001` thành 3 bước tuần tự `001`/`015`/`016`, tổng số TC sau tinh chỉnh là **65** với `51` `PASS WITH NOTE` và `14` `REVISE`).
+- **Các hiệu chỉnh chính:**
+  - Bỏ nhãn `BVA` sai căn cứ ở `ORDER-FUNC-006/007/008` (`:id = 0, 1, 2`), chuyển thành robustness/fixture probe.
+  - Tách `ORDER-STATE-001` (`pending -> confirmed -> shipping -> delivered`) thành 3 ca thực thi tuần tự (`ORDER-STATE-001`, `015`, `016`).
+  - Gắn nhãn `[HTTP-METADATA]` (`ORDER-FUNC-027`), `[EXPLORATORY]` (`ORDER-SEC-010`, `013`, `ORDER-SCHEMA-001`, `002` — bỏ schema placeholder `{additionalProperties:true}`), và `[OUT OF SCOPE - PERF]` (`ORDER-SCHEMA-004`).
 
 #### 4.3.3. Extend — Human-Designed Test Cases (G9.4)
-_TBD_
+Sinh viên tự thiết kế bổ sung **15 test cases** (`ORDER-EXT-001` $\to$ `ORDER-EXT-015`) tại [order-status_testcases_extended.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/order-status_testcases_extended.xlsx), nâng tổng suite lên **80 test cases**:
+- **Các góc khuất khai thác & lý do AI bỏ sót:**
+  - *State-pair & Terminal matrix (`ORDER-EXT-001..005`):* AI chỉ chọn ví dụ đại diện, bỏ sót idempotency `pending/shipping/canceled` và tổ hợp **`canceled -> delivered`** (`EXT-005`).
+  - *JSON root shape & Duplicate key (`ORDER-EXT-006..009`):* AI chỉ test `[]` ở root, bỏ sót scalar `"confirmed"`, `123`, `null` và duplicate key `{"status":"confirmed","status":"delivered"}`.
+  - *HTTP Contract (`ORDER-EXT-010..011`):* `application/x-www-form-urlencoded` và method mismatch `PATCH`.
+  - *Concurrency, Replay & Recovery (`ORDER-EXT-012..014`):* 2 request song song (`confirmed` vs `canceled`), replay sau `pending -> confirmed`, và recovery sau transition lỗi.
+  - *Validation Precedence (`ORDER-EXT-015`):* Admin token + `:id = 999999` + `status = "completed"`.
 
 #### 4.3.4. Execution (Postman & Newman)
-_TBD_
+- **Bộ script triển khai:** [order-status.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/order-status.postman_collection.json) (**83 requests**: 3 Setup + 80 Testcases chia 4 folder `SCHEMA`, `SEC`, `FUNC`, `STATE`) + [order-status.postman_environment.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/order-status.postman_environment.json).
+- **Kết quả thực thi Newman (`newman-reporter-htmlextra` — [order-status_report.html](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/newman-reports/order-status_report.html)):**
+  - **Host / Environment:** `http://localhost:3000` (`order-status-env`)
+  - **Total Requests:** **149** (`0` failed)
+  - **Total Assertions:** **396** — **Passed:** **369** (93.2%) | **Failed:** **27** (6.8% trên **10 test cases**, đều là lỗi thật của SUT)
 
 #### 4.3.5. Defects Discovered
-_TBD_
+Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md):
+
+| Bug ID | Tóm tắt lỗi | Mức độ | Phát hiện bởi | GitHub Issue |
+| :--- | :--- | :---: | :--- | :--- |
+| `BUG-ORDER-001` | Broken Function-Level AuthZ (`SEC-03`): User thường (`role="user"`) gọi được API Admin | Critical | AI (`SEC-008`, `SEC-010`) | [#206](https://github.com/faker26052005-lgtm/SUT-EShop/issues/206) |
+| `BUG-ORDER-002` | Terminal State Bypass (`FR-10`): Đơn `canceled` vẫn chuyển được sang `delivered` | Major | **Human Extend (`EXT-005`)** *(AI bỏ sót)* | [#207](https://github.com/faker26052005-lgtm/SUT-EShop/issues/207) |
+| `BUG-ORDER-003` | `Content-Type: text/plain` / `form-urlencoded` gây crash `500 TypeError` & lộ HTML | Major | AI (`FUNC-028`) + **Manual (`EXT-010`)** | [#208](https://github.com/faker26052005-lgtm/SUT-EShop/issues/208) |
+| `BUG-ORDER-004` | Malformed JSON, Top-level Scalar/Null hoặc `PATCH` trả về HTML thay vì JSON | Minor | AI (`FUNC-030`) + **Manual (`EXT-006..008, 011`)** | [#209](https://github.com/faker26052005-lgtm/SUT-EShop/issues/209) |
 
 ---
 
