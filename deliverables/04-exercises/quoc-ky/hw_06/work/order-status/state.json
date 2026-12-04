@@ -1,0 +1,23 @@
+{
+  "api_id": "order-status",
+  "pool": "Pool C",
+  "method": "PUT",
+  "path": "/api/admin/orders/:id/status",
+  "fr": ["FR-18", "FR-10", "FR-12"],
+  "sec": ["SEC-02", "SEC-03", "SEC-05"],
+  "student_id": "23120138",
+  "base_url": "http://localhost:3000",
+  "approved_steps": [0, 1],
+  "current_step": 2,
+  "spec_unclear": [
+    "Response: Exact HTTP status code and JSON schema on success",
+    "Response: Exact HTTP status codes and JSON error schema for auth, role, not-found, enum, transition, and metadata errors",
+    "Precedence: Order of checks between Authentication, Authorization, and Resource Existence",
+    "Integrity: Data integrity guarantee (no partial update or side-effect) when an update request fails",
+    "State Machine: Ambiguity on whether Admin can transition shipping -> canceled or only shipping -> delivered",
+    "Input (:id): Type, bounds, and error handling for non-numeric, zero, negative, or special-character :id",
+    "State Machine: Idempotency behavior when updating order to its current status",
+    "Input (status): Case sensitivity and leading/trailing whitespace trimming",
+    "Metadata: Handling of missing/wrong Content-Type, empty body, malformed JSON, null/non-object body, and extra fields"
+  ]
+}
