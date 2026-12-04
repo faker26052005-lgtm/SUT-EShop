@@ -8,7 +8,7 @@
     "instructor": "Dr. Lam Quang Vu / MSc. Tran Thi Bich Hanh",
     "default_model": "Google Antigravity (Gemini 3.8 Flash)"
   },
-  "last_updated": "2026-12-04T20:35:24.002052+07:00",
+  "last_updated": "2026-12-04T21:52:25.681788+07:00",
   "sessions": {
     "c9b54f3c-48df-4162-ba41-d2b839a4535f": {
       "conversation_id": "c9b54f3c-48df-4162-ba41-d2b839a4535f",
@@ -1538,6 +1538,450 @@
           "fix_for_artifact_id": null
         }
       ]
+    },
+    "e4284296-fc3f-4065-96f3-c0503604ab7d": {
+      "conversation_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+      "session_start_local": "2026-12-04 21:09:03 +0700",
+      "turns": [
+        {
+          "global_id": 46,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 1,
+          "created_at_utc": "2026-12-04T14:09:03Z",
+          "created_at_local": "2026-12-04 21:09:03 +0700",
+          "created_at_display": "21:09 04/12/2026 (+0700)",
+          "prompt": "Tôi đã hoàn thành xong phase 1 cho testing api apply-coupon. Tiếp theo sẽ thực hiện các buocwc review tiếp theo.",
+          "assistant_responses": [
+            "Tôi đã kiểm tra trạng thái hiện tại của **API 2 (`POST /api/apply-coupon`)** trong workspace:\n\n- **Tiến độ Skill ([state.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/work/apply-coupon/state.json)):** Đã duyệt xong các bước `0..6` (sinh test thô bằng `eshop-api-test-generator`), hiện đang ở `current_step: 7`.\n- **Dữ liệu hiện có ([testcases.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/work/apply-coupon/testcases.json)):** Có **48 test cases** do AI sinh (`29 FUNC`, `6 STATE`, `9 SEC`, `4 SCHEMA`), tất cả đều đang để trống `verdict` và `reviewer_note`.\n\nTheo [hw06_execution_plan.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/hw06_execution_plan.md) (Bước 3.2) và [GEMINI.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/GEMINI.md), bước tiếp theo là **Human Review & Audit** (gán nhãn `VALID` / `INVALID` / `INCOMPLETE` + lý do + chỉnh sửa bản chuẩn hóa trước khi Extend và Execute). Quyền chốt nhãn và ghi chú thuộc về bạn.\n\n---\n\n### Một số điểm trọng tâm cần lưu ý khi review bộ 48 TC của `apply-coupon`\n\n1. **`expected_status` đang để `SPEC-UNCLEAR` ở hầu hết các ca:** Vì [api_specification.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/specs/api_specification.md) §5.1 không ghi rõ mã HTTP trả về, các ca âm tính/bảo mật hiện chưa chốt mã lỗi cụ thể (`400`/`401`/`403`/`404`). Cần quyết định gán nhãn `INCOMPLETE` ở những ca chưa khóa được status/schema hay chuẩn hóa kỳ vọng theo HTTP chuẩn.\n2. **Các ca mang tính \"quan sát hành vi\" (chưa có tiêu chí pass/fail rõ):** Ví dụ `COUPON-FUNC-007` (làm tròn `30000.1`), `COUPON-FUNC-014` (`save10`), `COUPON-FUNC-015` (`' SAVE10 '`), `COUPON-FUNC-025/026` (`user_id = 0` / `999999`), `COUPON-STATE-001` (gọi `apply-coupon` có tăng lượt dùng hay không), `COUPON-SEC-006` (lệch JWT vs `user_id`).\n3. **Precondition phụ thuộc dữ liệu/API ngoài:**\n   - `COUPON-FUNC-012` yêu cầu mã `INACTIVE_CODE` (`is_active = 0`), nhưng spec §6.4 không có API tạo/sửa `is_active = 0`.\n   - `COUPON-STATE-002..004` phụ thuộc chuỗi `POST /api/cart` + `POST /api/checkout`.\n   - `COUPON-STATE-005` và `COUPON-SEC-006` cần tài khoản User B thứ hai (`{{userB_token}}`, `{{userB_id}}`).\n   - `COUPON-SEC-005` cần `{{expired_user_token}}`.\n4. **Tính đơn lẻ / phạm vi assertion:** Ví dụ `COUPON-SCHEMA-002` ghi kiểm tra `Content-Type` cho *\"response thành công và lỗi\"* nhưng request mẫu chỉ gửi 1 case thành công (`SAVE10`).\n\n---\n\n### Cách thực hiện tiếp theo\n\nBạn muốn tiến hành theo cách nào?\n1. **Review từng đợt ngay tại đây:** Tôi liệt kê tóm tắt từng nhóm (đợt 1: `COUPON-FUNC-001` → `015`; đợt 2: `FUNC-016` → `029`; đợt 3: `STATE-001` → `006`; đợt 4: `SEC-001` → `009` & `SCHEMA-001` → `004`) để bạn chốt `VALID` / `INVALID` / `INCOMPLETE` + `reviewer_note`, rồi tôi ghi vào `testcases.json`.\n2. **Export Bước 7 trước:** Chạy export ra Excel (`.xlsx`) để bạn tự review trực tiếp trên bảng tính, sau đó cập nhật lại."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "List workspace files"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "run_command",
+              "summary": "List directory contents"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 47,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 2,
+          "created_at_utc": "2026-12-04T14:15:23Z",
+          "created_at_local": "2026-12-04 21:15:23 +0700",
+          "created_at_display": "21:15 04/12/2026 (+0700)",
+          "prompt": "Tôi đã review tại @[testcases/apply-coupon_testcases_reviewed.xlsx] .Dựa trên các review này, thực hiện các cập nhật cần thiết?",
+          "assistant_responses": [
+            "Tôi đã đồng bộ toàn bộ kết quả review từ [apply-coupon_testcases_reviewed.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases_reviewed.xlsx) vào [work/apply-coupon/testcases.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/work/apply-coupon/testcases.json) và thực hiện đầy đủ các chỉnh sửa theo `reviewer_note`, sau đó xuất lại ra [apply-coupon_testcases.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases.xlsx) (giữ nguyên file reviewed gốc của bạn).\n\n### Tóm tắt các cập nhật đã thực hiện (48 → 50 test cases)\n\n1. **Đồng bộ `verdict` & `reviewer_note` cho toàn bộ 48 ca gốc:**\n   - `ACCEPT WITH CONDITIONS`: 27 | `EXPLORATORY`: 7 | `REVISE`: 13 | `OUT OF SCOPE`: 1.\n2. **Tách 2 test case bị gộp mục tiêu:**\n   - `COUPON-FUNC-020`: Chỉ giữ kiểm tra Unicode tiếng Việt (`GIẢM_GIÁ_10`); tách phần chuỗi quá dài (`300` ký tự `'A'`) sang **`COUPON-FUNC-030`** (ghi rõ là robustness probe, không khẳng định 255 là giới hạn spec).\n   - `COUPON-SEC-002`: Chỉ giữ `Authorization: Bearer ` (rỗng); tách biến thể sai scheme sang **`COUPON-SEC-010`** (`Authorization: Basic dGVzdDp0ZXN0`), đặt `401/403` ở mức hypothesis.\n3. **Chỉnh sửa các ca `REVISE` & làm rõ oracle/precondition:**\n   - **`COUPON-FUNC-012`:** Bổ sung yêu cầu DB fixture/setup tái lập cho `is_active = 0` (lưu ý `api_specification.md` §6.4 không có API set `is_active = 0`), bỏ giả định phân biệt response với `NOTFOUND`.\n   - **`COUPON-FUNC-023`, `026`, `028`:** Làm rõ mục tiêu quan sát strict type rejection vs coercion (`023`); cô lập kiểm tra `user_id = 999999` với khả năng identity mismatch từ `{{user_token}}` (`026`); chuyển `400` ở Malformed JSON thành `SPEC-UNCLEAR (Hypothesis: 400)` (`028`).\n   - **`COUPON-STATE-001..004`, `006`:** Bổ sung bước xác minh `usage_count` trước/sau request (`001`), xác minh `POST /api/checkout` thành công và quota thực tế trước khi gọi `apply-coupon` (`002..004`), và đối chiếu `api_specification.md §6.4 (L202-214)` xác nhận `POST /api/admin/coupons` & `DELETE /api/admin/coupons/:id` (`006`).\n   - **`COUPON-SEC-007`, `009`:** Xác nhận `SRS SEC-04 (L281)` là yêu cầu escape XSS trên UI và bỏ khẳng định `400/404` (`007`); nêu rõ khác biệt payload prefix + SQL comment (`SAVE10' OR 1=1--`) so với `COUPON-SEC-008` (`009`).\n   - **`COUPON-SCHEMA-001`, `003`, `004`:** Thu gọn `expected_schema` về các phần spec xác nhận (`discount_amount`, `final_amount` kiểu `number`) và tách phần giả định (`001`); tách 3 lớp assertion JSON parseable / không lộ stack-SQL-secrets / error schema (`003`); đánh dấu `COUPON-SCHEMA-004` là `[OUT OF SCOPE]` (loại khỏi bộ functional/schema khi thực thi).\n\n---\n\n### Bước tiếp theo\n1. Tạo Git commit cho Bước 3.2 (`audit(api-2): step 2 - human review, label and refine AI test cases`) nếu bạn muốn lưu mốc này.\n2. Chuyển sang **Bước 3.3 (Extend):** Bạn tự bổ sung **≥ 5 test cases** nâng cao (`source: \"Manual\"`) mà AI bỏ sót (hoặc chuyển sang export Postman Collection / Data CSV nếu bạn muốn chuẩn bị cho Bước 3.4). Bạn muốn làm bước nào tiếp theo?"
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Inspect reviewed Excel workbook"
+            },
+            {
+              "name": "run_command",
+              "summary": "Inspect reviewed Excel workbook"
+            },
+            {
+              "name": "run_command",
+              "summary": "Dump all verdicts and reviewer notes from Excel"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "run_command",
+              "summary": "Compare Excel columns with testcases.json"
+            },
+            {
+              "name": "run_command",
+              "summary": "Update testcases.json with review verdicts and revisions"
+            },
+            {
+              "name": "run_command",
+              "summary": "Export updated testcases to Excel"
+            },
+            {
+              "name": "run_command",
+              "summary": "Verify exported Excel summary"
+            }
+          ],
+          "classification": "artifact",
+          "artifact_id": 4,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 48,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 3,
+          "created_at_utc": "2026-12-04T14:18:06Z",
+          "created_at_local": "2026-12-04 21:18:06 +0700",
+          "created_at_display": "21:18 04/12/2026 (+0700)",
+          "prompt": "thực hiện commit và chuyển sang bước tiếp theo",
+          "assistant_responses": [
+            "Đã tạo commit **`ad1f828`** trên nhánh `QuocKy-HW06`:\n- `test(api-2): step 4 - implement Postman scripts and execute Newman report`\n\n---\n\n### Bước 3.5: Đã cập nhật Bug Report cho `POST /api/apply-coupon`\n\nTôi đã bổ sung **5 lỗi thật** vào [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md) dựa trên kết quả chạy Newman mới nhất:\n\n1. **`BUG-COUPON-001` (Critical):** Sai công thức giảm giá loại `percent` (`SAVE10` 10% trên `500,000` trả `discount_amount: -4500000`, `final_amount: 5000000`).\n2. **`BUG-COUPON-002` (High):** Sai toán tử biên `min_order_amount` (dùng `>` thay vì `>=` theo `FR-09 C3`, từ chối ngay tại `300,000` và `500,000`).\n3. **`BUG-COUPON-003` (Critical):** Bỏ qua hoàn toàn xác thực JWT (`FR-09 C4`, `SEC-02`) và cho phép giả mạo `user_id` (BOLA/IDOR); trả `success: true` ngay cả khi thiếu/sai/giả mạo token.\n4. **`BUG-COUPON-004` (Major):** Gửi `Content-Type: text/plain` hoặc Malformed JSON trả về HTML error page và rò rỉ stack trace (`backend/server.js:364:11`).\n5. **`BUG-COUPON-005` (Medium):** Chấp nhận `user_id = 0` / `999999` không tồn tại và ép kiểu ngầm `total_amount` dạng chuỗi (`\"500000\"`).\n\n---\n\n### Việc cần làm tiếp theo\n1. Tạo **GitHub Issues** cho các bug trên tại `https://github.com/faker26052005-lgtm/SUT-EShop/issues`, lưu screenshot vào `report/images/` và cập nhật link Issue + ảnh vào [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md).\n2. Sau khi gắn link Issue & screenshot, báo tôi để tạo commit Bước 3.5 (`docs(api-2): step 5 - log discovered defects and GitHub issue screenshots`) và chuyển sang **API 3 (`PUT /api/admin/orders/:id/status`)**."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Commit Step 3.4 Postman and Newman artifacts"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "read_file",
+              "summary": "read_file"
+            },
+            {
+              "name": "edit_file",
+              "summary": "edit_file"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 49,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 4,
+          "created_at_utc": "2026-12-04T14:24:44Z",
+          "created_at_local": "2026-12-04 21:24:44 +0700",
+          "created_at_display": "21:24 04/12/2026 (+0700)",
+          "prompt": "Tôi đã tiến hành bổ sung thêm các test case tại @[testcases/apply-coupon_testcases_extended_with_miss_reasons.xlsx] .",
+          "assistant_responses": [
+            "Tôi đã tích hợp **8 test cases Extend** (`COUPON-EXT-001` → `COUPON-EXT-008`) cùng lý do AI bỏ sót (`ai_miss_reason`) từ [apply-coupon_testcases_extended_with_miss_reasons.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases_extended_with_miss_reasons.xlsx) vào [work/apply-coupon/testcases.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/work/apply-coupon/testcases.json) và xuất lại [apply-coupon_testcases.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases.xlsx).\n\n### Tổng hợp bộ test hiện tại của `POST /api/apply-coupon`\n- **Tổng số test cases:** **58** (đã vượt mức tối thiểu 35 AI + 5 Extend):\n  - **50 ca AI đã review & chỉnh sửa** (`30 FUNC`, `6 STATE`, `10 SEC`, `4 SCHEMA` — trong đó `COUPON-SCHEMA-004` được đánh dấu `OUT OF SCOPE`).\n  - **8 ca Extend (`PHASE3-EXTEND`):**\n    - `COUPON-EXT-001`: Expiration boundary (`expired_at` đúng bằng thời điểm gửi request)\n    - `COUPON-EXT-002`: `total_amount` vượt ngưỡng `Number.MAX_SAFE_INTEGER`\n    - `COUPON-EXT-003`: `total_amount` là số thập phân (`300000.5`)\n    - `COUPON-EXT-004`: Fixed discount lớn hơn `total_amount`\n    - `COUPON-EXT-005`: JWT thuật toán `none` / token không có chữ ký\n    - `COUPON-EXT-006`: JWT có claim `nbf` ở thời điểm tương lai\n    - `COUPON-EXT-007`: Coupon code dùng Unicode NFD thay vì NFC\n    - `COUPON-EXT-008`: Hai request `apply-coupon` đồng thời khi user còn đúng 1 lượt quota\n\n---\n\n### Bước tiếp theo gợi ý\n1. **Git Commit Bước 3.3:** `feat(api-2): step 3 - extend suite with 5+ human-designed edge/security cases`\n2. **Bước 3.4 (Execute với Postman & Newman):** Xây dựng Postman Collection + Environment + Data CSV cho `POST /api/apply-coupon` (kèm `X-Student-Id: 23120138` ở Collection Pre-request Script, loại trừ `COUPON-SCHEMA-004` `OUT OF SCOPE`) và chạy Newman trên `http://localhost:3000`.\n\nBạn có muốn tôi tạo commit cho Bước 3.3 rồi chuyển sang chuẩn bị Postman Collection & chạy Newman ở Bước 3.4 không?"
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Inspect extended Excel workbook"
+            },
+            {
+              "name": "run_command",
+              "summary": "Inspect extended Excel workbook"
+            },
+            {
+              "name": "run_command",
+              "summary": "Merge 8 EXT testcases into testcases.json"
+            },
+            {
+              "name": "run_command",
+              "summary": "Export merged 58 testcases to Excel"
+            }
+          ],
+          "classification": "artifact",
+          "artifact_id": 5,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 50,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 6,
+          "created_at_utc": "2026-12-04T14:28:54Z",
+          "created_at_local": "2026-12-04 21:28:54 +0700",
+          "created_at_display": "21:28 04/12/2026 (+0700)",
+          "prompt": "tôi đã chạy lại newman",
+          "assistant_responses": [
+            "Tôi đã kiểm tra kết quả chạy Newman mới nhất trong [apply-coupon_report.html](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/newman-reports/apply-coupon_report.html):\n\n### 1. Kết quả tổng quan Newman\n- **Total Requests:** `59` (`2` Setup + `57` test cases)\n- **Total Assertions:** `231`\n- **Failed Assertions:** **`5`** (tại `COUPON-FUNC-027` và `COUPON-FUNC-028`)\n- **Skipped:** `0`\n\n---\n\n### 2. Các Bug thật phát hiện từ Response thực tế của SUT (chuẩn bị cho Bước 3.5)\n\nDù Newman chỉ báo `5` assertion fail (do script sinh tự động ở các ca `SPEC-UNCLEAR` chỉ kiểm `code < 500` và JSON hợp lệ), nhưng kiểm tra response body thực tế đã lộ **5 nhóm lỗi nghiêm trọng** của EShop SUT trên `POST /api/apply-coupon`:\n\n1. **BUG #1 (Critical — `FR-09` công thức giảm giá `percent`):**\n   - Tại `COUPON-FUNC-001` (`SAVE10` 10%, `total_amount = 500,000`), SUT trả về:\n     `{\"success\":true,\"coupon_id\":1,\"discount_amount\":-4500000,\"final_amount\":5000000}`\n   - Thay vì giảm `50,000` (`final_amount = 450,000`), SUT tính sai khiến `discount_amount` âm (`-4,500,000`) và `final_amount` tăng gấp 10 lần (`5,000,000`). Lỗi tương tự lặp lại ở `COUPON-FUNC-007`, `COUPON-EXT-002`, `COUPON-EXT-003`.\n2. **BUG #2 (High — `FR-09 C3` sai toán tử biên `>=` tại `min_order_amount`):**\n   - `COUPON-FUNC-006` (`SAVE10`, `total_amount = 300,000` == ngưỡng `300,000`) và `COUPON-FUNC-009` (`BIGBUY`, `total_amount = 500,000` == ngưỡng `500,000`) đều bị từ chối với lỗi *\"Đơn hàng chưa đủ giá trị tối thiểu...\"* → SUT đang kiểm tra `>` thay vì `>=`.\n3. **BUG #3 (Critical — `FR-09 C4` & `SEC-02` bỏ qua xác thực JWT và kiểm tra danh tính):**\n   - `COUPON-SEC-001` (thiếu `Authorization`), `COUPON-SEC-002` (`Bearer ` rỗng), `COUPON-SEC-010` (`Basic ...`), `COUPON-SEC-003` (token rác), `COUPON-SEC-004` (tampered), `COUPON-SEC-005` (expired), `COUPON-SEC-006` (IDOR `user_id`), `COUPON-EXT-005`, `COUPON-EXT-006` đều trả `success: true`.\n4. **BUG #4 (High — Crash 500 & rò rỉ Stack Trace trên `text/plain` và Malformed JSON):**\n   - `COUPON-FUNC-027` (`Content-Type: text/plain`) và `COUPON-FUNC-028` (JSON lỗi cú pháp) trả về HTML error page thay vì JSON và lộ đường dẫn file server: `TypeError: Cannot destructure property 'code' of 'req.body' as it is undefined. at .../backend/server.js:364:11`.\n5. **BUG #5 (Medium — Không kiểm tra `user_id` tồn tại & ép kiểu `total_amount` chuỗi):**\n   - `COUPON-FUNC-025` (`user_id: 0`), `COUPON-FUNC-026` (`user_id: 999999`) và `COUPON-FUNC-023` (`total_amount: \"500000\"`) đều được chấp nhận `success: true`.\n\n---\n\n### 3. Bước tiếp theo\n1. **Nâng cấp assertion trong [apply-coupon.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/apply-coupon.postman_collection.json):** Bạn có muốn tôi bổ sung `pm.test(...)` chặt chẽ cho Bug #1, #2, #3 (assert `discount_amount`, `final_amount`, biên `>=` ở `FUNC-006/009`, và `401/403` ở `SEC-001..005`) để bạn chạy lại Newman và thấy rõ các ca FAIL tương ứng không?\n2. Hoặc nếu bạn giữ nguyên báo cáo hiện tại, tôi có thể **commit Bước 3.4** (`test(api-2): step 4 - implement Postman scripts and execute Newman report`) và chuyển sang **Bước 3.5 (Bug Reporting)** ngay."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Check apply-coupon Newman HTML report timestamp"
+            },
+            {
+              "name": "run_command",
+              "summary": "Check apply-coupon Newman HTML report timestamp"
+            },
+            {
+              "name": "run_command",
+              "summary": "Parse Newman HTML report summary and failures"
+            },
+            {
+              "name": "run_command",
+              "summary": "Extract Newman HTML summary and AssertionErrors"
+            },
+            {
+              "name": "run_command",
+              "summary": "Extract all 5 failures from Newman HTML report"
+            },
+            {
+              "name": "run_command",
+              "summary": "Extract actual SUT status codes and bodies from Newman report"
+            }
+          ],
+          "classification": "artifact",
+          "artifact_id": 6,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 51,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 7,
+          "created_at_utc": "2026-12-04T14:30:58Z",
+          "created_at_local": "2026-12-04 21:30:58 +0700",
+          "created_at_display": "21:30 04/12/2026 (+0700)",
+          "prompt": "thực hiện nâng cấp",
+          "assistant_responses": [
+            "Tôi đã nâng cấp assertion chặt chẽ cho **37 test cases** trong [apply-coupon.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/apply-coupon.postman_collection.json) để bắt đúng các lỗi của SUT theo đặc tả (`FR-09`, `SEC-02`, `SEC-05`):\n\n- **Kiểm tra công thức `FR-09` (`FUNC-001`, `002`, `003`, `010`, `029`, `SCHEMA-001`, `EXT-003`):** Assert giá trị `discount_amount` và `final_amount` chính xác (không âm, `final_amount === total_amount - discount_amount`).\n- **Kiểm tra biên `>=` `min_order_amount` (`FUNC-006`, `FUNC-009`):** Assert HTTP `200` và giá trị giảm đúng tại `300,000` (`SAVE10`) và `500,000` (`BIGBUY`).\n- **Kiểm tra từ chối đầu vào/nghiệp vụ (`FUNC-004`, `005`, `008`, `011..013`, `016..022`, `024`, `030`, `STATE-006`):** Assert `success !== true` và không trả `discount_amount`.\n- **Kiểm tra xác thực JWT `FR-09 C4` & `SEC-02` (`SEC-001..005`, `SEC-010`, `EXT-005`, `EXT-006`):** Assert mã HTTP thuộc `[401, 403]` và `success !== true`.\n- **Kiểm tra bảo mật & không rò rỉ thông tin (`SEC-007..009`, `SCHEMA-003`):** Assert không bypass và không chứa `sqlite`, `syntax error`, `stack`, `typeerror`, `password`, `secret`.\n\n---\n\n### Bước tiếp theo\nHãy chạy lại Newman trên máy của bạn để cập nhật báo cáo HTML mới:\n```bash\nnewman run postman/apply-coupon.postman_collection.json \\\n  -e postman/apply-coupon.postman_environment.json \\\n  -r cli,htmlextra \\\n  --reporter-htmlextra-export newman-reports/apply-coupon_report.html\n```\nSau khi chạy xong, báo lại để tôi kiểm tra kết quả, commit Bước 3.4 và tổng hợp **Bước 3.5 (Bug Report + GitHub Issues)**."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Upgrade Postman assertions for apply-coupon collection"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 52,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 8,
+          "created_at_utc": "2026-12-04T14:31:55Z",
+          "created_at_local": "2026-12-04 21:31:55 +0700",
+          "created_at_display": "21:31 04/12/2026 (+0700)",
+          "prompt": "đã chạy lại newman xong",
+          "assistant_responses": [
+            "Kết quả chạy Newman mới nhất trong [apply-coupon_report.html](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/newman-reports/apply-coupon_report.html) đã phản ánh đầy đủ các lỗi thực tế của SUT:\n\n### Tổng quan kết quả Newman\n- **Total Requests:** `59` (`2` Setup + `57` Test cases)\n- **Total Assertions:** `268`\n- **Failed Assertions:** **`19`** (tại **16 test cases** bắt đúng 4 nhóm bug thật)\n- **Skipped:** `0`\n\n### Phân nhóm 16 test cases FAIL theo Defect\n1. **Sai công thức `percent` (`FR-09`):** `COUPON-FUNC-001`, `COUPON-FUNC-029`, `COUPON-SCHEMA-001`, `COUPON-EXT-003` (`discount_amount` bị âm và `final_amount` tăng gấp 10 lần).\n2. **Sai toán tử biên `>=` `min_order_amount` (`FR-09 C3`):** `COUPON-FUNC-006` (`SAVE10` tại `300,000`) và `COUPON-FUNC-009` (`BIGBUY` tại `500,000`) đều bị từ chối.\n3. **Bỏ qua xác thực JWT (`FR-09 C4`, `SEC-02`):** `COUPON-SEC-001`, `002`, `010`, `003`, `004`, `005`, `COUPON-EXT-005`, `COUPON-EXT-006` đều trả `success: true`.\n4. **Crash 500 & rò rỉ Stack Trace HTML:** `COUPON-FUNC-027` (`text/plain`) và `COUPON-FUNC-028` (Malformed JSON) trả HTML lỗi kèm đường dẫn `backend/server.js:364:11`.\n\n---\n\n### Bước tiếp theo\n1. **Commit Bước 3.4:** `test(api-2): step 4 - implement Postman scripts and execute Newman report`\n2. **Bước 3.5 (Bug Reporting):** Ghi nhận chi tiết các bug của `POST /api/apply-coupon` vào `report/bug_report.md` (phân biệt bug do AI vs Extend phát hiện) và tạo GitHub Issues kèm screenshot trên `https://github.com/faker26052005-lgtm/SUT-EShop/issues`.\n\nBạn muốn tôi thực hiện commit Bước 3.4 và chuyển sang Bước 3.5 ngay không?"
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Inspect updated Newman HTML report"
+            },
+            {
+              "name": "run_command",
+              "summary": "Inspect updated Newman HTML report"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 53,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 10,
+          "created_at_utc": "2026-12-04T14:33:51Z",
+          "created_at_local": "2026-12-04 21:33:51 +0700",
+          "created_at_display": "21:33 04/12/2026 (+0700)",
+          "prompt": "Tiến hành chụp các screenshot, hãy đưa ra hướng dẫn chi tiết cho các bằng chứng cần thiết.",
+          "assistant_responses": [
+            "Dựa theo quy ước đặt tên đã dùng cho API 1 trong [report/images/](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/), dưới đây là danh sách chi tiết các bằng chứng bạn cần chụp cho **API 2 (`POST /api/apply-coupon`)**:\n\n---\n\n### 1. Bằng chứng chạy Newman\n- **File lưu:** `report/images/newman_apply_coupon_summary.png`\n- **Cách chụp:** Mở [apply-coupon_report.html](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/newman-reports/apply-coupon_report.html) trên trình duyệt, chụp màn hình trang **Summary** thấy rõ `59` Requests, `268` Assertions, `19` Failed Tests và URL `http://localhost:3000`.\n\n---\n\n### 2. Bằng chứng 5 Bug thật (trong Postman hoặc tab Failed Tests của Newman HTML)\nMỗi ảnh cần thấy rõ **URL `http://localhost:3000/api/apply-coupon`**, **Request Body/Headers**, **HTTP Status** và **Response Body**:\n\n1. **`report/images/evidence_bug_coupon_001.png`** *(BUG-COUPON-001 — Sai công thức `percent`)*\n   - Gửi `COUPON-FUNC-001` (`code: \"SAVE10\"`, `total_amount: 500000`, `user_id: 2`).\n   - Chụp rõ response trả `\"discount_amount\": -4500000`, `\"final_amount\": 5000000`.\n2. **`report/images/evidence_bug_coupon_002.png`** *(BUG-COUPON-002 — Sai biên `>=` `min_order_amount`)*\n   - Gửi `COUPON-FUNC-006` (`code: \"SAVE10\"`, `total_amount: 300000`) hoặc `COUPON-FUNC-009` (`BIGBUY`, `500000`).\n   - Chụp rõ response từ chối `\"Đơn hàng chưa đủ giá trị tối thiểu...\"`.\n3. **`report/images/evidence_bug_coupon_003.png`** *(BUG-COUPON-003 — Bỏ qua xác thực JWT)*\n   - Gửi `COUPON-SEC-001` (xóa/bỏ tick header `Authorization`, chỉ giữ `Content-Type: application/json`).\n   - Chụp rõ tab Headers không có `Authorization` nhưng server vẫn trả `200 OK` (`\"success\": true`).\n4. **`report/images/evidence_bug_coupon_004.png`** *(BUG-COUPON-004 — Crash 500 & rò rỉ Stack Trace)*\n   - Gửi `COUPON-FUNC-027` (`Content-Type: text/plain`) hoặc `COUPON-FUNC-028` (Malformed JSON).\n   - Chụp rõ HTTP `500`/`400` trả về HTML kèm `TypeError: Cannot destructure property 'code' of 'req.body'... backend/server.js:364:11`.\n5. **`report/images/evidence_bug_coupon_005.png`** *(BUG-COUPON-005 — Không kiểm tra `user_id` & ép kiểu `total_amount`)*\n   - Gửi `COUPON-FUNC-026` (`user_id: 999999`) hoặc `COUPON-FUNC-023` (`total_amount: \"500000\"`).\n   - Chụp rõ response vẫn trả `200 OK` (`\"success\": true`).\n\n---\n\n### 3. Bằng chứng GitHub Issues\n1. Tạo 5 Issues mới tại `https://github.com/faker26052005-lgtm/SUT-EShop/issues` cho `BUG-COUPON-001` → `BUG-COUPON-005` (đính kèm ảnh `evidence_bug_coupon_001..005.png` tương ứng).\n2. Chụp ảnh danh sách Issues / chi tiết Issue lưu vào `report/images/issues/` (ví dụ `issues_coupon_list.png` hoặc `issue_coupon_001.png` ... `005.png`).\n\n---\n\nSau khi chụp xong và gửi lại **5 số Issue (#ID)** (hoặc báo đã lưu ảnh), tôi sẽ cập nhật link Issue + ảnh vào [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md) và tạo commit Bước 3.5."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "List existing evidence screenshots"
+            },
+            {
+              "name": "run_command",
+              "summary": "List existing evidence screenshots"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 54,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 11,
+          "created_at_utc": "2026-12-04T14:40:36Z",
+          "created_at_local": "2026-12-04 21:40:36 +0700",
+          "created_at_display": "21:40 04/12/2026 (+0700)",
+          "prompt": "Tôi đã hoàn thành các screenshot, tiến hành đề xuất các issue sẽ tạo trước khi dùng gh cli để tạo",
+          "assistant_responses": [
+            "Tôi đã xác nhận đủ **6 file ảnh bằng chứng** trong [report/images/](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/):\n- `newman_apply_coupon_summary.png`\n- `evidence_bug_coupon_001.png` → `evidence_bug_coupon_005.png`\n\nDưới đây là **đề xuất 5 GitHub Issues** sẽ tạo trên `https://github.com/faker26052005-lgtm/SUT-EShop/issues` (theo mẫu chuẩn như `#196`–`#200` của API 1):\n\n---\n\n### Issue 1: `[HW06][23120138][BUG-COUPON-001] POST /api/apply-coupon: Sai công thức tính giảm giá loại percent (discount_amount âm, final_amount tăng 10x)`\n- **Mức độ:** `Critical` | **Spec:** `FR-09`\n- **Test cases:** `COUPON-FUNC-001`, `COUPON-FUNC-007`, `COUPON-FUNC-029`, `COUPON-SCHEMA-001` *(AI)*; `COUPON-EXT-002`, `COUPON-EXT-003` *(Manual)*\n- **Tóm tắt nội dung:**\n  - *Expected:* Với `SAVE10` (`10%`) và `total_amount = 500000`, `discount_amount = 50000`, `final_amount = 450000`.\n  - *Actual:* Trả về `discount_amount: -4500000`, `final_amount: 5000000`.\n  - *Ảnh đính kèm / tham chiếu:* `evidence_bug_coupon_001.png`\n\n---\n\n### Issue 2: `[HW06][23120138][BUG-COUPON-002] POST /api/apply-coupon: Sai toán tử biên min_order_amount (dùng > thay vì >=)`\n- **Mức độ:** `High` | **Spec:** `FR-09 C3`\n- **Test cases:** `COUPON-FUNC-006`, `COUPON-FUNC-009` *(AI)*\n- **Tóm tắt nội dung:**\n  - *Expected:* `total_amount >= min_order_amount` (`300,000` cho `SAVE10`, `500,000` cho `BIGBUY`) phải được áp dụng giảm giá.\n  - *Actual:* Bị từ chối *\"Đơn hàng chưa đủ giá trị tối thiểu...\"* ngay tại giá trị bằng biên.\n  - *Ảnh đính kèm / tham chiếu:* `evidence_bug_coupon_002.png`\n\n---\n\n### Issue 3: `[HW06][23120138][BUG-COUPON-003] POST /api/apply-coupon: Bỏ qua xác thực JWT (FR-09 C4, SEC-02) và cho phép giả mạo user_id (BOLA/IDOR)`\n- **Mức độ:** `Critical` | **Spec:** `FR-09 C4`, `SEC-02`\n- **Test cases:** `COUPON-SEC-001..006`, `COUPON-SEC-010` *(AI)*; `COUPON-EXT-005`, `COUPON-EXT-006` *(Manual)*\n- **Tóm tắt nội dung:**\n  - *Expected:* Từ chối (`401`/`403`) khi thiếu `Authorization`, token rỗng/sai/hết hạn, `alg: none`, `nbf` tương lai, hoặc `user_id` lệch danh tính JWT.\n  - *Actual:* Trả `200 OK` (`success: true`) cho mọi trường hợp trên.\n  - *Ảnh đính kèm / tham chiếu:* `evidence_bug_coupon_003.png`\n\n---\n\n### Issue 4: `[HW06][23120138][BUG-COUPON-004] POST /api/apply-coupon: Gửi Content-Type: text/plain hoặc Malformed JSON trả HTML và lộ Stack Trace`\n- **Mức độ:** `Major` | **Spec:** `api_specification.md §5.1`, `HTTP Error Handling`\n- **Test cases:** `COUPON-FUNC-027`, `COUPON-FUNC-028`, `COUPON-SCHEMA-003` *(AI)*\n- **Tóm tắt nội dung:**\n  - *Expected:* Trả JSON (`400`/`415`), `Content-Type: application/json`, không lộ stack trace.\n  - *Actual:* Trả trang HTML kèm stack trace `TypeError: Cannot destructure property 'code' of 'req.body' as it is undefined. at .../backend/server.js:364:11`.\n  - *Ảnh đính kèm / tham chiếu:* `evidence_bug_coupon_004.png`\n\n---\n\n### Issue 5: `[HW06][23120138][BUG-COUPON-005] POST /api/apply-coupon: Không kiểm tra user_id tồn tại và ép kiểu ngầm total_amount dạng chuỗi`\n- **Mức độ:** `Medium` | **Spec:** `FR-09`, `api_specification.md §5.1`\n- **Test cases:** `COUPON-FUNC-023`, `COUPON-FUNC-025`, `COUPON-FUNC-026` *(AI)*\n- **Tóm tắt nội dung:**\n  - *Expected:* Từ chối `user_id = 0` / `999999` không tồn tại và kiểm tra chặt kiểu `total_amount` (chuỗi `\"500000\"`).\n  - *Actual:* Cả 3 trường hợp đều trả `200 OK` (`success: true`).\n  - *Ảnh đính kèm / tham chiếu:* `evidence_bug_coupon_005.png`\n\n---\n\nBạn duyệt **5 đề xuất Issue** này để tôi dùng `gh` CLI tạo lên GitHub ngay (rồi cập nhật lại `#ID` vào [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md)), hay muốn chỉnh sửa tiêu đề/nội dung nào trước?"
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "List screenshot files in report/images"
+            },
+            {
+              "name": "run_command",
+              "summary": "List screenshot files in report/images"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 55,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 12,
+          "created_at_utc": "2026-12-04T14:41:11Z",
+          "created_at_local": "2026-12-04 21:41:11 +0700",
+          "created_at_display": "21:41 04/12/2026 (+0700)",
+          "prompt": "tiến hành tạo issue",
+          "assistant_responses": [
+            "Đã tạo thành công **5 GitHub Issues** trên `https://github.com/faker26052005-lgtm/SUT-EShop/issues` và cập nhật đầy đủ vào [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md):\n\n| Bug ID | GitHub Issue | Link |\n| :--- | :--- | :--- |\n| `BUG-COUPON-001` | `#201` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/201 |\n| `BUG-COUPON-002` | `#202` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/202 |\n| `BUG-COUPON-003` | `#203` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/203 |\n| `BUG-COUPON-004` | `#204` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/204 |\n| `BUG-COUPON-005` | `#205` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/205 |\n\n---\n\n### Bước tiếp theo\n1. Nếu cần ảnh chụp danh sách Issues trên GitHub (`report/images/issues/`), bạn có thể chụp bổ sung (lưu ý: ảnh trong issue đang trỏ tới nhánh `QuocKy-HW06`, sau khi `git push` sẽ hiển thị đầy đủ trên GitHub).\n2. Khi sẵn sàng, báo tôi để **commit Bước 3.5** (`docs(api-2): step 5 - log discovered defects and GitHub issue screenshots`) và chuyển sang **API 3 (`PUT /api/admin/orders/:id/status`)**."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Check GitHub CLI authentication status"
+            },
+            {
+              "name": "run_command",
+              "summary": "Create 5 GitHub issues for apply-coupon bugs"
+            },
+            {
+              "name": "edit_file",
+              "summary": "edit_file"
+            }
+          ],
+          "classification": "artifact",
+          "artifact_id": 7,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 56,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 13,
+          "created_at_utc": "2026-12-04T14:43:16Z",
+          "created_at_local": "2026-12-04 21:43:16 +0700",
+          "created_at_display": "21:43 04/12/2026 (+0700)",
+          "prompt": "commit bước này và hoàn thành test cho api thứ 2. Tôi sẽ tiến hành tiếp tục ở một session khác",
+          "assistant_responses": [
+            "Đã tạo commit **`6a2d079`** trên nhánh `QuocKy-HW06`:\n- `docs(api-2): step 5 - log discovered defects and GitHub issue screenshots`\n- Đã stage [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md) và 6 ảnh bằng chứng (`newman_apply_coupon_summary.png`, `evidence_bug_coupon_001.png` → `005.png`), giữ nguyên không chạm vào `backend/database.sqlite`.\n\n---\n\n### Tổng kết hoàn thành API 2 (`POST /api/apply-coupon`)\n- **Commit history đầy đủ (5 bước):**\n  1. `e4c0adb` (`step 1`): Sinh 48 TC thô từ Agent Skill.\n  2. `1f53486` (`step 2`): Human Review & Audit (`27 ACCEPT WITH CONDITIONS`, `7 EXPLORATORY`, `13 REVISE`, `1 OUT OF SCOPE`; tách thành 50 TC).\n  3. `03c36f7` (`step 3`): Extend thêm **8 TC Manual** (`COUPON-EXT-001..008`) → **58 TC**.\n  4. `ad1f828` (`step 4`): Postman Collection (**57 TC thực thi** + 2 Setup), Environment, Data CSV, và Newman report (`59` requests, `268` assertions, `19` failed assertions tại `16` TC).\n  5. `6a2d079` (`step 5`): Ghi nhận **5 bug thật** (`BUG-COUPON-001..005`) kèm GitHub Issues `#201`–`#205` và 6 ảnh bằng chứng.\n\n---\n\n### Gợi ý cho session tiếp theo\n- Bắt đầu **API 3 (`PUT /api/admin/orders/:id/status` — Pool C)** từ **Bước 0 (Intake)** với `eshop-api-test-generator`, sau đó thực hiện Postman Features (GĐ 4), CI/CD GitHub Actions (GĐ 5), và `hw-ai-audit` + tổng hợp báo cáo (GĐ 6–7).\n- Nhớ `git push origin QuocKy-HW06` khi sẵn sàng để các ảnh trong GitHub Issues `#201`–`#205` hiển thị trực tiếp trên GitHub."
+          ],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Check git status before final API 2 commit"
+            },
+            {
+              "name": "run_command",
+              "summary": "Commit Step 3.5 bug report and screenshots"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        },
+        {
+          "global_id": 57,
+          "conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+          "turn_index": 14,
+          "created_at_utc": "2026-12-04T14:48:28Z",
+          "created_at_local": "2026-12-04 21:48:28 +0700",
+          "created_at_display": "21:48 04/12/2026 (+0700)",
+          "prompt": "Tiến hành đề xuất các artifact audit cho audit report (break các buớc ra)",
+          "assistant_responses": [],
+          "tool_calls": [
+            {
+              "name": "run_command",
+              "summary": "Locate hw-ai-audit engine script"
+            },
+            {
+              "name": "run_command",
+              "summary": "Locate hw-ai-audit engine script"
+            },
+            {
+              "name": "run_command",
+              "summary": "Scan session turns and list unclassified/current turns"
+            },
+            {
+              "name": "run_command",
+              "summary": "Scan current conversation turns into audit store"
+            }
+          ],
+          "classification": "log_only",
+          "artifact_id": null,
+          "fix_for_artifact_id": null
+        }
+      ]
     }
   },
   "audited_artifacts": [
@@ -1579,6 +2023,58 @@
       "verdict": "INCOMPLETE",
       "reasoning": "ISTQB FL §3.2.2 (Consistency & Completeness Review) & HW06 Sec 7 (Bloom-AI G9.5): Bản pseudocode v1 lệch với SKILL.md và sơ đồ tự vẽ ở 9 điểm (chưa lưu state khi dừng, bỏ qua im lặng nhánh state_machine is None, thiếu CHECKPOINT 7 ở Export, lệch đánh số Stage 1 vs Bước 0-7, lệch đầu vào srs_md, chưa định nghĩa HwAiAuditLogger, hardcode student_id, thiếu Guardrail #3 không bịa kết quả chạy, quá nặng boilerplate Python).",
       "student_fix": "Sinh viên tự audit chỉ ra 9 lỗi thiết kế và yêu cầu viết lại pseudocode.md theo dạng Behavioral Pseudocode chuẩn hóa: ánh xạ 1-1 Phase 0-4 <-> Step 0-7, lưu state.json khi dừng/sau Step 0, bổ sung nhánh else ở Step 3, thêm CHECKPOINT 7 và Guardrail #3, định nghĩa HwAiAuditLogger, bỏ hardcode student_id ở cả pseudocode.md và build_postman.py, đồng bộ đầu vào SRS tùy chọn vào SKILL.md.<br/>• **Student Follow-up (Turn #16):** Sinh viên tự audit chỉ ra 9 lỗi thiết kế trong bản pseudocode v1 (không lưu state khi dừng, bỏ qua im lặng state_machine is None, thiếu CHECKPOINT 7, lệch đánh số Stage/Step, lệch đầu vào SRS, chưa định nghĩa HwAiAuditLogger, hardcode student_id, thiếu Guardrail #3, quá nặng boilerplate Python).<br/>• **Student Follow-up (Turn #17):** Yêu cầu áp dụng toàn bộ 9 chỉnh sửa vào pseudocode.md, SKILL.md và build_postman.py."
+    },
+    {
+      "artifact_id": 4,
+      "artifact_label": "API2-Step3.2-Review",
+      "source_turn_id": 47,
+      "source_conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+      "tool_info": "Google Antigravity (Gemini 3.8 Flash)",
+      "timestamp_display": "21:15 04/12/2026 (+0700)",
+      "prompt_verbatim": "Tôi đã review tại @[testcases/apply-coupon_testcases_reviewed.xlsx] .Dựa trên các review này, thực hiện các cập nhật cần thiết?",
+      "ai_output_verbatim": "Tôi đã đồng bộ toàn bộ kết quả review từ [apply-coupon_testcases_reviewed.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases_reviewed.xlsx) vào [work/apply-coupon/testcases.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/work/apply-coupon/testcases.json) và thực hiện đầy đủ các chỉnh sửa theo `reviewer_note`, sau đó xuất lại ra [apply-coupon_testcases.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases.xlsx) (giữ nguyên file reviewed gốc của bạn).\n\n### Tóm tắt các cập nhật đã thực hiện (48 → 50 test cases)\n\n1. **Đồng bộ `verdict` & `reviewer_note` cho toàn bộ 48 ca gốc:**\n   - `ACCEPT WITH CONDITIONS`: 27 | `EXPLORATORY`: 7 | `REVISE`: 13 | `OUT OF SCOPE`: 1.\n2. **Tách 2 test case bị gộp mục tiêu:**\n   - `COUPON-FUNC-020`: Chỉ giữ kiểm tra Unicode tiếng Việt (`GIẢM_GIÁ_10`); tách phần chuỗi quá dài (`300` ký tự `'A'`) sang **`COUPON-FUNC-030`** (ghi rõ là robustness probe, không khẳng định 255 là giới hạn spec).\n   - `COUPON-SEC-002`: Chỉ giữ `Authorization: Bearer ` (rỗng); tách biến thể sai scheme sang **`COUPON-SEC-010`** (`Authorization: Basic dGVzdDp0ZXN0`), đặt `401/403` ở mức hypothesis.\n3. **Chỉnh sửa các ca `REVISE` & làm rõ oracle/precondition:**\n   - **`COUPON-FUNC-012`:** Bổ sung yêu cầu DB fixture/setup tái lập cho `is_active = 0` (lưu ý `api_specification.md` §6.4 không có API set `is_active = 0`), bỏ giả định phân biệt response với `NOTFOUND`.\n   - **`COUPON-FUNC-023`, `026`, `028`:** Làm rõ mục tiêu quan sát strict type rejection vs coercion (`023`); cô lập kiểm tra `user_id = 999999` với khả năng identity mismatch từ `{{user_token}}` (`026`); chuyển `400` ở Malformed JSON thành `SPEC-UNCLEAR (Hypothesis: 400)` (`028`).\n   - **`COUPON-STATE-001..004`, `006`:** Bổ sung bước xác minh `usage_count` trước/sau request (`001`), xác minh `POST /api/checkout` thành công và quota thực tế trước khi gọi `apply-coupon` (`002..004`), và đối chiếu `api_specification.md §6.4 (L202-214)` xác nhận `POST /api/admin/coupons` & `DELETE /api/admin/coupons/:id` (`006`).\n   - **`COUPON-SEC-007`, `009`:** Xác nhận `SRS SEC-04 (L281)` là yêu cầu escape XSS trên UI và bỏ khẳng định `400/404` (`007`); nêu rõ khác biệt payload prefix + SQL comment (`SAVE10' OR 1=1--`) so với `COUPON-SEC-008` (`009`).\n   - **`COUPON-SCHEMA-001`, `003`, `004`:** Thu gọn `expected_schema` về các phần spec xác nhận (`discount_amount`, `final_amount` kiểu `number`) và tách phần giả định (`001`); tách 3 lớp assertion JSON parseable / không lộ stack-SQL-secrets / error schema (`003`); đánh dấu `COUPON-SCHEMA-004` là `[OUT OF SCOPE]` (loại khỏi bộ functional/schema khi thực thi).\n\n---\n\n### Bước tiếp theo\n1. Tạo Git commit cho Bước 3.2 (`audit(api-2): step 2 - human review, label and refine AI test cases`) nếu bạn muốn lưu mốc này.\n2. Chuyển sang **Bước 3.3 (Extend):** Bạn tự bổ sung **≥ 5 test cases** nâng cao (`source: \"Manual\"`) mà AI bỏ sót (hoặc chuyển sang export Postman Collection / Data CSV nếu bạn muốn chuẩn bị cho Bước 3.4). Bạn muốn làm bước nào tiếp theo?",
+      "verdict": "VALID",
+      "reasoning": "ISTQB FL §3.2 / §4.2 (Static Review & Test Refinement)",
+      "student_fix": "Đối chiếu apply-coupon_testcases.xlsx (50 TC) và commit 1f53486."
+    },
+    {
+      "artifact_id": 5,
+      "artifact_label": "API2-Step3.3-Extend",
+      "source_turn_id": 49,
+      "source_conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+      "tool_info": "Google Antigravity (Gemini 3.8 Flash)",
+      "timestamp_display": "21:24 04/12/2026 (+0700)",
+      "prompt_verbatim": "Tôi đã tiến hành bổ sung thêm các test case tại @[testcases/apply-coupon_testcases_extended_with_miss_reasons.xlsx] .",
+      "ai_output_verbatim": "Tôi đã tích hợp **8 test cases Extend** (`COUPON-EXT-001` → `COUPON-EXT-008`) cùng lý do AI bỏ sót (`ai_miss_reason`) từ [apply-coupon_testcases_extended_with_miss_reasons.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases_extended_with_miss_reasons.xlsx) vào [work/apply-coupon/testcases.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/work/apply-coupon/testcases.json) và xuất lại [apply-coupon_testcases.xlsx](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/testcases/apply-coupon_testcases.xlsx).\n\n### Tổng hợp bộ test hiện tại của `POST /api/apply-coupon`\n- **Tổng số test cases:** **58** (đã vượt mức tối thiểu 35 AI + 5 Extend):\n  - **50 ca AI đã review & chỉnh sửa** (`30 FUNC`, `6 STATE`, `10 SEC`, `4 SCHEMA` — trong đó `COUPON-SCHEMA-004` được đánh dấu `OUT OF SCOPE`).\n  - **8 ca Extend (`PHASE3-EXTEND`):**\n    - `COUPON-EXT-001`: Expiration boundary (`expired_at` đúng bằng thời điểm gửi request)\n    - `COUPON-EXT-002`: `total_amount` vượt ngưỡng `Number.MAX_SAFE_INTEGER`\n    - `COUPON-EXT-003`: `total_amount` là số thập phân (`300000.5`)\n    - `COUPON-EXT-004`: Fixed discount lớn hơn `total_amount`\n    - `COUPON-EXT-005`: JWT thuật toán `none` / token không có chữ ký\n    - `COUPON-EXT-006`: JWT có claim `nbf` ở thời điểm tương lai\n    - `COUPON-EXT-007`: Coupon code dùng Unicode NFD thay vì NFC\n    - `COUPON-EXT-008`: Hai request `apply-coupon` đồng thời khi user còn đúng 1 lượt quota\n\n---\n\n### Bước tiếp theo gợi ý\n1. **Git Commit Bước 3.3:** `feat(api-2): step 3 - extend suite with 5+ human-designed edge/security cases`\n2. **Bước 3.4 (Execute với Postman & Newman):** Xây dựng Postman Collection + Environment + Data CSV cho `POST /api/apply-coupon` (kèm `X-Student-Id: 23120138` ở Collection Pre-request Script, loại trừ `COUPON-SCHEMA-004` `OUT OF SCOPE`) và chạy Newman trên `http://localhost:3000`.\n\nBạn có muốn tôi tạo commit cho Bước 3.3 rồi chuyển sang chuẩn bị Postman Collection & chạy Newman ở Bước 3.4 không?",
+      "verdict": "VALID",
+      "reasoning": "ISTQB FL §4.4 / HW06 Sec 9.4 (Experience-based Testing & Extend)",
+      "student_fix": "Xác nhận đủ 58 TC (50 AI + 8 Extend) và commit 03c36f7."
+    },
+    {
+      "artifact_id": 6,
+      "artifact_label": "API2-Step3.4-Execute",
+      "source_turn_id": 50,
+      "source_conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+      "tool_info": "Google Antigravity (Gemini 3.8 Flash)",
+      "timestamp_display": "21:28 04/12/2026 (+0700)",
+      "prompt_verbatim": "tôi đã chạy lại newman",
+      "ai_output_verbatim": "Tôi đã kiểm tra kết quả chạy Newman mới nhất trong [apply-coupon_report.html](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/newman-reports/apply-coupon_report.html):\n\n### 1. Kết quả tổng quan Newman\n- **Total Requests:** `59` (`2` Setup + `57` test cases)\n- **Total Assertions:** `231`\n- **Failed Assertions:** **`5`** (tại `COUPON-FUNC-027` và `COUPON-FUNC-028`)\n- **Skipped:** `0`\n\n---\n\n### 2. Các Bug thật phát hiện từ Response thực tế của SUT (chuẩn bị cho Bước 3.5)\n\nDù Newman chỉ báo `5` assertion fail (do script sinh tự động ở các ca `SPEC-UNCLEAR` chỉ kiểm `code < 500` và JSON hợp lệ), nhưng kiểm tra response body thực tế đã lộ **5 nhóm lỗi nghiêm trọng** của EShop SUT trên `POST /api/apply-coupon`:\n\n1. **BUG #1 (Critical — `FR-09` công thức giảm giá `percent`):**\n   - Tại `COUPON-FUNC-001` (`SAVE10` 10%, `total_amount = 500,000`), SUT trả về:\n     `{\"success\":true,\"coupon_id\":1,\"discount_amount\":-4500000,\"final_amount\":5000000}`\n   - Thay vì giảm `50,000` (`final_amount = 450,000`), SUT tính sai khiến `discount_amount` âm (`-4,500,000`) và `final_amount` tăng gấp 10 lần (`5,000,000`). Lỗi tương tự lặp lại ở `COUPON-FUNC-007`, `COUPON-EXT-002`, `COUPON-EXT-003`.\n2. **BUG #2 (High — `FR-09 C3` sai toán tử biên `>=` tại `min_order_amount`):**\n   - `COUPON-FUNC-006` (`SAVE10`, `total_amount = 300,000` == ngưỡng `300,000`) và `COUPON-FUNC-009` (`BIGBUY`, `total_amount = 500,000` == ngưỡng `500,000`) đều bị từ chối với lỗi *\"Đơn hàng chưa đủ giá trị tối thiểu...\"* → SUT đang kiểm tra `>` thay vì `>=`.\n3. **BUG #3 (Critical — `FR-09 C4` & `SEC-02` bỏ qua xác thực JWT và kiểm tra danh tính):**\n   - `COUPON-SEC-001` (thiếu `Authorization`), `COUPON-SEC-002` (`Bearer ` rỗng), `COUPON-SEC-010` (`Basic ...`), `COUPON-SEC-003` (token rác), `COUPON-SEC-004` (tampered), `COUPON-SEC-005` (expired), `COUPON-SEC-006` (IDOR `user_id`), `COUPON-EXT-005`, `COUPON-EXT-006` đều trả `success: true`.\n4. **BUG #4 (High — Crash 500 & rò rỉ Stack Trace trên `text/plain` và Malformed JSON):**\n   - `COUPON-FUNC-027` (`Content-Type: text/plain`) và `COUPON-FUNC-028` (JSON lỗi cú pháp) trả về HTML error page thay vì JSON và lộ đường dẫn file server: `TypeError: Cannot destructure property 'code' of 'req.body' as it is undefined. at .../backend/server.js:364:11`.\n5. **BUG #5 (Medium — Không kiểm tra `user_id` tồn tại & ép kiểu `total_amount` chuỗi):**\n   - `COUPON-FUNC-025` (`user_id: 0`), `COUPON-FUNC-026` (`user_id: 999999`) và `COUPON-FUNC-023` (`total_amount: \"500000\"`) đều được chấp nhận `success: true`.\n\n---\n\n### 3. Bước tiếp theo\n1. **Nâng cấp assertion trong [apply-coupon.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/apply-coupon.postman_collection.json):** Bạn có muốn tôi bổ sung `pm.test(...)` chặt chẽ cho Bug #1, #2, #3 (assert `discount_amount`, `final_amount`, biên `>=` ở `FUNC-006/009`, và `401/403` ở `SEC-001..005`) để bạn chạy lại Newman và thấy rõ các ca FAIL tương ứng không?\n2. Hoặc nếu bạn giữ nguyên báo cáo hiện tại, tôi có thể **commit Bước 3.4** (`test(api-2): step 4 - implement Postman scripts and execute Newman report`) và chuyển sang **Bước 3.5 (Bug Reporting)** ngay.",
+      "verdict": "INCOMPLETE",
+      "reasoning": "ISTQB FL §5.2 / §4.1 (Test Execution & Oracle Completeness)",
+      "student_fix": "Chạy Newman thực tế, yêu cầu nâng cấp 37 assertion (Turn #51), chạy lại đạt 19 fail bắt đúng bug và commit ad1f828."
+    },
+    {
+      "artifact_id": 7,
+      "artifact_label": "API2-Step3.5-Bugs",
+      "source_turn_id": 55,
+      "source_conv_id": "e4284296-fc3f-4065-96f3-c0503604ab7d",
+      "tool_info": "Google Antigravity (Gemini 3.8 Flash)",
+      "timestamp_display": "21:41 04/12/2026 (+0700)",
+      "prompt_verbatim": "tiến hành tạo issue",
+      "ai_output_verbatim": "Đã tạo thành công **5 GitHub Issues** trên `https://github.com/faker26052005-lgtm/SUT-EShop/issues` và cập nhật đầy đủ vào [bug_report.md](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/bug_report.md):\n\n| Bug ID | GitHub Issue | Link |\n| :--- | :--- | :--- |\n| `BUG-COUPON-001` | `#201` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/201 |\n| `BUG-COUPON-002` | `#202` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/202 |\n| `BUG-COUPON-003` | `#203` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/203 |\n| `BUG-COUPON-004` | `#204` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/204 |\n| `BUG-COUPON-005` | `#205` | https://github.com/faker26052005-lgtm/SUT-EShop/issues/205 |\n\n---\n\n### Bước tiếp theo\n1. Nếu cần ảnh chụp danh sách Issues trên GitHub (`report/images/issues/`), bạn có thể chụp bổ sung (lưu ý: ảnh trong issue đang trỏ tới nhánh `QuocKy-HW06`, sau khi `git push` sẽ hiển thị đầy đủ trên GitHub).\n2. Khi sẵn sàng, báo tôi để **commit Bước 3.5** (`docs(api-2): step 5 - log discovered defects and GitHub issue screenshots`) và chuyển sang **API 3 (`PUT /api/admin/orders/:id/status`)**.",
+      "verdict": "VALID",
+      "reasoning": "ISTQB FL §5.5 (Defect Management) & HW06 Sec 11",
+      "student_fix": "Chụp đủ 6 ảnh bằng chứng, duyệt 5 Issue (#201-#205) và commit 6a2d079."
     }
   ],
   "critique_text": ""
