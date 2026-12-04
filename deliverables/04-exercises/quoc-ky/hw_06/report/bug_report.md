@@ -240,3 +240,68 @@
 - **Kết quả thực tế:** Cả 3 trường hợp đều được chấp nhận và trả về `{"success":true,"coupon_id":1,...}`.
 - **AI có phát hiện không?** **Có** (`COUPON-FUNC-023`, `COUPON-FUNC-025`, `COUPON-FUNC-026`).
 - **GitHub Issue & Screenshot:** [#205](https://github.com/faker26052005-lgtm/SUT-EShop/issues/205) | [evidence_bug_coupon_005.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_coupon_005.png)
+
+---
+
+## API 3: `PUT /api/admin/orders/:id/status` (`FR-18`, `FR-10`, `FR-12`, `SEC-02`, `SEC-03`)
+
+### [BUG-ORDER-001] Broken Function-Level Authorization (`SEC-03`): User thường (`role="user"`) gọi được API Admin để cập nhật trạng thái đơn hàng
+- **API / FR / SEC:** `PUT /api/admin/orders/:id/status` / `FR-12`, `FR-18`, `SEC-03`
+- **Test case liên quan:** `ORDER-SEC-008`, `ORDER-SEC-010` *(AI)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 22:47`
+- **Mức độ:** **Critical**
+- **Bước tái hiện:**
+  1. Đăng nhập bằng tài khoản user thường (`test@eshop.com` / `Test1234!`, JWT có `role: "user"`).
+  2. Gửi `PUT http://localhost:3000/api/admin/orders/<order_pending_id>/status` với header `Authorization: Bearer <user_token>` và body `{"status":"confirmed"}`.
+  3. Ngoài ra, gửi cùng `user_token` tới `:id = 999999` (`ORDER-SEC-010`).
+- **Kết quả mong đợi (theo `SRS FR-12`, `SEC-03`, `api_specification.md §6`):** Từ chối truy cập (`403 Forbidden`) vì endpoint thuộc `/api/admin/*` yêu cầu `role = 'admin'`; không được thay đổi trạng thái đơn hàng.
+- **Kết quả thực tế:**
+  - `ORDER-SEC-008`: Trả về **`200 OK`** (`{"message":"Order status updated"}`) và cập nhật thành công trạng thái đơn hàng trong CSDL.
+  - `ORDER-SEC-010` (`:id = 999999`): Trả về **`404 Not Found`** (`{"error":"Order not found"}`) thay vì chặn ở tầng phân quyền `403`, cho phép user thường dò sự tồn tại của ID đơn hàng.
+- **AI có phát hiện không?** **Có** (`ORDER-SEC-008`, `ORDER-SEC-010`).
+- **GitHub Issue & Screenshot:** [#206](https://github.com/faker26052005-lgtm/SUT-EShop/issues/206) | [evidence_bug_order_001.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_order_001.png)
+
+---
+
+### [BUG-ORDER-002] Terminal State Bypass (`FR-10`): Đơn hàng ở trạng thái kết thúc `canceled` vẫn chuyển được sang `delivered`
+- **API / FR / SEC:** `PUT /api/admin/orders/:id/status` / `FR-10`, `FR-18`
+- **Test case liên quan:** `ORDER-EXT-005` *(Human Extend — AI bỏ sót)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 22:47`
+- **Mức độ:** **Major**
+- **Bước tái hiện:**
+  1. Tạo đơn hàng mới và chuyển sang trạng thái `canceled` (`PUT /api/admin/orders/<id>/status` với `{"status":"canceled"}`).
+  2. Tiếp tục gửi `PUT http://localhost:3000/api/admin/orders/<id>/status` với token Admin và body `{"status":"delivered"}`.
+- **Kết quả mong đợi (theo `SRS FR-10` L160–162):** `canceled` là trạng thái kết thúc, không được phép chuyển sang bất kỳ trạng thái nào khác (phải trả về `400 Bad Request`).
+- **Kết quả thực tế:** Trả về **`200 OK`** (`{"message":"Order status updated"}`) và ghi đè trạng thái đơn hàng từ `canceled` sang `delivered` (ảnh hưởng trực tiếp đến thống kê doanh thu `FR-13` chỉ tính đơn `delivered`).
+- **AI có phát hiện không?** **Không (AI bỏ sót)** — AI chỉ sinh test kiểm tra `canceled -> pending` (`ORDER-STATE-010`) và `canceled -> confirmed` (`ORDER-STATE-011`), bỏ sót tổ hợp `canceled -> delivered` do **Human Extend (`ORDER-EXT-005`)** bổ sung.
+- **GitHub Issue & Screenshot:** [#207](https://github.com/faker26052005-lgtm/SUT-EShop/issues/207) | [evidence_bug_order_002.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_order_002.png)
+
+---
+
+### [BUG-ORDER-003] Gửi `Content-Type: text/plain` hoặc `application/x-www-form-urlencoded` gây crash `500 TypeError` và rò rỉ Stack Trace HTML
+- **API / FR / SEC:** `PUT /api/admin/orders/:id/status` / `FR-18`, `SEC-05`
+- **Test case liên quan:** `ORDER-FUNC-028` *(AI)*, `ORDER-EXT-010` *(Human Extend)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 22:47`
+- **Mức độ:** **Major**
+- **Bước tái hiện:**
+  1. Gửi `PUT http://localhost:3000/api/admin/orders/<id>/status` với token Admin, header `Content-Type: text/plain` và raw body `{"status":"confirmed"}`.
+  2. Hoặc gửi header `Content-Type: application/x-www-form-urlencoded` và body `status=confirmed`.
+- **Kết quả mong đợi:** Trả về JSON error (`400`/`415`, `Content-Type: application/json`), không crash `500` và không rò rỉ stack trace HTML.
+- **Kết quả thực tế:** Server trả về **`500 Internal Server Error`** (`Content-Type: text/html; charset=utf-8`) kèm stack trace `TypeError: Cannot destructure property 'status' of 'req.body' as it is undefined`.
+- **AI có phát hiện không?** **Một phần** — AI phát hiện nhánh `text/plain` (`ORDER-FUNC-028`), Human Extend bổ sung thêm nhánh `application/x-www-form-urlencoded` (`ORDER-EXT-010`).
+- **GitHub Issue & Screenshot:** [#208](https://github.com/faker26052005-lgtm/SUT-EShop/issues/208) | [evidence_bug_order_003.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_order_003.png)
+
+---
+
+### [BUG-ORDER-004] Malformed JSON, Top-level Scalar/Null hoặc sai HTTP Method (`PATCH`) trả về trang HTML thay vì JSON Error
+- **API / FR / SEC:** `PUT /api/admin/orders/:id/status` / `FR-18`, `SEC-05`
+- **Test case liên quan:** `ORDER-FUNC-030` *(AI)*; `ORDER-EXT-006`, `ORDER-EXT-007`, `ORDER-EXT-008`, `ORDER-EXT-011` *(Human Extend)*
+- **Môi trường:** SUT local (`http://localhost:3000`), Newman run `04/12/2026 22:47`
+- **Mức độ:** **Minor**
+- **Bước tái hiện:**
+  1. Gửi `PUT http://localhost:3000/api/admin/orders/<id>/status` với `Content-Type: application/json` và body JSON lỗi cú pháp `{"status": "confirmed"` hoặc top-level scalar/null (`"confirmed"`, `123`, `null`).
+  2. Hoặc gửi `PATCH http://localhost:3000/api/admin/orders/<id>/status`.
+- **Kết quả mong đợi:** Trả về JSON error chuẩn (`Content-Type: application/json`, không trả HTML stack trace).
+- **Kết quả thực tế:** Trả về `400` / `404` với `Content-Type: text/html; charset=utf-8` lộ `SyntaxError` (khi JSON lỗi / scalar / null) hoặc `Cannot PATCH /api/admin/orders/.../status` (khi sai method).
+- **AI có phát hiện không?** **Một phần** — AI phát hiện malformed JSON (`ORDER-FUNC-030`), Human Extend bổ sung top-level scalar/null (`ORDER-EXT-006..008`) và method mismatch `PATCH` (`ORDER-EXT-011`).
+- **GitHub Issue & Screenshot:** [#209](https://github.com/faker26052005-lgtm/SUT-EShop/issues/209) | [evidence_bug_order_004.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/evidence_bug_order_004.png)
