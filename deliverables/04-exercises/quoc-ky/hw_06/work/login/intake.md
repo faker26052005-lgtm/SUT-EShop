@@ -32,23 +32,21 @@
 - **JWT hợp lệ & sử dụng được (`FR-02`, `SEC-02`):** API black-box testing (dùng token gọi endpoint cần auth).
 - **Error response không lộ thông tin nhạy cảm (`FR-02`):** API black-box testing (đối chiếu message, không lộ stack trace/SQL error).
 
-## 4. Danh sách `SPEC-UNCLEAR` (Cần kiểm chứng ở các bước sau)
-### A. Input Validation
-1. Email có phân biệt chữ hoa/thường và tự trim khoảng trắng đầu/cuối không.
-2. `password` có giữ nguyên hay tự trim khoảng trắng đầu/cuối.
-3. Hành vi và mã HTTP khi thiếu field, `null`, `""`, hoặc sai kiểu dữ liệu.
-4. Phản hồi và mã HTTP khi gửi JSON malformed hoặc sai `Content-Type`.
+## 4. Danh sách `SPEC-UNCLEAR` (Đã kiểm chứng trên SUT ở Bước 3.2)
+### A. Input Validation (Đã chốt qua SUT probe `http://localhost:3000/api/login`)
+1. **Email case-sensitivity & trim:** `TEST@ESHOP.COM` và `" test@eshop.com "` đều trả `401` `{"error":"Invalid email or password"}` $\to$ SUT phân biệt hoa/thường và **không tự trim** email.
+2. **`password` trim:** `" Test1234! "` trả `401` $\to$ SUT **không tự trim** password (và tính là 1 lần sai).
+3. **Thiếu field / `null` / `""` / sai kiểu dữ liệu:** Đều trả `401` `{"error":"Invalid email or password"}` (`Content-Type: application/json`).
+4. **JSON malformed & sai `Content-Type`:**
+   - Malformed JSON: SUT trả `400` nhưng `Content-Type: text/html` kèm stack trace `SyntaxError` (**nghi vấn Bug**).
+   - `Content-Type: text/plain`: SUT trả `500` (`text/html`) kèm `TypeError: Cannot destructure property 'email' of 'req.body'` (**nghi vấn Bug**).
 
 ### B. Lockout Mechanism
-5. Phạm vi bộ đếm: theo `account`, `IP`, hay `session`.
-6. Có reset counter về `0` khi đăng nhập thành công trước ngưỡng khóa (lần 1–2) không.
-7. Cơ chế tự mở khóa và reset counter sau 30 giây.
-8. Hành vi khi gửi **đúng** `password` trong thời gian đang bị khóa 30 giây.
-9. Bộ đếm có tiếp tục tăng hoặc gia hạn 30 giây nếu nhận request trong lúc đang khóa không.
+5. **Phạm vi bộ đếm:** Khóa theo **account** (`test@eshop.com` bị khóa `403` trong khi `admin@eshop.com` vẫn đăng nhập `200 OK`).
+6. **Reset counter trước ngưỡng & sau 30s:** Cần xác minh thêm trong chuỗi Newman execution (sau khi đợi hết cửa sổ 30s).
+7. **Gửi đúng password khi đang khóa:** Trả `403` `{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}` (vẫn bị từ chối).
 
 ### C. Success Response & Error Codes
-10. Tên trường chính xác chứa JWT (`token` hay tên khác).
-11. Schema chi tiết của object `user`.
-12. Có trả về trường nhạy cảm (`password`, `password_hash`, `salt`) không.
-13. Cấu trúc `role` và JWT claims (`id`, `email`, `role`, `iat`, `exp`...).
-14. Mã HTTP status cụ thể cho từng nhánh lỗi (`400`/`401`/`403`/`422`/`423`/`429`).
+8. **Tên trường JWT & cấu trúc `user`:** Response `200` gồm `message`, `token`, `user` (`id`, `name`, `email`, `password` [**nghi vấn Bug SEC-01 lộ plaintext**], `role`, `login_attempts`, `locked_until`, `reset_token`, `shipping_address`, `phone`).
+9. **JWT claims & integrity:** Payload có `id`, `role`, `iat`; sửa signature rồi gọi `GET /api/users/me` trả `403` `{"error":"Forbidden"}`.
+10. **Mã HTTP lỗi:** `401` cho sai thông tin/validation, `403` cho tài khoản bị khóa (`Tài khoản đã bị khóa. Vui lòng thử lại sau.`).

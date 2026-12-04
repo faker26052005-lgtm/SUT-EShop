@@ -24,8 +24,8 @@
     "spec_ref": "api_specification.md §1.2 (L32); SRS §1 (L24), FR-02 (L43)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "VALID",
+    "reviewer_note": "Positive baseline phù hợp API contract: 200, token và user; precondition có account hợp lệ/không khóa; side-effect xác minh token qua GET /api/users/me. Khi execute cần assert cụ thể token không rỗng và response không chứa password. X-Student-Id là header của harness, không nên xem là contract nghiệp vụ."
   },
   {
     "id": "LOGIN-FUNC-002",
@@ -47,13 +47,13 @@
       "password": "Admin123!"
     },
     "expected_status": 200,
-    "expected_body": "Trả về JWT token và object user có role admin (không lộ password). Side-effect: dùng token gọi GET /api/users/me thành công",
+    "expected_body": "Trả về HTTP 200, JWT token và object user có role: \"admin\" (không chứa password). Side-effect: dùng token gọi GET /api/users/me thành công",
     "expected_schema": "",
-    "spec_ref": "api_specification.md §1.2 (L32); SRS §1 (L23), FR-02 (L43)",
+    "spec_ref": "api_specification.md §1.2 (L32); SRS §1 (L23), FR-02 (L43); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Luồng đăng nhập admin hợp lý, nhưng role=admin trong object user chưa được api_spec §1.2 đặc tả. Chỉ khóa assertion role sau khi đối chiếu response SUT/seed data; vẫn giữ kiểm tra 200 + token + user theo contract."
   },
   {
     "id": "LOGIN-FUNC-003",
@@ -74,14 +74,14 @@
       "email": "notfound@eshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối đăng nhập, không trả token, thông báo lỗi không lộ việc email chưa tồn tại",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 với {\"error\":\"Invalid email or password\"}, Content-Type application/json, không trả token, không lộ việc email chưa tồn tại",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Điều kiện email chưa đăng ký và yêu cầu không tiết lộ lý do phù hợp FR-02. expected_status còn SPEC-UNCLEAR; cần chốt mã HTTP trên SUT. Nên assert rõ không có token và so sánh message với FUNC-004/SEC-005."
   },
   {
     "id": "LOGIN-FUNC-004",
@@ -102,14 +102,14 @@
       "email": "test@eshop.com",
       "password": "WrongPass123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối đăng nhập, không trả token, không lộ nguyên nhân. Side-effect: bộ đếm sai tăng +1 đơn vị (1), chưa bị khóa",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 với {\"error\":\"Invalid email or password\"}, không trả token, không lộ nguyên nhân. Side-effect tăng failed_attempts kiểm chứng gián tiếp qua STATE-001/STATE-002",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L41-42) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L41-42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Sai mật khẩu là negative case hợp lệ; FR-02 hỗ trợ tăng failed_attempts thêm 1 và chưa khóa ở lần đầu. expected_status còn SPEC-UNCLEAR; cần chốt mã HTTP. Side-effect failed_attempts chỉ kiểm chứng được nếu có DB/log/test hook phù hợp, không thể suy ra chỉ từ response."
   },
   {
     "id": "LOGIN-FUNC-005",
@@ -130,14 +130,14 @@
       "email": "TEST@ESHOP.COM",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "SPEC-UNCLEAR (kiểm chứng case-sensitivity của email trên SUT)",
+    "expected_status": 401,
+    "expected_body": "SUT phân biệt hoa/thường ở email: trả về HTTP 401 {\"error\":\"Invalid email or password\"}, không cấp token",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SUT characterization probe (email case-sensitive)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Case-sensitivity của email chưa được quy định trong contract. Đây hiện là probe khám phá hành vi SUT, chưa có expected pass/fail xác định; sau khi quan sát SUT cần ghi lại hành vi và xác định có yêu cầu nghiệp vụ tương ứng hay không."
   },
   {
     "id": "LOGIN-FUNC-006",
@@ -158,14 +158,14 @@
       "email": " test@eshop.com ",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "SPEC-UNCLEAR (kiểm chứng trim email trên SUT)",
+    "expected_status": 401,
+    "expected_body": "SUT không tự trim khoảng trắng email: trả về HTTP 401 {\"error\":\"Invalid email or password\"}, không cấp token",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SUT characterization probe (no email trim)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Trim email chưa được đặc tả. Đây là probe khám phá, chưa có expected result xác định. Không tự mặc định trim hoặc reject; cần ghi nhận kết quả SUT và chốt contract nếu có căn cứ."
   },
   {
     "id": "LOGIN-FUNC-007",
@@ -186,14 +186,14 @@
       "email": "test@eshop.com",
       "password": " Test1234! "
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "SPEC-UNCLEAR (kiểm chứng password không bị trim sai hoặc hành vi thực tế của SUT)",
+    "expected_status": 401,
+    "expected_body": "SUT không tự trim khoảng trắng password: trả về HTTP 401 {\"error\":\"Invalid email or password\"}, không cấp token",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SUT characterization probe (no password trim)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Xử lý whitespace của password chưa được đặc tả. Cần phân biệt password có khoảng trắng thật với việc server tự trim; chưa có expected result xác định trước khi quan sát SUT/đặc tả."
   },
   {
     "id": "LOGIN-FUNC-008",
@@ -214,14 +214,14 @@
       "email": "testeshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L44) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L44); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Email thiếu @ vi phạm định dạng email theo API contract; expected là từ chối và không cấp token. expected_status vẫn SPEC-UNCLEAR, expected_body mới chỉ nêu không 200/token; cần chốt status và assertion body lỗi tối thiểu."
   },
   {
     "id": "LOGIN-FUNC-009",
@@ -242,14 +242,14 @@
       "email": "test@",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L44) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L44); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Email test@ thiếu domain, không thỏa định dạng email. Ý tưởng đúng nhưng expected_status SPEC-UNCLEAR và assertion chưa mô tả body lỗi/Content-Type; cần chốt bằng SUT."
   },
   {
     "id": "LOGIN-FUNC-010",
@@ -270,14 +270,14 @@
       "email": "test@@eshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L44) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L44); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Email có hai dấu @ không hợp lệ theo định dạng email. expected_status SPEC-UNCLEAR; cần chốt mã HTTP và assertion không cấp token/không lộ lỗi nội bộ."
   },
   {
     "id": "LOGIN-FUNC-011",
@@ -297,14 +297,14 @@
     "body": {
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "api_specification.md §1.2 (L28) / SPEC-UNCLEAR",
+    "spec_ref": "api_specification.md §1.2 (L28); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "API contract đánh dấu email là field bắt buộc, nên request thiếu email phải bị từ chối. expected_status SPEC-UNCLEAR; cần chốt mã HTTP và kiểm tra response lỗi có cấu trúc phù hợp."
   },
   {
     "id": "LOGIN-FUNC-012",
@@ -324,14 +324,14 @@
     "body": {
       "email": "test@eshop.com"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "api_specification.md §1.2 (L29) / SPEC-UNCLEAR",
+    "spec_ref": "api_specification.md §1.2 (L29); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "API contract đánh dấu password là field bắt buộc, nên request thiếu password phải bị từ chối. expected_status SPEC-UNCLEAR; cần chốt mã HTTP và kiểm tra không cấp token."
   },
   {
     "id": "LOGIN-FUNC-013",
@@ -352,14 +352,14 @@
       "email": "",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "api_specification.md §1.2; SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Email rỗng không thể là email hợp lệ, nhưng spec_ref hiện chỉ ghi SPEC-UNCLEAR dù API contract yêu cầu email hợp lệ. Bổ sung api_spec §1.2 làm căn cứ; chốt status/body lỗi trên SUT."
   },
   {
     "id": "LOGIN-FUNC-014",
@@ -380,14 +380,14 @@
       "email": "test@eshop.com",
       "password": ""
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không trả token",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SPEC-UNCLEAR; SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Password rỗng cần được kiểm chứng; API contract yêu cầu password là string nhưng chưa nêu minLength rõ ràng. Không tự khẳng định empty bị reject chỉ từ kiểu string; chốt hành vi và status trên SUT."
   },
   {
     "id": "LOGIN-FUNC-015",
@@ -408,14 +408,14 @@
       "email": null,
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SPEC-UNCLEAR; SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "null không thỏa kiểu string của email trong API contract. Ý tưởng đúng nhưng status SPEC-UNCLEAR và body chỉ loại trừ 200/500; cần chốt status và kiểm tra response lỗi không lộ stack trace."
   },
   {
     "id": "LOGIN-FUNC-016",
@@ -436,14 +436,14 @@
       "email": "test@eshop.com",
       "password": null
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SPEC-UNCLEAR; SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "null không thỏa kiểu string của password trong API contract. Cần chốt status thực tế; precondition account tồn tại là phù hợp để cô lập lỗi kiểu dữ liệu."
   },
   {
     "id": "LOGIN-FUNC-017",
@@ -464,14 +464,14 @@
       "email": 12345,
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SPEC-UNCLEAR; SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Number không thỏa kiểu string của email theo API contract. expected_status SPEC-UNCLEAR; cần chốt mã HTTP và assertion response lỗi, không chỉ kiểm tra không 200/500."
   },
   {
     "id": "LOGIN-FUNC-018",
@@ -492,14 +492,14 @@
       "email": "test@eshop.com",
       "password": true
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK, không trả token, không crash 500",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không cấp token, không lộ stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SPEC-UNCLEAR; SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Boolean không thỏa kiểu string của password theo API contract. expected_status SPEC-UNCLEAR; cần chốt mã HTTP và assertion response lỗi."
   },
   {
     "id": "LOGIN-FUNC-019",
@@ -508,7 +508,7 @@
     "group": "FUNC",
     "technique": "NEG",
     "sec_id": "",
-    "title": "Robustness: email chuỗi quá dài (> 255 ký tự)",
+    "title": "Robustness: gửi email chuỗi dài (> 255 ký tự) không gây crash 500",
     "precondition": "Không",
     "method": "POST",
     "path": "/api/login",
@@ -520,14 +520,14 @@
       "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@eshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không crash 500, không lộ stack trace",
+    "expected_status": 401,
+    "expected_body": "Từ chối sạch sẽ với HTTP 401 {\"error\":\"Invalid email or password\"}, Content-Type application/json, không trả 500 hoặc lộ stack trace (không coi 255 là boundary spec)",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "Robustness probe; SUT probe",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Độ dài >255 không có giới hạn tương ứng trong API/SRS đã nêu; không được coi 255 là boundary được đặc tả. Có thể giữ như robustness probe, nhưng cần ghi rõ đây không phải validation boundary theo spec và chốt tiêu chí an toàn (không crash/leak) có căn cứ."
   },
   {
     "id": "LOGIN-FUNC-020",
@@ -536,8 +536,8 @@
     "group": "FUNC",
     "technique": "NEG",
     "sec_id": "",
-    "title": "Unicode tiếng Việt trong email và password",
-    "precondition": "Không",
+    "title": "Robustness: gửi email/password chứa Unicode tiếng Việt không gây lỗi encoding/500",
+    "precondition": "Chưa có tài khoản Unicode trong CSDL (negative robustness probe)",
     "method": "POST",
     "path": "/api/login",
     "headers": {
@@ -548,14 +548,14 @@
       "email": "nguyễn@eshop.com",
       "password": "MậtKhẩu123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không lỗi encoding 500",
+    "expected_status": 401,
+    "expected_body": "Từ chối sạch sẽ với HTTP 401 {\"error\":\"Invalid email or password\"}, không trả 500 hay lỗi encoding",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "Robustness probe; SUT probe",
     "priority": "Low",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Test chưa có account được đăng ký với email/password Unicode; do đó không thể kiểm tra đăng nhập thành công hay hỗ trợ Unicode của credential. Hiện chỉ là robustness probe encoding với email có thể không được validator chấp nhận; cần sửa precondition/mục tiêu và expected rõ ràng."
   },
   {
     "id": "LOGIN-FUNC-021",
@@ -577,14 +577,14 @@
       "password": "Test1234!",
       "role": "admin"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Nếu cho login phải giữ nguyên role user, không bị leo thang quyền",
+    "expected_status": 200,
+    "expected_body": "Trả về HTTP 200 cho tài khoản hợp lệ; user.role trong response (và GET /api/users/me) vẫn là \"user\", không bị nâng quyền thành \"admin\"",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "api_specification.md §1.2; SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Gửi role=admin trong login body không tự chứng minh mass-assignment/privilege escalation; cần xác minh SUT có dùng field này hay không và kiểm tra role bằng token/GET /api/users/me hoặc API phân quyền. SEC-03/SEC-06 không áp dụng trực tiếp cho login; giữ như exploratory probe, không coi là coverage đã xác nhận."
   },
   {
     "id": "LOGIN-FUNC-022",
@@ -602,14 +602,14 @@
       "X-Student-Id": "{{student_id}}"
     },
     "body": "{\"email\":\"test@eshop.com\",\"password\":\"Test1234!\"}",
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Kiểm chứng parser xử lý sai media type",
+    "expected_status": 400,
+    "expected_body": "Từ chối request sai Content-Type (400/415) bằng JSON hợp lệ, không trả 500, không lộ stack trace Express, không cấp token",
     "expected_schema": "",
-    "spec_ref": "api_specification.md §1.2 (L25) / SPEC-UNCLEAR",
+    "spec_ref": "api_specification.md §1.2 (Content-Type: application/json)",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "API contract yêu cầu Content-Type application/json nên đây là negative contract test hợp lý. expected_status/body còn hoàn toàn dạng probe; cần chốt mã HTTP và xác nhận server không parse nhầm/không cấp token."
   },
   {
     "id": "LOGIN-FUNC-023",
@@ -627,14 +627,14 @@
       "X-Student-Id": "{{student_id}}"
     },
     "body": "{\"email\":\"test@eshop.com\",\"password\":",
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Trả lỗi parser, không crash 500 kèm stack trace",
+    "expected_status": 400,
+    "expected_body": "Trả về HTTP 400 với Content-Type: application/json, body JSON lỗi hợp lệ, KHÔNG trả text/html và KHÔNG lộ SyntaxError stack trace",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "api_specification.md §1.2; HTTP JSON contract",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Malformed JSON là parser-level negative test, không phải email/password validation. expected_status chưa được đặc tả; cần chốt status/body thực tế và assertion response không lộ stack trace. Đảm bảo raw body được gửi đúng dạng malformed, không để Postman tự serialize JSON."
   },
   {
     "id": "LOGIN-STATE-001",
@@ -661,8 +661,8 @@
     "spec_ref": "SRS FR-02 (L41-42)",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "VALID",
+    "reviewer_note": "Đúng FR-02: sau hai lần sai liên tiếp, tài khoản chưa chạm ngưỡng >=3; đăng nhập đúng phải thành công 200 và có token/user. Precondition mô tả đủ chuỗi trạng thái. Cần bảo đảm reset DB/account trước mỗi lần chạy."
   },
   {
     "id": "LOGIN-STATE-002",
@@ -683,14 +683,14 @@
       "email": "test@eshop.com",
       "password": "WrongPass123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối, không lộ nguyên nhân. Side-effect: tài khoản chuyển sang trạng thái Locked trong 30 giây",
+    "expected_status": 403,
+    "expected_body": "Trả về HTTP 403 {\"error\":\"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"}, không cấp token; tài khoản chuyển sang trạng thái Locked trong 30 giây",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L41-42) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L41-42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Precondition + request tạo đúng lần sai thứ ba; FR-02 yêu cầu khóa tạm 30 giây. expected_status SPEC-UNCLEAR là phần cần chốt trên SUT; expected_body đã nêu trạng thái Locked nhưng cần assertion xác minh mốc bắt đầu/kết thúc khóa."
   },
   {
     "id": "LOGIN-STATE-003",
@@ -711,14 +711,14 @@
       "email": "test@eshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Không trả 200 OK và không cấp token trong lúc đang bị khóa",
+    "expected_status": 403,
+    "expected_body": "Dù đúng mật khẩu vẫn bị từ chối với HTTP 403 {\"error\":\"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"}, không cấp token",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L41-42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Trong cửa sổ khóa, đăng nhập đúng không được thành công/cấp token theo yêu cầu lockout FR-02. expected_status chưa chốt; cần ghi status thực tế và kiểm tra token không được phát hành."
   },
   {
     "id": "LOGIN-STATE-004",
@@ -739,14 +739,14 @@
       "email": "test@eshop.com",
       "password": "WrongPass123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Vẫn từ chối; quan sát có gia hạn thêm 30s hay giữ nguyên mốc khóa ban đầu",
+    "expected_status": 403,
+    "expected_body": "Vẫn bị từ chối với HTTP 403 {\"error\":\"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"} trong cửa sổ khóa 30s ban đầu; ghi nhận hành vi gia hạn timer nếu có",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L41-42); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Từ chối login trong thời gian Locked phù hợp FR-02; chính sách gia hạn timer chưa được SRS quy định. Tách assertion bắt buộc (vẫn bị từ chối trong thời gian khóa ban đầu) khỏi quan sát exploratory về gia hạn; cần timestamp chính xác."
   },
   {
     "id": "LOGIN-STATE-005",
@@ -756,7 +756,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Tự mở khóa sau khi hết thời gian tạm khóa 30 giây",
-    "precondition": "1. Đưa test@eshop.com vào Locked; 2. Chờ > 30 giây (31-32s)",
+    "precondition": "Tài khoản vừa bị khóa ở STATE-002 và đã chờ qua hết cửa sổ 30 giây (>= 31s)",
     "method": "POST",
     "path": "/api/login",
     "headers": {
@@ -767,14 +767,14 @@
       "email": "test@eshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Kiểm chứng tự mở khóa sau 30s và đăng nhập thành công (200 OK + token)",
+    "expected_status": 200,
+    "expected_body": "Tự động mở khóa và đăng nhập thành công HTTP 200, trả về token và object user",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L41-43); api_specification.md §1.2",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Sau khi hết 30 giây, đăng nhập đúng dự kiến thành công 200 theo API success contract và FR-02. Hiện expected_status để SPEC-UNCLEAR dù expected_body đã kỳ vọng 200; cần đổi thành 200 sau khi kiểm chứng mốc thời gian và xác nhận SUT tự mở khóa."
   },
   {
     "id": "LOGIN-STATE-006",
@@ -795,14 +795,14 @@
       "email": "test@eshop.com",
       "password": "WrongPass123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Kiểm chứng lần sai này tính lại từ 1 hay bị khóa lại ngay",
+    "expected_status": 401,
+    "expected_body": "Characterization: sau khi hết khóa 30s, lần sai đầu tiên kỳ vọng trả 401 (bộ đếm đã reset) thay vì khóa lại ngay 403",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02; characterization test",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Reset failed_attempts sau khi hết lockout chưa được quy định rõ trong context SRS. Đây là characterization test; cần ghi nhận hành vi SUT, không gán trước reset=1 hay relock ngay. Chốt status sau quan sát."
   },
   {
     "id": "LOGIN-STATE-007",
@@ -823,14 +823,14 @@
       "email": "test@eshop.com",
       "password": "WrongPass123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Kiểm chứng lần sai sau khi login đúng có reset về 1 hay cộng dồn thành 3 gây khóa",
+    "expected_status": 401,
+    "expected_body": "Sau 1 lần sai -> 1 lần đăng nhập đúng (200) -> thêm 2 lần sai liên tiếp: kỳ vọng vẫn trả 401 (chưa chạm ngưỡng khóa 3 vì bộ đếm đã reset khi login thành công)",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02; characterization test",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Ý nghĩa 'consecutive failures' gợi ý thành công ngắt chuỗi sai, nhưng quy tắc reset counter chưa được đặc tả rõ. Cần kiểm chứng SUT và/hoặc làm rõ FR-02; expected hiện chưa xác định."
   },
   {
     "id": "LOGIN-STATE-008",
@@ -840,7 +840,7 @@
     "technique": "STATE",
     "sec_id": "",
     "title": "Kiểm chứng phạm vi Lockout (Account vs IP)",
-    "precondition": "1. Đưa test@eshop.com vào trạng thái Locked",
+    "precondition": "Tài khoản test@eshop.com đang ở trạng thái Locked (403); tài khoản admin@eshop.com đang ở trạng thái Normal",
     "method": "POST",
     "path": "/api/login",
     "headers": {
@@ -851,14 +851,14 @@
       "email": "admin@eshop.com",
       "password": "Admin123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Kiểm chứng admin@eshop.com vẫn 200 OK (khóa theo account) hay bị chặn (khóa theo IP)",
+    "expected_status": 200,
+    "expected_body": "Lockout chỉ áp dụng theo Account: admin@eshop.com vẫn đăng nhập thành công HTTP 200 và nhận token",
     "expected_schema": "",
-    "spec_ref": "SPEC-UNCLEAR",
+    "spec_ref": "SRS FR-02 (L41); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "FR-02 mô tả khóa tài khoản, nên phạm vi account là kỳ vọng hợp lý; tuy nhiên precondition chưa xác nhận admin account ở Normal và expected_body vẫn để hai khả năng. Bổ sung precondition admin không khóa và expected 200/token cho admin nếu SRS chỉ quy định account-level lockout."
   },
   {
     "id": "LOGIN-SEC-001",
@@ -879,14 +879,14 @@
       "email": "' OR '1'='1",
       "password": "any"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (400/401), không trả 200 OK/token và không lộ SQL error",
+    "expected_status": 401,
+    "expected_body": "Từ chối đăng nhập HTTP 401 {\"error\":\"Invalid email or password\"}, không bypass auth, không trả token, không lộ SQL error/stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS SEC-05 (L282)",
+    "spec_ref": "SRS SEC-05 (L282), FR-02 (L42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Mục tiêu không bypass và không lộ SQL error phù hợp SEC-05, nhưng payload email không đúng định dạng nên có thể bị validator từ chối trước khi truy vấn DB; khi đó test không chứng minh parameterized query. expected_status còn SPEC-UNCLEAR; cần phân biệt validation rejection với kiểm thử SQLi thực sự."
   },
   {
     "id": "LOGIN-SEC-002",
@@ -907,14 +907,14 @@
       "email": "admin@eshop.com' --",
       "password": "wrong"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (400/401), không đăng nhập được vào admin@eshop.com",
+    "expected_status": 401,
+    "expected_body": "Từ chối đăng nhập HTTP 401 {\"error\":\"Invalid email or password\"}, không bypass auth, không trả token, không lộ SQL error/stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS SEC-05 (L282)",
+    "spec_ref": "SRS SEC-05 (L282), FR-02 (L42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Payload email có hậu tố SQL comment nhiều khả năng không qua email validation, nên chưa chứng minh query được parameterized. Cần chứng minh request đi tới lớp truy vấn hoặc thiết kế payload phù hợp đường xử lý; status/body cần chốt và không được diễn giải chỉ 400/401 là đủ chứng minh SEC-05."
   },
   {
     "id": "LOGIN-SEC-003",
@@ -935,14 +935,14 @@
       "email": "test@eshop.com",
       "password": "' OR '1'='1"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (400/401), không trả 200 OK/token và không lộ SQL error",
+    "expected_status": 401,
+    "expected_body": "Từ chối đăng nhập HTTP 401 {\"error\":\"Invalid email or password\"}, không bypass auth, không trả token, không lộ SQL error/stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS SEC-05 (L282)",
+    "spec_ref": "SRS SEC-05 (L282), FR-02 (L42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Đây là probe SQLi có email hợp lệ và payload ở password, phù hợp hơn để kiểm tra không bypass auth. Tuy nhiên expected_status còn SPEC-UNCLEAR và cần assertion không có token, không lộ SQL error; không khẳng định 400/401 nếu chưa có contract."
   },
   {
     "id": "LOGIN-SEC-004",
@@ -969,8 +969,8 @@
     "spec_ref": "SRS SEC-01 (L278); api_specification.md §1.2",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "VALID",
+    "reviewer_note": "Phạm vi test được đặt rõ là response 200 không chứa password/password_hash/salt; đây là assertion black-box hữu ích và khớp mục tiêu không rò rỉ dữ liệu nhạy cảm. Lưu ý ca này chỉ chứng minh response không leak, không chứng minh password được hash khi lưu DB; phần lưu trữ cần DB/code review riêng."
   },
   {
     "id": "LOGIN-SEC-005",
@@ -980,7 +980,7 @@
     "technique": "SEC",
     "sec_id": "SEC-01",
     "title": "Chống User Enumeration: đối chiếu message lỗi sai email vs sai password",
-    "precondition": "So sánh với LOGIN-FUNC-003 (email chưa tồn tại) và LOGIN-FUNC-004 (sai password)",
+    "precondition": "Thực hiện 2 request liên tiếp: (1) email chưa đăng ký notfound@eshop.com + pass bất kỳ; (2) email test@eshop.com + sai pass",
     "method": "POST",
     "path": "/api/login",
     "headers": {
@@ -991,14 +991,14 @@
       "email": "test@eshop.com",
       "password": "WrongPassword!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Status và message lỗi không để lộ chi tiết nguyên nhân (email không tồn tại vs sai mật khẩu)",
+    "expected_status": 401,
+    "expected_body": "Cả 2 request cùng trả HTTP 401 và message giống hệt nhau ({\"error\":\"Invalid email or password\"}), không phân biệt email tồn tại hay không",
     "expected_schema": "",
-    "spec_ref": "SRS FR-02 (L42)",
+    "spec_ref": "SRS FR-02 (L42); SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Mục tiêu chống User Enumeration phù hợp FR-02, nhưng precondition tham chiếu hai test khác và body chỉ chứa một request. Cần mô tả rõ thực hiện hai request trong cùng testcase, so sánh status/message và xác nhận không phân biệt email tồn tại/không tồn tại; chốt status thực tế."
   },
   {
     "id": "LOGIN-SEC-006",
@@ -1008,25 +1008,22 @@
     "technique": "SEC",
     "sec_id": "SEC-02",
     "title": "Kiểm tra tính toàn vẹn chữ ký JWT Token phát hành",
-    "precondition": "Đăng nhập thành công lấy JWT token",
-    "method": "POST",
-    "path": "/api/login",
+    "precondition": "Lấy JWT hợp lệ từ POST /api/login, sửa 1 ký tự ở phần signature của token",
+    "method": "GET",
+    "path": "/api/users/me",
     "headers": {
-      "Content-Type": "application/json",
+      "Authorization": "Bearer {{tampered_token}}",
       "X-Student-Id": "{{student_id}}"
     },
-    "body": {
-      "email": "test@eshop.com",
-      "password": "Test1234!"
-    },
-    "expected_status": 200,
-    "expected_body": "Token có 3 phần header.payload.signature (không dùng alg: none); khi sửa 1 ký tự signature và gọi GET /api/users/me phải bị từ chối (401/403)",
+    "body": null,
+    "expected_status": 403,
+    "expected_body": "Từ chối token bị sửa chữ ký với HTTP 403 {\"error\":\"Forbidden\"}, không trả thông tin user",
     "expected_schema": "",
-    "spec_ref": "SRS SEC-02 (L279), FR-02 (L43)",
+    "spec_ref": "SRS SEC-02; SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Ý tưởng kiểm tra chữ ký JWT phù hợp SEC-02, nhưng testcase gộp POST login và GET /api/users/me trong khi method/path chỉ mô tả POST; expected_status=200 chỉ áp dụng rõ cho login. Tách bước/expected status cho từng request; sửa token theo cách chắc chắn làm thay đổi signature và assert GET bị từ chối."
   },
   {
     "id": "LOGIN-SEC-007",
@@ -1047,14 +1044,14 @@
       "email": "<script>alert(1)</script>@eshop.com",
       "password": "Test1234!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (400/401), không 500, không phản hồi nguyên văn thẻ <script> chưa escape",
+    "expected_status": 401,
+    "expected_body": "Trả về HTTP 401 với Content-Type: application/json, không echo raw <script> kèm text/html (ghi nhận giới hạn API JSON với sink HTML)",
     "expected_schema": "",
-    "spec_ref": "SRS SEC-04 (L281)",
+    "spec_ref": "SRS SEC-04; SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Payload XSS ở email có thể bị validation từ chối trước khi được phản hồi; việc không echo raw script không chứng minh output escaping trong sink thực thi HTML. Cần xác định response/sink cụ thể được kiểm tra và assertion encoding phù hợp SEC-04; status hiện SPEC-UNCLEAR."
   },
   {
     "id": "LOGIN-SEC-008",
@@ -1075,14 +1072,14 @@
       "email": "'\"\\;--",
       "password": "'\"\\;--"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Từ chối (400/401), không trả 500 kèm stack trace hay tên bảng SQLite",
+    "expected_status": 401,
+    "expected_body": "Từ chối đăng nhập HTTP 401 {\"error\":\"Invalid email or password\"}, không bypass auth, không trả token, không lộ SQL error/stack trace",
     "expected_schema": "",
-    "spec_ref": "SRS SEC-05 (L282), FR-02 (L42)",
+    "spec_ref": "SRS SEC-05 (L282), FR-02 (L42); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Có giá trị như error-disclosure/robustness probe, nhưng payload ký tự đặc biệt không tự chứng minh parameterized query và có phần chồng lấn với SEC-001..003. Cần xác định mục tiêu chính (không lộ lỗi nội bộ) và căn cứ spec tương ứng; status còn SPEC-UNCLEAR."
   },
   {
     "id": "LOGIN-SCHEMA-001",
@@ -1105,12 +1102,70 @@
     },
     "expected_status": 200,
     "expected_body": "tv4.validate(json, successSchema) === true",
-    "expected_schema": "{\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{\"type\":\"object\",\"not\":{\"anyOf\":[{\"required\":[\"password\"]},{\"required\":[\"password_hash\"]},{\"required\":[\"salt\"]}]}}}}",
-    "spec_ref": "api_specification.md §1.2 (L32); SRS SEC-01",
+    "expected_schema": {
+      "type": "object",
+      "required": [
+        "message",
+        "token",
+        "user"
+      ],
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "user": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "email",
+            "role"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "password"
+                ]
+              },
+              {
+                "required": [
+                  "password_hash"
+                ]
+              },
+              {
+                "required": [
+                  "salt"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "spec_ref": "api_specification.md §1.2 (L32); SRS SEC-01; SUT probe",
     "priority": "High",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Schema đúng hướng khi yêu cầu token/user và giữ user mở vì API spec chưa mô tả field con; rule not/anyOf chặn password/password_hash/salt ở cấp user. Tuy nhiên đây mới là schema tạm thời: sau khi quan sát response SUT cần bổ sung các field thực tế và type/required phù hợp, đồng thời kiểm tra schema tv4 tương thích."
   },
   {
     "id": "LOGIN-SCHEMA-002",
@@ -1137,8 +1192,8 @@
     "spec_ref": "api_specification.md §1.2; GEMINI.md §3",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "VALID",
+    "reviewer_note": "Testcase đúng phạm vi đang ghi trong workbook: response thành công 200 phải có Content-Type application/json. Assertion cụ thể, không cần suy diễn response lỗi vì testcase hiện tại không mô tả request lỗi. Nếu muốn kiểm tra response lỗi, tạo testcase riêng hoặc mở rộng precondition/request/expected tương ứng."
   },
   {
     "id": "LOGIN-SCHEMA-003",
@@ -1159,14 +1214,30 @@
       "email": "test@eshop.com",
       "password": "WrongPass123!"
     },
-    "expected_status": "SPEC-UNCLEAR",
-    "expected_body": "Body là JSON object hợp lệ (Content-Type: application/json), không chứa stack hoặc SQL query",
-    "expected_schema": "{\"type\":\"object\",\"not\":{\"required\":[\"stack\"]}}",
-    "spec_ref": "SRS FR-02 (L42) / SPEC-UNCLEAR",
+    "expected_status": 401,
+    "expected_body": "Body là JSON object hợp lệ (Content-Type: application/json), chứa trường error kiểu string, không chứa stack, SQLITE_, syntax error hay câu lệnh SQL",
+    "expected_schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "not": {
+        "required": [
+          "stack"
+        ]
+      }
+    },
+    "spec_ref": "SRS FR-02 (L42); SUT probe",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INCOMPLETE",
+    "reviewer_note": "Schema chỉ cấm top-level field stack; không kiểm tra SQL query hoặc các dạng stack trace lồng/khác. expected_status còn SPEC-UNCLEAR; cần chốt status lỗi và định nghĩa assertion JSON object, Content-Type, không có stack/SQL details theo mục tiêu."
   },
   {
     "id": "LOGIN-SCHEMA-004",
@@ -1175,7 +1246,7 @@
     "group": "SCHEMA",
     "technique": "SCHEMA",
     "sec_id": "",
-    "title": "Kiểm tra độ trễ phản hồi (Latency SLA < 2000ms)",
+    "title": "Smoke check độ trễ phản hồi đơn lẻ (< 2000ms) [Đã chỉnh từ P95 SLA]",
     "precondition": "Tài khoản test@eshop.com ở trạng thái Normal",
     "method": "POST",
     "path": "/api/login",
@@ -1188,12 +1259,12 @@
       "password": "Test1234!"
     },
     "expected_status": 200,
-    "expected_body": "pm.response.responseTime < 2000",
+    "expected_body": "pm.response.responseTime < 2000 (smoke check per-request theo GEMINI.md §3, không thay thế P95 SLA)",
     "expected_schema": "",
     "spec_ref": "GEMINI.md §2 & §3",
     "priority": "Medium",
     "source": "AI",
-    "verdict": "",
-    "reviewer_note": ""
+    "verdict": "INVALID",
+    "reviewer_note": "Assertion responseTime <2000 cho từng request không tương đương SLA P95 <2000ms đã nêu trong context. Đây là ngưỡng per-request nghiêm hơn và sai metric; cần thay bằng kiểm tra P95 trên tập mẫu đủ lớn hoặc bỏ khỏi functional testcase."
   }
 ]
