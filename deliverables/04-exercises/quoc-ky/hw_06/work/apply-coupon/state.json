@@ -1,0 +1,22 @@
+{
+  "api_id": "apply-coupon",
+  "pool": "Pool B",
+  "method": "POST",
+  "path": "/api/apply-coupon",
+  "fr": ["FR-09"],
+  "sec": ["SEC-02", "SEC-05"],
+  "student_id": "23120138",
+  "base_url": "http://localhost:3000",
+  "approved_steps": [0],
+  "current_step": 1,
+  "spec_unclear": [
+    "HTTP Status Codes & Error Schema (success hypothesis: 200 OK; error codes 400/401/403/404 and error body undefined)",
+    "Auth Header discrepancy: api_specification.md §5.1 omits Authorization header while SRS FR-09 C4 and SEC-02 require valid JWT",
+    "Coupon code normalization: case sensitivity and leading/trailing whitespace trimming",
+    "Coupon state: distinction between non-existent coupon and inactive coupon (is_active = 0)",
+    "User identity: non-existent user_id, mismatch between body user_id and JWT user, or omitted user_id",
+    "Concurrent usage: protection against exceeding max_uses_per_user under simultaneous requests",
+    "Side-effect: whether POST /api/apply-coupon increments coupon usage counter or only POST /api/checkout does",
+    "Boundary & calculation: expired_at comparison (< vs <=, timezone), percent rounding, and clamping when fixed discount_value > total_amount"
+  ]
+}
