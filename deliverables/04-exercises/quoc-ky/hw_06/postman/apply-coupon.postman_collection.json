@@ -1,0 +1,2781 @@
+{
+  "info": {
+    "name": "HW06 – apply-coupon",
+    "_postman_id": "8201621f-749c-4f20-84ec-f4a9a4277ed5",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Gắn X-Student-Id cho mọi request (bằng chứng cho Anti-AI-Cheat)",
+          "const sid = pm.environment.get('student_id');",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log('X-Student-Id =', pm.request.headers.get('X-Student-Id'));",
+          "console.log('Host =', pm.request.url.getHost());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "FUNC",
+      "item": [
+        {
+          "name": "COUPON-FUNC-001 – Áp dụng mã percent hợp lệ (SAVE10 10%) với tổng đơn 500,000",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-001] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: JSON chứa discount_amount = 50000 và final_amount = 450000; Content-Type: application/json",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-002 – Áp dụng mã fixed hợp lệ (BIGBUY 50,000) với tổng đơn 600,000",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-002] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: JSON chứa discount_amount = 50000 và final_amount = 550000",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"BIGBUY\", \"total_amount\": 600000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-003 – Áp dụng mã fixed hợp lệ (VIP100 100,000) với tổng đơn 350,000",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-003] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: JSON chứa discount_amount = 100000 và final_amount = 250000",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"VIP100\", \"total_amount\": 350000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-004 – Cross-parameter: total_amount 350,000 hợp lệ domain nhưng không đạt min_order_amount của BIGBUY (500,000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-004] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Trả về lỗi không đủ ngưỡng đơn hàng tối thiểu; không trả discount_amount/final_amount hợp lệ",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"BIGBUY\", \"total_amount\": 350000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-005 – BVA SAVE10 sát ngoài biên dưới min_order_amount (299,999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-005] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì total_amount < min_order_amount (300,000)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 299999, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-006 – BVA SAVE10 ngay tại biên min_order_amount (300,000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-006] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Chấp nhận (>=); JSON chứa discount_amount = 30000 và final_amount = 270000",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 300000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-007 – BVA SAVE10 sát trong biên min_order_amount (300,001)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-007] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Chấp nhận; kiểm tra discount_amount & final_amount (quy tắc làm tròn 30000.1 là SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 300001, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-008 – BVA BIGBUY sát ngoài biên dưới min_order_amount (499,999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-008] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì total_amount < min_order_amount (500,000)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"BIGBUY\", \"total_amount\": 499999, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-009 – BVA BIGBUY ngay tại biên min_order_amount (500,000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-009] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Chấp nhận (>=); JSON chứa discount_amount = 50000 và final_amount = 450000",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"BIGBUY\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-010 – BVA BIGBUY sát trong biên min_order_amount (500,001)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-010] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Chấp nhận; JSON chứa discount_amount = 50000 và final_amount = 450001",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"BIGBUY\", \"total_amount\": 500001, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-011 – Mã giảm giá không tồn tại trong CSDL (NOTFOUND)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-011] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Trả về thông báo lỗi mã không tồn tại / không hợp lệ",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"NOTFOUND\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-012 – Mã giảm giá tồn tại nhưng không hoạt động (is_active = 0)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-012] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì mã không hoạt động (phân biệt với NOTFOUND là SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"INACTIVE_CODE\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-013 – Mã giảm giá đã hết hạn sử dụng (EXPIRED - 2020-01-01)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-013] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì mã đã hết hạn sử dụng",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"EXPIRED\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-014 – Coupon code chữ thường (save10) - kiểm tra case sensitivity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-014] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Quan sát hành vi chuẩn hóa hoa/thường (SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"save10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-015 – Coupon code có khoảng trắng đầu/cuối (' SAVE10 ')",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-015] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Quan sát hành vi trim khoảng trắng (SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \" SAVE10 \", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-016 – Coupon code là chuỗi rỗng ''",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-016] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối đầu vào rỗng, trả về thông báo lỗi",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-017 – Coupon code có giá trị null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-017] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối giá trị null, không trả lỗi 500",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": null, \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-018 – Thiếu trường code trong request body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-018] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối thiếu trường code",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-019 – Coupon code sai kiểu dữ liệu (số nguyên 12345)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-019] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối sai kiểu dữ liệu",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": 12345, \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-020 – Coupon code chứa Unicode tiếng Việt và chuỗi quá dài (> 255 ký tự)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-020] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Không crash 500; từ chối hợp lệ",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"GIẢM_GIÁ_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-021 – BVA total_amount = 0 (biên domain 0)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-021] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối total_amount = 0",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 0, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-022 – BVA total_amount = -1 (biên âm)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-022] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối total_amount < 0",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": -1, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-023 – total_amount sai kiểu dữ liệu (chuỗi '500000')",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-023] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối hoặc xử lý nhất quán theo spec (SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": \"500000\", \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-024 – Thiếu trường total_amount trong request body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-024] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối thiếu total_amount, không lỗi 500",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-025 – BVA user_id = 0 (ngoài domain ID dương)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-025] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Quan sát xử lý user_id = 0 (SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-026 – user_id không tồn tại trong CSDL (999999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-026] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Quan sát xử lý user_id không tồn tại (SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": 999999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-027 – Sai header Content-Type: text/plain",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-027] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Không trả 500 stack trace; từ chối sai media type",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-028 – Body JSON sai cú pháp (Malformed JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-028] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Trả về lỗi cú pháp JSON (400), không lộ stack trace",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-FUNC-029 – [EXPLORATORY] Gửi kèm trường thừa (discount_value, final_amount)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-FUNC-029] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Nếu chấp nhận, kết quả vẫn phải là discount_amount = 50000 và final_amount = 450000 (không bị ghi đè)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\", \"discount_value\": 100, \"final_amount\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "STATE",
+      "item": [
+        {
+          "name": "COUPON-STATE-001 – Kiểm tra side-effect bộ đếm khi chỉ gọi apply-coupon (chưa checkout)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-STATE-001] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Quan sát lần 2 vẫn thành công (chỉ checkout mới tăng lượt) hay bị từ chối (apply-coupon tự tăng lượt) — chốt SPEC-UNCLEAR",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-STATE-002 – Từ chối SAVE10 (max = 1) khi user đã dùng hết lượt qua checkout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-STATE-002] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì đã đạt max_uses_per_user = 1 (vi phạm C5)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-STATE-003 – Chấp nhận VIP100 (max = 2) tại biên usage_count = max - 1 (1 < 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-STATE-003] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Chấp nhận vì 1 < 2; discount_amount = 100000, final_amount = 250000",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"VIP100\", \"total_amount\": 350000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-STATE-004 – Từ chối VIP100 (max = 2) khi đã dùng đủ 2/2 lượt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-STATE-004] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì usage_count (2) >= max_uses_per_user (2)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"VIP100\", \"total_amount\": 350000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-STATE-005 – Cách ly bộ đếm max_uses_per_user giữa User A và User B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-STATE-005] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Chấp nhận cho User B (discount_amount = 50000, final_amount = 450000), không bị ảnh hưởng bởi User A",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userB_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{userB_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-STATE-006 – Từ chối coupon sau khi Admin xóa (Active -> Deleted)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-STATE-006] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối áp dụng vì mã không còn tồn tại/hoạt động (vi phạm C1)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"TMPCOUPON\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SEC",
+      "item": [
+        {
+          "name": "COUPON-SEC-001 – Thiếu header Authorization khi gọi apply-coupon",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-001] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối truy cập (401/403), không tính/trả discount_amount",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-002 – Header Authorization sai scheme hoặc Bearer rỗng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-002] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối truy cập (401/403), không lộ stack trace",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-003 – JWT Token sai định dạng / token rác",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-003] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối token không hợp lệ (401/403)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.jwt.token"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-004 – JWT Token bị sửa payload / sai chữ ký (tampered signature)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-004] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối token giả mạo chữ ký (401/403)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tampered_user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-005 – JWT Token đã hết hạn (exp)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-005] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối token hết hạn (401/403)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expired_user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-006 – BOLA/IDOR: User A dùng JWT của mình nhưng gửi user_id của User B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-006] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Quan sát xem backend có chặn lệch danh tính JWT vs user_id không (SPEC-UNCLEAR)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{userB_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-007 – Payload XSS vô hại ở trường code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-007] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Từ chối mã không hợp lệ (400/404), không trả 500 hoặc echo HTML thô",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"<script>alert(1)</script>\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-008 – SQL Injection bypass ở trường code (' OR '1'='1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-008] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Không bypass điều kiện C1 để giảm giá; không lộ SQLite error/stack trace",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"' OR '1'='1\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SEC-009 – SQL Injection dạng comment/UNION ở code (SAVE10' OR 1=1--)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SEC-009] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Không trích xuất dữ liệu CSDL khác; không lỗi 500 SQL syntax",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10' OR 1=1--\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SCHEMA",
+      "item": [
+        {
+          "name": "COUPON-SCHEMA-001 – Kiểm tra JSON Schema response thành công bằng tv4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SCHEMA-001] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: tv4.validate(json, schema) === true; final_amount === total_amount - discount_amount",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});",
+                  "const schema = \"{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"discount_amount\\\",\\\"final_amount\\\"],\\\"properties\\\":{\\\"discount_amount\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":0},\\\"final_amount\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":0}},\\\"additionalProperties\\\":true}\";",
+                  "pm.test('schema hợp lệ', function () {",
+                  "  const ok = tv4.validate(pm.response.json(), schema);",
+                  "  pm.expect(ok, tv4.error && tv4.error.message).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SCHEMA-002 – Kiểm tra header Content-Type: application/json ở response thành công và lỗi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SCHEMA-002] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Header Content-Type chứa application/json trên cả phản hồi thành công và lỗi",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SCHEMA-003 – Kiểm tra response lỗi là JSON hợp lệ và không rò rỉ stack/sql/dữ liệu nhạy cảm",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SCHEMA-003] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: Body là JSON object hợp lệ, không chứa key stack, trace, sql, password, secret",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"NOTFOUND\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "COUPON-SCHEMA-004 – Kiểm tra độ trễ phản hồi đơn lẻ < 2000ms",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[COUPON-SCHEMA-004] TODO: verify expected_status (SPEC-UNCLEAR (Hypothesis: 200))', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "// Expected: pm.response.responseTime < 2000 (ngưỡng từng request trong Postman)",
+                  "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+                  "  pm.expect(pm.response.text()).to.not.be.empty;",
+                  "  pm.response.json();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/apply-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SAVE10\", \"total_amount\": 500000, \"user_id\": \"{{user_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

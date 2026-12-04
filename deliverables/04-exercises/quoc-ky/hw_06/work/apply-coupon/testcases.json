@@ -1,1 +1,1433 @@
-[]
+[
+  {
+    "id": "COUPON-FUNC-001",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Áp dụng mã percent hợp lệ (SAVE10 10%) với tổng đơn 500,000",
+    "precondition": "User đăng nhập hợp lệ ({{user_token}}, {{user_id}}); mã SAVE10 đang active (is_active=1), còn hạn (2099-12-31) và usage_count = 0 < 1",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "JSON chứa discount_amount = 50000 và final_amount = 450000; Content-Type: application/json",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L153-163); SRS FR-09 (L124, L132)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-002",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Áp dụng mã fixed hợp lệ (BIGBUY 50,000) với tổng đơn 600,000",
+    "precondition": "User đăng nhập hợp lệ; mã BIGBUY active, còn hạn (2099-12-31) và usage_count = 0 < 1",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 600000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "JSON chứa discount_amount = 50000 và final_amount = 550000",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L153-163); SRS FR-09 (L125, L133)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-003",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "EP",
+    "sec_id": "",
+    "title": "Áp dụng mã fixed hợp lệ (VIP100 100,000) với tổng đơn 350,000",
+    "precondition": "User đăng nhập hợp lệ; mã VIP100 active, còn hạn (2099-12-31) và usage_count = 0 < 2",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "VIP100",
+      "total_amount": 350000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "JSON chứa discount_amount = 100000 và final_amount = 250000",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L153-163); SRS FR-09 (L125, L134)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-004",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Cross-parameter: total_amount 350,000 hợp lệ domain nhưng không đạt min_order_amount của BIGBUY (500,000)",
+    "precondition": "User đăng nhập hợp lệ; mã BIGBUY active, còn hạn",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 350000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Trả về lỗi không đủ ngưỡng đơn hàng tối thiểu; không trả discount_amount/final_amount hợp lệ",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L133)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-005",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA SAVE10 sát ngoài biên dưới min_order_amount (299,999)",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 active, còn hạn",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 299999,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì total_amount < min_order_amount (300,000)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L132)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-006",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA SAVE10 ngay tại biên min_order_amount (300,000)",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 active, còn hạn, usage_count = 0",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 300000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "Chấp nhận (>=); JSON chứa discount_amount = 30000 và final_amount = 270000",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L124, L132)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-007",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA SAVE10 sát trong biên min_order_amount (300,001)",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 active, còn hạn, usage_count = 0",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 300001,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "Chấp nhận; kiểm tra discount_amount & final_amount (quy tắc làm tròn 30000.1 là SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L124, L132)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-008",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA BIGBUY sát ngoài biên dưới min_order_amount (499,999)",
+    "precondition": "User đăng nhập hợp lệ; mã BIGBUY active, còn hạn",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 499999,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì total_amount < min_order_amount (500,000)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L133)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-009",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA BIGBUY ngay tại biên min_order_amount (500,000)",
+    "precondition": "User đăng nhập hợp lệ; mã BIGBUY active, còn hạn, usage_count = 0",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "Chấp nhận (>=); JSON chứa discount_amount = 50000 và final_amount = 450000",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L125, L133)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-010",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA BIGBUY sát trong biên min_order_amount (500,001)",
+    "precondition": "User đăng nhập hợp lệ; mã BIGBUY active, còn hạn, usage_count = 0",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 500001,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "Chấp nhận; JSON chứa discount_amount = 50000 và final_amount = 450001",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C3 (L118, L125, L133)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-011",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Mã giảm giá không tồn tại trong CSDL (NOTFOUND)",
+    "precondition": "User đăng nhập hợp lệ; mã NOTFOUND không có trong CSDL",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "NOTFOUND",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Trả về thông báo lỗi mã không tồn tại / không hợp lệ",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C1 (L116)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-012",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Mã giảm giá tồn tại nhưng không hoạt động (is_active = 0)",
+    "precondition": "User đăng nhập hợp lệ; có mã INACTIVE_CODE trong CSDL với is_active = 0",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "INACTIVE_CODE",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì mã không hoạt động (phân biệt với NOTFOUND là SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C1 (L116)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-013",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Mã giảm giá đã hết hạn sử dụng (EXPIRED - 2020-01-01)",
+    "precondition": "User đăng nhập hợp lệ; mã EXPIRED có expired_at = 2020-01-01 < current_date",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "EXPIRED",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì mã đã hết hạn sử dụng",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C2 (L117, L135)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-014",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Coupon code chữ thường (save10) - kiểm tra case sensitivity",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 tồn tại",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "save10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Quan sát hành vi chuẩn hóa hoa/thường (SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-015",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Coupon code có khoảng trắng đầu/cuối (' SAVE10 ')",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 tồn tại",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": " SAVE10 ",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Quan sát hành vi trim khoảng trắng (SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-016",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Coupon code là chuỗi rỗng ''",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối đầu vào rỗng, trả về thông báo lỗi",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-017",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Coupon code có giá trị null",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": null,
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối giá trị null, không trả lỗi 500",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-018",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Thiếu trường code trong request body",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối thiếu trường code",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-019",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Coupon code sai kiểu dữ liệu (số nguyên 12345)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": 12345,
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối sai kiểu dữ liệu",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-020",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Coupon code chứa Unicode tiếng Việt và chuỗi quá dài (> 255 ký tự)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "GIẢM_GIÁ_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không crash 500; từ chối hợp lệ",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L159)",
+    "priority": "Low",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-021",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA total_amount = 0 (biên domain 0)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 0,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối total_amount = 0",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L160)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-022",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA total_amount = -1 (biên âm)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": -1,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối total_amount < 0",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L160)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-023",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "total_amount sai kiểu dữ liệu (chuỗi '500000')",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": "500000",
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối hoặc xử lý nhất quán theo spec (SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L160)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-024",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Thiếu trường total_amount trong request body",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối thiếu total_amount, không lỗi 500",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L160)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-025",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "BVA",
+    "sec_id": "",
+    "title": "BVA user_id = 0 (ngoài domain ID dương)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": 0
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Quan sát xử lý user_id = 0 (SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L161)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-026",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "user_id không tồn tại trong CSDL (999999)",
+    "precondition": "User đăng nhập hợp lệ; user_id 999999 không tồn tại",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": 999999
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Quan sát xử lý user_id không tồn tại (SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L161)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-027",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Sai header Content-Type: text/plain",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "text/plain",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":1}",
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trả 500 stack trace; từ chối sai media type",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-028",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "Body JSON sai cú pháp (Malformed JSON)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": "{\"code\":\"SAVE10\",\"total_amount\":500000,",
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Trả về lỗi cú pháp JSON (400), không lộ stack trace",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-FUNC-029",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "FUNC",
+    "technique": "NEG",
+    "sec_id": "",
+    "title": "[EXPLORATORY] Gửi kèm trường thừa (discount_value, final_amount)",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 active",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}",
+      "discount_value": 100,
+      "final_amount": 0
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Nếu chấp nhận, kết quả vẫn phải là discount_amount = 50000 và final_amount = 450000 (không bị ghi đè)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1; SRS FR-09",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-STATE-001",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Kiểm tra side-effect bộ đếm khi chỉ gọi apply-coupon (chưa checkout)",
+    "precondition": "1. Reset/seed user mới có usage_count = 0 với SAVE10 (max=1); 2. Gọi POST /api/apply-coupon lần 1 với SAVE10",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Quan sát lần 2 vẫn thành công (chỉ checkout mới tăng lượt) hay bị từ chối (apply-coupon tự tăng lượt) — chốt SPEC-UNCLEAR",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1 (L155); SRS FR-09 C5 (L120)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-STATE-002",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Từ chối SAVE10 (max = 1) khi user đã dùng hết lượt qua checkout",
+    "precondition": "1. Đăng nhập user, thêm SP vào giỏ (POST /api/cart); 2. Thanh toán đơn có dùng SAVE10 (POST /api/checkout) -> usage_count = 1",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì đã đạt max_uses_per_user = 1 (vi phạm C5)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C5 (L120, L132)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-STATE-003",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Chấp nhận VIP100 (max = 2) tại biên usage_count = max - 1 (1 < 2)",
+    "precondition": "1. User hoàn tất 1 đơn dùng VIP100 (POST /api/checkout) -> usage_count = 1",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "VIP100",
+      "total_amount": 350000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "Chấp nhận vì 1 < 2; discount_amount = 100000, final_amount = 250000",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C5 (L120, L134)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-STATE-004",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Từ chối VIP100 (max = 2) khi đã dùng đủ 2/2 lượt",
+    "precondition": "1. User hoàn tất 2 đơn dùng VIP100 (POST /api/checkout x 2) -> usage_count = 2",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "VIP100",
+      "total_amount": 350000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì usage_count (2) >= max_uses_per_user (2)",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C5 (L120, L134)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-STATE-005",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Cách ly bộ đếm max_uses_per_user giữa User A và User B",
+    "precondition": "1. User A dùng hết SAVE10 (1/1); 2. Đăng nhập User B (usage_count = 0 với SAVE10)",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{userB_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{userB_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "Chấp nhận cho User B (discount_amount = 50000, final_amount = 450000), không bị ảnh hưởng bởi User A",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C5 (L120)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-STATE-006",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "STATE",
+    "technique": "STATE",
+    "sec_id": "",
+    "title": "Từ chối coupon sau khi Admin xóa (Active -> Deleted)",
+    "precondition": "1. Admin tạo mã tạm TMPCOUPON (POST /api/admin/coupons); 2. Admin xóa mã TMPCOUPON (DELETE /api/admin/coupons/:id)",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "TMPCOUPON",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối áp dụng vì mã không còn tồn tại/hoạt động (vi phạm C1)",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §6.4 (L202-214); SRS FR-09 C1",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-001",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Thiếu header Authorization khi gọi apply-coupon",
+    "precondition": "User có dữ liệu hợp lệ nhưng không gửi JWT Token",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối truy cập (401/403), không tính/trả discount_amount",
+    "expected_schema": "",
+    "spec_ref": "SRS FR-09 C4 (L119), SEC-02 (L279)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-002",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "Header Authorization sai scheme hoặc Bearer rỗng",
+    "precondition": "Gửi Authorization: Bearer (rỗng)",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối truy cập (401/403), không lộ stack trace",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-003",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "JWT Token sai định dạng / token rác",
+    "precondition": "Gửi Authorization: Bearer invalid.jwt.token",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer invalid.jwt.token",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối token không hợp lệ (401/403)",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-004",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "JWT Token bị sửa payload / sai chữ ký (tampered signature)",
+    "precondition": "Tạo token bị sửa chữ ký từ {{user_token}}",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{tampered_user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối token giả mạo chữ ký (401/403)",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-005",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "JWT Token đã hết hạn (exp)",
+    "precondition": "Sử dụng JWT đã hết hạn ({{expired_user_token}})",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{expired_user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối token hết hạn (401/403)",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-006",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-02",
+    "title": "BOLA/IDOR: User A dùng JWT của mình nhưng gửi user_id của User B",
+    "precondition": "Đăng nhập User A ({{user_token}}) và biết {{userB_id}} của User B",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{userB_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Quan sát xem backend có chặn lệch danh tính JWT vs user_id không (SPEC-UNCLEAR)",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-02 (L279), FR-09 C4/C5",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-007",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-04",
+    "title": "Payload XSS vô hại ở trường code",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "<script>alert(1)</script>",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Từ chối mã không hợp lệ (400/404), không trả 500 hoặc echo HTML thô",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-04 (L281)",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-008",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "SQL Injection bypass ở trường code (' OR '1'='1)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "' OR '1'='1",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không bypass điều kiện C1 để giảm giá; không lộ SQLite error/stack trace",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SEC-009",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SEC",
+    "technique": "SEC",
+    "sec_id": "SEC-05",
+    "title": "SQL Injection dạng comment/UNION ở code (SAVE10' OR 1=1--)",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10' OR 1=1--",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Không trích xuất dữ liệu CSDL khác; không lỗi 500 SQL syntax",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SCHEMA-001",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra JSON Schema response thành công bằng tv4",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 active, còn hạn, usage_count = 0",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "tv4.validate(json, schema) === true; final_amount === total_amount - discount_amount",
+    "expected_schema": "{\"type\":\"object\",\"required\":[\"discount_amount\",\"final_amount\"],\"properties\":{\"discount_amount\":{\"type\":\"number\",\"minimum\":0},\"final_amount\":{\"type\":\"number\",\"minimum\":0}},\"additionalProperties\":true}",
+    "spec_ref": "api_specification.md §5.1 (L155); SRS FR-09 (L124-126)",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SCHEMA-002",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra header Content-Type: application/json ở response thành công và lỗi",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Header Content-Type chứa application/json trên cả phản hồi thành công và lỗi",
+    "expected_schema": "",
+    "spec_ref": "api_specification.md §5.1; GEMINI.md §3",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SCHEMA-003",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra response lỗi là JSON hợp lệ và không rò rỉ stack/sql/dữ liệu nhạy cảm",
+    "precondition": "User đăng nhập hợp lệ",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "NOTFOUND",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR",
+    "expected_body": "Body là JSON object hợp lệ, không chứa key stack, trace, sql, password, secret",
+    "expected_schema": "",
+    "spec_ref": "SRS SEC-05 (L282); GEMINI.md §2",
+    "priority": "High",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  },
+  {
+    "id": "COUPON-SCHEMA-004",
+    "api": "POST /api/apply-coupon",
+    "fr": "FR-09",
+    "group": "SCHEMA",
+    "technique": "SCHEMA",
+    "sec_id": "",
+    "title": "Kiểm tra độ trễ phản hồi đơn lẻ < 2000ms",
+    "precondition": "User đăng nhập hợp lệ; mã SAVE10 active",
+    "method": "POST",
+    "path": "/api/apply-coupon",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {{user_token}}",
+      "X-Student-Id": "{{student_id}}"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{user_id}}"
+    },
+    "expected_status": "SPEC-UNCLEAR (Hypothesis: 200)",
+    "expected_body": "pm.response.responseTime < 2000 (ngưỡng từng request trong Postman)",
+    "expected_schema": "",
+    "spec_ref": "GEMINI.md §3",
+    "priority": "Medium",
+    "source": "AI",
+    "verdict": "",
+    "reviewer_note": ""
+  }
+]
