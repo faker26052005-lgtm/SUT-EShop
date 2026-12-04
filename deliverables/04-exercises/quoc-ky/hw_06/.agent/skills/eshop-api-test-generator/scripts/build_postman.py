@@ -14,10 +14,22 @@ console.log('Host =', pm.request.url.getHost());
 """.strip()
 
 def test_script(tc):
-    lines = [
-        f"pm.test('[{tc['id']}] status {tc['expected_status']}', function () {{",
-        f"  pm.response.to.have.status({int(tc['expected_status'])});",
-        "});",
+    exp_status = tc.get("expected_status")
+    status_str = str(exp_status).strip() if exp_status is not None else ""
+    if status_str.isdigit():
+        status_lines = [
+            f"pm.test('[{tc['id']}] status {status_str}', function () {{",
+            f"  pm.response.to.have.status({int(status_str)});",
+            "});",
+        ]
+    else:
+        label = status_str or "SPEC-UNCLEAR"
+        status_lines = [
+            f"pm.test('[{tc['id']}] TODO: verify expected_status ({label})', function () {{",
+            "  pm.expect(pm.response.code).to.be.below(500);",
+            "});",
+        ]
+    lines = status_lines + [
         "pm.test('Content-Type là application/json', function () {",
         "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
         "});",

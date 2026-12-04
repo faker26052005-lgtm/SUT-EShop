@@ -1,0 +1,2290 @@
+{
+  "info": {
+    "name": "HW06 – login",
+    "_postman_id": "c8ce129e-9a8d-468d-8a32-9495d21af82b",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Gắn X-Student-Id cho mọi request (bằng chứng cho Anti-AI-Cheat)",
+          "const sid = pm.environment.get('student_id');",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log('X-Student-Id =', pm.request.headers.get('X-Student-Id'));",
+          "console.log('Host =', pm.request.url.getHost());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "FUNC",
+      "item": [
+        {
+          "name": "LOGIN-FUNC-001 – Đăng nhập thành công với tài khoản user seed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-001] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Trả về JWT token và object user (không lộ password). Side-effect: dùng token gọi GET /api/users/me thành công\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-002 – Đăng nhập thành công với tài khoản admin seed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-002] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Trả về JWT token và object user có role admin (không lộ password). Side-effect: dùng token gọi GET /api/users/me thành công\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@eshop.com\", \"password\": \"Admin123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-003 – Đăng nhập thất bại khi email đúng định dạng nhưng chưa đăng ký",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-003] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối đăng nhập, không trả token, thông báo lỗi không lộ việc email chưa tồn tại\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"notfound@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-004 – Đăng nhập thất bại khi email tồn tại nhưng sai mật khẩu (lần 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-004] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối đăng nhập, không trả token, không lộ nguyên nhân. Side-effect: bộ đếm sai tăng +1 đơn vị (1), chưa bị khóa\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPass123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-005 – Kiểm chứng xử lý email viết hoa toàn bộ (TEST@ESHOP.COM)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-005] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"SPEC-UNCLEAR (kiểm chứng case-sensitivity của email trên SUT)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"TEST@ESHOP.COM\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-006 – Kiểm chứng xử lý email có khoảng trắng đầu/cuối",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-006] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"SPEC-UNCLEAR (kiểm chứng trim email trên SUT)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \" test@eshop.com \", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-007 – Kiểm chứng xử lý password có khoảng trắng đầu/cuối",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-007] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"SPEC-UNCLEAR (kiểm chứng password không bị trim sai hoặc hành vi thực tế của SUT)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \" Test1234! \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-008 – Email sai định dạng: thiếu ký tự @",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-008] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"testeshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-009 – Email sai định dạng: thiếu phần domain (test@)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-009] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-010 – Email sai định dạng: chứa 2 dấu @",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-010] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-011 – Thiếu trường bắt buộc email trong JSON body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-011] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-012 – Thiếu trường bắt buộc password trong JSON body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-012] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-013 – Trường email là chuỗi rỗng (empty input)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-013] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-014 – Trường password là chuỗi rỗng (empty input)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-014] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không trả token\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-015 – Trường email có giá trị null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-015] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK, không trả token, không crash 500\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": null, \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-016 – Trường password có giá trị null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-016] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK, không trả token, không crash 500\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-017 – Trường email sai kiểu dữ liệu (number)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-017] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK, không trả token, không crash 500\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": 12345, \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-018 – Trường password sai kiểu dữ liệu (boolean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-018] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK, không trả token, không crash 500\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-019 – Robustness: email chuỗi quá dài (> 255 ký tự)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-019] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không crash 500, không lộ stack trace\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-020 – Unicode tiếng Việt trong email và password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-020] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không lỗi encoding 500\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"nguyễn@eshop.com\", \"password\": \"MậtKhẩu123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-021 – Body chứa trường thừa (role: admin) khi login user thường",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-021] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Nếu cho login phải giữ nguyên role user, không bị leo thang quyền\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\", \"role\": \"admin\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-022 – Sai Content-Type (text/plain) khi gửi JSON body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-022] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Kiểm chứng parser xử lý sai media type\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"{\\\"email\\\":\\\"test@eshop.com\\\",\\\"password\\\":\\\"Test1234!\\\"}\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-FUNC-023 – JSON body malformed (cú pháp JSON không hợp lệ)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-FUNC-023] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Trả lỗi parser, không crash 500 kèm stack trace\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"{\\\"email\\\":\\\"test@eshop.com\\\",\\\"password\\\":\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "STATE",
+      "item": [
+        {
+          "name": "LOGIN-STATE-001 – Đăng nhập đúng sau 2 lần sai liên tiếp (chưa chạm ngưỡng khóa 3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-001] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Trả về token và user (chứng minh ngưỡng khóa là >= 3, chưa khóa ở lần 2)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-002 – Chạm ngưỡng khóa tài khoản sau đúng 3 lần sai liên tiếp",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-002] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối, không lộ nguyên nhân. Side-effect: tài khoản chuyển sang trạng thái Locked trong 30 giây\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPass123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-003 – Đăng nhập với mật khẩu ĐÚNG trong thời gian đang bị khóa (giây 5-10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-003] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Không trả 200 OK và không cấp token trong lúc đang bị khóa\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-004 – Gửi thêm mật khẩu SAI trong thời gian đang bị khóa 30s",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-004] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Vẫn từ chối; quan sát có gia hạn thêm 30s hay giữ nguyên mốc khóa ban đầu\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPass123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-005 – Tự mở khóa sau khi hết thời gian tạm khóa 30 giây",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-005] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Kiểm chứng tự mở khóa sau 30s và đăng nhập thành công (200 OK + token)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-006 – Kiểm chứng reset bộ đếm sau khi hết 30s mở khóa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-006] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Kiểm chứng lần sai này tính lại từ 1 hay bị khóa lại ngay\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPass123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-007 – Kiểm chứng reset bộ đếm khi đăng nhập đúng trước ngưỡng khóa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-007] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Kiểm chứng lần sai sau khi login đúng có reset về 1 hay cộng dồn thành 3 gây khóa\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPass123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-STATE-008 – Kiểm chứng phạm vi Lockout (Account vs IP)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-STATE-008] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Kiểm chứng admin@eshop.com vẫn 200 OK (khóa theo account) hay bị chặn (khóa theo IP)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@eshop.com\", \"password\": \"Admin123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SEC",
+      "item": [
+        {
+          "name": "LOGIN-SEC-001 – SQL Injection bypass tại email (' OR '1'='1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-001] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối (400/401), không trả 200 OK/token và không lộ SQL error\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"' OR '1'='1\", \"password\": \"any\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-002 – SQL Injection comment bypass nhắm tài khoản admin (admin@eshop.com' --)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-002] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối (400/401), không đăng nhập được vào admin@eshop.com\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@eshop.com' --\", \"password\": \"wrong\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-003 – SQL Injection bypass tại password (' OR '1'='1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-003] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối (400/401), không trả 200 OK/token và không lộ SQL error\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"' OR '1'='1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-004 – Kiểm tra không rò rỉ password / password_hash trong response 200 OK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-004] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Object user và response không chứa password, password_hash, salt\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-005 – Chống User Enumeration: đối chiếu message lỗi sai email vs sai password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-005] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Status và message lỗi không để lộ chi tiết nguyên nhân (email không tồn tại vs sai mật khẩu)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPassword!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-006 – Kiểm tra tính toàn vẹn chữ ký JWT Token phát hành",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-006] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Token có 3 phần header.payload.signature (không dùng alg: none); khi sửa 1 ký tự signature và gọi GET /api/users/me phải bị từ chối (401/403)\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-007 – XSS payload vô hại trong email (<script>alert(1)</script>@eshop.com)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-007] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối (400/401), không 500, không phản hồi nguyên văn thẻ <script> chưa escape\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"<script>alert(1)</script>@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SEC-008 – Chống rò rỉ SQLite Stack Trace khi gửi ký tự đặc biệt SQL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SEC-008] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Từ chối (400/401), không trả 500 kèm stack trace hay tên bảng SQLite\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"'\\\"\\\\;--\", \"password\": \"'\\\"\\\\;--\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SCHEMA",
+      "item": [
+        {
+          "name": "LOGIN-SCHEMA-001 – Kiểm tra JSON Schema response thành công 200 OK (tv4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SCHEMA-001] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"tv4.validate(json, successSchema) === true\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});",
+                  "const schema = \"{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"token\\\",\\\"user\\\"],\\\"properties\\\":{\\\"token\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1},\\\"user\\\":{\\\"type\\\":\\\"object\\\",\\\"not\\\":{\\\"anyOf\\\":[{\\\"required\\\":[\\\"password\\\"]},{\\\"required\\\":[\\\"password_hash\\\"]},{\\\"required\\\":[\\\"salt\\\"]}]}}}}\";",
+                  "pm.test('schema hợp lệ', function () {",
+                  "  const ok = tv4.validate(pm.response.json(), schema);",
+                  "  pm.expect(ok, tv4.error && tv4.error.message).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SCHEMA-002 – Kiểm tra header Content-Type: application/json ở response 200 OK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SCHEMA-002] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Header Content-Type chứa application/json\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SCHEMA-003 – Kiểm tra cấu trúc JSON response lỗi không rò rỉ stack trace",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SCHEMA-003] TODO: verify expected_status (SPEC-UNCLEAR)', function () {",
+                  "  pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"Body là JSON object hợp lệ (Content-Type: application/json), không chứa stack hoặc SQL query\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});",
+                  "const schema = \"{\\\"type\\\":\\\"object\\\",\\\"not\\\":{\\\"required\\\":[\\\"stack\\\"]}}\";",
+                  "pm.test('schema hợp lệ', function () {",
+                  "  const ok = tv4.validate(pm.response.json(), schema);",
+                  "  pm.expect(ok, tv4.error && tv4.error.message).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"WrongPass123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIN-SCHEMA-004 – Kiểm tra độ trễ phản hồi (Latency SLA < 2000ms)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[LOGIN-SCHEMA-004] status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type là application/json', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "});",
+                  "pm.test('latency < 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "const expectedText = \"pm.response.responseTime < 2000\";",
+                  "pm.test('response body chứa thông điệp mong đợi', function () {",
+                  "  pm.expect(pm.response.text()).to.include(expectedText);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

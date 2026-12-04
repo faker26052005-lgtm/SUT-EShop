@@ -17,7 +17,7 @@
 
 | Chỉ số | API 1 (`POST /api/login`) | API 2 (`POST /api/apply-coupon`) | API 3 (`PUT /api/admin/orders/:id/status`) | Tổng cộng |
 | :--- | :---: | :---: | :---: | :---: |
-| Số TC do AI/Skill sinh (mục tiêu ≥ 35) | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Số TC do AI/Skill sinh (mục tiêu ≥ 35) | **43** | _TBD_ | _TBD_ | _TBD_ |
 | Audit: `VALID` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
 | Audit: `INVALID` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
 | Audit: `INCOMPLETE` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
@@ -122,7 +122,15 @@ stateDiagram-v2
 ### 4.1. API 1 — `POST /api/login` (Pool A — `FR-02`)
 
 #### 4.1.1. Generate with AI (Agent Skill)
-_TBD — Bảng phân bố số lượng TC theo từng chặng (EP/BVA, Functional, State/Lockout, Security, Schema)._
+Áp dụng tuần tự `eshop-api-test-generator` qua 7 bước có `CHECKPOINT` (Bước 0 Intake $\to$ Bước 1 EP/BVA $\to$ Bước 2 FUNC $\to$ Bước 3 STATE `FR-02` $\to$ Bước 4 SEC-01..07 $\to$ Bước 5 SCHEMA $\to$ Bước 6 Coverage Check), thu được **43 test cases** (`work/login/testcases.json`):
+
+| Nhóm (`group`) | Kỹ thuật (`technique`) | Số lượng TC | Nội dung trọng tâm |
+| :--- | :--- | :---: | :--- |
+| **`FUNC`** | `EP` (7) + `NEG` (16) | **23** | Đăng nhập user/admin seed, email chưa đăng ký, sai mật khẩu, case/whitespace, sai cấu trúc email, missing/`""`/`null`/type mismatch, robustness, Unicode, trường thừa, `Content-Type`, malformed JSON |
+| **`STATE`** | `STATE` (8) | **8** | State machine `FR-02` Lockout: sai 2 lần chưa khóa, ngưỡng khóa 3 lần (30s), đăng nhập đúng/sai trong cửa sổ 30s, tự mở khóa sau 30s, reset bộ đếm, phạm vi lockout (account vs IP) |
+| **`SEC`** | `SEC` (8) | **8** | SQLi (`SEC-05`), không rò rỉ `password`/`hash` (`SEC-01`), User Enumeration (`FR-02`), toàn vẹn JWT (`SEC-02`), XSS vô hại (`SEC-04`), chống lộ SQLite stack trace (`SEC-05`) |
+| **`SCHEMA`** | `SCHEMA` (4) | **4** | JSON Schema `200 OK` (`tv4`), `Content-Type: application/json`, cấu trúc JSON lỗi, SLA `< 2000ms` |
+| **Tổng cộng** | | **43** | Đạt chỉ tiêu `≥ 35` TC/API |
 
 #### 4.1.2. Human Review & Audit (G9.3)
 _TBD — Bảng thống kê `VALID` / `INVALID` / `INCOMPLETE`, các lỗi AI tiêu biểu và cách chỉnh sửa._
