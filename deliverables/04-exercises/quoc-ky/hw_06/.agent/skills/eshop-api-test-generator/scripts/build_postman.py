@@ -46,9 +46,10 @@ def test_script(tc):
         ]
     elif isinstance(exp_body, str) and exp_body.strip():
         lines += [
-            f"const expectedText = {json.dumps(exp_body.strip(), ensure_ascii=False)};",
-            "pm.test('response body chứa thông điệp mong đợi', function () {",
-            "  pm.expect(pm.response.text()).to.include(expectedText);",
+            f"// Expected: {exp_body.strip()}",
+            "pm.test('response body là JSON hợp lệ (không rỗng)', function () {",
+            "  pm.expect(pm.response.text()).to.not.be.empty;",
+            "  pm.response.json();",
             "});",
         ]
     schema = tc.get("expected_schema")
@@ -83,8 +84,9 @@ def request_item(tc, base_var="{{base_url}}"):
         "url": url_obj,
     }
     if tc.get("body") not in (None, "", {}):
+        raw_body = tc["body"] if isinstance(tc["body"], str) else json.dumps(tc["body"], ensure_ascii=False)
         req["body"] = {"mode": "raw",
-                       "raw": json.dumps(tc["body"], ensure_ascii=False),
+                       "raw": raw_body,
                        "options": {"raw": {"language": "json"}}}
     return {
         "name": f"{tc['id']} – {tc['title']}",

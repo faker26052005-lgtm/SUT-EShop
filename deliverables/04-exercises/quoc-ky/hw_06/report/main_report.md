@@ -157,7 +157,30 @@ Bổ sung **9 test cases Manual** (`LOGIN-EXT-001` $\to$ `LOGIN-EXT-009`, nâng 
 | `LOGIN-EXT-009` | `STATE` | Race Condition khi gửi đồng thời 3 request sai chạm ngưỡng khóa | Bộ test tuần tự của AI không bộc lộ lỗi lost update ở bộ đếm `login_attempts` |
 
 #### 4.1.4. Execution (Postman & Newman)
-_TBD — Tóm tắt assertion anatomy, bảng kết quả Pass/Fail và ảnh chụp Newman HTML report._
+- **Bộ script triển khai:** [login.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/login.postman_collection.json) (52 test cases chia 4 folder: `SCHEMA`, `SEC`, `FUNC`, `STATE`) + [login.postman_environment.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/login.postman_environment.json) (`base_url = http://localhost:3000`, `student_id = 23120138`).
+- **Full API Test Anatomy:**
+  - Collection Pre-request Script tiêm `X-Student-Id: 23120138` và ghi `console.log`.
+  - Post-response Test Scripts kiểm tra đầy đủ: HTTP Status Code, Body Values, JSON Schema (`tv4`), Header `Content-Type: application/json`, Latency `< 2000ms`, và Side-effects (`pm.sendRequest` tới `GET /api/users/me`, đối chiếu User Enumeration, giả mạo JWT `alg: none` / chữ ký rỗng, gửi song song `Promise.all`).
+- **Kết quả thực thi Newman (`newman-reporter-htmlextra` — [login_report.html](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/newman-reports/login_report.html)):**
+
+| Chỉ số Newman (`04/12/2026 09:26:50`) | Giá trị |
+| :--- | :---: |
+| **Host / Environment** | `http://localhost:3000` (`login-env`) |
+| **Total Requests** | **56** (`0` failed) |
+| **Total Assertions** | **226** |
+| **Passed Assertions** | **194** (85.8%) |
+| **Failed Assertions** | **32** (14.2%) |
+| **Skipped Tests** | **0** |
+| **Total Run Duration / Avg Response Time** | `822ms` / `1ms` |
+
+- **Phân tích các ca FAIL:**
+  1. **Lỗi thật của SUT (`SEC-01`, `SEC-02`, Error Handling):**
+     - `LOGIN-SCHEMA-001`, `LOGIN-SEC-004`, `LOGIN-FUNC-002`: Response `200 OK` trả về `user.password` dạng plaintext.
+     - `LOGIN-EXT-007`: Response `200 OK` rò rỉ thêm các trường quản trị nội bộ (`login_attempts`, `locked_until`, `reset_token`).
+     - `LOGIN-EXT-001`: JWT phát hành thiếu claim `exp` (chỉ có `id`, `role`, `iat`).
+     - `LOGIN-FUNC-022` (`Content-Type: text/plain`): Trả `500` (`text/html`) lộ stack trace `TypeError`.
+     - `LOGIN-FUNC-023` (malformed JSON) & `LOGIN-EXT-005` (root `null`): Trả `400` (`text/html`) lộ stack trace `SyntaxError`.
+  2. **Lỗi khóa dây chuyền do bug `FR-02` của SUT:** SUT không reset `login_attempts` về `0` sau khi đăng nhập thành công (`200 OK`) hoặc sau khi hết khóa `30s`, nên ngay sau `LOGIN-SEC-003`, tài khoản `test@eshop.com` bị khóa `403` liên tiếp cho các ca sau đó (`SEC-005` dính `403` vs `401`, cụm `FUNC` và `STATE`).
 
 #### 4.1.5. Defects Discovered
 _TBD — Danh sách bug phát hiện được ở API 1 và link GitHub Issues._
