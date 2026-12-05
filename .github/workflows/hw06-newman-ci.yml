@@ -1,0 +1,80 @@
+name: HW06 Newman API CI (23120138)
+
+on:
+  push:
+    branches:
+      - QuocKy-HW06
+      - main
+    paths:
+      - 'deliverables/04-exercises/quoc-ky/hw_06/**'
+      - '.github/workflows/hw06-newman-ci.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'deliverables/04-exercises/quoc-ky/hw_06/**'
+      - '.github/workflows/hw06-newman-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  newman-api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Start EShop SUT backend
+        working-directory: backend
+        run: |
+          nohup node server.js > backend.log 2>&1 &
+          npx --yes wait-on http://localhost:3000/api/products -t 30000
+
+      - name: Install Newman and htmlextra reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run API 1 (POST /api/login) Data-Driven Suite
+        working-directory: deliverables/04-exercises/quoc-ky/hw_06
+        run: |
+          mkdir -p newman-reports/ci
+          newman run postman/data-driven-login.postman_collection.json \
+            -e postman/login.postman_environment.json \
+            -d postman/data/login_ddt.csv \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman-reports/ci/ci_api1_login_report.html
+
+      - name: Run API 2 (POST /api/apply-coupon) Workflow Suite
+        working-directory: deliverables/04-exercises/quoc-ky/hw_06
+        run: |
+          newman run postman/advanced-workflow.postman_collection.json \
+            -e postman/order-status.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman-reports/ci/ci_api2_workflow_report.html
+
+      - name: Run API 3 (PUT /api/admin/orders/:id/status) Data-Driven Suite
+        working-directory: deliverables/04-exercises/quoc-ky/hw_06
+        run: |
+          newman run postman/data-driven-order-status.postman_collection.json \
+            -e postman/order-status.postman_environment.json \
+            -d postman/data/order_status_ddt.csv \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman-reports/ci/ci_api3_order_status_report.html
+
+      - name: Upload Newman HTML Reports & Backend Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-ci-reports
+          path: |
+            deliverables/04-exercises/quoc-ky/hw_06/newman-reports/ci/
+            backend/backend.log
+          retention-days: 14
