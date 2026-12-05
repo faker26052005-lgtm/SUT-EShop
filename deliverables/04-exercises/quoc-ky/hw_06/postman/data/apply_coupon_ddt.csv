@@ -1,0 +1,13 @@
+case_id,description,code,total_amount,expected_outcome,expected_discount,expected_final
+DDT-01,SAVE10 valid 10% on 500000,SAVE10,500000,success,50000,450000
+DDT-02,SAVE10 exact min_order_amount 300000,SAVE10,300000,success,30000,270000
+DDT-03,SAVE10 below min_order_amount 299999,SAVE10,299999,error,,
+DDT-04,BIGBUY valid fixed 50000 on 600000,BIGBUY,600000,success,50000,550000
+DDT-05,BIGBUY exact min_order_amount 500000,BIGBUY,500000,success,50000,450000
+DDT-06,BIGBUY below min_order_amount 499999,BIGBUY,499999,error,,
+DDT-07,VIP100 valid fixed 100000 on 350000,VIP100,350000,success,100000,250000
+DDT-08,EXPIRED coupon rejected,EXPIRED,500000,error,,
+DDT-09,Non-existent coupon rejected,NOTEXIST99,500000,error,,
+DDT-10,Empty coupon code rejected,,500000,error,,
+DDT-11,Zero total_amount rejected,SAVE10,0,error,,
+DDT-12,Negative total_amount rejected,SAVE10,-100000,error,,

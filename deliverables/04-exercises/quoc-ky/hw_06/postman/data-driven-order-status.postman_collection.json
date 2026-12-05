@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "HW06 – Data-Driven Testing (PUT /api/admin/orders/:id/status)",
+    "_postman_id": "d4a7c8b1-2312-4038-9a03-dd7000000003",
+    "description": "Data-Driven Testing cho PUT /api/admin/orders/:id/status voi don hang moi tao rieng cho moi iteration.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get('student_id') || '23120138';",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log('X-Student-Id =', pm.request.headers.get('X-Student-Id'));",
+          "console.log('Host =', pm.request.url.getHost());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "DDT – Update Order Status Isolated Orders",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('base_url') || 'http://localhost:3000';",
+              "const sid = pm.environment.get('student_id') || '23120138';",
+              "const createFresh = String(pm.iterationData.get('create_fresh_order')) === 'true';",
+              "const initStatus = String(pm.iterationData.get('initial_status') || 'pending');",
+              "const idOverride = pm.iterationData.get('order_id_override');",
+              "const targetStatus = pm.iterationData.get('target_status');",
+              "",
+              "pm.variables.set('ddt_target_status', targetStatus === undefined || targetStatus === null ? '' : String(targetStatus));",
+              "",
+              "function ensureTokens(cb) {",
+              "  const adm = pm.environment.get('admin_token');",
+              "  const usr = pm.environment.get('user_token');",
+              "  if (adm && usr) return cb(adm, usr);",
+              "  pm.sendRequest({",
+              "    url: `${base}/api/login`, method: 'POST',",
+              "    header: { 'Content-Type': 'application/json', 'X-Student-Id': sid },",
+              "    body: { mode: 'raw', raw: JSON.stringify({ email: 'admin@eshop.com', password: 'Admin123!' }) }",
+              "  }, function (e1, r1) {",
+              "    const newAdm = (!e1 && r1) ? r1.json().token : adm;",
+              "    if (newAdm) pm.environment.set('admin_token', newAdm);",
+              "    pm.sendRequest({",
+              "      url: `${base}/api/login`, method: 'POST',",
+              "      header: { 'Content-Type': 'application/json', 'X-Student-Id': sid },",
+              "      body: { mode: 'raw', raw: JSON.stringify({ email: 'test@eshop.com', password: 'Test1234!' }) }",
+              "    }, function (e2, r2) {",
+              "      const newUsr = (!e2 && r2) ? r2.json().token : usr;",
+              "      if (newUsr) pm.environment.set('user_token', newUsr);",
+              "      cb(newAdm, newUsr);",
+              "    });",
+              "  });",
+              "}",
+              "",
+              "function setStatus(adm, id, st, cb) {",
+              "  pm.sendRequest({",
+              "    url: `${base}/api/admin/orders/${id}/status`, method: 'PUT',",
+              "    header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adm}`, 'X-Student-Id': sid },",
+              "    body: { mode: 'raw', raw: JSON.stringify({ status: st }) }",
+              "  }, function () { if (cb) cb(); });",
+              "}",
+              "",
+              "ensureTokens(function (adm, usr) {",
+              "  if (!createFresh) {",
+              "    pm.variables.set('ddt_order_id', String(idOverride || '999999'));",
+              "    return;",
+              "  }",
+              "  pm.sendRequest({",
+              "    url: `${base}/api/cart`, method: 'POST',",
+              "    header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${usr}`, 'X-Student-Id': sid },",
+              "    body: { mode: 'raw', raw: JSON.stringify({ id: 1, name: 'SP', price: 100000, quantity: 1 }) }",
+              "  }, function () {",
+              "    pm.sendRequest({",
+              "      url: `${base}/api/checkout`, method: 'POST',",
+              "      header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${usr}`, 'X-Student-Id': sid },",
+              "      body: { mode: 'raw', raw: JSON.stringify({ total_amount: 100000, shipping_address: '123 DDT' }) }",
+              "    }, function (err, res) {",
+              "      const d = res.json();",
+              "      const oid = String(d.orderId || d.id);",
+              "      pm.variables.set('ddt_order_id', oid);",
+              "      if (initStatus === 'confirmed') {",
+              "        setStatus(adm, oid, 'confirmed');",
+              "      } else if (initStatus === 'shipping') {",
+              "        setStatus(adm, oid, 'confirmed', function () { setStatus(adm, oid, 'shipping'); });",
+              "      }",
+              "    });",
+              "  });",
+              "});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const caseId = pm.iterationData.get('case_id') || 'ORD-DDT';",
+              "const desc = pm.iterationData.get('description') || '';",
+              "const outcome = pm.iterationData.get('expected_outcome');",
+              "",
+              "pm.test(`[${caseId}] Content-Type la application/json`, function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "",
+              "pm.test(`[${caseId}] Latency < 2000ms`, function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "let json = {};",
+              "pm.test(`[${caseId}] Response body la JSON hop le`, function () {",
+              "  pm.expect(pm.response.text()).to.not.be.empty;",
+              "  json = pm.response.json();",
+              "});",
+              "",
+              "if (outcome === 'success') {",
+              "  pm.test(`[${caseId}] ${desc} -> status 200 OK`, function () {",
+              "    pm.response.to.have.status(200);",
+              "  });",
+              "  pm.test(`[${caseId}] Response co message thanh cong`, function () {",
+              "    pm.expect(json).to.have.property('message');",
+              "  });",
+              "} else {",
+              "  pm.test(`[${caseId}] ${desc} -> tu choi hop le (4xx)`, function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"{{ddt_target_status}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin/orders/{{ddt_order_id}}/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "{{ddt_order_id}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

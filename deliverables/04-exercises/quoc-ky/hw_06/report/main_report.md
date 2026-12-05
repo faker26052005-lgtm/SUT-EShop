@@ -261,8 +261,8 @@ Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-test
 
 ### 5.1. Bằng Chứng Header `X-Student-Id: 23120138`
 
-- Collection-level Pre-request Script tự động gắn `X-Student-Id: 23120138` cho mọi request và ghi log ra Postman Console.
-- Ảnh chụp Postman Console: _TBD_
+- Collection-level Pre-request Script tự động gắn `X-Student-Id: 23120138` cho mọi request và ghi log ra Postman Console (`X-Student-Id = 23120138`, `Host = localhost:3000`).
+- Ảnh chụp Postman Console: ![Postman Console X-Student-Id](images/postman_console_x_student_id.png)
 
 ### 5.2. Tổng Hợp Các Tính Năng Postman Đã Sử Dụng
 
@@ -270,11 +270,39 @@ Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-test
 | :--- | :--- | :--- |
 | Workspaces & Collections/Folders | Phân tầng theo 3 API và nhóm kỹ thuật kiểm thử | _TBD_ |
 | Environments & Variables | `base_url`, `student_id`, trích xuất động `user_token`, `admin_token`, `order_id` | _TBD_ |
-| Pre-request & Post-response Scripts | Gắn `X-Student-Id`, assert Status/Body/Headers/Latency/Side-effects | _TBD_ |
-| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng Ajv / `tv4` | _TBD_ |
-| Data-Driven Testing (CSV/JSON) | Chạy bộ dữ liệu Domain Partitions qua Collection Runner & Newman `-d` | _TBD_ |
-| Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | _TBD_ |
+| Pre-request & Post-response Scripts | Gắn `X-Student-Id`, assert Status/Body/Headers/Latency/Side-effects | [postman_console_x_student_id.png](images/postman_console_x_student_id.png) |
+| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng `tv4` | Tích hợp trong 3 collection & DDT suites |
+| Data-Driven Testing (CSV/JSON) | Chạy 30 bộ dữ liệu Domain Partitions & BVA qua CSV + Newman `-d` cho cả 3 API | Xem chi tiết Mục 5.3 |
+| Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | [mock-contract.postman_collection.json](../postman/mock-contract.postman_collection.json) *(ảnh: _TBD_)* |
 | Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | _TBD_ |
+
+### 5.3. Chi Tiết Triển Khai Data-Driven Testing (CSV + Newman `-d`)
+
+Triển khai bộ dữ liệu CSV tách biệt theo từng API với cơ chế **cô lập dữ liệu (Test Isolation)** trong Pre-request Script (tự đăng ký tài khoản mới cho mỗi iteration của `POST /api/login` để tránh khóa 30s dây chuyền; tự tạo đơn hàng mới và đưa về trạng thái nền cho mỗi iteration của `PUT /api/admin/orders/:id/status`):
+
+| API | Iterations | Requests | Assertions | Passed | Failed |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `POST /api/login` | 8 | 12 | 40 | **40** (100%) | **0** |
+| `POST /api/apply-coupon` | 12 | 13 | 65 | **58** (89.2%) | **7** |
+| `PUT /api/admin/orders/:id/status` | 10 | 32 | 44 | **44** (100%) | **0** |
+
+- **Danh sách tệp cấu hình & báo cáo Data-Driven:**
+  - **API 1 (`POST /api/login`):**
+    - Data CSV: [login_ddt.csv](../postman/data/login_ddt.csv)
+    - Collection: [data-driven-login.postman_collection.json](../postman/data-driven-login.postman_collection.json)
+    - Newman Report: [ddt_login_report.html](../newman-reports/ddt_login_report.html)
+  - **API 2 (`POST /api/apply-coupon`):**
+    - Data CSV: [apply_coupon_ddt.csv](../postman/data/apply_coupon_ddt.csv)
+    - Collection: [data-driven.postman_collection.json](../postman/data-driven.postman_collection.json)
+    - Newman Report: [ddt_apply_coupon_report.html](../newman-reports/ddt_apply_coupon_report.html)
+  - **API 3 (`PUT /api/admin/orders/:id/status`):**
+    - Data CSV: [order_status_ddt.csv](../postman/data/order_status_ddt.csv)
+    - Collection: [data-driven-order-status.postman_collection.json](../postman/data-driven-order-status.postman_collection.json)
+    - Newman Report: [ddt_order_status_report.html](../newman-reports/ddt_order_status_report.html)
+
+- **Phát hiện từ bộ Data-Driven `apply-coupon`:** 7 assertion fail đều phản ánh đúng **2 lỗi thật của SUT** tại `http://localhost:3000`:
+  1. `DDT-01` (`SAVE10`, `total_amount = 500,000`): SUT tính sai công thức giảm giá `%`, trả về `discount_amount = -4500000` thay vì `50000`.
+  2. `DDT-02` (`SAVE10`, `300,000`) & `DDT-05` (`BIGBUY`, `500,000`): Lỗi off-by-one (`>` thay vì `>=`) khiến đơn hàng đạt đúng ngưỡng `min_order_amount` bị từ chối với HTTP `400`.
 
 ---
 

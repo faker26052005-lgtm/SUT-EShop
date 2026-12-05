@@ -1,0 +1,11 @@
+case_id,description,create_fresh_order,initial_status,order_id_override,target_status,expected_outcome
+ORD-DDT-01,Chuyen trang thai hop le pending -> confirmed,true,pending,,confirmed,success
+ORD-DDT-02,Chuyen trang thai hop le pending -> canceled,true,pending,,canceled,success
+ORD-DDT-03,Chuyen trang thai hop le confirmed -> shipping,true,confirmed,,shipping,success
+ORD-DDT-04,Chuyen trang thai hop le shipping -> delivered,true,shipping,,delivered,success
+ORD-DDT-05,Chuyen nhay coc khong hop le pending -> delivered,true,pending,,delivered,error
+ORD-DDT-06,Chuyen nguoc khong hop le confirmed -> pending,true,confirmed,,pending,error
+ORD-DDT-07,Trang thai khong nam trong enum FR-10,true,pending,,unknown_status,error
+ORD-DDT-08,Trang thai rong,true,pending,,,error
+ORD-DDT-09,Order ID khong ton tai (999999),false,,999999,confirmed,error
+ORD-DDT-10,Order ID sai kieu chuoi (abc),false,,abc,confirmed,error

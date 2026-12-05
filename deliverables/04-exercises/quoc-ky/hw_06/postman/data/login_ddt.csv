@@ -1,0 +1,9 @@
+case_id,description,register_first,use_registered_email,email_mode,password_value,expected_outcome
+LOGIN-DDT-01,Dang nhap thanh cong voi tai khoan moi dang ky,true,true,exact,Test1234!,success
+LOGIN-DDT-02,Sai mat khau tren tai khoan moi dang ky,true,true,exact,WrongPass999!,error
+LOGIN-DDT-03,Email chua dang ky trong he thong,false,false,notfound,Test1234!,error
+LOGIN-DDT-04,Email sai dinh dang khong co @,false,false,invalid_format,Test1234!,error
+LOGIN-DDT-05,Email rong,false,false,empty,Test1234!,error
+LOGIN-DDT-06,Password rong tren tai khoan moi dang ky,true,true,exact,,error
+LOGIN-DDT-07,Ca email va password deu rong,false,false,empty,,error
+LOGIN-DDT-08,Password sai kieu khoang trang only,true,true,exact,   ,error
