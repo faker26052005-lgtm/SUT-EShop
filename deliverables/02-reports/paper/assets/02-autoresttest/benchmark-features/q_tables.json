@@ -1,0 +1,6006 @@
+{
+  "OPERATION AGENT": {
+    "getFeaturesForProduct": 17.802357061888387,
+    "updateFeatureOfProduct": 19.509744305103627,
+    "addFeatureToProduct": 17.98048029737068,
+    "deleteFeatureOfProduct": 19.908315068266518,
+    "getAllProducts": 16.962184062921978,
+    "getProductByName": 17.318164864903185,
+    "addProduct": 17.132169514460397,
+    "deleteProductByName": 17.560248906964386,
+    "getConfigurationWithNameForProduct": 16.963481499749523,
+    "addConfiguration": 17.348062025646556,
+    "deleteConfiguration": 19.35179006855941,
+    "getConfigurationsForProduct": 16.963488380672757,
+    "addFeatureToConfiguration": 19.96596079504184,
+    "deleteFeature": 19.930660308985026,
+    "getConfigurationActivedFeatures": 19.7151320627885,
+    "deleteConstraint": 17.066286834254324,
+    "addRequiresConstraintToProduct": 18.28142003345065,
+    "addExcludesConstraintToProduct": 18.45195518083914
+  },
+  "HEADER AGENT": "Disabled",
+  "PARAMETER AGENT": {
+    "getFeaturesForProduct": {
+      "params": {
+        "(('productName', 'path'),)": 5.42824480924453,
+        "None": 6.202582896976676
+      },
+      "body": {
+        "None": 11.630827706221229
+      }
+    },
+    "updateFeatureOfProduct": {
+      "params": {
+        "(('productName', 'path'), ('featureName', 'path'))": -1.3436322822210751,
+        "None": -1.4566233089286902
+      },
+      "body": {
+        "application/x-www-form-urlencoded": -1.0310654737782279,
+        "None": -1.7691901173715392
+      }
+    },
+    "addFeatureToProduct": {
+      "params": {
+        "(('productName', 'path'), ('featureName', 'path'))": 4.40389806533452,
+        "None": 2.3519054027368713
+      },
+      "body": {
+        "application/x-www-form-urlencoded": 4.716178966033495,
+        "None": 2.0396245020378907
+      }
+    },
+    "deleteFeatureOfProduct": {
+      "params": {
+        "(('productName', 'path'), ('featureName', 'path'))": -0.8819808727982863,
+        "None": -0.21344717287394716
+      },
+      "body": {
+        "None": -1.0954280456722372
+      }
+    },
+    "getAllProducts": {
+      "params": {
+        "()": 5.454545454545456,
+        "None": 5.454545454545456
+      },
+      "body": {
+        "None": 10.909090909090963
+      }
+    },
+    "getProductByName": {
+      "params": {
+        "(('productName', 'path'),)": 5.61236264212866,
+        "None": 6.310572990341449
+      },
+      "body": {
+        "None": 11.922935632470082
+      }
+    },
+    "addProduct": {
+      "params": {
+        "(('productName', 'path'),)": 6.45688389580555,
+        "None": 3.5388386680525556
+      },
+      "body": {
+        "None": 9.995722563858102
+      }
+    },
+    "deleteProductByName": {
+      "params": {
+        "(('productName', 'path'),)": 6.152557461841255,
+        "None": 7.423198922391472
+      },
+      "body": {
+        "None": 13.575756384232749
+      }
+    },
+    "getConfigurationWithNameForProduct": {
+      "params": {
+        "(('productName', 'path'), ('configurationName', 'path'))": 5.481017630307037,
+        "None": 5.501921878762027
+      },
+      "body": {
+        "None": 10.98293950906908
+      }
+    },
+    "addConfiguration": {
+      "params": {
+        "(('productName', 'path'), ('configurationName', 'path'))": 5.534133253646505,
+        "None": 2.776777845721609
+      },
+      "body": {
+        "None": 8.310911099368086
+      }
+    },
+    "deleteConfiguration": {
+      "params": {
+        "(('productName', 'path'), ('configurationName', 'path'))": 0.5557468957112847,
+        "None": 1.4246000548479052
+      },
+      "body": {
+        "None": 1.980346950559184
+      }
+    },
+    "getConfigurationsForProduct": {
+      "params": {
+        "(('productName', 'path'),)": 5.4683868912133065,
+        "None": 5.476180854788809
+      },
+      "body": {
+        "None": 10.944567746002116
+      }
+    },
+    "addFeatureToConfiguration": {
+      "params": {
+        "(('productName', 'path'), ('configurationName', 'path'), ('featureName', 'path'))": -2.7140985458156766,
+        "None": -2.7175700046640663
+      },
+      "body": {
+        "None": -5.431668550479732
+      }
+    },
+    "deleteFeature": {
+      "params": {
+        "(('productName', 'path'), ('configurationName', 'path'), ('featureName', 'path'))": -2.3572223935050864,
+        "None": -2.2348299619413403
+      },
+      "body": {
+        "None": -4.592052355446412
+      }
+    },
+    "getConfigurationActivedFeatures": {
+      "params": {
+        "(('productName', 'path'), ('configurationName', 'path'))": 1.2467973265004946,
+        "None": 2.3652860597680694
+      },
+      "body": {
+        "None": 3.6120833862685604
+      }
+    },
+    "deleteConstraint": {
+      "params": {
+        "(('productName', 'path'), ('constraintId', 'path'))": 6.4908277012122415,
+        "None": 3.576925101802841
+      },
+      "body": {
+        "None": 10.067752803015074
+      }
+    },
+    "addRequiresConstraintToProduct": {
+      "params": {
+        "(('productName', 'path'),)": 3.1153370752065586,
+        "None": 2.793819028579526
+      },
+      "body": {
+        "application/x-www-form-urlencoded": 3.0470945873803865,
+        "None": 2.862061516405694
+      }
+    },
+    "addExcludesConstraintToProduct": {
+      "params": {
+        "(('productName', 'path'),)": 5.021858159774396,
+        "None": 2.962570660094746
+      },
+      "body": {
+        "application/x-www-form-urlencoded": 4.962122652519554,
+        "None": 3.022306167349585
+      }
+    }
+  },
+  "VALUE AGENT": {
+    "getFeaturesForProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "Wireless Mouse",
+            3.5193694355855714
+          ],
+          [
+            "Mechanical Keyboard",
+            -0.06214996737606529
+          ],
+          [
+            "USB-C Hub",
+            0.0789914972597022
+          ],
+          [
+            "Bluetooth Speaker",
+            0.03760905736952043
+          ],
+          [
+            "Gaming Monitor",
+            -0.14526633876691455
+          ],
+          [
+            "External SSD",
+            -0.1088853393227345
+          ],
+          [
+            "Noise-Canceling Headphones",
+            1.2581309523972637
+          ],
+          [
+            "Webcam",
+            0.03487228107263041
+          ],
+          [
+            "Ergonomic Chair",
+            -0.07688192547681641
+          ],
+          [
+            "Laptop Stand",
+            -0.22795292781636978
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "updateFeatureOfProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "productA",
+            0.053728674766428335
+          ],
+          [
+            "productB",
+            -0.015960154136654026
+          ],
+          [
+            "phone",
+            -0.02371189023788182
+          ],
+          [
+            "laptop",
+            -0.028292073442452235
+          ],
+          [
+            "tablet",
+            -0.0302810047902458
+          ],
+          [
+            "camera",
+            -0.02901916427154448
+          ],
+          [
+            "monitor",
+            -0.009519973907725618
+          ],
+          [
+            "keyboard",
+            -0.03865908327458767
+          ],
+          [
+            "mouse",
+            -0.03307022287972979
+          ],
+          [
+            "headset",
+            -0.02713629490272382
+          ]
+        ],
+        "featureName|path": [
+          [
+            "bluetooth",
+            -0.028071700816939403
+          ],
+          [
+            "wifi",
+            0.0518396257369359
+          ],
+          [
+            "camera",
+            -0.029557632475876845
+          ],
+          [
+            "battery",
+            -0.030398773831579025
+          ],
+          [
+            "screen",
+            -0.013385918942956626
+          ],
+          [
+            "gps",
+            -0.026167002860329493
+          ],
+          [
+            "nfc",
+            -0.04150088235917413
+          ],
+          [
+            "speaker",
+            -0.03261375342306175
+          ],
+          [
+            "mic",
+            -0.030404171717176853
+          ],
+          [
+            "usb",
+            -0.0016609763869585188
+          ]
+        ]
+      },
+      "body": {
+        "application/x-www-form-urlencoded": [
+          [
+            {
+              "description": "Updated description for feature"
+            },
+            0.08825787165370282
+          ],
+          [
+            {
+              "description": "New feature description"
+            },
+            0.0712165431551659
+          ],
+          [
+            {
+              "description": "Product feature details"
+            },
+            0.08152796640659461
+          ],
+          [
+            {
+              "description": "Specification update"
+            },
+            0.09151598093328221
+          ],
+          [
+            {
+              "description": "Revised feature summary"
+            },
+            0.0902722458766613
+          ],
+          [
+            {
+              "description": "Detailed description of capability"
+            },
+            0.08971986943676466
+          ],
+          [
+            {
+              "description": "Additional notes and description"
+            },
+            0.11464516450094811
+          ],
+          [
+            {
+              "description": "Feature documentation string"
+            },
+            0.040707432463186165
+          ],
+          [
+            {
+              "description": "Overview of the selected feature"
+            },
+            0.020917917255110108
+          ],
+          [
+            {
+              "description": "General description text"
+            },
+            0.0909258598365789
+          ]
+        ]
+      }
+    },
+    "addFeatureToProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "productA",
+            -0.6778919304409378
+          ],
+          [
+            "productB",
+            -0.6352069376987644
+          ],
+          [
+            "phone",
+            -0.6435026865362633
+          ],
+          [
+            "laptop",
+            -0.640494406620141
+          ],
+          [
+            "tablet",
+            -0.47181718767109354
+          ],
+          [
+            "camera",
+            -0.6667810268421154
+          ],
+          [
+            "monitor",
+            -0.6511646314230004
+          ],
+          [
+            "keyboard",
+            -0.6354678058582323
+          ],
+          [
+            "mouse",
+            -0.6831555978354107
+          ],
+          [
+            "headset",
+            -0.6412609902124919
+          ]
+        ],
+        "featureName|path": [
+          [
+            "bluetooth",
+            -0.6388686455929046
+          ],
+          [
+            "wifi",
+            -0.6398552453666068
+          ],
+          [
+            "camera",
+            -0.6462248703505634
+          ],
+          [
+            "battery",
+            -0.6742071310381901
+          ],
+          [
+            "screen",
+            -0.6689369807117528
+          ],
+          [
+            "gps",
+            -0.44154946942741774
+          ],
+          [
+            "nfc",
+            -0.6400554511953838
+          ],
+          [
+            "speaker",
+            -0.6331325839144053
+          ],
+          [
+            "mic",
+            -0.6776758422960537
+          ],
+          [
+            "usb",
+            -0.6862369812451723
+          ]
+        ]
+      },
+      "body": {
+        "application/x-www-form-urlencoded": [
+          [
+            {
+              "description": "Updated description for feature"
+            },
+            -0.24916349782452196
+          ],
+          [
+            {
+              "description": "New feature description"
+            },
+            -0.2950234277023337
+          ],
+          [
+            {
+              "description": "Product feature details"
+            },
+            -0.24532020371062904
+          ],
+          [
+            {
+              "description": "Specification update"
+            },
+            -0.2626799820653485
+          ],
+          [
+            {
+              "description": "Revised feature summary"
+            },
+            -0.10442953077754023
+          ],
+          [
+            {
+              "description": "Detailed description of capability"
+            },
+            -0.2693371327738261
+          ],
+          [
+            {
+              "description": "Additional notes and description"
+            },
+            -0.26539149315277677
+          ],
+          [
+            {
+              "description": "Feature documentation string"
+            },
+            -0.2593945367823542
+          ],
+          [
+            {
+              "description": "Overview of the selected feature"
+            },
+            -0.2635847940100924
+          ],
+          [
+            {
+              "description": "General description text"
+            },
+            -0.26745364457972937
+          ]
+        ]
+      }
+    },
+    "deleteFeatureOfProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "galaxy",
+            0.07022580401557321
+          ],
+          [
+            "nexus",
+            0.0649938465380554
+          ],
+          [
+            "pixel",
+            0.07476414146480811
+          ],
+          [
+            "xperia",
+            0.06402082509754303
+          ],
+          [
+            "lumia",
+            0.070986104422184
+          ],
+          [
+            "surface",
+            0.24295314009486954
+          ],
+          [
+            "thinkpad",
+            0.06887419718503929
+          ],
+          [
+            "macbook",
+            0.11348196532905447
+          ],
+          [
+            "ipad",
+            0.009655401205571568
+          ],
+          [
+            "kindle",
+            0.11286138070656154
+          ]
+        ],
+        "featureName|path": [
+          [
+            "screen",
+            0.044926724280439326
+          ],
+          [
+            "battery",
+            0.06569567325376235
+          ],
+          [
+            "processor",
+            0.07383440065975008
+          ],
+          [
+            "storage",
+            0.06899311788816116
+          ],
+          [
+            "bluetooth",
+            0.23871264661894923
+          ],
+          [
+            "wifi",
+            0.06548372881975764
+          ],
+          [
+            "gps",
+            0.10120971993823542
+          ],
+          [
+            "speaker",
+            0.06311094306883322
+          ],
+          [
+            "microphone",
+            0.06449749507501858
+          ],
+          [
+            "port",
+            0.10635235645635324
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "getProductByName": {
+      "params": {
+        "productName|path": [
+          [
+            "Wireless Mouse",
+            3.1166768078114466
+          ],
+          [
+            "Mechanical Keyboard",
+            0.016398929835967697
+          ],
+          [
+            "Gaming Monitor",
+            0.02194640463309165
+          ],
+          [
+            "USB-C Hub",
+            -0.01948442037980159
+          ],
+          [
+            "Noise-Canceling Headphones",
+            2.501263951187235
+          ],
+          [
+            "External SSD",
+            -0.0268596565154033
+          ],
+          [
+            "Ergonomic Office Chair",
+            0.028447232640612052
+          ],
+          [
+            "Bluetooth Speaker",
+            -0.014156435404928204
+          ],
+          [
+            "HD Webcam",
+            -0.03491023508477874
+          ],
+          [
+            "Laptop Stand",
+            0.000586535979410753
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "addProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "Wireless-Mouse",
+            0.36847086288342457
+          ],
+          [
+            "Mechanical-Keyboard",
+            0.36856036072363635
+          ],
+          [
+            "USB-C-Hub",
+            0.3684738439859384
+          ],
+          [
+            "Bluetooth-Headset",
+            0.36760504971422114
+          ],
+          [
+            "HD-Webcam",
+            0.3680755846901122
+          ],
+          [
+            "Gaming-Monitor",
+            0.36830932878483247
+          ],
+          [
+            "External-SSD",
+            0.36837889840971627
+          ],
+          [
+            "Laptop-Stand",
+            0.3683757027182373
+          ],
+          [
+            "Ergonomic-Chair",
+            0.3681960536522828
+          ],
+          [
+            "Smart-Speaker",
+            0.39038143574801093
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "deleteProductByName": {
+      "params": {
+        "productName|path": [
+          [
+            "FeatureA",
+            -1.1312708986789215
+          ],
+          [
+            "FeatureB",
+            -1.1298842194956704
+          ],
+          [
+            "MobileApp",
+            -1.1299285703032929
+          ],
+          [
+            "WebApp",
+            -1.1323171828194811
+          ],
+          [
+            "DatabaseService",
+            -1.1270819330926491
+          ],
+          [
+            "AuthSystem",
+            -1.1312149480537947
+          ],
+          [
+            "PaymentGateway",
+            -1.1339574051001582
+          ],
+          [
+            "NotificationService",
+            -1.1216145954280468
+          ],
+          [
+            "AnalyticsModule",
+            -1.1443496332296919
+          ],
+          [
+            "ReportingTool",
+            -1.1239647762204643
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "getConfigurationWithNameForProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "enterprise-router",
+            0.2807276152579991
+          ],
+          [
+            "cloud-gateway",
+            0.28170874823637565
+          ],
+          [
+            "firewall-device",
+            0.2824966948783611
+          ],
+          [
+            "load-balancer",
+            0.2824913140841912
+          ],
+          [
+            "core-switch",
+            0.2824522510179442
+          ],
+          [
+            "edge-router",
+            0.2826312151077215
+          ],
+          [
+            "access-point",
+            0.28251284141720334
+          ],
+          [
+            "vpn-concentrator",
+            0.28236067538867565
+          ],
+          [
+            "proxy-server",
+            0.28264863097645465
+          ],
+          [
+            "storage-controller",
+            0.2825285422364409
+          ]
+        ],
+        "configurationName|path": [
+          [
+            "default-config",
+            0.2823680522256086
+          ],
+          [
+            "primary-setup",
+            0.2824072698439878
+          ],
+          [
+            "secure-policy",
+            0.2823024090828261
+          ],
+          [
+            "backup-config",
+            0.28239785250150734
+          ],
+          [
+            "optimized-profile",
+            0.2822145013094014
+          ],
+          [
+            "legacy-mode",
+            0.2823028261078289
+          ],
+          [
+            "high-availability",
+            0.2823181954842359
+          ],
+          [
+            "custom-rules",
+            0.2824411281593363
+          ],
+          [
+            "maintenance-mode",
+            0.2822904447743701
+          ],
+          [
+            "testing-profile",
+            0.28151584911226507
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "addConfiguration": {
+      "params": {
+        "productName|path": [
+          [
+            "MobilePhone",
+            -0.043601256398058605
+          ],
+          [
+            "SmartWatch",
+            -0.03413871223645173
+          ],
+          [
+            "Laptop",
+            -0.1024303153888746
+          ],
+          [
+            "Tablet",
+            0.03312622611334871
+          ],
+          [
+            "Camera",
+            2.7361637954211098
+          ],
+          [
+            "Television",
+            -0.11381552660504034
+          ],
+          [
+            "Headphones",
+            -0.07090000913355174
+          ],
+          [
+            "Speaker",
+            -0.05539907392955144
+          ],
+          [
+            "Router",
+            -0.14146113806057037
+          ],
+          [
+            "Printer",
+            2.881622142244424
+          ]
+        ],
+        "configurationName|path": [
+          [
+            "standard",
+            0.5273905315257678
+          ],
+          [
+            "premium",
+            0.5529415366153728
+          ],
+          [
+            "basic",
+            0.6045100825874355
+          ],
+          [
+            "advanced",
+            0.5047310484281359
+          ],
+          [
+            "ultimate",
+            0.5475173642420338
+          ],
+          [
+            "enterprise",
+            0.4704924565926393
+          ],
+          [
+            "developer",
+            0.39859966818637527
+          ],
+          [
+            "lite",
+            0.38457985578438486
+          ],
+          [
+            "pro",
+            0.5794335828958094
+          ],
+          [
+            "custom",
+            0.518970005168831
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "deleteConfiguration": {
+      "params": {
+        "productName|path": [
+          [
+            "router-a",
+            0.01335688110770241
+          ],
+          [
+            "switch-b",
+            0.0539853946748915
+          ],
+          [
+            "firewall-x",
+            0.04347253741442511
+          ],
+          [
+            "gateway-1",
+            0.15414032273354192
+          ],
+          [
+            "proxy-server",
+            0.0487420116769385
+          ],
+          [
+            "load-balancer",
+            0.10416792628693053
+          ],
+          [
+            "access-point",
+            0.14250040809720999
+          ],
+          [
+            "edge-device",
+            0.03843408258999215
+          ],
+          [
+            "core-router",
+            0.13343939205666308
+          ],
+          [
+            "hub-central",
+            0.29490135542202445
+          ]
+        ],
+        "configurationName|path": [
+          [
+            "production-config",
+            0.043764098653477815
+          ],
+          [
+            "staging-config",
+            0.18954206529346673
+          ],
+          [
+            "dev-config",
+            0.13712160823708125
+          ],
+          [
+            "test-config",
+            0.07111354142705918
+          ],
+          [
+            "backup-config",
+            0.2854595885687923
+          ],
+          [
+            "primary-config",
+            0.06167452579101677
+          ],
+          [
+            "secondary-config",
+            0.056861339263409576
+          ],
+          [
+            "secure-config",
+            0.05416585963784043
+          ],
+          [
+            "legacy-config",
+            0.04720744053833268
+          ],
+          [
+            "custom-config",
+            0.080230244649843
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "getConfigurationsForProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "Wireless Mouse",
+            0.20936766340451468
+          ],
+          [
+            "Mechanical Keyboard",
+            0.19210289786097795
+          ],
+          [
+            "USB-C Hub",
+            0.20946642711237767
+          ],
+          [
+            "Bluetooth Speaker",
+            0.19829890269983252
+          ],
+          [
+            "Gaming Monitor",
+            0.20861920051900434
+          ],
+          [
+            "External SSD",
+            0.20941155902525305
+          ],
+          [
+            "Noise-Canceling Headphones",
+            0.2118669125405411
+          ],
+          [
+            "Webcam",
+            0.20903920390523495
+          ],
+          [
+            "Ergonomic Chair",
+            0.20963547695771326
+          ],
+          [
+            "Laptop Stand",
+            0.20927322230199166
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "addFeatureToConfiguration": {
+      "params": {
+        "productName|path": [
+          [
+            "enterprise-app",
+            -0.0042128443834900725
+          ],
+          [
+            "cloud-service",
+            -0.004200636858894573
+          ],
+          [
+            "data-pipeline",
+            -0.004203261686878347
+          ],
+          [
+            "api-gateway",
+            -0.004201733036559122
+          ],
+          [
+            "auth-service",
+            -0.00395536075966583
+          ],
+          [
+            "payment-processor",
+            -0.0041374264307036755
+          ],
+          [
+            "notification-system",
+            -0.0042033555351223715
+          ],
+          [
+            "analytics-engine",
+            -0.0046513799300138495
+          ],
+          [
+            "storage-manager",
+            -0.004201384861685142
+          ],
+          [
+            "user-management",
+            -0.004199729937636406
+          ]
+        ],
+        "configurationName|path": [
+          [
+            "production",
+            -0.004242753471487687
+          ],
+          [
+            "staging",
+            -0.004243014491783129
+          ],
+          [
+            "development",
+            -0.00425901907928453
+          ],
+          [
+            "testing",
+            -0.0042402276256260025
+          ],
+          [
+            "qa",
+            -0.004245328680038943
+          ],
+          [
+            "sandbox",
+            -0.004274832577059859
+          ],
+          [
+            "default",
+            -0.004243079970917588
+          ],
+          [
+            "custom",
+            -0.0042411470420301075
+          ],
+          [
+            "secure",
+            -0.004246327544697102
+          ],
+          [
+            "performance",
+            -0.0039313829377244135
+          ]
+        ],
+        "featureName|path": [
+          [
+            "metrics",
+            -0.004209313804624958
+          ],
+          [
+            "tracing",
+            -0.004208279726163678
+          ],
+          [
+            "auditing",
+            -0.0038934623928213604
+          ],
+          [
+            "caching",
+            -0.004622308232108725
+          ],
+          [
+            "rate-limiting",
+            -0.00420564227388364
+          ],
+          [
+            "encryption",
+            -0.004205040336687469
+          ],
+          [
+            "compression",
+            -0.0042019735847171205
+          ],
+          [
+            "load-balancing",
+            -0.004205633910940415
+          ],
+          [
+            "failover",
+            -0.004207418690441957
+          ],
+          [
+            "monitoring",
+            -0.004208040468260008
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "deleteFeature": {
+      "params": {
+        "productName|path": [
+          [
+            "laptop",
+            -0.05627710256651664
+          ],
+          [
+            "tablet",
+            -0.05529279640355255
+          ],
+          [
+            "smartphone",
+            -0.058100418540504926
+          ],
+          [
+            "smartwatch",
+            -0.05777290912365221
+          ],
+          [
+            "headphones",
+            -0.058532203121537514
+          ],
+          [
+            "camera",
+            -0.058520776387836655
+          ],
+          [
+            "monitor",
+            -0.05547739265169991
+          ],
+          [
+            "router",
+            -0.058292814403951884
+          ],
+          [
+            "printer",
+            -0.05833181754817487
+          ],
+          [
+            "speaker",
+            -0.05576706766544878
+          ]
+        ],
+        "configurationName|path": [
+          [
+            "default",
+            -0.057857616684882006
+          ],
+          [
+            "premium",
+            -0.05802504761236623
+          ],
+          [
+            "basic",
+            -0.057797421571725356
+          ],
+          [
+            "enterprise",
+            -0.055572107996678805
+          ],
+          [
+            "ultimate",
+            -0.0582464300297017
+          ],
+          [
+            "pro",
+            -0.057886713303082316
+          ],
+          [
+            "lite",
+            -0.06258634642422134
+          ],
+          [
+            "advanced",
+            -0.05469287693790907
+          ],
+          [
+            "standard",
+            -0.05496831085161943
+          ],
+          [
+            "custom",
+            -0.05473242700068958
+          ]
+        ],
+        "featureName|path": [
+          [
+            "display",
+            -0.05830219641744418
+          ],
+          [
+            "battery",
+            -0.05495627625768397
+          ],
+          [
+            "storage",
+            -0.05594209534851284
+          ],
+          [
+            "memory",
+            -0.05835406023011628
+          ],
+          [
+            "processor",
+            -0.05575863520673542
+          ],
+          [
+            "connectivity",
+            -0.055608636048206
+          ],
+          [
+            "audio",
+            -0.05793546787951062
+          ],
+          [
+            "graphics",
+            -0.058441855887538384
+          ],
+          [
+            "sensor",
+            -0.05859744153677836
+          ],
+          [
+            "security",
+            -0.05846863360034983
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "getConfigurationActivedFeatures": {
+      "params": {},
+      "body": {}
+    },
+    "deleteConstraint": {
+      "params": {
+        "productName|path": [
+          [
+            "wireless-mouse",
+            0.5115022822290639
+          ],
+          [
+            "mechanical-keyboard",
+            0.48664293942605247
+          ],
+          [
+            "gaming-headset",
+            0.5010728240845228
+          ],
+          [
+            "usb-c-hub",
+            0.5131937750371661
+          ],
+          [
+            "hdmi-cable",
+            0.5010115587985364
+          ],
+          [
+            "external-ssd",
+            0.5355472260183258
+          ],
+          [
+            "webcam-4k",
+            0.52134283952787
+          ],
+          [
+            "bluetooth-speaker",
+            0.5120708256815016
+          ],
+          [
+            "laptop-stand",
+            0.5117800401762629
+          ],
+          [
+            "smart-watch",
+            0.5076958732464392
+          ]
+        ],
+        "constraintId|path": [
+          [
+            123456789,
+            0.5250076510798718
+          ],
+          [
+            987654321,
+            0.4860409317783728
+          ],
+          [
+            111222333,
+            0.5123052232693069
+          ],
+          [
+            444555666,
+            0.5125157566907452
+          ],
+          [
+            777888999,
+            0.5006472623276212
+          ],
+          [
+            123123123,
+            0.5071898847377582
+          ],
+          [
+            456456456,
+            0.5351743442350444
+          ],
+          [
+            789789789,
+            0.5048363263190577
+          ],
+          [
+            321321321,
+            0.5119164108980523
+          ],
+          [
+            654654654,
+            0.5062263928899102
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "addRequiresConstraintToProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "FeatureA",
+            -0.9189292447270183
+          ],
+          [
+            "FeatureB",
+            -0.9094824318614786
+          ],
+          [
+            "MobileApp",
+            -0.9066874801501957
+          ],
+          [
+            "WebApp",
+            -0.9184976180284651
+          ],
+          [
+            "DatabaseService",
+            -0.9107488565151004
+          ],
+          [
+            "AuthSystem",
+            -0.9108123737738469
+          ],
+          [
+            "PaymentGateway",
+            -0.9201576661286182
+          ],
+          [
+            "NotificationService",
+            -0.9088647558025288
+          ],
+          [
+            "AnalyticsModule",
+            -0.9053687362017331
+          ],
+          [
+            "ReportingTool",
+            -0.9117996698312678
+          ]
+        ]
+      },
+      "body": {
+        "application/x-www-form-urlencoded": [
+          [
+            {
+              "sourceFeature": "Smartphone",
+              "requiredFeature": "Camera"
+            },
+            -0.5779513136306775
+          ],
+          [
+            {
+              "sourceFeature": "Laptop",
+              "requiredFeature": "Keyboard"
+            },
+            -0.577551786725788
+          ],
+          [
+            {
+              "sourceFeature": "Tablet",
+              "requiredFeature": "Stylus"
+            },
+            -0.5669442857896863
+          ],
+          [
+            {
+              "sourceFeature": "Smartwatch",
+              "requiredFeature": "HeartRateMonitor"
+            },
+            -0.5803571378940339
+          ],
+          [
+            {
+              "sourceFeature": "Television",
+              "requiredFeature": "HDMI"
+            },
+            -0.5710376507304964
+          ],
+          [
+            {
+              "sourceFeature": "Camera",
+              "requiredFeature": "Flash"
+            },
+            -0.5778906882155572
+          ],
+          [
+            {
+              "sourceFeature": "Headphones",
+              "requiredFeature": "NoiseCancellation"
+            },
+            -0.5729440014279129
+          ],
+          [
+            {
+              "sourceFeature": "Router",
+              "requiredFeature": "WiFi6"
+            },
+            -0.5757658774394867
+          ],
+          [
+            {
+              "sourceFeature": "Printer",
+              "requiredFeature": "Scanner"
+            },
+            -0.5889599610476837
+          ],
+          [
+            {
+              "sourceFeature": "Console",
+              "requiredFeature": "Gamepad"
+            },
+            -0.5757573141022949
+          ]
+        ]
+      }
+    },
+    "addExcludesConstraintToProduct": {
+      "params": {
+        "productName|path": [
+          [
+            "FeatureA",
+            -0.9248572838512622
+          ],
+          [
+            "FeatureB",
+            -0.9297635265426065
+          ],
+          [
+            "MobileApp",
+            -0.9513745663691154
+          ],
+          [
+            "WebApp",
+            -0.9307772769646314
+          ],
+          [
+            "DatabaseService",
+            -0.9414176685002728
+          ],
+          [
+            "AuthSystem",
+            -0.7688811640672906
+          ],
+          [
+            "PaymentGateway",
+            -0.926873680999875
+          ],
+          [
+            "NotificationService",
+            -0.9541563275280142
+          ],
+          [
+            "AnalyticsModule",
+            -0.9333163012486063
+          ],
+          [
+            "ReportingTool",
+            -0.9327136028398347
+          ]
+        ]
+      },
+      "body": {
+        "application/x-www-form-urlencoded": [
+          [
+            {
+              "sourceFeature": "featureA",
+              "excludedFeature": "featureB"
+            },
+            -0.6284674116191543
+          ],
+          [
+            {
+              "sourceFeature": "login",
+              "excludedFeature": "logout"
+            },
+            -0.6400086343062963
+          ],
+          [
+            {
+              "sourceFeature": "dashboard",
+              "excludedFeature": "analytics"
+            },
+            -0.6256626791250401
+          ],
+          [
+            {
+              "sourceFeature": "payment",
+              "excludedFeature": "refund"
+            },
+            -0.6353015930721487
+          ],
+          [
+            {
+              "sourceFeature": "profile",
+              "excludedFeature": "settings"
+            },
+            -0.6044286004135491
+          ],
+          [
+            {
+              "sourceFeature": "admin",
+              "excludedFeature": "guest"
+            },
+            -0.5876182307710467
+          ],
+          [
+            {
+              "sourceFeature": "export",
+              "excludedFeature": "import"
+            },
+            -0.6291566299854459
+          ],
+          [
+            {
+              "sourceFeature": "notification",
+              "excludedFeature": "email"
+            },
+            -0.6502058408232247
+          ],
+          [
+            {
+              "sourceFeature": "search",
+              "excludedFeature": "filter"
+            },
+            -0.6436149181536135
+          ],
+          [
+            {
+              "sourceFeature": "upload",
+              "excludedFeature": "download"
+            },
+            -0.669589918721993
+          ]
+        ]
+      }
+    },
+    "getAllProducts": {
+      "params": {},
+      "body": {}
+    }
+  },
+  "BODY OBJECT AGENT": {
+    "getFeaturesForProduct": {},
+    "updateFeatureOfProduct": {
+      "application/x-www-form-urlencoded": {
+        "()": -0.6039041333904112,
+        "('description',)": -0.5406960954436447,
+        "None": 0.11353475505582414
+      }
+    },
+    "addFeatureToProduct": {
+      "application/x-www-form-urlencoded": {
+        "()": 1.369300818308163,
+        "('description',)": 2.141295707510456,
+        "None": 1.205582440214876
+      }
+    },
+    "deleteFeatureOfProduct": {},
+    "getAllProducts": {},
+    "getProductByName": {},
+    "addProduct": {},
+    "deleteProductByName": {},
+    "getConfigurationWithNameForProduct": {},
+    "addConfiguration": {},
+    "deleteConfiguration": {},
+    "getConfigurationsForProduct": {},
+    "addFeatureToConfiguration": {},
+    "deleteFeature": {},
+    "getConfigurationActivedFeatures": {},
+    "deleteConstraint": {},
+    "addRequiresConstraintToProduct": {
+      "application/x-www-form-urlencoded": {
+        "()": 0.6049614286857604,
+        "('requiredFeature',)": 0.6644270974049814,
+        "('sourceFeature',)": 0.5838989542595829,
+        "('sourceFeature', 'requiredFeature')": 0.4363262173868895,
+        "None": 0.7574808896431708
+      }
+    },
+    "addExcludesConstraintToProduct": {
+      "application/x-www-form-urlencoded": {
+        "()": 1.1050948452812337,
+        "('excludedFeature',)": 1.8136228829545353,
+        "('sourceFeature',)": 0.6643369225300302,
+        "('sourceFeature', 'excludedFeature')": 0.6818319889244766,
+        "None": 0.6972360128292863
+      }
+    }
+  },
+  "DATA SOURCE AGENT": {
+    "getFeaturesForProduct": {
+      "LLM": 4.771324352083921,
+      "DEPENDENCY": 3.2986080274554475,
+      "DEFAULT": 3.5608953266818295
+    },
+    "updateFeatureOfProduct": {
+      "LLM": -1.1884765500939136,
+      "DEPENDENCY": -1.1993552591104955,
+      "DEFAULT": -0.4124237819453641
+    },
+    "addFeatureToProduct": {
+      "LLM": 0.964535988048948,
+      "DEPENDENCY": 2.3979003626474142,
+      "DEFAULT": 3.3933671173750253
+    },
+    "deleteFeatureOfProduct": {
+      "LLM": -0.3892811040891624,
+      "DEPENDENCY": -0.5742623371116788,
+      "DEFAULT": -0.13188460447140143
+    },
+    "getAllProducts": {
+      "LLM": 3.6363636363636043,
+      "DEPENDENCY": 3.6363636363636043,
+      "DEFAULT": 3.6363636363636043
+    },
+    "getProductByName": {
+      "LLM": 4.292520900850705,
+      "DEPENDENCY": 3.4477408399813805,
+      "DEFAULT": 4.1826738916380215
+    },
+    "addProduct": {
+      "LLM": 3.368302395968754,
+      "DEPENDENCY": 3.2097959774968796,
+      "DEFAULT": 3.4176241903924827
+    },
+    "deleteProductByName": {
+      "LLM": 3.2658069621215717,
+      "DEPENDENCY": 4.943457135014752,
+      "DEFAULT": 5.366492287096399
+    },
+    "getConfigurationWithNameForProduct": {
+      "LLM": 3.6335027027478746,
+      "DEPENDENCY": 3.6643679953522903,
+      "DEFAULT": 3.6850688109689016
+    },
+    "addConfiguration": {
+      "LLM": 3.0136059750760036,
+      "DEPENDENCY": 2.301756987607338,
+      "DEFAULT": 2.995548136684771
+    },
+    "deleteConfiguration": {
+      "LLM": 0.34525787329042473,
+      "DEPENDENCY": 0.9985454210287334,
+      "DEFAULT": 0.6365436562400277
+    },
+    "getConfigurationsForProduct": {
+      "LLM": 3.6419206080583932,
+      "DEPENDENCY": 3.64063531024985,
+      "DEFAULT": 3.6620118276938958
+    },
+    "addFeatureToConfiguration": {
+      "LLM": -1.8113790088575714,
+      "DEPENDENCY": -1.8077684862743542,
+      "DEFAULT": -1.812521055347815
+    },
+    "deleteFeature": {
+      "LLM": -1.4877126869398265,
+      "DEPENDENCY": -1.5734665943935062,
+      "DEFAULT": -1.5308730741131003
+    },
+    "getConfigurationActivedFeatures": {
+      "LLM": 1.387780677529479,
+      "DEPENDENCY": 1.2452282182168914,
+      "DEFAULT": 0.9790744905221946
+    },
+    "deleteConstraint": {
+      "LLM": 3.404314349156584,
+      "DEPENDENCY": 3.158037636412367,
+      "DEFAULT": 3.5054008174461364
+    },
+    "addRequiresConstraintToProduct": {
+      "LLM": 0.890059032810439,
+      "DEPENDENCY": 2.354563507498259,
+      "DEFAULT": 2.664533563477389
+    },
+    "addExcludesConstraintToProduct": {
+      "LLM": 1.4882154168627224,
+      "DEPENDENCY": 2.648390240460356,
+      "DEFAULT": 3.8478231625460655
+    }
+  },
+  "DEPENDENCY AGENT": {
+    "getFeaturesForProduct": {
+      "params": {
+        "productName|path": {
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.9682757659102763,
+              "featureName|path": 1.0021006183021801
+            },
+            "body": {},
+            "response": {
+              "name": 0.945064546839574,
+              "description": 0.0032094561573302385,
+              "id": -0.0069103662312372215
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.7345052824777474,
+              "featureName|path": 0.23011481170371403
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.47537618383882224,
+              "featureName|path": 0.35256021670751425
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.42675743459454735
+            },
+            "body": {},
+            "response": {
+              "name": 0.13075776316174945,
+              "sourceFeatureName": 0.025939559838640852,
+              "requiredFeatureName": -0.11805683467205269,
+              "excludedFeatureName": -0.5135350207772125
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 1.0763848146706665
+            },
+            "body": {},
+            "response": {
+              "name": 2.7091666760010877,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.2195625073810028
+            },
+            "body": {},
+            "response": {
+              "name": 0.12366774765279694,
+              "sourceFeatureName": 0.10055385346706594,
+              "excludedFeatureName": 0.19047057925912123
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.15465692338423936,
+              "configurationName|path": 0
+            },
+            "body": {},
+            "response": {
+              "name": 0.353219902717437
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.24922401139599898,
+              "configurationName|path": -0.8110247785382236
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.25924056603480744
+            },
+            "body": {},
+            "response": {
+              "name": 0.2955437152224011
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.48386603026780683
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.07706458803363357,
+              "featureName|path": 0.2310227860262007
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.017208261479104037,
+              "featureName|path": 0.3448816644147673
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.1889316912703088
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.5181765018318953
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.09148408913050723
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.45987923719220625
+            },
+            "body": {
+              "sourceFeature": -0.36874287605172396
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "updateFeatureOfProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.046813731731310516
+            },
+            "body": {},
+            "response": {
+              "name": -0.1401625277427685
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.08306234076146975,
+              "featureName|path": -0.03427539948838141
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.06931607222854683,
+              "featureName|path": -0.15047574882035109
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.09144977489918353
+            },
+            "body": {},
+            "response": {
+              "name": -0.0870050085313352,
+              "sourceFeatureName": -0.03555087381562214,
+              "requiredFeatureName": -0.1358918265872226,
+              "excludedFeatureName": -0.07850155994175621
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.11352700148196224
+            },
+            "body": {},
+            "response": {
+              "name": -0.07477573578354005,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0.006320751854898621,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.0056015306426636935
+            },
+            "body": {},
+            "response": {
+              "name": 0.41247076327585425,
+              "sourceFeatureName": 0.048695096827642906,
+              "excludedFeatureName": -0.037934194267035794
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.0726052873402854
+            },
+            "body": {},
+            "response": {
+              "name": -0.12218280811712222
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.17290083183328955
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.10152741598270507
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.05329033123430439
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.06142431246520981,
+              "featureName|path": -0.03861716460063701
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.022353285632310958,
+              "featureName|path": -0.043331254680194595
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.061722695849628424
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.046148912777152225
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.12300052644089757
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.1170271201142399
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "featureName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.20516989664982463
+            },
+            "body": {},
+            "response": {
+              "name": -0.03443993568690348
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.019286547786099086,
+              "featureName|path": -0.026075929192328977
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.09226835860416135,
+              "featureName|path": -0.03862435271154031
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.025429967544530224
+            },
+            "body": {},
+            "response": {
+              "name": -0.10572781287606192,
+              "sourceFeatureName": -0.12773818427795494,
+              "requiredFeatureName": -0.06774636325708214,
+              "excludedFeatureName": -0.09566680094081123
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.061975407408867436
+            },
+            "body": {},
+            "response": {
+              "name": -0.051269976233333125,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": -0.0001584863810669898,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.026496222298059924
+            },
+            "body": {},
+            "response": {
+              "name": -0.002309527113856104,
+              "sourceFeatureName": -0.01990362217420209,
+              "excludedFeatureName": -9.560209998538127e-05
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.1250525964281537
+            },
+            "body": {},
+            "response": {
+              "name": -0.053748517144047284
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.21446877812006485
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.11760404766741592
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.01026702472473807
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.3697004665252674,
+              "featureName|path": -0.03045308621820761
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.06078240732844176,
+              "featureName|path": -0.05728904629535854
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.12332143170527139
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.06334644985130658
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.12812249681894775
+            },
+            "body": {
+              "sourceFeature": 0.031626962496085625
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.12680124293756373
+            },
+            "body": {
+              "sourceFeature": -0.08124906795009529
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "description": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0.31795125386331863
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {},
+            "body": {
+              "description": 0.1798121387384571
+            },
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": -0.15042333028141963
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0.14531458155644564
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "configurationName|path": -0.13913159977420894
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProductByName": {
+            "response": {
+              "description": -0.024883462479059128
+            }
+          },
+          "addProduct": {
+            "response": {
+              "description": 0
+            }
+          }
+        }
+      }
+    },
+    "addFeatureToProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.04035782883672853
+            },
+            "body": {},
+            "response": {
+              "name": 0.01868136119969653
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.335947406911613,
+              "featureName|path": 0.31689853178502375
+            },
+            "body": {},
+            "response": {
+              "name": 0.21910718627459946
+            }
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.3610351167786717,
+              "featureName|path": 6.579669484540761
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.9975197408245516
+            },
+            "body": {},
+            "response": {
+              "name": 0.5332796797491712,
+              "sourceFeatureName": 0.02669017732026524,
+              "requiredFeatureName": -0.01809291749962985,
+              "excludedFeatureName": 0.36049425195859336
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.3663168448130703
+            },
+            "body": {},
+            "response": {
+              "name": 0.1036502223957876,
+              "sourceFeatureName": -0.09441269173218672,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.1560537804209962
+            },
+            "body": {},
+            "response": {
+              "name": -0.07767601788441365,
+              "sourceFeatureName": -0.7175693097411222,
+              "excludedFeatureName": -0.16471834518845851
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.09602728258314122,
+              "configurationName|path": 0
+            },
+            "body": {},
+            "response": {
+              "name": 0.15903791908524806
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.20979338764804042
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.07461341754422121
+            },
+            "body": {},
+            "response": {
+              "name": -0.12962435212459572
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.5251675354127057
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.016065215866819874,
+              "featureName|path": -0.3226848101635164
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.23201097894874997,
+              "featureName|path": 0.0803484334194911
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.6494399724443131
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.6426202260165587
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.4852194174834273
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.8929028266490426
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "featureName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.11000887708805332
+            },
+            "body": {},
+            "response": {
+              "name": 0.1170499892098135
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.03361779609289825,
+              "featureName|path": 0.15802387775268878
+            },
+            "body": {},
+            "response": {
+              "name": -0.1703467024925388
+            }
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.165671405989822,
+              "featureName|path": 0.3930764789879353
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.16897623778633733
+            },
+            "body": {},
+            "response": {
+              "name": -0.0006144484168315589,
+              "sourceFeatureName": 0.18366100638249702,
+              "requiredFeatureName": -0.025736421945359772,
+              "excludedFeatureName": 0.3389298407610311,
+              "id": -0.0291293506190641
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.06825657957420878
+            },
+            "body": {},
+            "response": {
+              "name": 0.0410640530019561,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.08879797505025208
+            },
+            "body": {},
+            "response": {
+              "name": -0.12685537696571797,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0.20876897698004537
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": 0.4250612729951213,
+              "configurationName|path": -0.16829040970449347
+            },
+            "body": {},
+            "response": {
+              "name": 0.1956266368853739
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 6.535315846774752
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.23830244275695522
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.04977228206338849
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.3396300014162279,
+              "featureName|path": 0.02546956903975023
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.20629187670819435,
+              "featureName|path": 0.10602733929817648
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.22707760969969287
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.06631700736996603,
+              "constraintId|path": 0.150219658313143
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.07615196813252703
+            },
+            "body": {
+              "sourceFeature": 0.21619063440040076
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.007825160579906024
+            },
+            "body": {
+              "sourceFeature": 0.04827290983304908
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "description": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": -0.013147232952294613
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {
+              "description": 0.6394811137137609
+            },
+            "response": {
+              "description": 2.2756140673994545
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": -0.13750048732121883,
+              "constraints": 0.10530743565985767
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0.369873595580244
+            }
+          },
+          "deleteConstraint": {
+            "params": {
+              "constraintId|path": 0.3385584462331578
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProductByName": {
+            "response": {
+              "description": -0.21576918856106195
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": 0.1306691161091326
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "description": 0
+            }
+          }
+        }
+      }
+    },
+    "deleteFeatureOfProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.12810255652918076
+            },
+            "body": {},
+            "response": {
+              "name": -0.17773250906661464
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.002740841390893284,
+              "featureName|path": 2.241683993721424
+            },
+            "body": {},
+            "response": {
+              "name": 0.20931119282129007
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.10378981675515081,
+              "featureName|path": -0.08036586844435699
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.12304124411752254
+            },
+            "body": {},
+            "response": {
+              "name": -0.20582138613577244,
+              "sourceFeatureName": -0.047614665939080675,
+              "requiredFeatureName": -0.08638200323987685,
+              "excludedFeatureName": -0.15662496571349188
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.06891109531582262
+            },
+            "body": {},
+            "response": {
+              "name": -0.07162346760713219,
+              "sourceFeatureName": 0.039034316212330736,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.0399144847279387
+            },
+            "body": {},
+            "response": {
+              "name": 0.20446696666504718,
+              "sourceFeatureName": 0.024833068939696105,
+              "excludedFeatureName": 0
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.11744639406802643
+            },
+            "body": {},
+            "response": {
+              "name": -0.15551906359647405
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.05128465389738596
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.1266070301969135
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.15705328047381367
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.06826047926275197,
+              "featureName|path": -0.0810077371926713
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.12685897160688664,
+              "featureName|path": -0.19718228049422407
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.10246306994458508
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.2643563669984647
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.07276888125250056
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.11115164784011752
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "featureName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.11979187747902333
+            },
+            "body": {},
+            "response": {
+              "name": -0.1849878867167128
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.14951578625992165,
+              "featureName|path": 0.24971745931194356
+            },
+            "body": {},
+            "response": {
+              "name": -0.06834588718317094
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.13121041850285575,
+              "featureName|path": 0.019579220058639817
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.03512705689333881
+            },
+            "body": {},
+            "response": {
+              "name": -0.17322883354127902,
+              "sourceFeatureName": 0.0230472653004898,
+              "requiredFeatureName": -0.040841395188341484,
+              "excludedFeatureName": -0.0442581524011049
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.10571488461526712
+            },
+            "body": {},
+            "response": {
+              "name": -0.03801592570031643,
+              "sourceFeatureName": 0.006487640958539842,
+              "excludedFeatureName": -0.03693927865540898,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.2478637280269617
+            },
+            "body": {},
+            "response": {
+              "name": -0.03663431059455444,
+              "sourceFeatureName": -0.02022486130155992,
+              "excludedFeatureName": 0.02848816745209759
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.14354701380047744
+            },
+            "body": {},
+            "response": {
+              "name": -0.10073583029228037
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.08566548974670861
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.03741555897735781
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.15782973504063763
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.028740465829302182,
+              "featureName|path": 2.4536488870513895
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.12671007391438452,
+              "featureName|path": -0.17382153881784632
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.0030626164193686156
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.10525176684475704
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.2194744812563917
+            },
+            "body": {
+              "sourceFeature": -0.2812012013166205
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.09242070474152722
+            },
+            "body": {
+              "sourceFeature": -0.056295416519664035
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "getAllProducts": {
+      "params": {},
+      "body": {}
+    },
+    "getProductByName": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.5231131970668035
+            },
+            "body": {},
+            "response": {
+              "name": -0.18874768037475287
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.38339052717801503,
+              "featureName|path": 0.4983262370032507
+            },
+            "body": {},
+            "response": {
+              "name": 0.13264737230789872
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.1275836987652465,
+              "featureName|path": -0.15709520972719704
+            },
+            "body": {
+              "description": -0.8574557206340825
+            },
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.018231451673214133,
+              "featureName|path": 0.4260749867805064
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.7422539663143515
+            },
+            "body": {},
+            "response": {
+              "name": 0.12964457563668078,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.4658803140025377
+            },
+            "body": {},
+            "response": {
+              "name": 0.3445838824948172,
+              "sourceFeatureName": 0.10145279633196154,
+              "excludedFeatureName": 0.2473931587521179
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.6443754852113457
+            },
+            "body": {},
+            "response": {
+              "name": -0.11131928911979734
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.052288917307028615
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.09198936484754264
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.3680395263330256
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.38753918713376656,
+              "featureName|path": 0.47044656648271443
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.4080598849596513,
+              "featureName|path": -0.07965017653804125
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.6035489487516965
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.33215978009027336,
+              "constraintId|path": -0.6472079800805677
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.45194713946708626
+            },
+            "body": {
+              "requiredFeature": -0.18733783232875398
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 3.6376387684090465
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "response": {
+              "sourceFeatureName": 0.07264309463533611,
+              "requiredFeatureName": -0.12430047482609474,
+              "excludedFeatureName": 0.10951778618578949
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "addProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0
+            },
+            "body": {},
+            "response": {
+              "name": 0,
+              "id": -0.0004152505771042314
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.14759271104974642,
+              "featureName|path": 0.14152075171282022
+            },
+            "body": {},
+            "response": {
+              "name": -0.6398130017179565,
+              "id": 0
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.06390173139373231,
+              "featureName|path": 0.22247507974004607
+            },
+            "body": {
+              "description": 0
+            },
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.23882734559601954,
+              "featureName|path": 0.7491880806219046
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.08400968776580095
+            },
+            "body": {},
+            "response": {
+              "name": -0.12184671989797702,
+              "sourceFeatureName": -0.1635061824103801,
+              "requiredFeatureName": 0.06629842636507455,
+              "excludedFeatureName": -0.16755702313482426,
+              "id": 0.08077870489452509
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.33598461117492107
+            },
+            "body": {},
+            "response": {
+              "name": -0.488643146310282,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0.004149677477789027
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.086454551593523,
+              "configurationName|path": 0.05968413667554451
+            },
+            "body": {},
+            "response": {
+              "name": 0.012745645996515266
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.13193165012552122,
+              "configurationName|path": 0.04156129775880864
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.006396937115114554
+            },
+            "body": {},
+            "response": {
+              "name": -0.5585613035162997
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.07414086057927916
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.03495169276316723,
+              "featureName|path": 0.0480090565702291
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.09556342968628115,
+              "featureName|path": 0.07082583498442005
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.1618625501408225
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": 0.09544726658528048,
+              "constraintId|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.11249054378367164
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0
+            },
+            "body": {
+              "sourceFeature": 0
+            },
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "name": 0.0681831222647766,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "deleteProductByName": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.5257816936099717
+            },
+            "body": {},
+            "response": {
+              "name": 0.08476153423088348
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.7628391291068476,
+              "featureName|path": 0.38725165082486906
+            },
+            "body": {
+              "description": -0.36631403567312115
+            },
+            "response": {
+              "name": 0.0798417804678479
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.2926724309774475,
+              "featureName|path": 0.4288393576100792
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.25050953547226096,
+              "featureName|path": 10.905375333506857
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.8651976496932186
+            },
+            "body": {},
+            "response": {
+              "name": 0.4438747454374661,
+              "sourceFeatureName": -0.6672674386731022,
+              "requiredFeatureName": 0.014078939932958584,
+              "excludedFeatureName": -0.7218742152909046
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.3259249633414921
+            },
+            "body": {},
+            "response": {
+              "name": 0.4065352047306053,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": -0.14754688048811354
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": 0.04270653305748254,
+              "configurationName|path": -0.3551538574219808
+            },
+            "body": {},
+            "response": {
+              "name": -0.07572645510572798
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.12404329654752368
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.5060575877582628
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.413470575784581
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0,
+              "featureName|path": 0.2821971664402735,
+              "configurationName|path": 0.279968870046984
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.3454458021010545,
+              "featureName|path": 0.6319542367822031
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.6189407196807398
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.14658301406029572
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.4441581198149683
+            },
+            "body": {
+              "requiredFeature": -0.4607448015150063
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.5063039498205296
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": 0,
+              "sourceFeatureName": -0.2271052759704819,
+              "excludedFeatureName": -0.20042896325567022
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "getConfigurationWithNameForProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.08223728413685047
+            },
+            "body": {},
+            "response": {
+              "name": 0.030504246971594998,
+              "id": 0.05504001683844244
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.002233526281348119,
+              "featureName|path": -0.000750265008902673
+            },
+            "body": {
+              "description": 0
+            },
+            "response": {
+              "name": -0.0019069784936483814,
+              "id": -0.0038972055117316275,
+              "description": 0
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.00845484000546719,
+              "featureName|path": 0.0011590378112785516
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.03303530320501089,
+              "featureName|path": -0.0021361633814599625
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.04543254535137323
+            },
+            "body": {},
+            "response": {
+              "name": 0.04179232261227597,
+              "sourceFeatureName": 0.02283458936548115,
+              "requiredFeatureName": 0.01320270305580671,
+              "excludedFeatureName": 0.03193589716462384,
+              "id": 0.048665334345652414,
+              "constraints": 0,
+              "features": 0.011160491524775298
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.08217179491268932
+            },
+            "body": {},
+            "response": {
+              "name": 0.04935008152544746,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.026630488108429166
+            },
+            "body": {},
+            "response": {
+              "name": 0.013800410387223395,
+              "sourceFeatureName": 0.004578923568851679,
+              "excludedFeatureName": 0
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.01744176925102465,
+              "configurationName|path": 0.002274677790126134
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.001355188793115403
+            },
+            "body": {},
+            "response": {
+              "name": 0.005836367744333871
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": 0.1453311588394269
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 9.876536237705106e-05,
+              "featureName|path": 0.004496939956679567
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.0003294985540005513,
+              "featureName|path": -0.0004024614352605481
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.0024301126676895993
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": 0.006198480085710402,
+              "constraintId|path": 0.005360362669637198
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.005033648317642659
+            },
+            "body": {
+              "requiredFeature": 0
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.02114038659338533
+            },
+            "body": {
+              "excludedFeature": 0.0023587912928729085
+            },
+            "response": {}
+          }
+        },
+        "configurationName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.038721273904179655
+            },
+            "body": {},
+            "response": {
+              "name": 0.11189018751320084,
+              "id": 0.04625815031740324
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.01912326241942459
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0.008160648488269473,
+              "id": 0.011368695319599807,
+              "constraints": 0.030681406200713118,
+              "features": -0.01279291555814872,
+              "requiredFeatureName": 0.009744355857204214,
+              "sourceFeatureName": 0
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "configurationName|path": 0.03189160635197333
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "configurationName|path": 0.03877745113346372
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "configurationName|path": -0.00263720176171063
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "configurationName|path": 0.007555567580086376
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "configurationName|path": 0.048807695168009604
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": 0.05715050210068651
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.04902787986002011
+            },
+            "body": {},
+            "response": {
+              "name": 0.03070237838428973
+            }
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.00961771609586677
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "featureName|path": 0.019588438620140994
+            },
+            "body": {
+              "description": -0.000992716003844052
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.014981181073892813
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "constraintId|path": 0.01900375632357587,
+              "productName|path": 0.006204864421260936
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": 0.04391814887061543
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "addConfiguration": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.12378820111780799
+            },
+            "body": {},
+            "response": {
+              "name": -0.0285794577083007
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.42530254697050185,
+              "featureName|path": 0.07076086211731693
+            },
+            "body": {},
+            "response": {
+              "name": 0.32348635335009246
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.7102107518297271,
+              "featureName|path": 0.10706184671574999
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.24715123145735404,
+              "featureName|path": 4.856737647224815
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.2077862945780864
+            },
+            "body": {},
+            "response": {
+              "name": 0.372557536460811,
+              "sourceFeatureName": -0.15429995889994602,
+              "requiredFeatureName": -0.6567323617732829,
+              "excludedFeatureName": -0.4809448765615893
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.6010299926388657
+            },
+            "body": {},
+            "response": {
+              "name": 0.5661983109337622,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.179129635256644
+            },
+            "body": {},
+            "response": {
+              "name": -0.2212734613587584,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": -0.06101388295657274
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.3467025349643378,
+              "configurationName|path": -0.0771556643640807
+            },
+            "body": {},
+            "response": {
+              "name": -0.7260165695884571
+            }
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.0781970377645297
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.5693948629246122
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.46666668910933495,
+              "featureName|path": 0.24232183237001764
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.39833272482703813,
+              "featureName|path": 0.31848418105649523
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.3394146554169703
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.6181494246910223
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.4886292027031338
+            },
+            "body": {
+              "sourceFeature": 0
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.13185779683140286
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "configurationName|path": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.6032408542608863
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.3321612825871759
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 1.4709638698888872,
+              "id": 4.839246127643118,
+              "requiredFeatureName": 1.0393829862501942
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "configurationName|path": 0.040968631416619744,
+              "productName|path": 0
+            },
+            "body": {},
+            "response": {
+              "name": -0.8214805672586388
+            }
+          },
+          "deleteConfiguration": {
+            "params": {
+              "configurationName|path": 0.6647686061281366
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "configurationName|path": 0.6661694955717777
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "configurationName|path": 0.4660242817288063
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "configurationName|path": -0.9198456687069511
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "name": 0.7461508353439273
+            },
+            "params": {
+              "productName|path": 0.07957035157112599
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": -1.2151571946657305
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "deleteConfiguration": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.08286432096106099
+            },
+            "body": {},
+            "response": {
+              "name": -0.11443011945053809
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.12909643960281378,
+              "featureName|path": -0.1373371539516107
+            },
+            "body": {},
+            "response": {
+              "name": -0.03062376170324549
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.2788945374154663,
+              "featureName|path": -0.20045269853555564
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.07644095159261659,
+              "featureName|path": 0.07662628010271633
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.03766433637985774
+            },
+            "body": {},
+            "response": {
+              "name": -0.15645769869329368,
+              "sourceFeatureName": -0.1823077805757048,
+              "requiredFeatureName": 0.10940880690076119,
+              "excludedFeatureName": -0.09283570137057001
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.07181763688993247
+            },
+            "body": {},
+            "response": {
+              "name": -0.00402894748313971,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0.006405669795255875,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.0008657783155090054
+            },
+            "body": {},
+            "response": {
+              "name": -0.033767936330230786,
+              "sourceFeatureName": -0.05586839129199864,
+              "excludedFeatureName": 0
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.10153505519996212
+            },
+            "body": {},
+            "response": {
+              "name": -0.0493297985079981
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.014791162257534227
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.046226298143532796
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.17554517202675854,
+              "featureName|path": -0.10183438450979244
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.3151174354319093,
+              "featureName|path": 1.3801118284615799
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.1991320842892743
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.24780877099912046
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.053960102323109785
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.2538871347624403
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "response": {
+              "name": 0.006529597885047384
+            }
+          }
+        },
+        "configurationName|path": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.3908113774780973
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.31048801340907145
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.30861930435449164
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "configurationName|path": -0.09891568878863803
+            },
+            "body": {},
+            "response": {
+              "name": -0.11381114347880716
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "configurationName|path": -0.006141082201487239
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "configurationName|path": 0.22902846253906464
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "configurationName|path": 1.0859279266769881
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "configurationName|path": -0.3978576169261893
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "name": -0.09521271733602876
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": -0.1231339297525377
+            }
+          },
+          "deleteConfiguration": {
+            "response": {
+              "name": 0.02499402455744908
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "getConfigurationsForProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.2362006156533188
+            },
+            "body": {},
+            "response": {
+              "name": 0.08380587630944661,
+              "id": 0.02569168184810913
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0,
+              "featureName|path": 0.14903537351063076
+            },
+            "body": {},
+            "response": {
+              "name": 0.23619056950882564,
+              "id": 0.02657949893639824,
+              "description": 0.02519355304308668
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.0026422540989930353,
+              "featureName|path": -0.002808156916209015
+            },
+            "body": {
+              "description": -0.002581268500923528
+            },
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.03435320142993704,
+              "featureName|path": 0.03482185511195617
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.0008964175302264392
+            },
+            "body": {},
+            "response": {
+              "name": 0.03639809634635434,
+              "sourceFeatureName": 0.1360361284290299,
+              "requiredFeatureName": 0.1745856973616835,
+              "excludedFeatureName": 0.09072474449900092,
+              "constraints": 0.0856111967363539,
+              "description": 0.06684490043542618,
+              "id": 0.1624401888955003,
+              "features": 0.033483899198533604
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.0033479812440475602
+            },
+            "body": {},
+            "response": {
+              "name": 0.05854134136841083,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.23633993860539856
+            },
+            "body": {},
+            "response": {
+              "name": 0.07495913569247073,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0.0501773393858258
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": 0.17062037670937075,
+              "configurationName|path": 0.06940629236891169
+            },
+            "body": {},
+            "response": {
+              "name": 0.08963710935700925,
+              "activedFeatures": -0.2051623535714015,
+              "id": 0
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.01069111345689322,
+              "configurationName|path": 0.02345376558195973
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.0042047443887867075,
+              "configurationName|path": 0.029821380113039808
+            },
+            "body": {},
+            "response": {
+              "name": 0.0015638730049627016
+            }
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.0026215672617912137,
+              "featureName|path": 0.005819485205967112
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.0017713238224231988,
+              "featureName|path": -0.0033233243597624806
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.006881677177565848
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": 0.03265987724888291,
+              "constraintId|path": 0.018521508183106408
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.008031889240275447
+            },
+            "body": {
+              "requiredFeature": 0.008569977943043839,
+              "sourceFeature": 0.026817470432424887
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.1348936418547922
+            },
+            "body": {
+              "excludedFeature": 0.05212250068471498
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "addFeatureToConfiguration": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.035301124168147166
+            },
+            "body": {},
+            "response": {
+              "name": -0.033102721994814316
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.009942864943056762,
+              "featureName|path": -0.009670289606055331
+            },
+            "body": {},
+            "response": {
+              "name": -0.008853017671177453
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.00885229917120658,
+              "featureName|path": -0.00942740935201956
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.014006336194593159,
+              "featureName|path": -0.011361351276178053
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.009554034903675837
+            },
+            "body": {},
+            "response": {
+              "name": -0.012410148338291627,
+              "sourceFeatureName": -0.009422168622330846,
+              "requiredFeatureName": -0.008851460705395909,
+              "excludedFeatureName": -0.01025533016681699
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.011438744627734107
+            },
+            "body": {},
+            "response": {
+              "name": -0.009022250761862693,
+              "sourceFeatureName": -0.009282512291824217,
+              "excludedFeatureName": -0.008249864843345911,
+              "requiredFeatureName": -0.008843697736927855
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.014638525823416125
+            },
+            "body": {},
+            "response": {
+              "name": -0.008765550918289297,
+              "sourceFeatureName": -0.009256387154989018,
+              "excludedFeatureName": -0.011551342694019699
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.012460864463090715
+            },
+            "body": {},
+            "response": {
+              "name": -0.012942020620279994
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.039735383420729874
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.010729445009887154
+            },
+            "body": {},
+            "response": {
+              "name": -0.009112369092414419
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.007957420394033583
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.009750332496676076,
+              "featureName|path": -0.009211838667965284
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.010926638678003189
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.00906108232280002
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.014350888911955729
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.008966806176287622
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "configurationName|path": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.03225800388442917
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.039082056549187796
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.05178995625591561
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "configurationName|path": -0.03975920665688753
+            },
+            "body": {},
+            "response": {
+              "name": -0.03682073912872927
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "configurationName|path": -0.03812885654697215
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "configurationName|path": -0.03133867880404756
+            },
+            "body": {},
+            "response": {
+              "name": -0.03173346390269708
+            }
+          },
+          "deleteFeature": {
+            "params": {
+              "configurationName|path": -0.035003798686912224
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "configurationName|path": -0.035823642405226064
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "name": -0.031919444539277406
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": -0.0336066768600102
+            }
+          }
+        },
+        "featureName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.025835307048004182
+            },
+            "body": {},
+            "response": {
+              "name": -0.02329101897766579
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.010224481534843045,
+              "featureName|path": -0.01002679581546513
+            },
+            "body": {},
+            "response": {
+              "name": -0.011905409296313445
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.019312018766764097,
+              "featureName|path": -0.008704606271080802
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.008588012211098393,
+              "featureName|path": -0.006519032310465896
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.009447683826941231
+            },
+            "body": {},
+            "response": {
+              "name": -0.008785937514197071,
+              "sourceFeatureName": -0.010103431731069536,
+              "requiredFeatureName": -0.008948575456959682,
+              "excludedFeatureName": -0.01095065740506786
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.00688098404684503
+            },
+            "body": {},
+            "response": {
+              "name": -0.008090099240406979,
+              "sourceFeatureName": -0.00806836907656674,
+              "excludedFeatureName": -0.0091576529617658,
+              "requiredFeatureName": -0.0065193270711496575
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.008841258568780569
+            },
+            "body": {},
+            "response": {
+              "name": -0.010348781971846667,
+              "sourceFeatureName": -0.006459095062351856,
+              "excludedFeatureName": -0.006788533075016187
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.03163447974028442
+            },
+            "body": {},
+            "response": {
+              "name": -0.04100947376984419
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.009430184083192215
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.00721758343564094
+            },
+            "body": {},
+            "response": {
+              "name": -0.007482218183507247
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.006520306646295461
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.009955772484954828,
+              "featureName|path": -0.008928280014301666
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.030719367055326963
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.012392268225522952
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.009245048798280206
+            },
+            "body": {
+              "sourceFeature": -0.006684426513812805
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.006519948796488656
+            },
+            "body": {
+              "sourceFeature": -0.005728097232174003
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "deleteFeature": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.009083331469066999
+            },
+            "body": {},
+            "response": {
+              "name": -0.03134607055013268
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.013032730957110236,
+              "featureName|path": -0.01487317164522777
+            },
+            "body": {},
+            "response": {
+              "name": -0.028140872729387298
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.02566975641937611,
+              "featureName|path": -0.014817056333958245
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.02544737292453893,
+              "featureName|path": -0.050884571338714386
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.009710009495339294
+            },
+            "body": {},
+            "response": {
+              "name": -0.013124173293014697,
+              "sourceFeatureName": -0.01904132077191513,
+              "requiredFeatureName": 0.10924578773212706,
+              "excludedFeatureName": -0.00879481712983143
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.013441786759139164
+            },
+            "body": {},
+            "response": {
+              "name": -0.012911211206481081,
+              "sourceFeatureName": -0.013213531370867315,
+              "excludedFeatureName": -0.015504604255360377,
+              "requiredFeatureName": -0.008744608469542035
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.053845179400863065
+            },
+            "body": {},
+            "response": {
+              "name": -0.01745524509963312,
+              "sourceFeatureName": -0.014019268793667015,
+              "excludedFeatureName": -0.01448796756296362
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.08655322799957024
+            },
+            "body": {},
+            "response": {
+              "name": -0.03409747881486116
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.012997228836317376
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.016668455752649254
+            },
+            "body": {},
+            "response": {
+              "name": -0.15656078774252608
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.0017966576567667886
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.01583982357573354,
+              "featureName|path": -0.013056087344089475
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.04388424953344386
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.047104706613800056
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.1620000914452197
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.018004976717343538
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "configurationName|path": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.14183751329110417
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.07468329301077282
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.07467461305845427
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "configurationName|path": -0.0733291274973425
+            },
+            "body": {},
+            "response": {
+              "name": -0.05983151918401439
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "configurationName|path": -0.08520206732269243
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "configurationName|path": -0.16643346371144924
+            },
+            "body": {},
+            "response": {
+              "name": -0.07323300752065004
+            }
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "configurationName|path": 0.044782340055519274
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "configurationName|path": -0.075244265838883
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "name": -0.07382244640171397
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": -0.07339766549476627
+            }
+          }
+        },
+        "featureName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.06062445005498666
+            },
+            "body": {},
+            "response": {
+              "name": -0.0618609840882905
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.026589419013418603,
+              "featureName|path": -0.016466193020294638
+            },
+            "body": {},
+            "response": {
+              "name": -0.017186817080405432
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.003094455189245513,
+              "featureName|path": -0.017321343361841997
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.0457096667789669,
+              "featureName|path": -0.016825803039697374
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.1371475476460205
+            },
+            "body": {},
+            "response": {
+              "name": -0.016447301255469747,
+              "sourceFeatureName": -0.046965821407668695,
+              "requiredFeatureName": -0.0224615818162037,
+              "excludedFeatureName": 0.10156142560189345
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.025268126812459712
+            },
+            "body": {},
+            "response": {
+              "name": -0.0396911489402009,
+              "sourceFeatureName": -0.01700473370357088,
+              "excludedFeatureName": -0.016570228966623454,
+              "requiredFeatureName": -0.01662892512302019
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.025290223474435995
+            },
+            "body": {},
+            "response": {
+              "name": -0.01711232102072671,
+              "sourceFeatureName": -0.02326024620499574,
+              "excludedFeatureName": -0.02147874448216003
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.01668675701619281
+            },
+            "body": {},
+            "response": {
+              "name": -0.016802837488656776
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.09766701065712106
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.01747355927357654
+            },
+            "body": {},
+            "response": {
+              "name": -0.01648010859029095
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.025143079056451703
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.01639545932477623,
+              "featureName|path": -0.016752251274798423
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": -0.01658977946024122
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.01662706361711057
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.016870506291870938
+            },
+            "body": {
+              "sourceFeature": -0.02047906679122624
+            },
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.018834546141263966
+            },
+            "body": {
+              "sourceFeature": -0.024659960413935967
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "getConfigurationActivedFeatures": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.1637487704166557
+            },
+            "body": {},
+            "response": {
+              "name": -0.20435345509536557
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.044489541779986666,
+              "featureName|path": 0.8940911550347285
+            },
+            "body": {},
+            "response": {
+              "name": 0.05358219394340303
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": -0.10389849091155812,
+              "featureName|path": -0.009493838115963705
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": -0.0894403671111795,
+              "featureName|path": 0.0766984324793628
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.12751620401565533
+            },
+            "body": {},
+            "response": {
+              "name": -0.19052581326819176,
+              "sourceFeatureName": -0.2169654119319693,
+              "requiredFeatureName": -0.16848343500373933,
+              "excludedFeatureName": -0.20196827989615146
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": -0.3457279255464008
+            },
+            "body": {},
+            "response": {
+              "name": -0.19221968196014094,
+              "sourceFeatureName": 0.02854974883743209,
+              "excludedFeatureName": -0.00843444586466653,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.20783865521256473
+            },
+            "body": {},
+            "response": {
+              "name": 0,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": -0.0200300616345777
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.10182549589803677
+            },
+            "body": {},
+            "response": {
+              "name": -0.15505423644615346
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": -0.12687870669340556
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.028041095039452447
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.13735349805848454
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.0911375638164898,
+              "featureName|path": -0.07260737264648191
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.09081254467019434,
+              "featureName|path": 0.0333988397224198
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.22399499884472948
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": -0.1466893891925042
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.15706149277728573
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "configurationName|path": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.15663388757179578
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.17422712755485117
+            }
+          },
+          "getProductByName": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.220857810266524
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "configurationName|path": -0.6442120793121637
+            },
+            "body": {},
+            "response": {
+              "name": -0.4705686163729713
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "configurationName|path": -0.1347359130933584
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "configurationName|path": -0.7051002545005686
+            },
+            "body": {},
+            "response": {
+              "name": -0.00843444586466653
+            }
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "configurationName|path": 0.9121386647832196
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "configurationName|path": -0.3401033275186554
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "name": -0.20506318856557337
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "name": -0.12186824309236824
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "deleteConstraint": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": -0.12042724857925616
+            },
+            "body": {},
+            "response": {
+              "name": 0.07061505618361537,
+              "id": 0.00010396480657740015
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.10966171064283334,
+              "featureName|path": 0.16076932929325452
+            },
+            "body": {},
+            "response": {
+              "name": 0.34284031529787296,
+              "description": 0
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 0.5215914795249422,
+              "featureName|path": 0.07011683215604095
+            },
+            "body": {
+              "description": 0.013955113498694521
+            },
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.28631589184884304,
+              "featureName|path": 0.26913239325175997
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": -0.1986838223424438
+            },
+            "body": {},
+            "response": {
+              "name": 0.2888460502273894,
+              "sourceFeatureName": 0.08255067354941838,
+              "requiredFeatureName": 0.27906684328793896,
+              "excludedFeatureName": -0.023916925279042545,
+              "id": -0.08404708019229472,
+              "features": 0.3971756005369059,
+              "constraints": -0.03209777883980926
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 1.227497886719306
+            },
+            "body": {},
+            "response": {
+              "name": 0.24161660111761238,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": 0.10737602536568715
+            },
+            "body": {},
+            "response": {
+              "name": 0.2359197401563826,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": 0.0741043725491771,
+              "configurationName|path": 0
+            },
+            "body": {},
+            "response": {
+              "name": 0.06737720456419538
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.421056981528532,
+              "configurationName|path": 0.07643121055894683
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.2883577591691484
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": 0.13075926046068567
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": -0.10694290419443143,
+              "featureName|path": 0.06262333682870712
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": -0.06452842938307307,
+              "featureName|path": 0.15228452456754057
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.06645950058770786
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.01620413720532559
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": -0.10597892114711699
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "constraintId|path": {
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.8925707299084903
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.7681129685496323
+            }
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.3201529989819644
+            },
+            "body": {},
+            "response": {
+              "id": 2.4751759866722325,
+              "sourceFeatureName": 0
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -1.0625079641216446
+            },
+            "body": {},
+            "response": {
+              "id": 0.876361458793231
+            }
+          },
+          "addProduct": {
+            "response": {
+              "id": 0.7673996342114708
+            },
+            "params": {
+              "productName|path": -0.8900364948293036
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "id": 0.3862418490232056
+            }
+          }
+        }
+      },
+      "body": {}
+    },
+    "addRequiresConstraintToProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.7707061271724156
+            },
+            "body": {},
+            "response": {
+              "name": 0.526713955873056
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.6286483090333363,
+              "featureName|path": 0.004834743514784856
+            },
+            "body": {},
+            "response": {
+              "name": -0.3482475938943746,
+              "id": -0.38526492507197735
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 1.1234783238107988,
+              "featureName|path": -0.1059538920554894
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.7174868660101466,
+              "featureName|path": 1.3778141703250941
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.23992801274969422
+            },
+            "body": {},
+            "response": {
+              "name": 0.1960978065854899,
+              "sourceFeatureName": -0.08824340597832822,
+              "requiredFeatureName": -0.836195415663466,
+              "excludedFeatureName": -0.4630040445462481
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 6.497794986172878
+            },
+            "body": {},
+            "response": {
+              "name": 1.7411481610715613,
+              "sourceFeatureName": 0.8208792256820392,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.19835845075098707
+            },
+            "body": {},
+            "response": {
+              "name": -0.1248658166860328,
+              "sourceFeatureName": -0.22623604023100924,
+              "excludedFeatureName": -0.183716157759363
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.5606050027480435,
+              "configurationName|path": 0.10337415052721219
+            },
+            "body": {},
+            "response": {
+              "name": -0.10925630617689215
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.5939443348581791
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": 0.1363800992634125
+            },
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -1.187307143539806
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.5141848986428116,
+              "featureName|path": 0.9051966824441071
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.37848561495904953,
+              "featureName|path": 0.7289904789650753
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.9287383590375633
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.5121963520363012
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {
+              "productName|path": 0.863556590370772
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "sourceFeature": {
+          "updateFeatureOfProduct": {
+            "params": {
+              "featureName|path": 0.17631963574667486
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "featureName|path": -0.0965769232892387
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "featureName|path": 0.2489886811146547
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "featureName|path": 0.795792008866965
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "featureName|path": -0.02929286623931049
+            },
+            "body": {},
+            "response": {}
+          },
+          "addExcludesConstraintToProduct": {
+            "params": {},
+            "body": {
+              "sourceFeature": 0.7355295159065525
+            },
+            "response": {}
+          },
+          "getProductByName": {
+            "response": {
+              "sourceFeatureName": 0.6820224554331071,
+              "requiredFeatureName": 0.4480456109152281,
+              "name": 0.4515539867184618,
+              "id": -0.011907271874992987,
+              "constraints": 0.3635152189183094
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.715076866653015
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "constraintId|path": 0.05197768981202827
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProductByName": {
+            "response": {
+              "sourceFeatureName": 0
+            }
+          },
+          "addProduct": {
+            "response": {
+              "sourceFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          }
+        },
+        "requiredFeature": {
+          "addExcludesConstraintToProduct": {
+            "params": {},
+            "body": {
+              "sourceFeature": 0.20569685978856425,
+              "excludedFeature": 0.7411763025362677
+            },
+            "response": {}
+          },
+          "getProductByName": {
+            "response": {
+              "requiredFeatureName": 0.5139048930540779,
+              "type": 1.4609466512718041,
+              "constraints": 0.919704570207603,
+              "features": 1.4145894708078048,
+              "excludedFeatureName": 0.4929954082170672
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.25605067022931854
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.3017935097751704
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "constraintId|path": -0.22302700895204453
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "response": {
+              "requiredFeatureName": 0
+            }
+          }
+        }
+      }
+    },
+    "addExcludesConstraintToProduct": {
+      "params": {
+        "productName|path": {
+          "getFeaturesForProduct": {
+            "params": {
+              "productName|path": 0.08733917545254882
+            },
+            "body": {},
+            "response": {
+              "name": -0.1913674888718657
+            }
+          },
+          "updateFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.2393364034637791,
+              "featureName|path": 0.4087305966754937
+            },
+            "body": {},
+            "response": {
+              "name": 0.17221831711067306
+            }
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "productName|path": 7.948175285219014,
+              "featureName|path": 1.869224894915912
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "productName|path": 0.08864871406239262,
+              "featureName|path": 0.7799424549947678
+            },
+            "body": {},
+            "response": {}
+          },
+          "getProductByName": {
+            "params": {
+              "productName|path": 0.33425378221789626
+            },
+            "body": {},
+            "response": {
+              "name": 0.21462176350577353,
+              "sourceFeatureName": -0.4442539719374976,
+              "requiredFeatureName": 0.058630215277968606,
+              "excludedFeatureName": -0.4524356655801954,
+              "description": -0.13636073449273584,
+              "id": -0.31774334658400694
+            }
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0.5478572026478492
+            },
+            "body": {},
+            "response": {
+              "name": 0.29740620961716013,
+              "sourceFeatureName": 0,
+              "excludedFeatureName": 0,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "params": {
+              "productName|path": -0.27889092493277073
+            },
+            "body": {},
+            "response": {
+              "name": 0.0427591685815651,
+              "sourceFeatureName": -0.21686289994017136,
+              "excludedFeatureName": 0
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": -0.19863143096158933
+            },
+            "body": {},
+            "response": {
+              "name": -0.37458972407570057
+            }
+          },
+          "addConfiguration": {
+            "params": {
+              "productName|path": 0.08609514966932053,
+              "configurationName|path": -0.5555084419074483
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConfiguration": {
+            "params": {
+              "productName|path": -0.006258393216089425
+            },
+            "body": {},
+            "response": {
+              "name": -0.18101910243618474
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.9989674820660505
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "productName|path": 0.5106648535855154,
+              "featureName|path": 0.472030543357456
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "productName|path": 0.25428217959793714,
+              "featureName|path": 0.05733825881709009
+            },
+            "body": {},
+            "response": {}
+          },
+          "getConfigurationActivedFeatures": {
+            "params": {
+              "productName|path": 0.9138684369870028
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteConstraint": {
+            "params": {
+              "productName|path": -0.6850365941598315
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {
+              "productName|path": 0.7312442698759875
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "sourceFeature": {
+          "updateFeatureOfProduct": {
+            "params": {
+              "featureName|path": 0.47463363348499077
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToProduct": {
+            "params": {
+              "featureName|path": 0.28577746429096806
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeatureOfProduct": {
+            "params": {
+              "featureName|path": 0.3121555524552534
+            },
+            "body": {},
+            "response": {}
+          },
+          "addFeatureToConfiguration": {
+            "params": {
+              "featureName|path": -0.14733771617220917
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteFeature": {
+            "params": {
+              "featureName|path": -0.25679277775665327
+            },
+            "body": {},
+            "response": {}
+          },
+          "addRequiresConstraintToProduct": {
+            "params": {},
+            "body": {
+              "sourceFeature": 0.09182521864027038,
+              "requiredFeature": 0.9056420592122452
+            },
+            "response": {}
+          },
+          "getProductByName": {
+            "response": {
+              "sourceFeatureName": 0.24276991251689856,
+              "requiredFeatureName": -0.18666360688445244,
+              "id": 0.39290480340173156
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": 0.12161157415396125
+            },
+            "body": {},
+            "response": {}
+          },
+          "addProduct": {
+            "params": {
+              "productName|path": 0
+            },
+            "body": {},
+            "response": {
+              "sourceFeatureName": -0.17700414915929522,
+              "requiredFeatureName": 0
+            }
+          },
+          "deleteProductByName": {
+            "response": {
+              "sourceFeatureName": 0.22782149998943027
+            }
+          }
+        },
+        "excludedFeature": {
+          "addRequiresConstraintToProduct": {
+            "params": {},
+            "body": {
+              "requiredFeature": 0.8052085221265559
+            },
+            "response": {}
+          },
+          "getProductByName": {
+            "response": {
+              "excludedFeatureName": 0.7298941112518847,
+              "id": 0.08261028771094062,
+              "constraints": 2.2402217482627793
+            }
+          },
+          "getConfigurationWithNameForProduct": {
+            "params": {
+              "productName|path": 0.2522917076526156
+            },
+            "body": {},
+            "response": {
+              "id": 0.3707674920842205
+            }
+          },
+          "getFeaturesForProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.4335367908357821
+            }
+          },
+          "getConfigurationsForProduct": {
+            "params": {
+              "productName|path": -0.3318552005942481
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProductByName": {
+            "response": {
+              "excludedFeatureName": 0
+            }
+          },
+          "addProduct": {
+            "response": {
+              "excludedFeatureName": 0.16131026048311237
+            }
+          }
+        }
+      }
+    }
+  }
+}

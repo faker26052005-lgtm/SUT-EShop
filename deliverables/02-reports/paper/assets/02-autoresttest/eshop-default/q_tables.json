@@ -1,0 +1,7473 @@
+{
+  "OPERATION AGENT": {
+    "registerUser": 7.84704777929381,
+    "post_api_login": 4.975433041129044,
+    "post_api_forgot_password": 10.17699285988345,
+    "post_api_reset_password": 8.998592224887764,
+    "get_api_users_me": 3.816410472256572,
+    "put_api_users_me": 3.9350440061401883,
+    "listProducts": 7.2782623785899565,
+    "createProduct": 7.868536371276421,
+    "getProductById": 5.951800510261309,
+    "updateProduct": 8.329630105767238,
+    "deleteProduct": 6.367140108929935,
+    "listCategories": 6.667280424029931,
+    "createCategory": 4.663611593453641,
+    "updateCategory": 4.989905694302215,
+    "deleteCategory": 5.138337134513992,
+    "get_api_cart": 4.666572650856814,
+    "post_api_cart": 5.3480126578010845,
+    "checkout": 3.7930706866384227,
+    "get_api_orders_my_orders": 3.909054698807009,
+    "getOrderById": 8.735430221575239,
+    "cancelOrder": 4.894037672801312,
+    "post_api_apply_coupon": 7.57274269019078,
+    "post_api_coupon_usage": 3.9001635083112403,
+    "get_api_coupons": 5.023363982552601,
+    "get_api_admin_users": 4.565688441154437,
+    "adminDeleteUser": 3.982938257989841,
+    "get_api_admin_orders": 5.081889774394941,
+    "adminUpdateOrderStatus": 4.885712581615227,
+    "post_api_admin_import_products": 4.354330670754079,
+    "adminCreateCoupon": 5.159740402012261,
+    "adminDeleteCoupon": 4.87189385567975
+  },
+  "HEADER AGENT": "Disabled",
+  "PARAMETER AGENT": {
+    "registerUser": {
+      "params": {
+        "()": 1.4989436220909154,
+        "None": 1.3410857622773895
+      },
+      "body": {
+        "application/json": 2.4541652927141393,
+        "None": 0.38586409165416535
+      }
+    },
+    "post_api_login": {
+      "params": {
+        "()": -0.419378040149376,
+        "None": -0.38028409625475745
+      },
+      "body": {
+        "application/json": -0.36972409547888,
+        "None": -0.42993804092525345
+      }
+    },
+    "post_api_forgot_password": {
+      "params": {
+        "()": 2.975383493864745,
+        "None": 2.660970256904316
+      },
+      "body": {
+        "application/json": 3.4451075450168656,
+        "None": 2.1912462057521966
+      }
+    },
+    "post_api_reset_password": {
+      "params": {
+        "()": -0.652640485428766,
+        "None": -0.4902870372306849
+      },
+      "body": {
+        "application/json": -0.5602462885812176,
+        "None": -0.5826812340782332
+      }
+    },
+    "get_api_users_me": {
+      "params": {
+        "()": -0.6757346161667892,
+        "None": -0.43874265459942946
+      },
+      "body": {
+        "None": -1.1144772707662187
+      }
+    },
+    "put_api_users_me": {
+      "params": {
+        "()": -0.5974031829487063,
+        "None": -0.6681511591173218
+      },
+      "body": {
+        "application/json": -0.5674285273844349,
+        "None": -0.6981258146815932
+      }
+    },
+    "listProducts": {
+      "params": {
+        "()": 1.569535715955887,
+        "(('search', 'query'),)": 2.537196424279559,
+        "None": 1.8273302543831516
+      },
+      "body": {
+        "None": 5.934062394618597
+      }
+    },
+    "createProduct": {
+      "params": {
+        "()": 1.7405605605239227,
+        "None": 2.4149918008421123
+      },
+      "body": {
+        "application/json": 3.3100508158168105,
+        "None": 0.8455015455492244
+      }
+    },
+    "getProductById": {
+      "params": {
+        "(('id', 'path'),)": 2.6180405694071327,
+        "None": 1.7848310390319555
+      },
+      "body": {
+        "None": 4.402871608439088
+      }
+    },
+    "updateProduct": {
+      "params": {
+        "(('id', 'path'),)": 1.7975950336739077,
+        "None": 0.9019701266081959
+      },
+      "body": {
+        "application/json": 2.3329527242842274,
+        "None": 0.36661243599787563
+      }
+    },
+    "deleteProduct": {
+      "params": {
+        "(('id', 'path'),)": 2.2590498685702878,
+        "None": 2.234655466300603
+      },
+      "body": {
+        "None": 4.4937053348708895
+      }
+    },
+    "listCategories": {
+      "params": {
+        "()": 2.45653649405693,
+        "None": 2.265332231376517
+      },
+      "body": {
+        "None": 4.721868725433447
+      }
+    },
+    "createCategory": {
+      "params": {
+        "()": -0.6483346392605691,
+        "None": -0.7935340925434288
+      },
+      "body": {
+        "application/json": -0.5869381387621101,
+        "None": -0.8549305930418877
+      }
+    },
+    "updateCategory": {
+      "params": {
+        "(('id', 'path'),)": -0.9585523759564151,
+        "None": -0.8203715847616333
+      },
+      "body": {
+        "application/json": -0.8405562271335623,
+        "None": -0.938367733584486
+      }
+    },
+    "deleteCategory": {
+      "params": {
+        "(('id', 'path'),)": -0.7849586524905707,
+        "None": -0.9059540075350236
+      },
+      "body": {
+        "None": -1.6909126600255948
+      }
+    },
+    "get_api_cart": {
+      "params": {
+        "()": -0.7420750931920995,
+        "None": -0.7105304154405082
+      },
+      "body": {
+        "None": -1.4526055086326077
+      }
+    },
+    "post_api_cart": {
+      "params": {
+        "()": -0.956263677128826,
+        "None": -0.9013428722011946
+      },
+      "body": {
+        "application/json": -0.767934067338669,
+        "None": -1.0896724819913515
+      }
+    },
+    "checkout": {
+      "params": {
+        "()": -0.7133194621305523,
+        "None": -0.36103594765251185
+      },
+      "body": {
+        "application/json": -0.6373934634055527,
+        "None": -0.43696194637751135
+      }
+    },
+    "get_api_orders_my_orders": {
+      "params": {
+        "()": -0.5219182158191077,
+        "None": -0.6203825310296901
+      },
+      "body": {
+        "None": -1.1423007468487978
+      }
+    },
+    "getOrderById": {
+      "params": {
+        "(('id', 'path'),)": -0.9557145948660724,
+        "None": -0.8752186300386995
+      },
+      "body": {
+        "None": -1.8309332249047718
+      }
+    },
+    "cancelOrder": {
+      "params": {
+        "(('id', 'path'),)": -0.862520090665048,
+        "None": -0.9378680484295047
+      },
+      "body": {
+        "None": -1.8003881390945526
+      }
+    },
+    "post_api_apply_coupon": {
+      "params": {
+        "()": -0.4321760254915054,
+        "None": -0.7024138948681085
+      },
+      "body": {
+        "application/json": -0.3508436906192282,
+        "None": -0.7837462297403857
+      }
+    },
+    "post_api_coupon_usage": {
+      "params": {
+        "()": -0.5317698176696642,
+        "None": -0.5314122380481763
+      },
+      "body": {
+        "application/json": -0.34325670795468965,
+        "None": -0.7199253477631511
+      }
+    },
+    "get_api_coupons": {
+      "params": {
+        "()": -1.021491541468614,
+        "None": -0.7306099406151971
+      },
+      "body": {
+        "None": -1.7521014820838112
+      }
+    },
+    "get_api_admin_users": {
+      "params": {
+        "()": -0.7202927403675006,
+        "None": -0.5698185492187103
+      },
+      "body": {
+        "None": -1.290111289586211
+      }
+    },
+    "adminDeleteUser": {
+      "params": {
+        "(('id', 'path'),)": -0.5092271673268203,
+        "None": -0.8372676950143823
+      },
+      "body": {
+        "None": -1.3464948623412025
+      }
+    },
+    "get_api_admin_orders": {
+      "params": {
+        "()": -0.9469926977735811,
+        "None": -0.9606666290742277
+      },
+      "body": {
+        "None": -1.9076593268478088
+      }
+    },
+    "adminUpdateOrderStatus": {
+      "params": {
+        "(('id', 'path'),)": -0.6135019879114378,
+        "None": -0.7405530082874303
+      },
+      "body": {
+        "application/json": -0.7604233141178165,
+        "None": -0.5936316820810517
+      }
+    },
+    "post_api_admin_import_products": {
+      "params": {
+        "()": -0.6572917486829764,
+        "None": -0.3317424981783841
+      },
+      "body": {
+        "application/json": -0.6298998728780442,
+        "None": -0.35913437398331644
+      }
+    },
+    "adminCreateCoupon": {
+      "params": {
+        "()": -0.943192207693924,
+        "None": -1.1444514919915618
+      },
+      "body": {
+        "application/json": -1.0997646723255627,
+        "None": -0.9878790273599228
+      }
+    },
+    "adminDeleteCoupon": {
+      "params": {
+        "(('id', 'path'),)": -0.8651819984984577,
+        "None": -0.7448180472591547
+      },
+      "body": {
+        "None": -1.6100000457576125
+      }
+    }
+  },
+  "VALUE AGENT": {
+    "registerUser": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "name": "Tr\u1ea7n Th\u1ecb B",
+              "email": "tranthib@example.com",
+              "password": "Password123#"
+            },
+            0.21200000000000002
+          ],
+          [
+            {
+              "name": "L\u00ea V\u0103n C",
+              "email": "levanc@example.com",
+              "password": "StrongPassword!99"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Ph\u1ea1m Th\u1ecb D",
+              "email": "phamthid@example.com",
+              "password": "MySecretPassword1"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Ho\u00e0ng V\u0103n E",
+              "email": "hoangvane@example.com",
+              "password": "PasswordABC_123"
+            },
+            0
+          ],
+          [
+            {
+              "name": "V\u0169 Th\u1ecb F",
+              "email": "vuthif@example.com",
+              "password": "SecureLogin2023!"
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u0110\u1eb7ng V\u0103n G",
+              "email": "dangvang@example.com",
+              "password": "AnotherPassword789"
+            },
+            0
+          ],
+          [
+            {
+              "name": "B\u00f9i Th\u1ecb H",
+              "email": "buithih@example.com",
+              "password": "ComplexPassword#456"
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u0110\u1ed7 V\u0103n I",
+              "email": "dovani@example.com",
+              "password": "GoodPassword321$"
+            },
+            0.25462766272000004
+          ],
+          [
+            {
+              "name": "H\u1ed3 Th\u1ecb K",
+              "email": "hothik@example.com",
+              "password": "UserPass987^"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Ng\u00f4 V\u0103n L",
+              "email": "ngovanl@example.com",
+              "password": "TestPassword555*"
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "post_api_login": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "email": "admin@example.com",
+              "password": "Password123"
+            },
+            0
+          ],
+          [
+            {
+              "email": "test.user@domain.org",
+              "password": "StrongPassword!2023"
+            },
+            -0.05621464933487999
+          ],
+          [
+            {
+              "email": "john.doe@company.net",
+              "password": "MySecretPassword#1"
+            },
+            0
+          ],
+          [
+            {
+              "email": "support@service.io",
+              "password": "SupportPassword99"
+            },
+            0
+          ],
+          [
+            {
+              "email": "sales@business.com",
+              "password": "SalesSecure2024!"
+            },
+            0
+          ],
+          [
+            {
+              "email": "developer@tech.co",
+              "password": "DevPassword#789"
+            },
+            0
+          ],
+          [
+            {
+              "email": "info@website.org",
+              "password": "InfoPassword456"
+            },
+            -0.1
+          ],
+          [
+            {
+              "email": "contact@startup.ai",
+              "password": "StartupAI!2024"
+            },
+            -0.034739591999999986
+          ],
+          [
+            {
+              "email": "manager@enterprise.net",
+              "password": "ManagerPass123$"
+            },
+            0
+          ],
+          [
+            {
+              "email": "user.name@mailprovider.com",
+              "password": "UserPass@2024"
+            },
+            -0.053200000000000004
+          ]
+        ]
+      }
+    },
+    "post_api_forgot_password": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "email": "user1@example.com"
+            },
+            -0.0762481987826261
+          ],
+          [
+            {
+              "email": "john.doe@gmail.com"
+            },
+            -0.17088112389562343
+          ],
+          [
+            {
+              "email": "contact@company.org"
+            },
+            -0.1392614838784322
+          ],
+          [
+            {
+              "email": "alice.smith@yahoo.com"
+            },
+            -0.19569417264842928
+          ],
+          [
+            {
+              "email": "info@domain.net"
+            },
+            0
+          ],
+          [
+            {
+              "email": "test.account@outlook.com"
+            },
+            -0.26178240540630004
+          ],
+          [
+            {
+              "email": "admin@enterprise.co"
+            },
+            -0.1542958615900685
+          ],
+          [
+            {
+              "email": "sarah_conner@sky.net"
+            },
+            -0.0660735533393424
+          ],
+          [
+            {
+              "email": "david.beckham@soccer.com"
+            },
+            -0.10676841905872365
+          ],
+          [
+            {
+              "email": "emily.bronthe@library.org"
+            },
+            -0.24246001271780931
+          ]
+        ]
+      }
+    },
+    "post_api_reset_password": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "email": "nguyen.van.a@example.com",
+              "resetToken": "abc123token",
+              "newPassword": "SecurePassword1!"
+            },
+            -0.07172991625775405
+          ],
+          [
+            {
+              "email": "tran.thi.b@example.com",
+              "resetToken": "xyz987token",
+              "newPassword": "NewPassword2@"
+            },
+            0
+          ],
+          [
+            {
+              "email": "le.van.c@example.com",
+              "resetToken": "token456def",
+              "newPassword": "StrongPassword3#"
+            },
+            0
+          ],
+          [
+            {
+              "email": "pham.thi.d@example.com",
+              "resetToken": "token789ghi",
+              "newPassword": "Password4$"
+            },
+            0
+          ],
+          [
+            {
+              "email": "hoang.van.e@example.com",
+              "resetToken": "reset111abc",
+              "newPassword": "Password5%"
+            },
+            0
+          ],
+          [
+            {
+              "email": "vu.thi.f@example.com",
+              "resetToken": "reset222xyz",
+              "newPassword": "Password6^"
+            },
+            0
+          ],
+          [
+            {
+              "email": "bui.van.g@example.com",
+              "resetToken": "token333jkl",
+              "newPassword": "Password7&"
+            },
+            -0.04982031379958161
+          ],
+          [
+            {
+              "email": "dang.thi.h@example.com",
+              "resetToken": "token444mno",
+              "newPassword": "Password8*"
+            },
+            0
+          ],
+          [
+            {
+              "email": "ngo.van.i@example.com",
+              "resetToken": "token555pqr",
+              "newPassword": "Password9("
+            },
+            0
+          ],
+          [
+            {
+              "email": "do.thi.k@example.com",
+              "resetToken": "token666stu",
+              "newPassword": "Password10)"
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "get_api_users_me": {
+      "params": {},
+      "body": {}
+    },
+    "get_api_admin_users": {
+      "params": {},
+      "body": {}
+    },
+    "put_api_users_me": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "name": "Nguy\u1ec5n V\u0103n A",
+              "shipping_address": "123 \u0110\u01b0\u1eddng Nguy\u1ec5n Hu\u1ec7, Qu\u1eadn 1, TP. H\u1ed3 Ch\u00ed Minh",
+              "phone": "0901234567"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Tr\u1ea7n Th\u1ecb B",
+              "shipping_address": "456 \u0110\u01b0\u1eddng L\u00ea L\u1ee3i, Qu\u1eadn H\u1ea3i Ch\u00e2u, \u0110\u00e0 N\u1eb5ng",
+              "phone": "0912345678"
+            },
+            0
+          ],
+          [
+            {
+              "name": "L\u00ea V\u0103n C",
+              "shipping_address": "789 \u0110\u01b0\u1eddng \u0110i\u1ec7n Bi\u00ean Ph\u1ee7, Qu\u1eadn B\u00ecnh Th\u1ea1nh, TP. H\u1ed3 Ch\u00ed Minh",
+              "phone": "0987654321"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Ph\u1ea1m Th\u1ecb D",
+              "shipping_address": "12 \u0110\u01b0\u1eddng Tr\u1ea7n H\u01b0ng \u0110\u1ea1o, Qu\u1eadn Ho\u00e0n Ki\u1ebfm, H\u00e0 N\u1ed9i",
+              "phone": "0933333333"
+            },
+            -0.05866169976999998
+          ],
+          [
+            {
+              "name": "Ho\u00e0ng V\u0103n E",
+              "shipping_address": "88 \u0110\u01b0\u1eddng C\u00e1ch M\u1ea1ng Th\u00e1ng T\u00e1m, Qu\u1eadn 3, TP. H\u1ed3 Ch\u00ed Minh",
+              "phone": "0977777777"
+            },
+            0
+          ],
+          [
+            {
+              "name": "V\u0169 Th\u1ecb F",
+              "shipping_address": "34 \u0110\u01b0\u1eddng Nguy\u1ec5n V\u0103n Linh, Qu\u1eadn Thanh Kh\u00ea, \u0110\u00e0 N\u1eb5ng",
+              "phone": "0966666666"
+            },
+            -0.16228810000000002
+          ],
+          [
+            {
+              "name": "\u0110\u1eb7ng V\u0103n G",
+              "shipping_address": "56 \u0110\u01b0\u1eddng L\u00e1ng, Qu\u1eadn \u0110\u1ed1ng \u0110a, H\u00e0 N\u1ed9i",
+              "phone": "0955555555"
+            },
+            -0.04666002519999999
+          ],
+          [
+            {
+              "name": "B\u00f9i Th\u1ecb H",
+              "shipping_address": "90 \u0110\u01b0\u1eddng Phan Chu Trinh, Qu\u1eadn H\u1ea3i Ch\u00e2u, \u0110\u00e0 N\u1eb5ng",
+              "phone": "0944444444"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Ng\u00f4 V\u0103n I",
+              "shipping_address": "101 \u0110\u01b0\u1eddng Ho\u00e0ng V\u0103n Th\u1ee5, Qu\u1eadn Ph\u00fa Nhu\u1eadn, TP. H\u1ed3 Ch\u00ed Minh",
+              "phone": "0922222222"
+            },
+            0
+          ],
+          [
+            {
+              "name": "D\u01b0\u01a1ng Th\u1ecb K",
+              "shipping_address": "202 \u0110\u01b0\u1eddng C\u1ea7u Gi\u1ea5y, Qu\u1eadn C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i",
+              "phone": "0911111111"
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "listProducts": {
+      "params": {
+        "search|query": [
+          [
+            "iPhone",
+            0
+          ],
+          [
+            "Samsung",
+            0
+          ],
+          [
+            "MacBook",
+            0
+          ],
+          [
+            "iPad",
+            0.29855793805379455
+          ],
+          [
+            "AirPods",
+            0
+          ],
+          [
+            "Apple Watch",
+            0
+          ],
+          [
+            "Sony",
+            0
+          ],
+          [
+            "Dell",
+            0.30779168871525253
+          ],
+          [
+            "Xiaomi",
+            0
+          ],
+          [
+            "Oppo",
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "get_api_admin_orders": {
+      "params": {},
+      "body": {}
+    },
+    "createProduct": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "name": "\u00c1o s\u01a1 mi nam c\u00f4ng s\u1edf",
+              "price": 250000,
+              "description": "\u00c1o s\u01a1 mi nam ch\u1ea5t li\u1ec7u cotton cao c\u1ea5p, tho\u00e1ng m\u00e1t, thi\u1ebft k\u1ebf l\u1ecbch l\u00e3m.",
+              "imageUrl": "https://example.com/images/ao-so-mi-nam.jpg",
+              "category_id": 1
+            },
+            0
+          ],
+          [
+            {
+              "name": "Qu\u1ea7n t\u00e2y nam thanh l\u1ecbch",
+              "price": 350000,
+              "description": "Qu\u1ea7n \u00e2u nam form \u0111\u1ee9ng, v\u1ea3i co gi\u00e3n nh\u1eb9, m\u1eb7c tho\u1ea3i m\u00e1i c\u1ea3 ng\u00e0y.",
+              "imageUrl": "https://example.com/images/quan-tay-nam.jpg",
+              "category_id": 1
+            },
+            0.6444672037681882
+          ],
+          [
+            {
+              "name": "Gi\u00e0y th\u1ec3 thao nam n\u0103ng \u0111\u1ed9ng",
+              "price": 650000,
+              "description": "Gi\u00e0y sneaker nam si\u00eau nh\u1eb9, \u0111\u1ebf \u00eam ch\u00e2n, ph\u00f9 h\u1ee3p ch\u1ea1y b\u1ed9 v\u00e0 \u0111i ch\u01a1i.",
+              "imageUrl": "https://example.com/images/giay-the-thao.jpg",
+              "category_id": 2
+            },
+            0
+          ],
+          [
+            {
+              "name": "T\u00fai x\u00e1ch da nam cao c\u1ea5p",
+              "price": 1200000,
+              "description": "T\u00fai \u0111\u1ef1ng laptop v\u00e0 t\u00e0i li\u1ec7u ch\u1ea5t li\u1ec7u da b\u00f2 th\u1eadt 100%.",
+              "imageUrl": "https://example.com/images/tui-xach-da.jpg",
+              "category_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u00c1o kho\u00e1c gi\u00f3 th\u1ec3 thao",
+              "price": 450000,
+              "description": "\u00c1o kho\u00e1c ch\u1ed1ng n\u01b0\u1edbc nh\u1eb9, c\u1ea3n gi\u00f3 t\u1ed1t cho m\u00f9a \u0111\u00f4ng.",
+              "imageUrl": "https://example.com/images/ao-khoac-gio.jpg",
+              "category_id": 1
+            },
+            0
+          ],
+          [
+            {
+              "name": "V\u00ed da nam g\u1ea5p g\u1ecdn",
+              "price": 200000,
+              "description": "V\u00ed da b\u00f2 nh\u1ecf g\u1ecdn, nhi\u1ec1u ng\u0103n \u0111\u1ef1ng th\u1ebb v\u00e0 ti\u1ec1n m\u1eb7t.",
+              "imageUrl": "https://example.com/images/vi-da-nam.jpg",
+              "category_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "name": "M\u0169 l\u01b0\u1ee1i trai th\u1eddi trang",
+              "price": 120000,
+              "description": "M\u0169 cotton tho\u00e1ng kh\u00ed, th\u00eau logo phong c\u00e1ch \u0111\u01b0\u1eddng ph\u1ed1.",
+              "imageUrl": "https://example.com/images/mu-luoi-trai.jpg",
+              "category_id": 4
+            },
+            0
+          ],
+          [
+            {
+              "name": "Th\u1eaft l\u01b0ng da nam",
+              "price": 300000,
+              "description": "D\u00e2y l\u01b0ng nam kh\u00f3a t\u1ef1 \u0111\u1ed9ng h\u1ee3p kim ch\u1ed1ng g\u1ec9.",
+              "imageUrl": "https://example.com/images/that-lung-da.jpg",
+              "category_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u00c1o thun polo nam",
+              "price": 220000,
+              "description": "\u00c1o ph\u00f4ng c\u1ed5 b\u1ebb ch\u1ea5t li\u1ec7u c\u00e1 b\u1ea5u m\u1ec1m m\u1ecbn, th\u1ea5m h\u00fat m\u1ed3 h\u00f4i t\u1ed1t.",
+              "imageUrl": "https://example.com/images/ao-thun-polo.jpg",
+              "category_id": 1
+            },
+            0
+          ],
+          [
+            {
+              "name": "Balo \u0111\u1ef1ng laptop 15.6 inch",
+              "price": 550000,
+              "description": "Balo ch\u1ed1ng s\u1ed1c nhi\u1ec1u ng\u0103n ti\u1ec7n l\u1ee3i cho d\u00e2n v\u0103n ph\u00f2ng v\u00e0 h\u1ecdc sinh.",
+              "imageUrl": "https://example.com/images/balo-laptop.jpg",
+              "category_id": 3
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "getProductById": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            0.5043192679011443
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            10,
+            0.2777446842772431
+          ],
+          [
+            101,
+            0
+          ],
+          [
+            250,
+            0
+          ],
+          [
+            500,
+            0
+          ],
+          [
+            1024,
+            0
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            5000,
+            0
+          ],
+          [
+            9999,
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "updateProduct": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            -0.09000000000000001
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            42,
+            0
+          ],
+          [
+            55,
+            0.2785417029891417
+          ],
+          [
+            100,
+            0
+          ],
+          [
+            250,
+            0
+          ],
+          [
+            500,
+            0
+          ],
+          [
+            999,
+            0
+          ],
+          [
+            1024,
+            0
+          ]
+        ]
+      },
+      "body": {
+        "application/json": [
+          [
+            {
+              "name": "\u00c1o s\u01a1 mi nam c\u00f4ng s\u1edf cao c\u1ea5p",
+              "price": 350000,
+              "description": "\u00c1o s\u01a1 mi nam ch\u1ea5t li\u1ec7u cotton m\u1ec1m m\u1ecbn, \u00edt nh\u0103n, thi\u1ebft k\u1ebf l\u1ecbch l\u00e3m ph\u00f9 h\u1ee3p cho m\u00f4i tr\u01b0\u1eddng c\u00f4ng s\u1edf.",
+              "imageUrl": "https://example.com/images/ao-so-mi-nam.jpg",
+              "category_id": 1
+            },
+            0
+          ],
+          [
+            {
+              "name": "Qu\u1ea7n t\u00e2y nam thanh l\u1ecbch",
+              "price": 450000,
+              "description": "Qu\u1ea7n t\u00e2y nam form d\u00e1ng su\u00f4ng, v\u1ea3i co gi\u00e3n nh\u1eb9, m\u1eb7c tho\u1ea3i m\u00e1i c\u1ea3 ng\u00e0y d\u00e0i.",
+              "imageUrl": "https://example.com/images/quan-tay-nam.jpg",
+              "category_id": 1
+            },
+            0
+          ],
+          [
+            {
+              "name": "Gi\u00e0y t\u00e2y da th\u1eadt",
+              "price": 1200000,
+              "description": "Gi\u00e0y t\u00e2y nam l\u00e0m t\u1eeb da b\u00f2 th\u1eadt 100%, \u0111\u1ebf cao su ch\u1ed1ng tr\u01b0\u1ee3t.",
+              "imageUrl": "https://example.com/images/giay-tay-da.jpg",
+              "category_id": 2
+            },
+            0
+          ],
+          [
+            {
+              "name": "T\u00fai x\u00e1ch da nam",
+              "price": 850000,
+              "description": "T\u00fai x\u00e1ch c\u00f4ng s\u1edf \u0111\u1ef1ng v\u1eeba laptop 14 inch, ch\u1ea5t li\u1ec7u da t\u1ed5ng h\u1ee3p cao c\u1ea5p.",
+              "imageUrl": "https://example.com/images/tui-xach-da.jpg",
+              "category_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "name": "Th\u1eaft l\u01b0ng da nam",
+              "price": 250000,
+              "description": "Th\u1eaft l\u01b0ng da nam kh\u00f3a t\u1ef1 \u0111\u1ed9ng sang tr\u1ecdng, b\u1ec1n b\u1ec9 theo th\u1eddi gian.",
+              "imageUrl": "https://example.com/images/that-lung-da.jpg",
+              "category_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u00c1o kho\u00e1c gi\u00f3 th\u1ec3 thao",
+              "price": 500000,
+              "description": "\u00c1o kho\u00e1c gi\u00f3 ch\u1ed1ng n\u01b0\u1edbc nh\u1eb9, th\u00edch h\u1ee3p m\u1eb7c khi \u0111i xe m\u00e1y ho\u1eb7c t\u1eadp th\u1ec3 d\u1ee5c ngo\u00e0i tr\u1eddi.",
+              "imageUrl": "https://example.com/images/ao-khoac-gio.jpg",
+              "category_id": 4
+            },
+            0
+          ],
+          [
+            {
+              "name": "Qu\u1ea7n short nam casual",
+              "price": 200000,
+              "description": "Qu\u1ea7n short kaki n\u0103ng \u0111\u1ed9ng, tr\u1ebb trung cho nh\u1eefng bu\u1ed5i d\u1ea1o ph\u1ed1 cu\u1ed1i tu\u1ea7n.",
+              "imageUrl": "https://example.com/images/quan-short-nam.jpg",
+              "category_id": 4
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u00c1o thun polo nam",
+              "price": 300000,
+              "description": "\u00c1o thun polo c\u00e1 s\u1ea5u tho\u00e1ng m\u00e1t, th\u1ea5m m\u1ed3 h\u00f4i t\u1ed1t.",
+              "imageUrl": "https://example.com/images/ao-thun-polo.jpg",
+              "category_id": 1
+            },
+            0
+          ],
+          [
+            {
+              "name": "V\u00ed da nam g\u1ea5p g\u1ecdn",
+              "price": 350000,
+              "description": "V\u00ed da b\u00f2 thi\u1ebft k\u1ebf nh\u1ecf g\u1ecdn, nhi\u1ec1u ng\u0103n \u0111\u1ef1ng th\u1ebb ti\u1ec7n l\u1ee3i.",
+              "imageUrl": "https://example.com/images/vi-da-nam.jpg",
+              "category_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "name": "M\u0169 l\u01b0\u1ee1i trai th\u1ec3 thao",
+              "price": 150000,
+              "description": "M\u0169 l\u01b0\u1ee1i trai phong c\u00e1ch th\u1ec3 thao, d\u1ec5 d\u00e0ng \u0111i\u1ec1u ch\u1ec9nh k\u00edch th\u01b0\u1edbc ph\u00eda sau.",
+              "imageUrl": "https://example.com/images/mu-luoi-trai.jpg",
+              "category_id": 5
+            },
+            0.2785417029891417
+          ]
+        ]
+      }
+    },
+    "deleteProduct": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0.20884000000000003
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            100,
+            0
+          ],
+          [
+            250,
+            0
+          ],
+          [
+            500,
+            0
+          ],
+          [
+            1024,
+            0
+          ],
+          [
+            2048,
+            0.3770819737068766
+          ],
+          [
+            5000,
+            0
+          ],
+          [
+            9999,
+            0.35847363179894026
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "listCategories": {
+      "params": {},
+      "body": {}
+    },
+    "createCategory": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "name": "\u0110i\u1ec7n tho\u1ea1i th\u00f4ng minh"
+            },
+            0
+          ],
+          [
+            {
+              "name": "M\u00e1y t\u00ednh x\u00e1ch tay"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Thi\u1ebft b\u1ecb \u00e2m thanh"
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u0110\u1ed3ng h\u1ed3 th\u00f4ng minh"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Thi\u1ebft b\u1ecb gia d\u1ee5ng"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Ph\u1ee5 ki\u1ec7n m\u00e1y t\u00ednh"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Thi\u1ebft b\u1ecb m\u1ea1ng"
+            },
+            -0.07415212669171012
+          ],
+          [
+            {
+              "name": "M\u00e1y \u1ea3nh v\u00e0 quay phim"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Thi\u1ebft b\u1ecb ch\u01a1i game"
+            },
+            0
+          ],
+          [
+            {
+              "name": "Thi\u1ebft b\u1ecb nh\u00e0 th\u00f4ng minh"
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "updateCategory": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -0.059574578112213256
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            -0.0845899019740688
+          ],
+          [
+            5,
+            -0.1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      "body": {
+        "application/json": [
+          [
+            {
+              "name": "\u0111i\u1ec7n tho\u1ea1i"
+            },
+            0
+          ],
+          [
+            {
+              "name": "m\u00e1y t\u00ednh x\u00e1ch tay"
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u0111\u1ed3 gia d\u1ee5ng"
+            },
+            0
+          ],
+          [
+            {
+              "name": "th\u1eddi trang nam"
+            },
+            -0.080934882128
+          ],
+          [
+            {
+              "name": "th\u1eddi trang n\u1eef"
+            },
+            0
+          ],
+          [
+            {
+              "name": "m\u1ef1c in v\u00e0 thi\u1ebft b\u1ecb v\u0103n ph\u00f2ng"
+            },
+            -0.15810773547156365
+          ],
+          [
+            {
+              "name": "s\u00e1ch v\u00e0 v\u0103n ph\u00f2ng ph\u1ea9m"
+            },
+            0
+          ],
+          [
+            {
+              "name": "m\u1ef9 ph\u1ea9m"
+            },
+            0
+          ],
+          [
+            {
+              "name": "\u0111\u1ed3 ch\u01a1i tr\u1ebb em"
+            },
+            0
+          ],
+          [
+            {
+              "name": "th\u1ef1c ph\u1ea9m ch\u1ee9c n\u0103ng"
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "deleteCategory": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            -0.07397746195282898
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            -0.09612
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "get_api_cart": {
+      "params": {},
+      "body": {}
+    },
+    "post_api_cart": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "id": 101,
+              "name": "\u00c1o thun nam cotton",
+              "price": 150000,
+              "quantity": 2
+            },
+            -0.07174255649816677
+          ],
+          [
+            {
+              "id": 102,
+              "name": "Qu\u1ea7n jean nam slimfit",
+              "price": 350000,
+              "quantity": 1
+            },
+            0
+          ],
+          [
+            {
+              "id": 103,
+              "name": "Gi\u00e0y th\u1ec3 thao sneaker",
+              "price": 599000,
+              "quantity": 1
+            },
+            0
+          ],
+          [
+            {
+              "id": 104,
+              "name": "M\u0169 l\u01b0\u1ee1i trai th\u1eddi trang",
+              "price": 99000,
+              "quantity": 3
+            },
+            0
+          ],
+          [
+            {
+              "id": 105,
+              "name": "T\u00fai x\u00e1ch da nam",
+              "price": 850000,
+              "quantity": 1
+            },
+            -0.07661932201643638
+          ],
+          [
+            {
+              "id": 106,
+              "name": "\u00c1o kho\u00e1c gi\u00f3 th\u1ec3 thao",
+              "price": 420000,
+              "quantity": 2
+            },
+            0
+          ],
+          [
+            {
+              "id": 107,
+              "name": "V\u00e1y \u0111\u1ea7m n\u1eef d\u1ef1 ti\u1ec7c",
+              "price": 650000,
+              "quantity": 1
+            },
+            -0.05484170742159429
+          ],
+          [
+            {
+              "id": 108,
+              "name": "K\u00ednh r\u00e2m ch\u1ed1ng tia UV",
+              "price": 180000,
+              "quantity": 2
+            },
+            0
+          ],
+          [
+            {
+              "id": 109,
+              "name": "Th\u1eaft l\u01b0ng da nam",
+              "price": 220000,
+              "quantity": 1
+            },
+            0
+          ],
+          [
+            {
+              "id": 110,
+              "name": "T\u1ea5t v\u1edb cotton c\u1ed5 ng\u1eafn",
+              "price": 35000,
+              "quantity": 5
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "checkout": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "total_amount": 150000,
+              "shipping_address": "123 \u0110\u01b0\u1eddng Nguy\u1ec5n Hu\u1ec7, Qu\u1eadn 1, TP.HCM",
+              "items": [
+                {
+                  "id": 101,
+                  "name": "\u00c1o thun cotton nam",
+                  "price": 150000,
+                  "quantity": 1
+                }
+              ]
+            },
+            -0.08620065859559341
+          ],
+          [
+            {
+              "total_amount": 550000,
+              "shipping_address": "456 \u0110\u01b0\u1eddng L\u00ea L\u1ee3i, Qu\u1eadn H\u1ea3i Ch\u00e2u, \u0110\u00e0 N\u1eb5ng",
+              "items": [
+                {
+                  "id": 101,
+                  "name": "\u00c1o thun cotton nam",
+                  "price": 250000,
+                  "quantity": 2
+                },
+                {
+                  "id": 102,
+                  "name": "N\u00f3n l\u01b0\u1ee1i trai th\u1eddi trang",
+                  "price": 50000,
+                  "quantity": 1
+                }
+              ],
+              "coupon_id": 12
+            },
+            0
+          ],
+          [
+            {
+              "total_amount": 1200000,
+              "shipping_address": "789 \u0110\u01b0\u1eddng C\u1ea7u Gi\u1ea5y, Qu\u1eadn C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i",
+              "items": [
+                {
+                  "id": 201,
+                  "name": "Gi\u00e0y th\u1ec3 thao sneaker",
+                  "price": 600000,
+                  "quantity": 2
+                }
+              ],
+              "coupon_id": 15
+            },
+            -0.07919999999999999
+          ],
+          [
+            {
+              "total_amount": 890000,
+              "shipping_address": "12 \u0110\u01b0\u1eddng Tr\u1ea7n Ph\u00fa, Nha Trang, Kh\u00e1nh H\u00f2a",
+              "items": [
+                {
+                  "id": 301,
+                  "name": "Balo laptop ch\u1ed1ng th\u1ea5m n\u01b0\u1edbc",
+                  "price": 445000,
+                  "quantity": 2
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "total_amount": 320000,
+              "shipping_address": "56 \u0110\u01b0\u1eddng 3/2, Qu\u1eadn Ninh Ki\u1ec1u, C\u1ea7n Th\u01a1",
+              "items": [
+                {
+                  "id": 401,
+                  "name": "S\u1ea1c d\u1ef1 ph\u00f2ng 10000mAh",
+                  "price": 320000,
+                  "quantity": 1
+                }
+              ],
+              "coupon_id": 8
+            },
+            0
+          ],
+          [
+            {
+              "total_amount": 750000,
+              "shipping_address": "89 \u0110\u01b0\u1eddng H\u00f9ng V\u01b0\u01a1ng, Th\u00e0nh ph\u1ed1 Hu\u1ebf",
+              "items": [
+                {
+                  "id": 501,
+                  "name": "Qu\u1ea7n jean nam",
+                  "price": 375000,
+                  "quantity": 2
+                }
+              ],
+              "coupon_id": 5
+            },
+            0
+          ],
+          [
+            {
+              "total_amount": 450000,
+              "shipping_address": "34 \u0110\u01b0\u1eddng Pasteur, Qu\u1eadn 3, TP.HCM",
+              "items": [
+                {
+                  "id": 601,
+                  "name": "\u00c1o s\u01a1 mi c\u00f4ng s\u1edf",
+                  "price": 225000,
+                  "quantity": 2
+                }
+              ]
+            },
+            -0.02297291701958757
+          ],
+          [
+            {
+              "total_amount": 180000,
+              "shipping_address": "90 \u0110\u01b0\u1eddng Phan B\u1ed9i Ch\u00e2u, Th\u00e0nh ph\u1ed1 Vinh, Ngh\u1ec7 An",
+              "items": [
+                {
+                  "id": 701,
+                  "name": "S\u00e1ch l\u1eadp tr\u00ecnh h\u01b0\u1edbng \u0111\u1ed1i t\u01b0\u1ee3ng",
+                  "price": 180000,
+                  "quantity": 1
+                }
+              ],
+              "coupon_id": 3
+            },
+            0
+          ],
+          [
+            {
+              "total_amount": 2500000,
+              "shipping_address": "15 \u0110\u01b0\u1eddng L\u00ea Du\u1ea9n, Qu\u1eadn Ho\u00e0n Ki\u1ebfm, H\u00e0 N\u1ed9i",
+              "items": [
+                {
+                  "id": 801,
+                  "name": "\u0110\u1ed3ng h\u1ed3 th\u00f4ng minh",
+                  "price": 2500000,
+                  "quantity": 1
+                }
+              ],
+              "coupon_id": 20
+            },
+            0
+          ],
+          [
+            {
+              "total_amount": 950000,
+              "shipping_address": "77 \u0110\u01b0\u1eddng Nguy\u1ec5n V\u0103n Linh, Qu\u1eadn Thanh Kh\u00ea, \u0110\u00e0 N\u1eb5ng",
+              "items": [
+                {
+                  "id": 901,
+                  "name": "Tai nghe bluetooth kh\u00f4ng d\u00e2y",
+                  "price": 950000,
+                  "quantity": 1
+                }
+              ]
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "get_api_orders_my_orders": {
+      "params": {},
+      "body": {}
+    },
+    "getOrderById": {
+      "params": {
+        "id|path": [
+          [
+            100,
+            0
+          ],
+          [
+            101,
+            0
+          ],
+          [
+            102,
+            0
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            104,
+            -0.11650388759142424
+          ],
+          [
+            105,
+            0
+          ],
+          [
+            106,
+            0
+          ],
+          [
+            107,
+            0
+          ],
+          [
+            108,
+            0
+          ],
+          [
+            109,
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "cancelOrder": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -0.0721693935479114
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            -0.090830496358784
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            -0.08183535156831415
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "post_api_apply_coupon": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "code": "DISCOUNT10",
+              "total_amount": 150000,
+              "user_id": 101
+            },
+            0
+          ],
+          [
+            {
+              "code": "FREESHIP",
+              "total_amount": 250000,
+              "user_id": 102
+            },
+            0
+          ],
+          [
+            {
+              "code": "SAVE20",
+              "total_amount": 500000,
+              "user_id": 103
+            },
+            0
+          ],
+          [
+            {
+              "code": "WELCOME",
+              "total_amount": 100000,
+              "user_id": 104
+            },
+            0
+          ],
+          [
+            {
+              "code": "PROMO50",
+              "total_amount": 1200000,
+              "user_id": 105
+            },
+            0
+          ],
+          [
+            {
+              "code": "SALE15",
+              "total_amount": 350000
+            },
+            0
+          ],
+          [
+            {
+              "code": "BLACKFRIDAY",
+              "total_amount": 2000000,
+              "user_id": 107
+            },
+            0
+          ],
+          [
+            {
+              "code": "VOUCHER5K",
+              "total_amount": 50000
+            },
+            0
+          ],
+          [
+            {
+              "code": "NEWYEAR",
+              "total_amount": 750000,
+              "user_id": 109
+            },
+            0
+          ],
+          [
+            {
+              "code": "SUPERDEAL",
+              "total_amount": 300000,
+              "user_id": 110
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "get_api_coupons": {
+      "params": {},
+      "body": {}
+    },
+    "adminDeleteUser": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -0.09102959911660001
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            -0.1
+          ],
+          [
+            7,
+            -0.07469188436143846
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "post_api_coupon_usage": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "coupon_id": 101
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 102
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 103
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 201
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 202
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 305
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 410
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 500
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 999
+            },
+            0
+          ],
+          [
+            {
+              "coupon_id": 1000
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "adminUpdateOrderStatus": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            -0.08632840457716724
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            100,
+            0
+          ],
+          [
+            250,
+            0
+          ],
+          [
+            500,
+            0
+          ],
+          [
+            1000,
+            0
+          ],
+          [
+            1500,
+            0
+          ],
+          [
+            2000,
+            0
+          ]
+        ]
+      },
+      "body": {
+        "application/json": [
+          [
+            {
+              "status": "pending"
+            },
+            -0.0862
+          ],
+          [
+            {
+              "status": "confirmed"
+            },
+            0
+          ],
+          [
+            {
+              "status": "shipping"
+            },
+            0
+          ],
+          [
+            {
+              "status": "delivered"
+            },
+            0
+          ],
+          [
+            {
+              "status": "canceled"
+            },
+            0
+          ],
+          [
+            {
+              "status": "pending"
+            },
+            -0.0862
+          ],
+          [
+            {
+              "status": "confirmed"
+            },
+            0
+          ],
+          [
+            {
+              "status": "shipping"
+            },
+            0
+          ],
+          [
+            {
+              "status": "delivered"
+            },
+            0
+          ],
+          [
+            {
+              "status": "canceled"
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "adminCreateCoupon": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "code": "SUMMERSALE2027",
+              "type": "percent",
+              "discount_value": 15,
+              "min_order_amount": 200000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 1
+            },
+            -0.0625474233109915
+          ],
+          [
+            {
+              "code": "WINTERDISCOUNT",
+              "type": "fixed",
+              "discount_value": 50000,
+              "min_order_amount": 500000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 2
+            },
+            -0.02526091400953443
+          ],
+          [
+            {
+              "code": "WELCOME2027",
+              "type": "percent",
+              "discount_value": 20,
+              "min_order_amount": 100000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 1
+            },
+            0
+          ],
+          [
+            {
+              "code": "FREESHIPFIX",
+              "type": "fixed",
+              "discount_value": 30000,
+              "min_order_amount": 150000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 3
+            },
+            0
+          ],
+          [
+            {
+              "code": "VIPPROMO2027",
+              "type": "percent",
+              "discount_value": 10,
+              "min_order_amount": 1000000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 5
+            },
+            0
+          ],
+          [
+            {
+              "code": "FLASHDEAL",
+              "type": "fixed",
+              "discount_value": 100000,
+              "min_order_amount": 800000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 1
+            },
+            0
+          ],
+          [
+            {
+              "code": "BLACKFRIDAY",
+              "type": "percent",
+              "discount_value": 50,
+              "min_order_amount": 2000000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 1
+            },
+            0
+          ],
+          [
+            {
+              "code": "NEWYEAR2027",
+              "type": "fixed",
+              "discount_value": 25000,
+              "min_order_amount": 100000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 2
+            },
+            -0.053330258662682796
+          ],
+          [
+            {
+              "code": "SPRINGBREEZE",
+              "type": "percent",
+              "discount_value": 12,
+              "min_order_amount": 250000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 4
+            },
+            0
+          ],
+          [
+            {
+              "code": "MEMBERDAY",
+              "type": "fixed",
+              "discount_value": 40000,
+              "min_order_amount": 300000,
+              "expired_at": "2027-12-31",
+              "max_uses_per_user": 3
+            },
+            0
+          ]
+        ]
+      }
+    },
+    "adminDeleteCoupon": {
+      "params": {
+        "id|path": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            -0.062271626425897834
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            -0.08341584957999999
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            -0.1
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      "body": {}
+    },
+    "post_api_admin_import_products": {
+      "params": {},
+      "body": {
+        "application/json": [
+          [
+            {
+              "products": [
+                {
+                  "name": "\u00c1o s\u01a1 mi nam c\u00f4ng s\u1edf",
+                  "price": 250000,
+                  "description": "\u00c1o s\u01a1 mi nam ch\u1ea5t li\u1ec7u cotton tho\u00e1ng m\u00e1t, l\u1ecbch s\u1ef1",
+                  "imageUrl": "https://example.com/images/ao-so-mi.jpg",
+                  "category_id": 1
+                },
+                {
+                  "name": "Qu\u1ea7n t\u00e2y nam thanh l\u1ecbch",
+                  "price": 350000,
+                  "description": "Qu\u1ea7n t\u00e2y \u1ed1ng \u0111\u1ee9ng l\u1ecbch l\u00e3m cho nam",
+                  "imageUrl": "https://example.com/images/quan-tay.jpg",
+                  "category_id": 1
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "Gi\u00e0y th\u1ec3 thao nam n\u0103ng \u0111\u1ed9ng",
+                  "price": 600000,
+                  "description": "Gi\u00e0y sneaker th\u1ec3 thao \u00eam ch\u00e2n",
+                  "imageUrl": "https://example.com/images/giay-the-thao.jpg",
+                  "category_id": 2
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "T\u00fa\u03b9 x\u00e1ch n\u1eef da th\u1eadt",
+                  "price": 1200000,
+                  "description": "T\u00fai x\u00e1ch th\u1eddi trang cao c\u1ea5p cho ph\u00e1i \u0111\u1eb9p",
+                  "imageUrl": "https://example.com/images/tui-xach.jpg",
+                  "category_id": 3
+                },
+                {
+                  "name": "V\u00ed da nam cao c\u1ea5p",
+                  "price": 450000,
+                  "description": "V\u00ed da b\u00f2 th\u1eadt nguy\u00ean mi\u1ebfng",
+                  "imageUrl": "https://example.com/images/vi-da.jpg",
+                  "category_id": 3
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "\u0110\u1ed3ng h\u1ed3 nam d\u00e2y kim lo\u1ea1i",
+                  "price": 2500000,
+                  "description": "\u0110\u1ed3ng h\u1ed3 ch\u00ednh h\u00e3ng ch\u1ed1ng n\u01b0\u1edbc t\u1ed1t",
+                  "imageUrl": "https://example.com/images/dong-ho.jpg",
+                  "category_id": 4
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "K\u00ednh m\u00e1t th\u1eddi trang",
+                  "price": 300000,
+                  "description": "K\u00ednh ch\u1ed1ng tia UV b\u1ea3o v\u1ec7 m\u1eaft",
+                  "imageUrl": "https://example.com/images/kinh-mat.jpg",
+                  "category_id": 5
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "\u00c1o kho\u00e1c gi\u00f3 th\u1ec3 thao",
+                  "price": 400000,
+                  "description": "\u00c1o kho\u00e1c ch\u1ed1ng n\u01b0\u1edbc nh\u1eb9, ti\u1ec7n l\u1ee3i",
+                  "imageUrl": "https://example.com/images/ao-khoac.jpg",
+                  "category_id": 1
+                },
+                {
+                  "name": "\u00c1o thun polo nam",
+                  "price": 200000,
+                  "description": "\u00c1o thun c\u1ed5 b\u1ebb n\u0103ng \u0111\u1ed9ng",
+                  "imageUrl": "https://example.com/images/ao-polo.jpg",
+                  "category_id": 1
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "V\u00e1y d\u00e0i n\u1eef bohemian",
+                  "price": 550000,
+                  "description": "V\u00e1y maxi \u0111i bi\u1ec3n nh\u1eb9 nh\u00e0ng",
+                  "imageUrl": "https://example.com/images/vay-dai.jpg",
+                  "category_id": 6
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "M\u0169 l\u01b0\u1ee1i trai th\u1eddi trang",
+                  "price": 150000,
+                  "description": "M\u0169 cotton th\u00eau ch\u1eef c\u00e1 t\u00ednh",
+                  "imageUrl": "https://example.com/images/mu-luoi-trai.jpg",
+                  "category_id": 5
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "Balo laptop ch\u1ed1ng s\u1ed1c",
+                  "price": 750000,
+                  "description": "Balo nhi\u1ec1u ng\u0103n ti\u1ec7n d\u1ee5ng cho h\u1ecdc sinh, sinh vi\u00ean",
+                  "imageUrl": "https://example.com/images/balo.jpg",
+                  "category_id": 3
+                },
+                {
+                  "name": "Vali k\u00e9o du l\u1ecbch",
+                  "price": 1500000,
+                  "description": "Vali nh\u1ef1a d\u1ebbo cao c\u1ea5p c\u00f3 kh\u00f3a s\u1ed1",
+                  "imageUrl": "https://example.com/images/vali.jpg",
+                  "category_id": 3
+                }
+              ]
+            },
+            0
+          ],
+          [
+            {
+              "products": [
+                {
+                  "name": "D\u00e9p sandal nam n\u1eef",
+                  "price": 220000,
+                  "description": "Sandal quai h\u1eadu \u0111i \u00eam ch\u00e2n",
+                  "imageUrl": "https://example.com/images/sandal.jpg",
+                  "category_id": 2
+                }
+              ]
+            },
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "BODY OBJECT AGENT": {
+    "registerUser": {
+      "application/json": {
+        "('name', 'email', 'password')": 1.521871017211589,
+        "None": 0.9322942755025504
+      }
+    },
+    "post_api_login": {
+      "application/json": {
+        "('email', 'password')": -0.36972409547888,
+        "None": 0.0
+      }
+    },
+    "post_api_forgot_password": {
+      "application/json": {
+        "('email',)": 2.5637850035086793,
+        "None": 0.8813225415081863
+      }
+    },
+    "post_api_reset_password": {
+      "application/json": {
+        "('email', 'resetToken', 'newPassword')": -0.14490360654750106,
+        "None": -0.41534268203371655
+      }
+    },
+    "get_api_users_me": {},
+    "put_api_users_me": {
+      "application/json": {
+        "()": -0.09910000000000001,
+        "('name',)": -0.057472419,
+        "('phone',)": -0.15910900000000003,
+        "('shipping_address',)": -0.07413728341443497,
+        "('name', 'phone')": 0.0,
+        "('name', 'shipping_address')": -0.04666002519999999,
+        "('shipping_address', 'phone')": -0.07228810000000001,
+        "('name', 'shipping_address', 'phone')": -0.05866169976999998,
+        "None": 0.0
+      }
+    },
+    "listProducts": {},
+    "createProduct": {
+      "application/json": {
+        "('name', 'price', 'category_id')": 0.8503748099903097,
+        "('name', 'price', 'category_id', 'description')": 0.2,
+        "('name', 'price', 'category_id', 'imageUrl')": 1.2898965331726986,
+        "('name', 'price', 'category_id', 'description', 'imageUrl')": 0.0,
+        "None": 0.9697794726538022
+      }
+    },
+    "getProductById": {},
+    "updateProduct": {
+      "application/json": {
+        "('name', 'price', 'category_id')": 0.6959304106768741,
+        "('name', 'price', 'category_id', 'description')": 0.7249114327467736,
+        "('name', 'price', 'category_id', 'imageUrl')": 0.21295400000000006,
+        "('name', 'price', 'category_id', 'description', 'imageUrl')": 0.25853403220000004,
+        "None": 0.4406228486605799
+      }
+    },
+    "deleteProduct": {},
+    "listCategories": {},
+    "createCategory": {
+      "application/json": {
+        "('name',)": -0.33340101117171017,
+        "None": -0.25353712759040004
+      }
+    },
+    "updateCategory": {
+      "application/json": {
+        "('name',)": -0.388393766873743,
+        "None": -0.4521624602598193
+      }
+    },
+    "deleteCategory": {},
+    "get_api_cart": {},
+    "post_api_cart": {
+      "application/json": {
+        "('id', 'name', 'price', 'quantity')": -0.29320358593619744,
+        "None": -0.47473048140247154
+      }
+    },
+    "checkout": {
+      "application/json": {
+        "('total_amount',)": -0.08683528905691842,
+        "('total_amount', 'coupon_id')": -0.0477501079868933,
+        "('total_amount', 'items')": -0.17474883701958757,
+        "('total_amount', 'shipping_address')": 0.0,
+        "('total_amount', 'items', 'coupon_id')": 0.0,
+        "('total_amount', 'shipping_address', 'coupon_id')": -0.1,
+        "('total_amount', 'shipping_address', 'items')": -0.08620065859559341,
+        "('total_amount', 'shipping_address', 'items', 'coupon_id')": 0.0,
+        "None": -0.14185857074656
+      }
+    },
+    "get_api_orders_my_orders": {},
+    "getOrderById": {},
+    "cancelOrder": {},
+    "post_api_apply_coupon": {
+      "application/json": {
+        "('code', 'total_amount')": -0.2638975838984482,
+        "('code', 'total_amount', 'user_id')": -0.08694610672078001,
+        "None": 0.0
+      }
+    },
+    "post_api_coupon_usage": {
+      "application/json": {
+        "('coupon_id',)": -0.0928714755271696,
+        "None": -0.25038523242752003
+      }
+    },
+    "get_api_coupons": {},
+    "get_api_admin_users": {},
+    "adminDeleteUser": {},
+    "get_api_admin_orders": {},
+    "adminUpdateOrderStatus": {
+      "application/json": {
+        "('status',)": -0.42446121032047185,
+        "None": -0.33596210379734465
+      }
+    },
+    "post_api_admin_import_products": {
+      "application/json": {
+        "('products',)": -0.2895344743701289,
+        "None": -0.34036539850791525
+      }
+    },
+    "adminCreateCoupon": {
+      "application/json": {
+        "('code', 'type', 'discount_value', 'min_order_amount', 'expired_at', 'max_uses_per_user')": -0.5830994101791235,
+        "None": -0.5166652621464394
+      }
+    },
+    "adminDeleteCoupon": {}
+  },
+  "DATA SOURCE AGENT": {
+    "registerUser": {
+      "LLM": 0.7708936742535174,
+      "DEPENDENCY": 0.6130177299049702,
+      "DEFAULT": 1.4561179802098172
+    },
+    "post_api_login": {
+      "LLM": -0.39935464133488,
+      "DEPENDENCY": -0.182245722469376,
+      "DEFAULT": -0.21806177259987747
+    },
+    "post_api_forgot_password": {
+      "LLM": 1.5029698059478809,
+      "DEPENDENCY": 1.878291153134223,
+      "DEFAULT": 2.2550927916869563
+    },
+    "post_api_reset_password": {
+      "LLM": -0.40796439165377935,
+      "DEPENDENCY": -0.27706097766475807,
+      "DEFAULT": -0.45790215334091355
+    },
+    "get_api_users_me": {
+      "LLM": -0.3552373161572993,
+      "DEPENDENCY": -0.3839961353134221,
+      "DEFAULT": -0.3752438192954972
+    },
+    "put_api_users_me": {
+      "LLM": -0.34900293004337596,
+      "DEPENDENCY": -0.4460919549998171,
+      "DEFAULT": -0.470459457022835
+    },
+    "listProducts": {
+      "LLM": 1.053017734769047,
+      "DEPENDENCY": 1.3892737853147872,
+      "DEFAULT": 3.4917708745347626
+    },
+    "createProduct": {
+      "LLM": 0.9474599565984794,
+      "DEPENDENCY": 2.0746397760586306,
+      "DEFAULT": 1.1334526287089246
+    },
+    "getProductById": {
+      "LLM": 1.0680382656900467,
+      "DEPENDENCY": 1.807627978559541,
+      "DEFAULT": 1.5272053641894998
+    },
+    "updateProduct": {
+      "LLM": 0.5757026801496425,
+      "DEPENDENCY": 1.3387698449617103,
+      "DEFAULT": 0.7850926351707503
+    },
+    "deleteProduct": {
+      "LLM": 2.8031823270703553,
+      "DEPENDENCY": 0.5076294963904,
+      "DEFAULT": 1.1828935114101347
+    },
+    "listCategories": {
+      "LLM": 2.3244320712660174,
+      "DEPENDENCY": 1.5638543565137824,
+      "DEFAULT": 0.8335822976536469
+    },
+    "createCategory": {
+      "LLM": -0.4766908437918298,
+      "DEPENDENCY": -0.45261514125523866,
+      "DEFAULT": -0.5125627467569295
+    },
+    "updateCategory": {
+      "LLM": -0.6528085273194059,
+      "DEPENDENCY": -0.6183157778051936,
+      "DEFAULT": -0.507799655593449
+    },
+    "deleteCategory": {
+      "LLM": -0.47558329134114574,
+      "DEPENDENCY": -0.6204568125158408,
+      "DEFAULT": -0.5948725561686079
+    },
+    "get_api_cart": {
+      "LLM": -0.4757138595211628,
+      "DEPENDENCY": -0.4905535449816242,
+      "DEFAULT": -0.4863381041298207
+    },
+    "post_api_cart": {
+      "LLM": -0.695423757141479,
+      "DEPENDENCY": -0.5615910965682134,
+      "DEFAULT": -0.6005916956203281
+    },
+    "checkout": {
+      "LLM": -0.342232146361741,
+      "DEPENDENCY": -0.3700716630849824,
+      "DEFAULT": -0.36205160033634065
+    },
+    "get_api_orders_my_orders": {
+      "LLM": -0.3311726194555686,
+      "DEPENDENCY": -0.3581927320450279,
+      "DEFAULT": -0.45293539534820126
+    },
+    "getOrderById": {
+      "LLM": -0.565026706210991,
+      "DEPENDENCY": -0.6150774387303999,
+      "DEFAULT": -0.6508290799633809
+    },
+    "cancelOrder": {
+      "LLM": -0.536980966672429,
+      "DEPENDENCY": -0.5979396808937107,
+      "DEFAULT": -0.665467491528413
+    },
+    "post_api_apply_coupon": {
+      "LLM": -0.3233055154670329,
+      "DEPENDENCY": -0.41976632738584646,
+      "DEFAULT": -0.39151807750673445
+    },
+    "post_api_coupon_usage": {
+      "LLM": -0.3140339680482139,
+      "DEPENDENCY": -0.3172943452630039,
+      "DEFAULT": -0.4318537424066229
+    },
+    "get_api_coupons": {
+      "LLM": -0.5553837653977882,
+      "DEPENDENCY": -0.636938498323136,
+      "DEFAULT": -0.5597792183628871
+    },
+    "get_api_admin_users": {
+      "LLM": -0.3976337111622001,
+      "DEPENDENCY": -0.38537085853733294,
+      "DEFAULT": -0.507106719886678
+    },
+    "adminDeleteUser": {
+      "LLM": -0.5065921492823299,
+      "DEPENDENCY": -0.4516216745813281,
+      "DEFAULT": -0.38828103847754464
+    },
+    "get_api_admin_orders": {
+      "LLM": -0.6171568650911647,
+      "DEPENDENCY": -0.5772180265008768,
+      "DEFAULT": -0.7132844352557675
+    },
+    "adminUpdateOrderStatus": {
+      "LLM": -0.4269668466647133,
+      "DEPENDENCY": -0.5023424833612818,
+      "DEFAULT": -0.4247456661728731
+    },
+    "post_api_admin_import_products": {
+      "LLM": -0.2988227331972362,
+      "DEPENDENCY": -0.43329104061804413,
+      "DEFAULT": -0.2569204730460803
+    },
+    "adminCreateCoupon": {
+      "LLM": -0.7039565432344734,
+      "DEPENDENCY": -0.7234443995203844,
+      "DEFAULT": -0.660242756930628
+    },
+    "adminDeleteCoupon": {
+      "LLM": -0.5611873412081446,
+      "DEPENDENCY": -0.4916432821179224,
+      "DEFAULT": -0.5571694224315453
+    }
+  },
+  "DEPENDENCY AGENT": {
+    "registerUser": {
+      "params": {},
+      "body": {
+        "name": {
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0.24620263454537242
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0.24895567637909785
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "updateCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        },
+        "email": {
+          "post_api_login": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {
+              "email": 0
+            }
+          },
+          "post_api_forgot_password": {
+            "params": {},
+            "body": {
+              "email": 0.49515831092447027
+            },
+            "response": {}
+          },
+          "post_api_reset_password": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {}
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          }
+        },
+        "password": {
+          "post_api_login": {
+            "params": {},
+            "body": {
+              "password": 0
+            },
+            "response": {}
+          },
+          "post_api_reset_password": {
+            "params": {},
+            "body": {
+              "newPassword": 0.49515831092447027
+            },
+            "response": {}
+          }
+        }
+      }
+    },
+    "post_api_login": {
+      "params": {},
+      "body": {
+        "email": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {}
+          },
+          "post_api_forgot_password": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {}
+          },
+          "post_api_reset_password": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {}
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          }
+        },
+        "password": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "password": 0
+            },
+            "response": {}
+          },
+          "post_api_reset_password": {
+            "params": {},
+            "body": {
+              "newPassword": 0
+            },
+            "response": {}
+          }
+        }
+      }
+    },
+    "post_api_forgot_password": {
+      "params": {},
+      "body": {
+        "email": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "email": 1.816772276435793
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {
+              "email": 0
+            }
+          },
+          "post_api_reset_password": {
+            "params": {},
+            "body": {
+              "email": 2.0612960003055667
+            },
+            "response": {}
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          }
+        }
+      }
+    },
+    "post_api_reset_password": {
+      "params": {},
+      "body": {
+        "email": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "email": 0.12333544447214627
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {
+              "email": 0
+            }
+          },
+          "post_api_forgot_password": {
+            "params": {},
+            "body": {
+              "email": -0.07742298096231165
+            },
+            "response": {}
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "email": 0
+            }
+          }
+        },
+        "newPassword": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "password": 0.04591246350983462
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {
+              "password": 0
+            },
+            "response": {}
+          }
+        },
+        "resetToken": {
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "token": 0
+            }
+          },
+          "post_api_forgot_password": {
+            "params": {},
+            "body": {},
+            "response": {
+              "resetToken": 0.04591246350983462
+            }
+          }
+        }
+      }
+    },
+    "get_api_users_me": {
+      "params": {},
+      "body": {}
+    },
+    "put_api_users_me": {
+      "params": {},
+      "body": {
+        "name": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "updateCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        },
+        "shipping_address": {
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "shipping_address": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "getOrderById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          }
+        },
+        "phone": {
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "phone": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "phone": 0
+            }
+          }
+        }
+      }
+    },
+    "listProducts": {
+      "params": {
+        "search|query": {
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_id": 0,
+              "shipping_address": 0,
+              "user_name": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "message": 0,
+              "user": 0,
+              "name": 0,
+              "shipping_address": 0,
+              "phone": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0,
+              "shipping_address": 0,
+              "phone": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0.5148313515209602
+            },
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "createProduct": {
+      "params": {},
+      "body": {
+        "name": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "name": 0.48305130433668564
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0,
+              "description": 0,
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "updateCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        },
+        "category_id": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "email": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0.22651730433668568,
+              "category_id": 0.256534,
+              "imageUrl": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "message": 0
+            }
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "price": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0,
+              "name": 0.22651730433668568
+            }
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0.256534,
+              "imageUrl": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "price": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "price": 0
+            },
+            "response": {}
+          }
+        },
+        "description": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0
+            }
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "description": 0
+            },
+            "response": {}
+          }
+        },
+        "imageUrl": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "imageUrl": 0.256534
+            }
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "imageUrl": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "imageUrl": 0.22651730433668568,
+              "description": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          }
+        }
+      }
+    },
+    "getProductById": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.21400000000000002
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0.18016845115640004
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0.14607534002395078
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.18496040000000002
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "updateProduct": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.24911664574244846
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.25853403220000004,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0.18098982020177515
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": -0.007144900411519384
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "name": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0.18098982020177515
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "name": 0.5621632653169468
+            }
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0.24029237942805165
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "updateCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        },
+        "category_id": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.25853403220000004,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0,
+              "name": 0.5439216125449984
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0.18098982020177515
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "price": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0.24029237942805165
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "price": 0.18098982020177515
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0.25853403220000004
+            }
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "price": 0
+            },
+            "response": {}
+          },
+          "post_api_forgot_password": {
+            "params": {},
+            "body": {},
+            "response": {
+              "message": 0.3036292331169468
+            }
+          }
+        },
+        "description": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0.4212821996298268
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "description": 0.3036292331169468
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "description": 0.25853403220000004
+            }
+          }
+        },
+        "imageUrl": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "imageUrl": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "imageUrl": 0.25853403220000004
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "imageUrl": 0
+            }
+          }
+        }
+      }
+    },
+    "deleteProduct": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0.259779036
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "listCategories": {
+      "params": {},
+      "body": {}
+    },
+    "createCategory": {
+      "params": {},
+      "body": {
+        "name": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "name": -0.07124888448000002
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "name": -0.088
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "updateCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        }
+      }
+    },
+    "updateCategory": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.07167244073268263
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.06258293764799401,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": -0.08778017092403766
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "name": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": -0.0692
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        }
+      }
+    },
+    "deleteCategory": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.081658711932704,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": -0.06363420664086075,
+              "category_id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "get_api_cart": {
+      "params": {},
+      "body": {}
+    },
+    "post_api_cart": {
+      "params": {},
+      "body": {
+        "id": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "name": {
+          "registerUser": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "updateCategory": {
+            "params": {},
+            "body": {
+              "name": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "name": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user_name": 0
+            }
+          }
+        },
+        "price": {
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "price": 0
+            },
+            "response": {}
+          },
+          "getProductById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0
+            }
+          },
+          "updateProduct": {
+            "params": {},
+            "body": {
+              "price": 0
+            },
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "price": 0
+            }
+          }
+        },
+        "quantity": {
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "quantity": 0
+            }
+          }
+        }
+      }
+    },
+    "checkout": {
+      "params": {},
+      "body": {
+        "coupon_id": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "shipping_address": {
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "put_api_users_me": {
+            "params": {},
+            "body": {
+              "shipping_address": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "getOrderById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "shipping_address": 0
+            }
+          }
+        },
+        "total_amount": {
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "total_amount": 0
+            }
+          },
+          "getOrderById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "total_amount": 0
+            }
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "total_amount": 0
+            },
+            "response": {
+              "final_amount": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "total_amount": 0
+            }
+          }
+        }
+      }
+    },
+    "get_api_orders_my_orders": {
+      "params": {},
+      "body": {}
+    },
+    "getOrderById": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.07246781313305138
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": -0.0854178215924
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": -0.09555948998000001
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "cancelOrder": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.06688248042158192
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": -0.08811000000000002,
+              "category_id": -0.07305076967523286
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "post_api_apply_coupon": {
+      "params": {},
+      "body": {
+        "user_id": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user": 0,
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": -0.08694610672078001
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {},
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0,
+              "user_name": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        },
+        "total_amount": {
+          "checkout": {
+            "params": {},
+            "body": {
+              "total_amount": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "total_amount": 0
+            }
+          },
+          "getOrderById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "total_amount": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "total_amount": 0
+            }
+          }
+        },
+        "code": {
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "code": 0
+            }
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {
+              "code": 0
+            },
+            "response": {}
+          }
+        }
+      }
+    },
+    "post_api_coupon_usage": {
+      "params": {},
+      "body": {
+        "coupon_id": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      }
+    },
+    "get_api_coupons": {
+      "params": {},
+      "body": {}
+    },
+    "get_api_admin_users": {
+      "params": {},
+      "body": {}
+    },
+    "adminDeleteUser": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.08900000000000002
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {}
+    },
+    "get_api_admin_orders": {
+      "params": {},
+      "body": {}
+    },
+    "adminUpdateOrderStatus": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": -0.06714054000000001
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": -0.1333696212
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": -0.08546931800666216
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteCoupon": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          }
+        }
+      },
+      "body": {
+        "status": {
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "status": 0
+            }
+          },
+          "getOrderById": {
+            "params": {},
+            "body": {},
+            "response": {
+              "status": 0
+            }
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "status": 0
+            }
+          }
+        }
+      }
+    },
+    "post_api_admin_import_products": {
+      "params": {},
+      "body": {
+        "products": {
+          "checkout": {
+            "params": {},
+            "body": {
+              "total_amount": 0,
+              "shipping_address": 0,
+              "items": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "type": 0,
+              "discount_value": 0,
+              "min_order_amount": 0,
+              "is_active": 0,
+              "max_uses_per_user": 0
+            }
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {
+              "type": 0,
+              "discount_value": 0,
+              "min_order_amount": 0,
+              "max_uses_per_user": 0
+            },
+            "response": {}
+          }
+        }
+      }
+    },
+    "adminCreateCoupon": {
+      "params": {},
+      "body": {
+        "max_uses_per_user": {
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "user": 0
+            }
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "max_uses_per_user": 0
+            }
+          }
+        },
+        "code": {
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "code": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "code": 0
+            }
+          }
+        },
+        "discount_value": {
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "discount_amount": 0
+            }
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "discount_value": 0
+            }
+          }
+        },
+        "type": {
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "type": 0
+            }
+          }
+        },
+        "min_order_amount": {
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "min_order_amount": 0
+            }
+          }
+        },
+        "expired_at": {
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "expired_at": 0
+            }
+          }
+        }
+      }
+    },
+    "adminDeleteCoupon": {
+      "params": {
+        "id|path": {
+          "registerUser": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": -0.078080106739692
+            }
+          },
+          "post_api_login": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_users_me": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "listProducts": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "createProduct": {
+            "params": {},
+            "body": {
+              "category_id": 0
+            },
+            "response": {
+              "id": 0
+            }
+          },
+          "getProductById": {
+            "params": {
+              "id|path": -0.09330522200000001
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "category_id": 0
+            }
+          },
+          "updateProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {
+              "category_id": 0
+            },
+            "response": {}
+          },
+          "deleteProduct": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "listCategories": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "createCategory": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "updateCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "deleteCategory": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_cart": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "post_api_cart": {
+            "params": {},
+            "body": {
+              "id": 0
+            },
+            "response": {}
+          },
+          "checkout": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {
+              "orderId": 0
+            }
+          },
+          "get_api_orders_my_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "getOrderById": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "cancelOrder": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "post_api_apply_coupon": {
+            "params": {},
+            "body": {
+              "user_id": 0
+            },
+            "response": {
+              "coupon_id": 0
+            }
+          },
+          "post_api_coupon_usage": {
+            "params": {},
+            "body": {
+              "coupon_id": 0
+            },
+            "response": {}
+          },
+          "get_api_coupons": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "get_api_admin_users": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          },
+          "adminDeleteUser": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "get_api_admin_orders": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0,
+              "user_id": 0
+            }
+          },
+          "adminUpdateOrderStatus": {
+            "params": {
+              "id|path": 0
+            },
+            "body": {},
+            "response": {}
+          },
+          "adminCreateCoupon": {
+            "params": {},
+            "body": {},
+            "response": {
+              "id": 0
+            }
+          }
+        }
+      },
+      "body": {}
+    }
+  }
+}

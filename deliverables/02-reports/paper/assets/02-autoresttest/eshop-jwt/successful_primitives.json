@@ -1,0 +1,12 @@
+{
+  "get_api_cart": [
+    null,
+    {}
+  ],
+  "getProductById": [
+    {}
+  ],
+  "listProducts": [],
+  "get_api_orders_my_orders": [],
+  "get_api_admin_orders": []
+}

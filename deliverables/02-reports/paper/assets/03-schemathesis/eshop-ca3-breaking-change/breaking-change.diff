@@ -1,0 +1,22 @@
+--- backend/server.js	2026-12-05 16:45:03.406024213 +0700
++++ /tmp/eshop-breaking-change/server.js	2026-12-05 17:24:00.923250115 +0700
+@@ -5,7 +5,7 @@
+ const jwt = require("jsonwebtoken");
+ 
+ const app = express();
+-const PORT = 3000;
++const PORT = 3001;
+ const SECRET_KEY = "super_secret_key_that_should_not_be_here";
+ 
+ app.use(cors());
+@@ -157,7 +157,9 @@
+     });
+   } else {
+     db.all("SELECT * FROM products", [], (err, rows) => {
+-      res.json(rows);
++      // Simulated Breaking Change: renamed `price` -> `unitPrice` without updating OpenAPI
++      const breakingRows = rows.map(({ price, ...rest }) => ({ ...rest, unitPrice: price }));
++      res.json(breakingRows);
+     });
+   }
+ });

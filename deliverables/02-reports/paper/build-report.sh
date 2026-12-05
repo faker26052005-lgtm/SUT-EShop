@@ -29,8 +29,8 @@ for file in "${SECTION_FILES[@]}"; do
   else
     printf "\n---\n\n" >> "${TMP_FILE}"
   fi
-  # Chuẩn hóa đường dẫn ảnh tương đối từ sections/ (../assets/ -> assets/) và loại bỏ dòng trống thừa ở cuối mỗi file
-  sed 's|(\.\./assets/|(assets/|g' "${file}" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' >> "${TMP_FILE}"
+  # Chuẩn hóa đường dẫn tương đối từ sections/ sang paper/ và loại bỏ dòng trống thừa ở cuối mỗi file
+  sed -e 's|(\.\./assets/|(assets/|g' -e 's|(\.\./materials/|(materials/|g' -e 's|(\.\./\.\./\.\./\.\./|(../../../|g' "${file}" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' >> "${TMP_FILE}"
 done
 
 mv "${TMP_FILE}" "${OUTPUT_FILE}"

@@ -1,0 +1,105 @@
+{
+  "format_version": 1,
+  "schemathesis_version": "4.35.0",
+  "entries": [
+    {
+      "id": "71c4c5",
+      "operation": "DELETE /api/products/{id}",
+      "check": "ignored_auth",
+      "failure": "IgnoredAuth",
+      "signature": "",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "33f1c5",
+      "operation": "DELETE /api/products/{id}",
+      "check": "negative_data_rejection",
+      "failure": "AcceptedNegativeData",
+      "signature": "200",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "8ec584",
+      "operation": "GET /api/products",
+      "check": "unsupported_method",
+      "failure": "UnsupportedMethodResponse",
+      "signature": "wrong_status",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "415e21",
+      "operation": "GET /api/products/{id}",
+      "check": "negative_data_rejection",
+      "failure": "AcceptedNegativeData",
+      "signature": "200",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "4869b1",
+      "operation": "GET /api/products/{id}",
+      "check": "response_schema_conformance",
+      "failure": "JsonSchemaError",
+      "signature": "properties/price/type",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "f434a4",
+      "operation": "GET /api/products/{id}",
+      "check": "response_schema_conformance",
+      "failure": "JsonSchemaError",
+      "signature": "required",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "ec9492",
+      "operation": "GET /api/products/{id}",
+      "check": "unsupported_method",
+      "failure": "UnsupportedMethodResponse",
+      "signature": "wrong_status",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "5159b9",
+      "operation": "POST /api/products",
+      "check": "ignored_auth",
+      "failure": "IgnoredAuth",
+      "signature": "",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "389e54",
+      "operation": "PUT /api/products/{id}",
+      "check": "ignored_auth",
+      "failure": "IgnoredAuth",
+      "signature": "",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "a145a6",
+      "operation": "PUT /api/products/{id}",
+      "check": "negative_data_rejection",
+      "failure": "AcceptedNegativeData",
+      "signature": "200",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "430423",
+      "operation": "PUT /api/products/{id}",
+      "check": "status_code_conformance",
+      "failure": "UndefinedStatusCode",
+      "signature": "400",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    }
+  ]
+}

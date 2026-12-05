@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="5" skipped="0" tests="5" time="1.189453">
+  <testsuite name="schemathesis" hostname="quocky-linux" errors="0" failures="5" skipped="0" tests="5" time="1.189453">
+    <testcase name="GET /api/products" time="0.145939">
+      <failure type="failure" message="ST108">1. Test Case ID: 294XvL
+
+- ST108 Response violates schema
+
+    "price" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Product:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "price",
+                "description",
+                "imageUrl",
+                "category_id"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": 1,
+            "name": "iPhone 15 Pro Max",
+            "description": "\u0110i\u1ec7n tho\u1ea1i cao c\u1ea5p c\u1ee7a Apple",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+            "category_id": 1,
+            "unitPrice": 30000000
+        }
+
+[200] OK:
+
+    `[{"id":1,"name":"iPhone 15 Pro Max","description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1,"unitPrice":30000000},{"id":2,"name":"Samsung Galaxy S24 Ultra","description":"Màn hình hiển thị xuất sắc, camera siêu zoom","imageUrl":"https://placehold.co/300x300/png?text=Samsung+S24","category_id":1,"unitPrice":28000000},{"id":3,"name":"MacBook Pro M3","description":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"https://placehold.co/300x300/png?text=M // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3001/api/products?search='</failure>
+    </testcase>
+    <testcase name="GET /api/products/{id}" time="0.088815">
+      <failure type="failure" message="ST204">1. Test Case ID: i5KtUd
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://localhost:3001/api/products/1</failure>
+      <failure type="failure" message="ST108, ST201">1. Test Case ID: 7hqZ48
+
+- ST108 Response violates schema
+
+    "0" is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/price:
+
+        {
+            "type": "number",
+            "minimum": 0,
+            "description": "\u0110\u01a1n v\u1ecb VND",
+            "example": 30000000
+        }
+
+    Value:
+
+        "0"
+
+[200] OK:
+
+    `{"id":6,"name":"","price":"0","description":"","imageUrl":"","category_id":1}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3001/api/products/6
+
+2. Test Case ID: eON39h
+
+- ST108 Response violates schema
+
+    "id" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "price",
+                "description",
+                "imageUrl",
+                "category_id"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+            // Output truncated...
+        }
+
+    Value:
+
+        {}
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - violates `minimum` at /properties/id
+
+[200] OK:
+
+    `{}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3001/api/products/-381</failure>
+    </testcase>
+    <testcase name="POST /api/products" time="0.248406">
+      <failure type="failure" message="ST401">1. Test Case ID: 8pnaHC
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /api/products`
+
+[200] OK:
+
+    `{"message":"Product created","id":7}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "", "price": 0.0, "description": "", "imageUrl": "", "category_id": 1}' http://localhost:3001/api/products</failure>
+    </testcase>
+    <testcase name="DELETE /api/products/{id}" time="0.276617">
+      <failure type="failure" message="ST401">1. Test Case ID: KIafb3
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `DELETE /api/products/{id}`
+
+[200] OK:
+
+    `{"message":"Product deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3001/api/products/3</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: 9cfdxK
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - violates `minimum` at /properties/id (was 49, became 0)
+
+[200] OK:
+
+    `{"message":"Product deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3001/api/products/0</failure>
+    </testcase>
+    <testcase name="PUT /api/products/{id}" time="0.429676">
+      <failure type="failure" message="ST401">1. Test Case ID: 0fZbFm
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `PUT /api/products/{id}`
+
+[200] OK:
+
+    `{"message":"Product updated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "B\u00e0n ph\u00edm c\u01a1 Keychron Q1", "price": 30000000, "description": "", "imageUrl": "", "category_id": 6}' http://localhost:3001/api/products/4</failure>
+      <failure type="failure" message="ST103, ST201">1. Test Case ID: tJnoB0
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403, 404
+
+[400] Bad Request:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;SyntaxError: Unexpected token &amp;#39;\x00&amp;#39;, &amp;quot;\x00&amp;quot; is not valid JSON&lt;br&gt; &amp;nbsp; &amp;nbsp;at JSON.parse (&amp;lt;anonymous&amp;gt;)&lt;br&gt; &amp;nbsp; &amp;nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)&lt;br&gt; &amp;nbsp; &amp;nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3001/api/products/1
+
+2. Test Case ID: 8SSONk
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/price (was number, became string)
+      - violates `type` at /properties/imageUrl (was string, became object)
+
+[200] OK:
+
+    `{"message":"Product updated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00ac": [], "\udbe7\udcd2\ud86c\ude5fw\u0083\u007f\u0090\u00d4\uda9d\udd41": [false, "\uda10\ude43^3", -642], "category_id": -1903002, "price": "\u008c\u0083\u00b0\u0080^\u00001\u00a3\ud821\udc2c\u00d6O\u00ab\u00c9'"'"'\u00ab\u00f1\u00b8\u00b4", "name": "\ud95c\uddcc\u0088\u00b2\u008f\udb90\udc35\u00df&gt;\u0014\u00df\u00b3\u00edD\u001a\u0089b\u00b1\u00ed,\u00a2c\u008bN,\u00fcPF2", "description": "\u0015", "imageUrl": {"\u00b6": {"\u00f1\u00b8\u00a8\u00a3": {"5": [], "\udada\udd15$\udae2\udd55N@\u00dce\t\udbea\udfd1\u00d6&gt;I\u001a4\u001a\ud838\uded8A\u0098\u00ba": 2.225073858507203e-309, "\udbdb\uded2\b\ud92c\udc3b\udad5\udf91\u00a6\u00f0\udb90\udc09|": "Gp"}, ";\udbfe\udf85\u00bf\u00f5\uda0d\ude1f\u0099\uda94\udc75F\ud8f9\udfb1j[\u0085\uda78\udfc6\uda36\ude42\uda31\udf0eYI\u00b8\u00a2 ": {}, "l\u7a6b": {}}, "y\u0019\u001b\ud8cc\udf91": {"z\u00ee\udbd0\udddc\u00f1\u00ffS": {"\ub0c2\n\u0091\u00a2\u00b8{": false, "j\ud9c5\udc01\u00f6\ud975\udfbe\u008c\u00ca\u00c4\u00b1": 37910}, "\udad4\uddcd\u0013\ud949\udd61\u0016\u00eb": null, "\ud8d5\udf87": -3.432513417086768e-08}, "\u0084\u00f4\u00c6\ud8a3\udc3d'"'"'\udb81\ude96\ud919\udfaa\u0012\udb4b\udd84\u00d0f\u0091\uda75\ude53\u0083\u009c\uda09\udd59\ud961\udf72\u0094\u00a0y\u001e\ud9f1\ude51\u0012\u0013\u00eb#Y\u00f5T\u00cf": [{"X\udac0\udca4\uda3a\udf57'"'"'\u00ac": -683, "\u00c2\u00df\ud9f7\uddb1\u0098\u00c7\ud9ef\udc63\u0083\ud879\udfbb\u0092`\ud865\uddda": "@m]'"'"'{v\u00eaH\u00e3\u00e2\ud847\ude7b\u0018~d", "\u00aa\u00f3(\u00d8": " \u00e4\u0018\udbc4\ude70"}], "INF": [], "": [78, -37648603382758669358538860527616, false]}}' http://localhost:3001/api/products/1</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

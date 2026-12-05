@@ -1,0 +1,108 @@
+name: Schemathesis Contract Testing CI
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+    paths:
+      - 'backend/**'
+      - 'specs/eshop.openapi.yaml'
+      - '.github/workflows/schemathesis-ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'backend/**'
+      - 'specs/eshop.openapi.yaml'
+      - '.github/workflows/schemathesis-ci.yml'
+  workflow_dispatch:
+    inputs:
+      strict_gate:
+        description: 'Fail workflow on any contract violation (true) or run response contract gate only (false)'
+        required: false
+        default: 'false'
+
+jobs:
+  schemathesis-contract-check:
+    name: Schemathesis OpenAPI Contract Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'backend/package-lock.json'
+        continue-on-error: true
+
+      - name: Setup Python 3.12 and Install Schemathesis
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install schemathesis
+
+      - name: Install Backend Dependencies
+        working-directory: backend
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Start Backend SUT Server
+        run: |
+          cd backend
+          npm start > ../backend-schemathesis.log 2>&1 &
+          cd ..
+
+      - name: Wait for Backend SUT Readiness
+        run: |
+          timeout 30 bash -c 'until curl -s -f http://localhost:3000/api/products > /dev/null; do
+            echo "Waiting for backend..."
+            sleep 1
+          done'
+
+      - name: Run Schemathesis Contract Gate
+        run: |
+          mkdir -p reports/schemathesis
+          TOKEN=$(curl -s -X POST http://localhost:3000/api/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"admin@eshop.com","password":"Admin123!"}' \
+            | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
+
+          if [ "${{ inputs.strict_gate }}" = "true" ]; then
+            schemathesis run specs/eshop.openapi.yaml \
+              -u http://localhost:3000 \
+              --checks all \
+              --phases examples,coverage,fuzzing,stateful \
+              --max-examples 30 \
+              --seed 42 \
+              --no-color \
+              -H "Authorization: Bearer $TOKEN" \
+              --report json,junit \
+              --report-dir reports/schemathesis
+          else
+            # Regression gate on public product contract (blocks breaking response schema changes)
+            schemathesis run specs/eshop.openapi.yaml \
+              -u http://localhost:3000 \
+              --include-operation-id listProducts \
+              --checks response_schema_conformance,status_code_conformance,content_type_conformance \
+              --phases examples,coverage,fuzzing \
+              --max-examples 20 \
+              --seed 42 \
+              --no-color \
+              --report json,junit \
+              --report-dir reports/schemathesis
+          fi
+
+      - name: Upload Schemathesis Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schemathesis-contract-reports
+          path: reports/schemathesis/
+          retention-days: 14

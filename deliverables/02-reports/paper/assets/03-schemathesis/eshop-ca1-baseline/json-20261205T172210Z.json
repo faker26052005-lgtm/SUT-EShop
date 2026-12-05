@@ -1,0 +1,643 @@
+{
+  "schemathesis_version": "4.35.0",
+  "command": "st run specs/eshop.openapi.yaml -u http://localhost:3000 --checks all --phases examples,coverage,fuzzing --max-examples 30 --seed 42 --no-color -H Authorization: [Filtered] --report json,junit --report-dir deliverables/02-reports/paper/assets/03-schemathesis/eshop-ca1-baseline",
+  "seed": 42,
+  "started_at": "2026-12-05T10:22:10.581616+00:00",
+  "running_time": 12.957396482997865,
+  "stop_reason": "completed",
+  "complete": true,
+  "exit_code": 1,
+  "operations": {
+    "total": 31,
+    "selected": 31,
+    "tested": 31,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+  },
+  "phases": {
+    "examples": {
+      "status": "success",
+      "skip_reason": null
+    },
+    "coverage": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "fuzzing": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "stateful": {
+      "status": "skip",
+      "skip_reason": "disabled"
+    }
+  },
+  "test_cases": {
+    "generated": 692,
+    "with_failures": 60,
+    "unique_failures": 75,
+    "without_checks": 0,
+    "errored": 0
+  },
+  "failures": [
+    {
+      "type": "IgnoredAuth",
+      "code": "ST401",
+      "title": "API accepts requests without authentication",
+      "severity": "critical",
+      "count": 4,
+      "operations": [
+        "DELETE /api/products/{id}",
+        "GET /api/orders/{id}",
+        "POST /api/products",
+        "PUT /api/products/{id}"
+      ]
+    },
+    {
+      "type": "ServerError",
+      "code": "ST101",
+      "title": "Server error",
+      "severity": "critical",
+      "count": 9,
+      "operations": [
+        "POST /api/admin/coupons",
+        "POST /api/categories",
+        "POST /api/checkout",
+        "POST /api/coupon-usage",
+        "POST /api/forgot-password",
+        "POST /api/login",
+        "POST /api/register",
+        "PUT /api/categories/{id}",
+        "PUT /api/users/me"
+      ]
+    },
+    {
+      "type": "JsonSchemaError",
+      "code": "ST108",
+      "title": "Response violates schema",
+      "severity": "high",
+      "count": 14,
+      "operations": [
+        "GET /api/admin/orders",
+        "GET /api/admin/users",
+        "GET /api/cart",
+        "GET /api/categories",
+        "GET /api/coupons",
+        "GET /api/products/{id}"
+      ]
+    },
+    {
+      "type": "MalformedJson",
+      "code": "ST109",
+      "title": "JSON deserialization error",
+      "severity": "medium",
+      "count": 1,
+      "operations": [
+        "GET /api/users/me"
+      ]
+    },
+    {
+      "type": "RejectedPositiveData",
+      "code": "ST202",
+      "title": "Schema-valid request rejected",
+      "severity": "medium",
+      "count": 5,
+      "operations": [
+        "POST /api/admin/import-products",
+        "POST /api/apply-coupon",
+        "POST /api/reset-password",
+        "PUT /api/admin/orders/{id}/status",
+        "PUT /api/orders/{id}/cancel"
+      ]
+    },
+    {
+      "type": "AcceptedNegativeData",
+      "code": "ST201",
+      "title": "Schema-violating request accepted",
+      "severity": "medium",
+      "count": 14,
+      "operations": [
+        "DELETE /api/admin/coupons/{id}",
+        "DELETE /api/admin/users/{id}",
+        "DELETE /api/categories/{id}",
+        "DELETE /api/products/{id}",
+        "GET /api/products/{id}",
+        "POST /api/admin/coupons",
+        "POST /api/admin/import-products",
+        "POST /api/cart",
+        "POST /api/categories",
+        "POST /api/checkout",
+        "POST /api/coupon-usage",
+        "POST /api/register",
+        "PUT /api/products/{id}",
+        "PUT /api/users/me"
+      ]
+    },
+    {
+      "type": "UndefinedContentType",
+      "code": "ST105",
+      "title": "Undocumented Content-Type",
+      "severity": "medium",
+      "count": 3,
+      "operations": [
+        "POST /api/admin/coupons",
+        "POST /api/checkout",
+        "POST /api/login"
+      ]
+    },
+    {
+      "type": "UndefinedStatusCode",
+      "code": "ST103",
+      "title": "Undocumented status code",
+      "severity": "medium",
+      "count": 15,
+      "operations": [
+        "POST /api/admin/coupons",
+        "POST /api/admin/import-products",
+        "POST /api/cart",
+        "POST /api/categories",
+        "POST /api/checkout",
+        "POST /api/coupon-usage",
+        "POST /api/forgot-password",
+        "POST /api/login",
+        "POST /api/register",
+        "PUT /api/categories/{id}",
+        "PUT /api/products/{id}",
+        "PUT /api/users/me"
+      ]
+    },
+    {
+      "type": "UnsupportedMethodResponse",
+      "code": "ST204",
+      "title": "Wrong response to undeclared method",
+      "severity": "medium",
+      "count": 10,
+      "operations": [
+        "QUERY /api/admin/coupons/{id}",
+        "QUERY /api/admin/users/{id}",
+        "QUERY /api/orders/{id}/cancel",
+        "QUERY /api/products/{id}",
+        "TRACE /api/admin/orders",
+        "TRACE /api/admin/users",
+        "TRACE /api/coupons",
+        "TRACE /api/orders/my-orders",
+        "TRACE /api/products",
+        "TRACE /api/users/me"
+      ]
+    }
+  ],
+  "errors": [],
+  "baseline": null,
+  "filtered": 0,
+  "warnings": {
+    "missing_auth": [],
+    "base_url_mismatch": [],
+    "missing_test_data": [],
+    "validation_mismatch": [],
+    "missing_deserializer": [],
+    "unused_openapi_auth": [],
+    "unsupported_regex": [],
+    "method_not_allowed": [],
+    "constants_extraction": [],
+    "unmatched_filter": [],
+    "unresolvable_reference": [],
+    "unsupported_field": [],
+    "low_valid_rate": [],
+    "rate_limited": [],
+    "not_served": [],
+    "dictionary_mismatch": []
+  },
+  "valid_rates": {
+    "POST /api/admin/coupons": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/checkout": {
+      "examples": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 30,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/cart": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 33,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/categories": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 8,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/forgot-password": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 1,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 5,
+        "unreachable": 6,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/register": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 5,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/reset-password": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 6
+      }
+    },
+    "GET /api/admin/orders": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/admin/users": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/cart": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/categories": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/coupons": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/orders/my-orders": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/products": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 17,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/users/me": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/admin/import-products": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 7,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 10
+      }
+    },
+    "POST /api/apply-coupon": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 2,
+        "unreachable": 3,
+        "conflicts": 0,
+        "rejected": 6
+      }
+    },
+    "POST /api/coupon-usage": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 23,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/products": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 46,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /api/categories/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 30,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /api/users/me": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 28,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/orders/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 16,
+        "unreachable": 4,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/products/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 28,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /api/admin/coupons/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 18,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /api/admin/users/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 26,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /api/categories/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 8,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /api/admin/orders/{id}/status": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 9
+      }
+    },
+    "PUT /api/orders/{id}/cancel": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 3,
+        "conflicts": 0,
+        "rejected": 8
+      }
+    },
+    "PUT /api/products/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 40,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /api/products/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 32,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    }
+  },
+  "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+  }
+}

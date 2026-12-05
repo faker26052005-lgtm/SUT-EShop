@@ -1,0 +1,148 @@
+Schemathesis v4.35.0
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from specs/eshop.openapi.yaml (in 0.16s)
+
+     Base URL:         http://localhost:3000
+     Specification:    Open API 3.0.3
+     Operations:       5 selected / 31 total
+     Baseline:         deliverables/02-reports/paper/assets/03-schemathesis
+                       /eshop-ca4-ci/schemathesis-baseline.json / 11
+                       entries
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ⏭   Examples (in 0.01s)
+
+     ⏭  5 skipped
+
+ ❌  Coverage (in 0.22s)
+
+     ✅ 2 passed  ❌ 3 failed
+
+ ❌  Fuzzing (in 0.81s)
+
+     ✅ 4 passed  ❌ 1 failed
+
+=================================== FAILURES ===================================
+__________________________ DELETE /api/products/{id} ___________________________
+1. Test Case ID: 7hg9ck
+
+- ST203 Missing required header accepted
+
+    Got 200 when missing required 'Authorization' header, expected 401
+
+[200] OK:
+
+    `{"message":"Product deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3000/api/products/3
+
+    st replay 7hg9ck
+
+______________________________ POST /api/products ______________________________
+1. Test Case ID: yQqtFN
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 401, 403
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:174:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/products
+
+    st replay yQqtFN
+
+2. Test Case ID: eDPVEt
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` (was name, price, category_id)
+
+[200] OK:
+
+    `{"message":"Product created","id":66}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/products
+
+    st replay eDPVEt
+
+____________________________ PUT /api/products/{id} ____________________________
+1. Test Case ID: 92xoJy
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403, 404
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:186:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' http://localhost:3000/api/products/4
+
+    st replay 92xoJy
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 5/31
+  Tested: 5
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (disabled)
+
+Failures:
+  ❌ ST101 Server error: 2
+  ❌ ST203 Missing required header accepted: 1
+  ❌ ST201 Schema-violating request accepted: 1
+  ❌ ST103 Undocumented status code: 2
+
+For more information, run `st explain <code>` for ST101, ST103, ST201, ST203.
+
+Baseline:
+  Known failures: 11
+
+Test cases:
+  131 generated, 4 found 6 unique failures
+
+Seed: 42
+
+============================= 6 failures in 1.05s ==============================

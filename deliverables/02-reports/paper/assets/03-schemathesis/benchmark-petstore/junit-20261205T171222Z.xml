@@ -1,0 +1,965 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="20" skipped="0" tests="20" time="8.977397">
+  <testsuite name="schemathesis" hostname="quocky-linux" errors="0" failures="20" skipped="0" tests="20" time="8.977397">
+    <testcase name="GET /pet/findByStatus" time="0.383215">
+      <failure type="failure" message="ST401">1. Test Case ID: 9Ez1lH
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /pet/findByStatus`
+
+[200] OK:
+
+    `[{"id":3,"name":"-\fúCGÄ~ª$\uD89C\uDCE2*\u000F","photoUrls":["\uDA3A\uDF7Cw\uD873\uDDE7\uDAB2\uDE9Cr²æ䶷"],"status":"available"},{"id":4651,"category":{"id":32646639735911224,"name":"»\uDA8C\uDE56\uDB0A\uDC22\uD94B\uDEDC\nA\uD976\uDFFC\r"},"name":".","photoUrls":[" dçâu"],"tags":[{"id":0}],"status":"available"}]`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:8080/api/v3/pet/findByStatus?status=available'</failure>
+      <failure type="failure" message="ST108, ST202">1. Test Case ID: 5xfiKb
+
+- ST108 Response violates schema (2 violations)
+
+    "name" is not of type "object"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Tag:
+
+        {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "name": {
+                    "type": "string"
+                }
+            },
+            "xml": {
+                "name": "tag"
+            }
+        }
+
+    Value:
+
+        "name"
+
+    "photoUrls" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Pet:
+
+        {
+            "required": [
+                "name",
+                "photoUrls"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 10
+                },
+                "name": {
+                    "type": "string",
+                    "example": "doggie"
+                },
+                "category": {
+                    "$ref": "#/components/schemas/Category"
+                },
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": 198772,
+            "name": "doggie",
+            "status": "sold"
+        }
+
+[200] OK:
+
+    `[{"id":8,"name":"\uD941\uDF64\uD940\uDDF8\u0006e0","photoUrls":["\uDAFC\uDDB7P\uDBD9\uDEB2l/ª\uDAC0\uDD16òÑ\u0019ñ","/tmp/inflector6622864249794517638.tmp","/tmp/inflector34760944532418979.tmp"],"tags":["name"],"status":"sold"},{"id":198772,"name":"doggie","status":"sold"}]`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:8080/api/v3/pet/findByStatus?status=sold'
+
+2. Test Case ID: fX9UUS
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `No status provided. Try again?`
+
+Reproduce with:
+
+    curl -X GET http://localhost:8080/api/v3/pet/findByStatus</failure>
+    </testcase>
+    <testcase name="GET /pet/findByTags" time="0.196312">
+      <failure type="failure" message="ST202">1. Test Case ID: IPGyIX
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `No tags provided. Try again?`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:8080/api/v3/pet/findByTags?tags='</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: DkfgW6
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 76dd7291d7b5b953)"}`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:8080/api/v3/pet/findByTags?tags=0'</failure>
+    </testcase>
+    <testcase name="GET /store/inventory" time="0.066376">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: iDWWWH
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: daf5e71d525aa035)"}`
+
+Reproduce with:
+
+    curl -X GET -H 'api_key: [Filtered]' http://localhost:8080/api/v3/store/inventory</failure>
+    </testcase>
+    <testcase name="GET /user/login" time="0.105178">
+      <failure type="failure" message="ST108, ST109">1. Test Case ID: I7w1MW
+
+- ST108 Response header does not conform to the schema
+
+    "Sat Dec 05 11:12:24 GMT 2026" is not a "date-time"
+
+    Schema:
+
+        {
+            "format": "date-time",
+            "type": "string"
+        }
+
+    Value:
+
+        "Sat Dec 05 11:12:24 GMT 2026"
+
+- ST109 JSON deserialization error
+
+    Response must be valid JSON with 'Content-Type: application/json' header:
+
+      Expecting value: line 1 column 1 (char 0)
+
+[200] OK:
+
+    `Logged in user session: 2438341856497316864`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:8080/api/v3/user/login?username=&amp;password=%5BFiltered%5D'</failure>
+    </testcase>
+    <testcase name="GET /user/logout" time="0.009638">
+      <failure type="failure" message="ST204">1. Test Case ID: RjCiB9
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 403, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[403] Forbidden:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:8080/api/v3/user/logout</failure>
+    </testcase>
+    <testcase name="POST /pet" time="1.453071">
+      <failure type="failure" message="ST108, ST401">1. Test Case ID: ed8uIE
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /pet`
+
+- ST108 Response violates schema
+
+    "photoUrls" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Pet:
+
+        {
+            "required": [
+                "name",
+                "photoUrls"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 10
+                },
+                "name": {
+                    "type": "string",
+                    "example": "doggie"
+                },
+                "category": {
+                    "$ref": "#/components/schemas/Category"
+                },
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": 10,
+            "name": "doggie",
+            "status": "sold"
+        }
+
+[200] OK:
+
+    `{"id":10,"name":"doggie","status":"sold"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'id=10&amp;name=doggie&amp;status=sold' http://localhost:8080/api/v3/pet</failure>
+      <failure type="failure" message="ST101, ST103, ST108, ST201, ST202">1. Test Case ID: YlOe7L
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 405
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: fc5baeb9bb998d64)"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "doggie", "photoUrls": []}' http://localhost:8080/api/v3/pet
+
+2. Test Case ID: N3MsD5
+
+- ST108 Response violates schema
+
+    "é]æ*\u0012󲇱򶎹(w\u0011" is not one of "available", "pending" or "sold"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Pet/properties/status:
+
+        {
+            "enum": [
+                "available",
+                "pending",
+                "sold"
+            ],
+            "type": "string",
+            "description": "pet status in the store"
+        }
+
+    Value:
+
+        "\u00e9]\u00e6*\u0012\udb88\uddf1\uda98\udfb9(w\u0011"
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `enum` at /components/schemas/Pet/properties/status
+
+[200] OK:
+
+    `{"id":-375401118805365888,"name":"ï","photoUrls":["\uD803\uDD17\uDA41\uDDB1\u0019\u001B\uD87B\uDE37\u0012½"],"status":"é]æ*\u0012\uDB88\uDDF1\uDA98\uDFB9(w\u0011"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'status=%C3%A9%5D%C3%A6%2A%12%F3%B2%87%B1%F2%B6%8E%B9%28w%11&amp;photoUrls=%2Cp&amp;photoUrls=&amp;photoUrls=%C2%A9%C3%BE%C3%AF%28%C2%8E%C3%92%C3%9E%F3%B1%B3%B3%28%C2%9D%E1%81%87&amp;photoUrls=%F3%A2%86%8B%C2%B2%C3%98b%C2%A3%C3%B2Z%C3%9A%C2%AD%05%C3%8D%F1%B2%B5%8E%0C&amp;photoUrls=%C2%81%C2%80&amp;photoUrls=&amp;photoUrls=%7F%F0%90%B4%97%F2%A0%96%B1%19%1B%F0%AE%B8%B7%12%C2%BD&amp;id=-375401118805365888&amp;name=%C3%AF' http://localhost:8080/api/v3/pet
+
+3. Test Case ID: C0xfAf
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: unable to convert input to io.swagger.petstore.model.Pet"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/xml' -d $'&lt;pet&gt;&lt;element&gt;null&lt;/element&gt;&lt;f__A__vl&gt;-2.1820625326817236e+88&lt;/f__A__vl&gt;&lt;__o_aA_&gt;2.2175954878438796e+16&lt;/__o_aA_&gt;&lt;__o_aA_&gt;-5315281&lt;/__o_aA_&gt;&lt;____g_h_&gt;-3013&lt;/____g_h_&gt;&lt;name&gt;V\xf1\x83\x83\xb1\xc2\x8a\xc2\xa0Ó&lt;/name&gt;&lt;photoUrls&gt;&lt;photoUrl&gt;Ï^\xf2\xae\x8f\xa3&lt;/photoUrl&gt;&lt;photoUrl&gt;\xc2\xadm\xf3\x91\xbc\xbdt𞥁;Ii\xf0\x95\x9a\x86&lt;/photoUrl&gt;&lt;photoUrl&gt;&lt;/photoUrl&gt;&lt;photoUrl&gt;Bõ©\xc2\x85\t~|6I\xf2\x83\x80\x85×¾ &lt;/photoUrl&gt;&lt;photoUrl&gt;&lt;/photoUrl&gt;&lt;photoUrl&gt;.§¾M¸C¶ࠒ&lt;/photoUrl&gt;&lt;photoUrl&gt;nil&lt;/photoUrl&gt;&lt;photoUrl&gt;&lt;/photoUrl&gt;&lt;photoUrl&gt;ZÜ&lt;/photoUrl&gt;&lt;photoUrl&gt;\xc2\x9d\xf3\x9c\xb7\xa6#\xf4\x81\xa5\x81\xc2\x9eNkÈ&lt;/photoUrl&gt;&lt;/photoUrls&gt;&lt;/pet&gt;' http://localhost:8080/api/v3/pet
+
+4. Test Case ID: 2Tccyn
+
+- ST108 Response violates schema
+
+    "id" is not of type "object"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Tag:
+
+        {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "name": {
+                    "type": "string"
+                }
+            },
+            "xml": {
+                "name": "tag"
+            }
+        }
+
+    Value:
+
+        "id"
+
+[200] OK:
+
+    `{"id":8,"name":"\uD941\uDF64\uD940\uDDF8\u0006e0","tags":["id"],"status":"pending"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'qeB%C3%AE=60459&amp;qeB%C3%AE=null&amp;%C3%B7%C2%B3m%F3%A3%AF%A2=%F3%AC%86%BB%F1%AE%AC%B8J%C2%A6%C3%8B&amp;%C3%B7%C2%B3m%F3%A3%AF%A2=%F3%80%82%95&amp;%C3%B7%C2%B3m%F3%A3%AF%A2=%22%F0%B2%BE%B0%F0%A4%91%BB%00%073%F1%BC%B2%83%C2%99%C3%BA&amp;name=%F1%A0%9D%A4%F1%A0%87%B8%06e0&amp;tags=&amp;tags=%F0%A7%A1%96%F1%8F%A2%8EE%F2%B1%8C%90%C3%99%C3%94rC%C3%AF%C2%A0%16&amp;tags=&amp;tags=name&amp;tags=%C3%8D%C2%83%5E%2B%C2%88%C2%8A%F0%BB%BD%AE3Q%C2%A9%C3%85%C2%A2%F4%8D%AF%9A%C3%87%0B%1D&amp;tags=%F0%B1%87%9D%10&amp;tags=v%C3%B7%0Fq%C2%84p%03%C3%89%C3%B20%F1%A9%A9%B8%C2%88&amp;tags=0%2F0&amp;tags=f&amp;tags=id&amp;tags=name&amp;tags=%60N&amp;tags=n%C2%83&amp;tags=%F2%8B%92%97%C2%AA%03S%F3%A1%B1%AB%C3%9F&amp;tags=%F4%80%B4%BCU%C2%85&amp;tags=&amp;tags=name&amp;tags=id&amp;tags=%E0%B8%81%E0%B8%B2&amp;tags=%18x%C3%83%2A%10%2F%C2%93N%F0%B3%8F%80%3A%F1%A3%AC%96&amp;tags=%21%F0%A3%A1%AD&amp;tags=%C2%BA%F2%99%8D%9B%5EVk%1F%F0%B6%8A%83%C3%8F%F3%95%A4%9F%C2%88%C3%AF&amp;tags=%F3%AF%84%8A%02R%C3%86P&amp;tags=id&amp;tags=name&amp;tags=&amp;tags=name&amp;tags=id&amp;tags=name&amp;tags=%C3%B0&amp;tags=&amp;tags=id&amp;tags=name&amp;tags=%16%C2%98%C3%98&amp;tags=%F0%91%9C%8E%C3%A8%C3%87%C2%90&amp;tags=%F1%B4%9D%9A9G&amp;tags=%C2%8A%C2%8E%C3%9F8%2Ft%C2%B7%C3%A7%C3%95%16~%0F%F2%AE%B3%BF%C3%B9%C3%87&amp;tags=8%F0%B5%B2%A4%2B&amp;tags=name&amp;tags=id&amp;tags=%EE%B6%9B&amp;tags=%01%F0%A4%BB%BD2%F2%95%B6%84%18P%C2%82%C2%AC&amp;tags=n%C2%A0_%C2%AE%C3%8B%C3%B3%C2%B7%F4%88%84%B6&amp;tags=%C2%8D%C2%90%1E%C2%9C&amp;tags=id&amp;tags=Q&amp;tags=W&amp;tags=%C2%9A&amp;tags=%F2%AA%92%8C&amp;tags=%3B&amp;tags=%22%C2%B7%C3%A3%C3%80y%C2%9CWt%F3%80%A7%BEJ%C2%A9%F0%9A%90%88&amp;tags=%2B0.0&amp;tags=&amp;tags=%C2%88&amp;tags=%F2%99%A2%AF%0A%C2%91%C2%BC-%C3%87%F2%8C%B5%96%C3%90%F2%98%B9%96%13%01%1D&amp;tags=%F1%9F%A9%8C%C2%95.fi&amp;tags=id&amp;tags=id&amp;tags=name&amp;tags=%007%C3%8A&amp;tags=%F0%95%BA%B4%C3%B3%F3%BC%88%B8%F4%82%8F%B8%E5%9D%AF%C3%AD%C2%945%C3%B4&amp;tags=lorem+%D9%84%D8%A7+%D8%A8%D8%B3%D9%85+%D8%A7%D9%84%D9%84%D9%87+ipsum+%E4%BD%A0%E5%A5%BD1234%E4%BD%A0%E5%A5%BD&amp;tags=%C3%99%C2%AD%5E&amp;tags=%F0%9D%91%BB%F0%9D%92%89%F0%9D%92%86+%F0%9D%92%92%F0%9D%92%96%F0%9D%92%8A%F0%9D%92%84%F0%9D%92%8C+%F0%9D%92%83%F0%9D%92%93%F0%9D%92%90%F0%9D%92%98%F0%9D%92%8F+%F0%9D%92%87%F0%9D%92%90%F0%9D%92%99+%F0%9D%92%8B%F0%9D%92%96%F0%9D%92%8E%F0%9D%92%91%F0%9D%92%94+%F0%9D%92%90%F0%9D%92%97%F0%9D%92%86%F0%9D%92%93+%F0%9D%92%95%F0%9D%92%89%F0%9D%92%86+%F0%9D%92%8D%F0%9D%92%82%F0%9D%92%9B%F0%9D%92%9A+%F0%9D%92%85%F0%9D%92%90%F0%9D%92%88&amp;tags=%C3%B6%F1%91%8C%BB%C3%9A&amp;tags=%C2%B0%F4%82%AC%B9%1F%F2%83%BF%A3%29&amp;tags=name&amp;tags=id&amp;tags=&amp;tags=%F2%8A%97%9Cr%C2%B0%F3%9E%8B%891%22%28%C2%8A&amp;tags=%C3%87%C2%9A%C3%9F%C3%B4%C3%A2p&amp;tags=j&amp;tags=%C2%9E&amp;tags=name&amp;tags=id&amp;id=8&amp;status=pending&amp;%C2%BD=%C2%82-%C3%91k%16%F1%8A%9B%97%F1%B1%B9%A6%09%C2%AF%C2%AE&amp;%C2%B7%C3%B6%C2%B0%C2%AF%00H%F1%A4%91%BB%C2%B2%C2%9F%C2%B9%F2%8C%8B%96%C3%A1%F3%91%B7%94%C2%9B=false&amp;%C2%B7%C3%B6%C2%B0%C2%AF%00H%F1%A4%91%BB%C2%B2%C2%9F%C2%B9%F2%8C%8B%96%C3%A1%F3%91%B7%94%C2%9B=%7B%7D&amp;%C2%B7%C3%B6%C2%B0%C2%AF%00H%F1%A4%91%BB%C2%B2%C2%9F%C2%B9%F2%8C%8B%96%C3%A1%F3%91%B7%94%C2%9B=-772&amp;%C2%B7%C3%B6%C2%B0%C2%AF%00H%F1%A4%91%BB%C2%B2%C2%9F%C2%B9%F2%8C%8B%96%C3%A1%F3%91%B7%94%C2%9B=null&amp;%C2%B7%C3%B6%C2%B0%C2%AF%00H%F1%A4%91%BB%C2%B2%C2%9F%C2%B9%F2%8C%8B%96%C3%A1%F3%91%B7%94%C2%9B=-1558212689582448' http://localhost:8080/api/v3/pet
+
+5. Test Case ID: XluMrf
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 405
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: unable to convert input to io.swagger.petstore.model.Pet"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $'\x00' http://localhost:8080/api/v3/pet</failure>
+    </testcase>
+    <testcase name="POST /pet/{petId}" time="0.294822">
+      <failure type="failure" message="ST103, ST401">1. Test Case ID: qCWbcW
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /pet/{petId}`
+
+- ST103 Undocumented status code
+
+    Received: 200
+    Documented: 405
+
+[200] OK:
+
+    `{"id":10,"category":{"id":1,"name":"Dogs"},"name":"","photoUrls":[],"tags":[],"status":""}`
+
+Reproduce with:
+
+    curl -X POST 'http://localhost:8080/api/v3/pet/10?name=&amp;status='</failure>
+      <failure type="failure" message="ST103, ST202">1. Test Case ID: 2hUzES
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 405
+
+[400] Bad Request:
+
+    `No Name provided. Try again?`
+
+Reproduce with:
+
+    curl -X POST http://localhost:8080/api/v3/pet/3
+
+2. Test Case ID: oxcP76
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 405
+
+[404] Not Found:
+
+    `Pet not found`
+
+Reproduce with:
+
+    curl -X POST 'http://localhost:8080/api/v3/pet/14168?name='</failure>
+    </testcase>
+    <testcase name="POST /pet/{petId}/uploadImage" time="0.389799">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: FghZR8
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 7c8871eb42a5d17a)"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/octet-stream' -d $'�PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x00\x00\x00\x00:~�U\x00\x00\x00\nIDATx�c`\x00\x00\x00\x02\x00\x01H��q\x00\x00\x00\x00IEND�B`�' 'http://localhost:8080/api/v3/pet/198772/uploadImage?additionalMetadata='</failure>
+      <failure type="failure" message="ST103, ST401">1. Test Case ID: LeuEJk
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: couldn't convert `\u000B` to type `class java.lang.Long`"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/octet-stream' -d $'G�d��g�\x1e�\x06�Y�O' 'http://localhost:8080/api/v3/pet/%C2%98%0B/uploadImage?additionalMetadata=%C2%94%C2%9A%F3%8B%96%89+%E2%AD%9C%C3%BF%F3%9A%8B%B64%C2%A6'
+
+2. Test Case ID: 5B4qLh
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /pet/{petId}/uploadImage`
+
+[200] OK:
+
+    `{"id":1,"name":"\uD8C4\uDD84d","photoUrls":["ºû\u001Cm}䜄Jï7\uD892\uDF83Î","","¸­c\uDB14\uDC06\uD906\uDC5B\uD8E2\uDC49\uDBF8\uDC7BJ","","0","Ùæ","\n\uDB15\uDFEBÌ","","","³\fU\u0012","S","\uD93A\uDFEC","","Ù8a\u001E\u0005\uDA3B\uDC25s±\uD821\uDE5DTî#F\uD8CD\uDF88\uDBF5\uDE73Ö\uD91E\uDDAE¦\u0014\u0019\uDA50\uDE62Ô\fB","/tmp/inflector7419269233548784235.tmp","/tmp/inflector1661554676620083647.tmp","/tmp/inflector8525696419999981516.tmp","/tmp/inflector8377922953408868305.tmp","/tmp/inflector3155476428776586 // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/octet-stream' -d $'PK\x03\x04\x14\x00\x00\x00\x00\x00P�;]C���\x01\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00a.txtaPK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x00P�;]C���\x01\x00\x00\x00\x01\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01\x00\x00\x00\x00a.txtPK\x05\x06\x00\x00\x00\x00\x01\x00\x01\x003\x00\x00\x00$\x00\x00\x00\x00\x00' http://localhost:8080/api/v3/pet/1/uploadImage
+
+3. Test Case ID: 1NfAJK
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `Pet not found`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/octet-stream' -d $'�PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x00\x00\x00\x00:~�U\x00\x00\x00\nIDATx�c`\x00\x00\x00\x02\x00\x01H��q\x00\x00\x00\x00IEND�B`�' http://localhost:8080/api/v3/pet/997877/uploadImage</failure>
+    </testcase>
+    <testcase name="POST /store/order" time="0.180018">
+      <failure type="failure" message="ST204">1. Test Case ID: R3CKH1
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 403, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[403] Forbidden:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X TRACE -H 'Content-Type: application/json' -d '{"id": 10, "petId": 198772, "quantity": 7, "shipDate": "2000-01-01T00:00:00Z", "status": "approved", "complete": false}' http://localhost:8080/api/v3/store/order</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: KbyJF6
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 405
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 6dce8a0e4833f1e6)"}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:8080/api/v3/store/order</failure>
+    </testcase>
+    <testcase name="POST /user" time="0.322669">
+      <failure type="failure" message="ST101">1. Test Case ID: 2AWwM6
+
+- ST101 Server error
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 2f836889e5d4d831)"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'id=10&amp;username=theUser&amp;firstName=John&amp;lastName=James&amp;email=john%40email.com&amp;password=12345&amp;phone=12345&amp;userStatus=1' http://localhost:8080/api/v3/user</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: yFKqJq
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 1 additional property not defined in the schema (``). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: unable to convert input to io.swagger.petstore.model.User"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/xml' -d $'&lt;user&gt;&lt;element&gt;null&lt;/element&gt;&lt;email&gt;nil&lt;/email&gt;&lt;id&gt;7163&lt;/id&gt;&lt;firstName&gt;&lt;/firstName&gt;&lt;lastName&gt;`H&lt;/lastName&gt;&lt;username&gt;&lt;/username&gt;&lt;userStatus&gt;0&lt;/userStatus&gt;&lt;password&gt;å&lt;/password&gt;&lt;phone&gt;\xc2\x9fæv\xf1\xb6\x90\x86\xf1\x9e\xb5\xb5´\xc2\x96RÎÞ\xf0\xbe\x98\x8aùÌR\xc2\x84\xc2\x84\xf4\x86\x8b\xab¯&lt;/phone&gt;&lt;/user&gt;' http://localhost:8080/api/v3/user</failure>
+    </testcase>
+    <testcase name="POST /user/createWithList" time="0.225273">
+      <failure type="failure" message="ST101">1. Test Case ID: fddf0D
+
+- ST101 Server error
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: c58a8562f6a29b45)"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '[{"id": 10, "username": "theUser", "firstName": "John", "lastName": "James", "email": "john@email.com", "password": "[Filtered]", "phone": "12345", "userStatus": 1}]' http://localhost:8080/api/v3/user/createWithList</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: ROEWId
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `No User provided. Try again?`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '[]' http://localhost:8080/api/v3/user/createWithList</failure>
+    </testcase>
+    <testcase name="PUT /pet" time="0.441655">
+      <failure type="failure" message="ST108, ST401">1. Test Case ID: rRDGow
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `PUT /pet`
+
+- ST108 Response violates schema
+
+    "photoUrls" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Pet:
+
+        {
+            "required": [
+                "name",
+                "photoUrls"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 10
+                },
+                "name": {
+                    "type": "string",
+                    "example": "doggie"
+                },
+                "category": {
+                    "$ref": "#/components/schemas/Category"
+                },
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": 198772,
+            "name": "doggie",
+            "status": "sold"
+        }
+
+[200] OK:
+
+    `{"id":198772,"name":"doggie","status":"sold"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/x-www-form-urlencoded' -d 'id=198772&amp;name=doggie&amp;status=sold' http://localhost:8080/api/v3/pet</failure>
+      <failure type="failure" message="ST101, ST103, ST108, ST202">1. Test Case ID: 4vLqk8
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 3 additional properties not defined in the schema (`񁻬𝐳9񍞀yà`, `îB\x11×³ôcÞ·񭙲Îdy򘋪`, `Äôø`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: unable to convert input to io.swagger.petstore.model.Pet"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/xml' -d $'&lt;pet&gt;&lt;__z_9__y_&gt;1.7848064295812428e+16&lt;/__z_9__y_&gt;&lt;__z_9__y_&gt;-1216984031221938&lt;/__z_9__y_&gt;&lt;__z_9__y_&gt;3.276300465461748e+16&lt;/__z_9__y_&gt;&lt;____&gt;null&lt;/____&gt;&lt;status&gt;available&lt;/status&gt;&lt;photoUrls&gt;&lt;photoUrl&gt;O¹·ï貀Ä\xc2\x83\xc2\x87&lt;/photoUrl&gt;&lt;photoUrl&gt;scé\xf3\xa5\xa6\xbd&lt;/photoUrl&gt;&lt;/photoUrls&gt;&lt;id&gt;4651&lt;/id&gt;&lt;category&gt;&lt;_a_&gt;null&lt;/_a_&gt;&lt;/category&gt;&lt;name&gt;È&lt;/name&gt;&lt;tags&gt;&lt;tag&gt;&lt;/tag&gt;&lt;tag&gt;&lt;/tag&gt;&lt;/tags&gt;&lt;/pet&gt;' http://localhost:8080/api/v3/pet
+
+2. Test Case ID: 3AremI
+
+- ST108 Response violates schema
+
+    "name" is not of type "object"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Tag:
+
+        {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "name": {
+                    "type": "string"
+                }
+            },
+            "xml": {
+                "name": "tag"
+            }
+        }
+
+    Value:
+
+        "name"
+
+[200] OK:
+
+    `{"id":3,"name":"z\uD865\uDFD9|áe?","photoUrls":["\u0014²\uDAA6\uDCD5\uDAD1\uDEFB\uD9BD\uDFE7"],"tags":["name"],"status":"sold"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/x-www-form-urlencoded' -d '%C2%9Dr5=%04%C3%96%C3%A3%17&amp;%C2%9Dr5=%C2%BE%F2%9F%81%B8%C2%8B.%F4%88%83%BE&amp;%C2%9Dr5=__proto__&amp;=%C2%AD%0FD%F0%B3%93%98&amp;=w%C2%A4%C2%8C%1F%C3%97%C2%9B%C3%BF%C3%9E%C3%BD&amp;=%F0%9B%A5%A1%C2%B0&amp;=false&amp;R9mT%F4%80%9B%B5O%F1%9B%8C%9C=1232025&amp;status=sold&amp;id=3&amp;tags=k&amp;tags=%F2%9B%A4%BE9%C2%9C%C3%A5%C2%83%0C%22%C2%85%F1%9B%86%BE%F3%A2%BE%9E&amp;tags=V%C3%A4G%F1%B5%AF%94%27%1FB%C3%B6%C2%83%C3%AF&amp;tags=%C3%AE%C2%81&amp;tags=%F1%84%A5%9E%29%C2%84a%C3%A4%C3%A1%C2%82%C2%99%F2%A3%87%9F%3C&amp;tags=%C3%81%0B%C2%AA&amp;tags=%F2%9C%A0%87%F1%8A%B9%8AhB%C2%AA%2A.%C2%99%C2%96%5Ea%C2%9CV&amp;tags=%C3%95%21&amp;tags=%C2%B0%C2%A9%C2%BE%C3%84%C2%BF%C3%94&amp;tags=z%C2%A6%06F%00%C3%AD%C3%AE%5D%F2%B5%AB%81%C2%91Z&amp;tags=name&amp;name=z%F0%A9%9F%99%7C%C2%91%C3%A1e%3F&amp;photoUrls=%21%F1%B2%A7%B0j%C3%87%C2%BC%C2%9DL%F0%A7%BD%8D%C3%88r%C3%A24&amp;photoUrls=%40%3Dc&amp;photoUrls=COM1&amp;photoUrls=%14%C2%B2%F2%B9%A3%95%F3%84%9B%BB%F1%BF%9F%A7' http://localhost:8080/api/v3/pet
+
+3. Test Case ID: amaw4k
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 404, 405
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 14eaa3ea5faf9bd9)"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"photoUrls": [], "name": "doggie"}' http://localhost:8080/api/v3/pet</failure>
+    </testcase>
+    <testcase name="PUT /user/{username}" time="0.286135">
+      <failure type="failure" message="ST101">1. Test Case ID: BSpi0r
+
+- ST101 Server error
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 5401660ebb735f5c)"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/x-www-form-urlencoded' -d 'id=10&amp;username=theUser&amp;firstName=John&amp;lastName=James&amp;email=john%40email.com&amp;password=12345&amp;phone=12345&amp;userStatus=1' http://localhost:8080/api/v3/user/0</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: KrHF1f
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 1 additional property not defined in the schema (``). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: unable to convert input to io.swagger.petstore.model.User"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/xml' -d '&lt;user&gt;&lt;element&gt;null&lt;/element&gt;&lt;/user&gt;' http://localhost:8080/api/v3/user/0</failure>
+    </testcase>
+    <testcase name="GET /pet/{petId}" time="0.179622">
+      <failure type="failure" message="ST401">1. Test Case ID: fl2LjG
+
+- ST401 API accepts invalid authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /pet/{petId}` (generated auth likely invalid)
+
+[200] OK:
+
+    `{"id":4651,"category":{"id":32646639735911224,"name":"»\uDA8C\uDE56\uDB0A\uDC22\uD94B\uDEDC\nA\uD976\uDFFC\r"},"name":".","photoUrls":[" dçâu"],"tags":[{"id":0}],"status":"available"}`
+
+Reproduce with:
+
+    curl -X GET -H 'api_key: [Filtered]' http://localhost:8080/api/v3/pet/4651</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: jrv14q
+
+- ST108 Response violates schema
+
+    "name" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Pet:
+
+        {
+            "required": [
+                "name",
+                "photoUrls"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 10
+                },
+                "name": {
+                    "type": "string",
+                    "example": "doggie"
+                },
+                "category": {
+                    "$ref": "#/components/schemas/Category"
+                },
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": 198772,
+            "photoUrls": [
+                "{"
+            ],
+            "tags": [
+                "__dict__"
+            ],
+            "status": "pending"
+        }
+
+[200] OK:
+
+    `{"id":198772,"photoUrls":["{"],"tags":["__dict__"],"status":"pending"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:8080/api/v3/pet/198772
+
+2. Test Case ID: mplfsg
+
+- ST108 Response violates schema
+
+    "name" is not of type "object"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Tag:
+
+        {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "name": {
+                    "type": "string"
+                }
+            },
+            "xml": {
+                "name": "tag"
+            }
+        }
+
+    Value:
+
+        "name"
+
+[200] OK:
+
+    `{"id":4651,"name":"z\uD865\uDFD9|áe?","photoUrls":["\u0014²\uDAA6\uDCD5\uDAD1\uDEFB\uD9BD\uDFE7"],"tags":["name"],"status":"sold"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:8080/api/v3/pet/4651</failure>
+    </testcase>
+    <testcase name="GET /store/order/{orderId}" time="0.172199">
+      <failure type="failure" message="ST204">1. Test Case ID: 1fcZhS
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 403, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[403] Forbidden:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:8080/api/v3/store/order/10</failure>
+    </testcase>
+    <testcase name="GET /user/{username}" time="0.048141">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: CFITRq
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 404
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: 2d5155a43e98bc0a)"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:8080/api/v3/user/0</failure>
+    </testcase>
+    <testcase name="DELETE /pet/{petId}" time="0.051211">
+      <failure type="failure" message="ST103, ST401">1. Test Case ID: iwV5XR
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `DELETE /pet/{petId}`
+
+- ST103 Undocumented status code
+
+    Received: 200
+    Documented: 400
+
+[200] OK:
+
+    `Pet deleted`
+
+Reproduce with:
+
+    curl -X DELETE -H 'api_key: [Filtered]' http://localhost:8080/api/v3/pet/10</failure>
+    </testcase>
+    <testcase name="DELETE /store/order/{orderId}" time="0.106236">
+      <failure type="failure" message="ST103">1. Test Case ID: GY5tR6
+
+- ST103 Undocumented status code
+
+    Received: 200
+    Documented: 400, 404
+
+[200] OK:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:8080/api/v3/store/order/10</failure>
+    </testcase>
+    <testcase name="DELETE /user/{username}" time="0.062385">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: rnF1Wg
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 400, 404
+
+[500] Internal Server Error:
+
+    `{"code":500,"message":"There was an error processing your request. It has been logged (ID: d94c347227d0947c)"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:8080/api/v3/user/0</failure>
+    </testcase>
+    <testcase name="Stateful tests" time="4.003443">
+      <failure type="failure" message="ST103, ST202">1. Test Case ID: wVWiyF
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 1 additional property not defined in the schema (``). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 405
+
+[400] Bad Request:
+
+    `{"code":400,"message":"Input error: unable to convert input to io.swagger.petstore.model.Order"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/xml' -d '&lt;order&gt;&lt;element&gt;330&lt;/element&gt;&lt;quantity&gt;-13086&lt;/quantity&gt;&lt;complete&gt;true&lt;/complete&gt;&lt;status&gt;placed&lt;/status&gt;&lt;/order&gt;' http://localhost:8080/api/v3/store/order</failure>
+      <failure type="failure" message="ST401">1. Test Case ID: bCN2jc
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /pet/findByTags`
+
+[200] OK:
+
+    `[]`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:8080/api/v3/pet/findByTags?tags=O%C2%AF%F0%94%9A%AF&amp;tags=1&amp;tags=%12%0F%F3%86%96%99%C2%9E%C2%A1%C2%86Y%F1%BE%98%B8U&amp;tags=undefined&amp;tags=&amp;tags=None&amp;tags=%17%C2%9E%C2%AA%F3%81%B8%AF%C2%9E&amp;tags=%C3%BC%F3%82%9B%B1%C2%AD%C3%9A%C2%A1&amp;tags=&amp;tags=%C3%96w%C3%9B%F0%AE%AA%AD%C3%8A%1D%C2%88'</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
