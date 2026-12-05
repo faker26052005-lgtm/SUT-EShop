@@ -413,6 +413,32 @@ Tách biệt các file Environment theo phạm vi thực thi để tránh xung �
     - Tab Visualize: ![Postman Visualizer](images/postman_visualizer.png)
     - Collection Runner (`setNextRequest`): ![Postman Workflow Runner](images/postman_workflow_runner.png)
 
+### 5.11. Ý Nghĩa Các Tính Năng & Quy Trình API-First Trên Postman
+
+Các tính năng Postman đã triển khai không hoạt động rời rạc mà liên kết thành một **quy trình kiểm thử API khép kín (API-First Testing Workflow)** từ lúc chuẩn hóa đặc tả đến khi giám sát sau triển khai:
+
+```mermaid
+flowchart LR
+    A["OpenAPI 3.0 (Spec)"] --> B["Workspace, Collections & Examples"]
+    B --> C["Mock Server (Shift-Left)"]
+    C --> D["Environments, Scripts & Data-Driven"]
+    D --> E["Runner / Newman (SUT Thực Tế)"]
+    E --> F["CI/CD (GitHub Actions)"]
+    F --> G["Monitor (Giám Sát Định Kỳ)"]
+```
+
+| Tính năng Postman | Vai trò & Giá trị mang lại trong API Testing |
+| :--- | :--- |
+| **OpenAPI 3.0 (`openapi.yaml`)** | Chuẩn hóa bản hợp đồng (API Contract) máy đọc được làm Single Source of Truth; phát hiện sớm lỗ hổng đặc tả (`x-spec-unclear`) và tự sinh tài liệu API. |
+| **Workspaces, Collections & Folders** | Tổ chức test suite theo thứ tự phụ thuộc (`00_Setup` $\to$ `SCHEMA` $\to$ `SEC` $\to$ `FUNC` $\to$ `STATE`), dễ bảo trì và chạy hồi quy theo từng nhóm kỹ thuật. |
+| **Mock Server & Saved Examples** | Hỗ trợ **Shift-Left Testing**: giả lập phản hồi backend theo đặc tả (cả `200` và `400`/`401`/`403`) để kiểm chứng sớm test script trước khi backend xong hoặc đối chứng khi SUT có bug. |
+| **Environments & Dynamic Variables** | Tách cấu hình môi trường (`localhost:3000`, Mock, CI/CD) khỏi logic test; tự động truyền token và ID động (`user_token`, `admin_token`, `order_id`) giữa các request. |
+| **Pre-request & Post-response Scripts** | Tự động hóa chuẩn bị dữ liệu cô lập (**Test Isolation**), gắn header `X-Student-Id`, và kiểm chứng đủ 5 lớp Anatomy (Status, Body, Schema, Headers/Latency, Side-effects). |
+| **JSON Schema Validation (`tv4`)** | Phát hiện nhanh breaking changes về cấu trúc/kiểu dữ liệu và ngăn rò rỉ trường nhạy cảm (`password`, `password_hash`, `salt`) thông qua ràng buộc phủ định. |
+| **Data-Driven Testing (CSV + Newman `-d`)** | Tách test data khỏi test script, cho phép 1 script chạy lặp qua nhiều bộ EP/BVA để mở rộng độ phủ và bắt lỗi tính toán/biên. |
+| **Conditional Workflow & Visualizer** | `setNextRequest()` điều hướng luồng E2E động theo kết quả thực tế; `visualizer.set()` biến JSON thô thành bảng báo cáo trực quan ngay trong Postman. |
+| **Postman Monitor** | Tự động hóa **Synthetic Monitoring** theo lịch từ cloud để phát hiện sớm API downtime, suy giảm độ trễ hoặc lệch contract sau khi triển khai. |
+
 ---
 
 ## 6. Tích Hợp CI/CD (GitHub Actions + Newman)
