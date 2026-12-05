@@ -268,13 +268,13 @@ Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-test
 
 | Tính năng Postman | Phạm vi áp dụng trong bài | Minh chứng |
 | :--- | :--- | :--- |
-| Workspaces & Collections/Folders | Phân tầng theo 3 API và nhóm kỹ thuật kiểm thử | _TBD_ |
-| Environments & Variables | `base_url`, `student_id`, trích xuất động `user_token`, `admin_token`, `order_id` | _TBD_ |
+| Workspaces & Collections/Folders | Phân tầng theo 3 API và nhóm kỹ thuật kiểm thử | [postman_mock_server.png](images/postman_mock_server.png) |
+| Environments & Variables | `base_url`, `student_id`, `mock_base_url`/`url`, trích xuất động `user_token`, `admin_token`, `order_id` | [postman_mock_server.png](images/postman_mock_server.png) |
 | Pre-request & Post-response Scripts | Gắn `X-Student-Id`, assert Status/Body/Headers/Latency/Side-effects | [postman_console_x_student_id.png](images/postman_console_x_student_id.png) |
-| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng `tv4` | Tích hợp trong 3 collection & DDT suites |
+| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng `tv4` | Tích hợp trong 3 collection, DDT & Mock suites |
 | Data-Driven Testing (CSV/JSON) | Chạy 30 bộ dữ liệu Domain Partitions & BVA qua CSV + Newman `-d` cho cả 3 API | Xem chi tiết Mục 5.3 |
-| Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | [mock-contract.postman_collection.json](../postman/mock-contract.postman_collection.json) *(ảnh: _TBD_)* |
-| Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | _TBD_ |
+| Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | Xem chi tiết Mục 5.4 |
+| Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | Xem chi tiết Mục 5.4 |
 
 ### 5.3. Chi Tiết Triển Khai Data-Driven Testing (CSV + Newman `-d`)
 
@@ -303,6 +303,18 @@ Triển khai bộ dữ liệu CSV tách biệt theo từng API với cơ chế *
 - **Phát hiện từ bộ Data-Driven `apply-coupon`:** 7 assertion fail đều phản ánh đúng **2 lỗi thật của SUT** tại `http://localhost:3000`:
   1. `DDT-01` (`SAVE10`, `total_amount = 500,000`): SUT tính sai công thức giảm giá `%`, trả về `discount_amount = -4500000` thay vì `50000`.
   2. `DDT-02` (`SAVE10`, `300,000`) & `DDT-05` (`BIGBUY`, `500,000`): Lỗi off-by-one (`>` thay vì `>=`) khiến đơn hàng đạt đúng ngưỡng `min_order_amount` bị từ chối với HTTP `400`.
+
+### 5.4. Chi Tiết Triển Khai Mock Server & Postman Monitor
+
+- **Collection & Saved Examples:** [mock-contract.postman_collection.json](../postman/mock-contract.postman_collection.json) (mô phỏng phản hồi `200 OK` chuẩn đặc tả cho cả 3 API: `POST /api/login`, `POST /api/apply-coupon`, `PUT /api/admin/orders/1/status`).
+- **Postman Mock Server (`HW06-EShop-Mock`):**
+  - Mock URL: `https://cd579a41-3e9b-4780-a8de-3ec0a96e3a2a.mock.pstmn.io`
+  - Kết quả chạy qua Collection Runner: **1 Iteration, 3 Requests, 12/12 Tests Passed (0 Failed, 0 Errors)**, Avg. Response Time `688 ms`, Postman Console ghi nhận đầy đủ `X-Student-Id = 23120138`.
+  - Ảnh minh chứng: ![Postman Mock Server](images/postman_mock_server.png)
+- **Postman Monitor (`HW06 – Contract Mock & Monitor`):**
+  - Trạng thái: **`Healthy`**, đã thực thi **3 runs** (`08:51 AM` – `08:52 AM, 05/12/2026`) tại region `US (East)`.
+  - Kết quả lần chạy mới nhất: **0 failed tests, 0 errors, 3 total requests, 12/12 Passed**.
+  - Ảnh minh chứng: ![Postman Monitor](images/postman_monitor.png)
 
 ---
 

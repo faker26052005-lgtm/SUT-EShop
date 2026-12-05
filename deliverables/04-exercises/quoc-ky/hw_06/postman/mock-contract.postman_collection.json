@@ -1,0 +1,381 @@
+{
+  "info": {
+    "name": "HW06 – Contract Mock & Monitor (3 Selected APIs)",
+    "_postman_id": "a9c3e2f0-2312-4038-9b02-000000000002",
+    "description": "Collection chua Saved Examples chuan dac ta cho 3 API (login, apply-coupon, order-status) de tao Postman Mock Server va Postman Monitor.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get('student_id') || '23120138';",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log('X-Student-Id =', pm.request.headers.get('X-Student-Id'));",
+          "console.log('Host =', pm.request.url.getHost());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "API 1 – POST /api/login (Contract Mock)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[MOCK-LOGIN] Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('[MOCK-LOGIN] Content-Type application/json', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "pm.test('[MOCK-LOGIN] Latency < 2000ms', function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "const schema = {",
+              "  type: 'object',",
+              "  required: ['message', 'token', 'user'],",
+              "  properties: {",
+              "    message: { type: 'string' },",
+              "    token: { type: 'string', minLength: 1 },",
+              "    user: {",
+              "      type: 'object',",
+              "      required: ['id', 'name', 'email', 'role'],",
+              "      properties: {",
+              "        id: { type: 'integer' },",
+              "        name: { type: 'string' },",
+              "        email: { type: 'string' },",
+              "        role: { type: 'string' }",
+              "      }",
+              "    }",
+              "  }",
+              "};",
+              "pm.test('[MOCK-LOGIN] JSON Schema hop le (tv4)', function () {",
+              "  const ok = tv4.validate(pm.response.json(), schema);",
+              "  pm.expect(ok, tv4.error && tv4.error.message).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@eshop.com\",\n  \"password\": \"Test1234!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/login",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK – Login Success Example",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@eshop.com\",\n  \"password\": \"Test1234!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Login successful\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.mock-payload.mock-signature\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Test User\",\n    \"email\": \"test@eshop.com\",\n    \"role\": \"user\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "API 2 – POST /api/apply-coupon (Contract Mock)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[MOCK-COUPON] Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('[MOCK-COUPON] Content-Type application/json', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "pm.test('[MOCK-COUPON] Latency < 2000ms', function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "const schema = {",
+              "  type: 'object',",
+              "  required: ['discount_amount', 'final_amount'],",
+              "  properties: {",
+              "    discount_amount: { type: 'number' },",
+              "    final_amount: { type: 'number' }",
+              "  }",
+              "};",
+              "pm.test('[MOCK-COUPON] JSON Schema & tinh toan hop le', function () {",
+              "  const j = pm.response.json();",
+              "  const ok = tv4.validate(j, schema);",
+              "  pm.expect(ok, tv4.error && tv4.error.message).to.be.true;",
+              "  pm.expect(j.discount_amount).to.eql(50000);",
+              "  pm.expect(j.final_amount).to.eql(450000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer mock-user-token"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE10\",\n  \"total_amount\": 500000,\n  \"user_id\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/apply-coupon",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "apply-coupon"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK – Apply Coupon SAVE10 Example",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-user-token"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SAVE10\",\n  \"total_amount\": 500000,\n  \"user_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/apply-coupon",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"discount_amount\": 50000,\n  \"final_amount\": 450000\n}"
+        }
+      ]
+    },
+    {
+      "name": "API 3 – PUT /api/admin/orders/1/status (Contract Mock)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[MOCK-ORDER-STATUS] Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('[MOCK-ORDER-STATUS] Content-Type application/json', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "pm.test('[MOCK-ORDER-STATUS] Latency < 2000ms', function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "const schema = {",
+              "  type: 'object',",
+              "  required: ['message', 'order'],",
+              "  properties: {",
+              "    message: { type: 'string' },",
+              "    order: {",
+              "      type: 'object',",
+              "      required: ['id', 'status'],",
+              "      properties: {",
+              "        id: { type: 'integer' },",
+              "        status: { type: 'string', enum: ['confirmed'] }",
+              "      }",
+              "    }",
+              "  }",
+              "};",
+              "pm.test('[MOCK-ORDER-STATUS] JSON Schema hop le (tv4)', function () {",
+              "  const ok = tv4.validate(pm.response.json(), schema);",
+              "  pm.expect(ok, tv4.error && tv4.error.message).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer mock-admin-token"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"confirmed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/admin/orders/1/status",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "1",
+            "status"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK – Update Order Status Example",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-admin-token"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/admin/orders/1/status",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "1",
+                "status"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Order status updated\",\n  \"order\": {\n    \"id\": 1,\n    \"status\": \"confirmed\"\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
