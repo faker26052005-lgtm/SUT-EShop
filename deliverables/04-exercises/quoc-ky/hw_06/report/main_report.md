@@ -268,10 +268,10 @@ Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-test
 
 | Tính năng Postman | Phạm vi áp dụng trong bài | Minh chứng |
 | :--- | :--- | :--- |
-| Workspaces & Collections/Folders | Phân tầng theo 3 API và nhóm kỹ thuật kiểm thử | [postman_mock_server.png](images/postman_mock_server.png) |
-| Environments & Variables | `base_url`, `student_id`, `mock_base_url`/`url`, trích xuất động `user_token`, `admin_token`, `order_id` | [postman_mock_server.png](images/postman_mock_server.png) |
-| Pre-request & Post-response Scripts | Gắn `X-Student-Id`, assert Status/Body/Headers/Latency/Side-effects | [postman_console_x_student_id.png](images/postman_console_x_student_id.png) |
-| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng `tv4` | Tích hợp trong 3 collection, DDT & Mock suites |
+| Workspaces & Collections/Folders | Phân tầng theo 3 API và nhóm kỹ thuật kiểm thử | Xem chi tiết Mục 5.5 |
+| Environments & Variables | `base_url`, `student_id`, `mock_base_url`/`url`, trích xuất động `user_token`, `admin_token`, `order_id` | Xem chi tiết Mục 5.6 |
+| Pre-request & Post-response Scripts | Gắn `X-Student-Id`, cô lập dữ liệu, assert 5 lớp kiểm chứng | Xem chi tiết Mục 5.1 & 5.7 |
+| JSON Schema Validation | Kiểm chứng contract dữ liệu trả về bằng `tv4` | Xem chi tiết Mục 5.8 |
 | Data-Driven Testing (CSV/JSON) | Chạy 30 bộ dữ liệu Domain Partitions & BVA qua CSV + Newman `-d` cho cả 3 API | Xem chi tiết Mục 5.3 |
 | Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | Xem chi tiết Mục 5.4 |
 | Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | Xem chi tiết Mục 5.4 |
@@ -315,6 +315,80 @@ Triển khai bộ dữ liệu CSV tách biệt theo từng API với cơ chế *
   - Trạng thái: **`Healthy`**, đã thực thi **3 runs** (`08:51 AM` – `08:52 AM, 05/12/2026`) tại region `US (East)`.
   - Kết quả lần chạy mới nhất: **0 failed tests, 0 errors, 3 total requests, 12/12 Passed**.
   - Ảnh minh chứng: ![Postman Monitor](images/postman_monitor.png)
+
+### 5.5. Chi Tiết Workspaces, Collections & Folders
+
+- **Workspace:** Toàn bộ bộ kiểm thử được quản lý tập trung trong `Quốc Kỳ Nguyễn's Workspace` (hiển thị ở thanh điều hướng trái trong [postman_mock_server.png](images/postman_mock_server.png)).
+- **Cấu trúc Collections:**
+  - **3 Collection chính theo từng API:**
+    - [login.postman_collection.json](../postman/login.postman_collection.json) (`POST /api/login`)
+    - [apply-coupon.postman_collection.json](../postman/apply-coupon.postman_collection.json) (`POST /api/apply-coupon`)
+    - [order-status.postman_collection.json](../postman/order-status.postman_collection.json) (`PUT /api/admin/orders/:id/status`)
+  - **3 Collection Data-Driven:** `data-driven-login`, `data-driven` (`apply-coupon`), `data-driven-order-status`.
+  - **1 Collection Contract Mock & Monitor:** [mock-contract.postman_collection.json](../postman/mock-contract.postman_collection.json).
+- **Quy ước phân tầng Folders:** Mỗi collection chính được tổ chức nhất quán theo thứ tự thực thi: `00_Setup` (khởi tạo token & seed data) $\to$ `SCHEMA` $\to$ `SEC` $\to$ `FUNC` $\to$ `STATE`.
+
+### 5.6. Chi Tiết Environments & Variables
+
+Tách biệt các file Environment theo phạm vi thực thi để tránh xung đột biến giữa các bộ chạy:
+- [login.postman_environment.json](../postman/login.postman_environment.json)
+- [apply-coupon.postman_environment.json](../postman/apply-coupon.postman_environment.json)
+- [order-status.postman_environment.json](../postman/order-status.postman_environment.json)
+- Environment `HW06-EShop-Mock` trên Postman Cloud/App (phục vụ Mock Server & Monitor).
+
+| Nhóm biến | Tên biến tiêu biểu | Cơ chế gán & Mục đích |
+| :--- | :--- | :--- |
+| **Biến tĩnh (Static)** | `base_url`, `student_id`, `url` / `mock_base_url` | Cấu hình host SUT (`http://localhost:3000` hoặc Mock URL) và MSSV (`23120138`). |
+| **Biến động trích xuất (`pm.environment.set`)** | `token`, `user_token`, `user_id`, `admin_token`, `order_pending_id`, `order_confirmed_id`, `order_shipping_id`, `order_delivered_id`, `order_canceled_id`, `fresh_order_id` | Tự động lưu JWT và ID đơn hàng từ `00_Setup` hoặc Pre-request để truyền cho các bước kiểm thử kế tiếp. |
+| **Biến bảo mật & DDT (`pm.environment.set` / `pm.variables.set`)** | `alg_none_admin_token`, `expired_admin_token`, `future_nbf_admin_token`, `no_role_token`, `ddt_code`, `ddt_total_amount`, `ddt_login_email`, `ddt_order_id` | Tạo JWT biến dị phục vụ kiểm thử `SEC-02/03` và nạp tham số từng dòng CSV trong Data-Driven Testing. |
+
+### 5.7. Chi Tiết Pre-request & Post-response Scripts (Full API Test Anatomy)
+
+- **Pre-request Scripts:**
+  1. **Collection-level (Anti-AI-Cheat):** Tự động `upsert` header `X-Student-Id: 23120138` cho mọi request và ghi log `X-Student-Id` + `Host` ra Postman Console.
+  2. **Request-level (`pm.sendRequest`):** Cô lập dữ liệu kiểm thử trước khi gọi endpoint chính (tự đăng ký tài khoản mới qua `POST /api/register` cho `login` DDT; tự tạo đơn hàng mới qua `POST /api/cart` + `POST /api/checkout` và chuyển trạng thái nền cho `order-status`).
+- **Post-response Scripts (5 lớp kiểm chứng chuẩn):**
+
+| Thành phần kiểm chứng | Kỹ thuật triển khai trong `pm.test(...)` |
+| :--- | :--- |
+| **1. HTTP Status Code** | `pm.response.to.have.status(...)` hoặc `pm.expect(pm.response.code).to.be.within(400, 499)` (với các nhánh `SPEC-UNCLEAR`). |
+| **2. Body Values** | Kiểm tra giá trị nghiệp vụ (`discount_amount`, `final_amount`, `order.status`, `message`) và chặn thông báo lỗi rò rỉ stack trace (`TypeError`, `SyntaxError`, `SQLITE_ERROR`, `<html`). |
+| **3. JSON Schema** | `tv4.validate(pm.response.json(), schema)` kiểm tra cấu trúc, kiểu dữ liệu và trường bắt buộc. |
+| **4. Headers & Latency** | Kiểm tra `Content-Type` chứa `application/json` và `pm.expect(pm.response.responseTime).to.be.below(2000)`. |
+| **5. Side-effects** | Gọi `pm.sendRequest` đối chiếu trạng thái thực tế trong hệ thống (ví dụ kiểm tra `GET /api/users/me`, đối chiếu persistence sau transition lỗi). |
+
+### 5.8. Chi Tiết JSON Schema Validation (`tv4`)
+
+- Sử dụng thư viện `tv4` tích hợp sẵn trong cả Postman Runner và Newman CLI để kiểm chứng hợp đồng cấu trúc dữ liệu trả về của cả 3 API chính, 3 bộ Data-Driven và bộ Contract Mock.
+- Ngoài kiểm tra các trường bắt buộc (`required`) và kiểu dữ liệu (`type`), schema còn dùng ràng buộc phủ định `"not": {"anyOf": [...]}` để tự động phát hiện rò rỉ dữ liệu nhạy cảm (`SEC-01`). Ví dụ trích từ `LOGIN-SCHEMA-001`:
+
+```json
+{
+  "type": "object",
+  "required": ["message", "token", "user"],
+  "properties": {
+    "message": { "type": "string" },
+    "token": { "type": "string", "minLength": 1 },
+    "user": {
+      "type": "object",
+      "required": ["id", "name", "email", "role"],
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["password"] },
+          { "required": ["password_hash"] },
+          { "required": ["salt"] }
+        ]
+      }
+    }
+  }
+}
+```
 
 ---
 
