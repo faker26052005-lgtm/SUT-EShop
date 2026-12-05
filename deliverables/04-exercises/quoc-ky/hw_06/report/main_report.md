@@ -443,10 +443,18 @@ flowchart LR
 
 ## 6. Tích Hợp CI/CD (GitHub Actions + Newman)
 
-- **Workflow file:** `.github/workflows/hw06-newman-ci.yml`
-- **Báo cáo CI/CD chi tiết:** Xem `report/cicd_report.md`
-- **Sample Run 1 (All Passing):** Commit URL & Actions Run URL — _TBD_
-- **Sample Run 2 (1 Failing Test Case):** Commit URL & Actions Run URL — _TBD_
+- **Workflow file:** [`.github/workflows/hw06-newman-ci.yml`](../../../../.github/workflows/hw06-newman-ci.yml)
+- **Báo cáo CI/CD chi tiết:** [`report/cicd_report.md`](./cicd_report.md)
+- **Cơ chế hoạt động:** Pipeline tự động cài đặt `backend/` (`npm ci`), khởi chạy `node server.js` và chờ cổng `3000` sẵn sàng (`wait-on`), sau đó chạy Newman kèm `newman-reporter-htmlextra` cho cả 3 API (`data-driven-login`, `advanced-workflow`, `data-driven-order-status`) và upload báo cáo HTML lên GitHub Actions Artifacts (`if: always()`).
+
+![Kiến trúc Pipeline CI/CD Newman trên GitHub Actions](./images/ci-newman-workflow.png)
+
+| Kịch bản | Commit | GitHub Actions Run | Trạng thái | Assertions (Pass / Fail) | Minh chứng |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **Sample Run 1 (All Passing)** | [`d1e45c5`](https://github.com/faker26052005-lgtm/SUT-EShop/commit/d1e45c5) | [Run #47469961117](https://github.com/faker26052005-lgtm/SUT-EShop/actions/runs/47469961117) | **PASS** | **90 / 0** | `ci_run1_pass_summary.png`, `ci_run1_pass_logs.png` |
+| **Sample Run 2 (1 Failing Test Case)** | [`ab8b710`](https://github.com/faker26052005-lgtm/SUT-EShop/commit/ab8b710) | [Run #47470526287](https://github.com/faker26052005-lgtm/SUT-EShop/actions/runs/47470526287) | **FAIL** | **90 / 1** | `ci_run2_fail_summary.png`, `ci_run2_fail_logs.png` |
+
+> **Giải thích Run 2 (`1 Failure`):** Step `Run Strict Defect Assertion` chạy [`postman/ci-strict-defect-check.postman_collection.json`](../postman/ci-strict-defect-check.postman_collection.json) với assertion `[CI-DEFECT-01]` kiểm tra biên `SAVE10` (`order_amount = 300000`) theo SRS `FR-09`. SUT trả `400 Bad Request` thay vì `200 OK` (do lỗi so sánh `>`), khiến pipeline dừng với exit code `1` và vẫn upload artifact báo cáo HTML.
 
 ---
 
