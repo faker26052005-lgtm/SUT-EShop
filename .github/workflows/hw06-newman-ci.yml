@@ -69,6 +69,14 @@ jobs:
             -r cli,htmlextra \
             --reporter-htmlextra-export newman-reports/ci/ci_api3_order_status_report.html
 
+      - name: Run Strict Defect Assertion (Sample Run 2 - Expected 1 Failure)
+        working-directory: deliverables/04-exercises/quoc-ky/hw_06
+        run: |
+          newman run postman/ci-strict-defect-check.postman_collection.json \
+            -e postman/apply-coupon.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman-reports/ci/ci_strict_defect_report.html
+
       - name: Upload Newman HTML Reports & Backend Log
         if: always()
         uses: actions/upload-artifact@v4
