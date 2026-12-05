@@ -84,6 +84,7 @@
 | **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 08:55 05/12/2026 (+0700)<br/>**Prompt:** "tiến hành cập nhật main report và đề xuất các artifact audit dựa trên audit report hiện tại, cần break ra tránh gom lại chung chung." | Hoàn thiện Mục 5.2 (bỏ toàn bộ `_TBD_`) và bổ sung Mục 5.4 (`Mock Server` & `Postman Monitor`) vào `report/main_report.md` với đường dẫn tương đối; đồng thời đề xuất danh sách audit artifact tách riêng theo từng turn cụ thể. | **VALID** | ISTQB FL §5.3.2 (Test Report Completeness): Cập nhật đầy đủ số liệu và ảnh minh chứng theo đường dẫn tương đối, đảm bảo tính khả chuyển của báo cáo. | Không cần sửa. |
 | **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 08:58 05/12/2026 (+0700)<br/>**Prompt:** "tiến hành cập nhật main-report" | Bổ sung 4 tiểu mục chi tiết cho các tính năng Postman còn lại trong `report/main_report.md`: Mục `5.5` (Workspaces, Collections & Folders), `5.6` (Environments & Variables), `5.7` (Pre-request & Post-response Scripts), và `5.8` (JSON Schema Validation `tv4`), đồng thời cập nhật lại bảng `5.2`. | **VALID** | ISTQB FL §5.3.2 (Test Report Completeness): Tổng hợp chính xác các biến môi trường, cấu trúc folder và schema thực tế từ các file Postman đã triển khai. | Không cần sửa. |
 | **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 09:01 05/12/2026 (+0700)<br/>**Prompt:** "tiến hành bước 1" | Chuyển đổi đặc tả 3 API sang chuẩn **OpenAPI 3.0.3** tại [openapi.yaml](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/openapi.yaml) (`http://localhost:3000` + Mock URL, `bearerAuth`, `X-Student-Id`, 8 schemas), bảo toàn các điểm chưa đặc tả bằng `x-spec-unclear` theo đúng `specs/api_specification.md` và `SRS`. | **VALID** | ISTQB FL §1.4.2 / OpenAPI 3.0.3 Specification: Chuyển đổi chính xác hợp đồng 3 API, không tự suy diễn mã HTTP lỗi hay field ẩn chưa có trong đặc tả gốc. | Import vào tab `Specs` trên Postman App để kiểm chứng cú pháp và sinh API Documentation ([postman_openapi_spec.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/postman_openapi_spec.png)). |
+| **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 09:11 05/12/2026 (+0700)<br/>**Prompt:** "Tiến hành thực thiện 3 tính năng này." | Triển khai đồng thời 3 tính năng mở rộng Postman:<br/>1. Bổ sung 3 Saved Error Examples (`401`, `400`, `403`) vào [mock-contract.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/mock-contract.postman_collection.json).<br/>2. Tạo [advanced-workflow.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/advanced-workflow.postman_collection.json) kết hợp **`pm.execution.setNextRequest()`** (rẽ nhánh động bỏ qua Step 3 khi login thành công) và **`pm.visualizer.set()`** (render bảng HTML kết quả `VIP100` ngay trong tab Visualization). | **VALID** | ISTQB FL §5.2 / Test Automation Architecture: Triển khai đúng API Postman (`setNextRequest`, `visualizer.set`), giữ nguyên `X-Student-Id` ở Collection Pre-request và kiểm chứng thực tế trên `localhost:3000` (6/6 tests pass). | Chạy kiểm chứng trên Postman App và lưu 2 ảnh minh chứng ([postman_visualizer.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/postman_visualizer.png), [postman_workflow_runner.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/postman_workflow_runner.png)). |
 
 ## **4. Summary of AI Accuracy**
 
@@ -91,10 +92,10 @@ Aggregate the verdicts from Section 3 and complete the table below.
 
 | Metric | Count | Percentage |
 | :---- | :---- | :---- |
-| **Total AI-generated artifacts audited** | 48 | 100% |
-| **VALID (correct, accepted as-is)** | 34 | 70.8% |
+| **Total AI-generated artifacts audited** | 49 | 100% |
+| **VALID (correct, accepted as-is)** | 35 | 71.4% |
 | **INVALID (wrong; rejected)** | 0 | 0.0% |
-| **INCOMPLETE (acceptable after edits)** | 14 | 29.2% |
+| **INCOMPLETE (acceptable after edits)** | 14 | 28.6% |
 
 ## **5. Conclusion — When should AI be used (or not)?**
 

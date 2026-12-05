@@ -276,6 +276,8 @@ Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-test
 | Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | Xem chi tiết Mục 5.4 |
 | Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | Xem chi tiết Mục 5.4 |
 | OpenAPI 3.0 & Specs | Chuyển đổi đặc tả 3 API sang chuẩn OpenAPI 3.0.3 & sinh API Documentation | Xem chi tiết Mục 5.9 |
+| Saved Examples (Multi-status) | Bổ sung response mẫu `200 OK` và các mã lỗi `401`, `400`, `403` | Xem chi tiết Mục 5.4 & 5.10 |
+| Postman Visualizer & Workflow | Render bảng HTML bằng `pm.visualizer.set()` và rẽ nhánh `pm.execution.setNextRequest()` | Xem chi tiết Mục 5.10 |
 
 ### 5.3. Chi Tiết Triển Khai Data-Driven Testing (CSV + Newman `-d`)
 
@@ -399,6 +401,17 @@ Tách biệt các file Environment theo phạm vi thực thi để tránh xung �
   - Định nghĩa đầy đủ `paths` và `components.schemas` (8 schemas) cho 3 API (`POST /api/login`, `POST /api/apply-coupon`, `PUT /api/admin/orders/{id}/status`), đánh dấu rõ các điểm chưa đặc tả bằng `x-spec-unclear` (không tự suy diễn contract).
 - **Kiểm chứng trên Postman (`Specs` tab):** Import thành công vào Postman App, vượt qua kiểm tra cú pháp OpenAPI 3.0 và tự sinh tài liệu API Documentation cho 3 endpoint.
 - **Ảnh minh chứng:** ![Postman OpenAPI 3.0 Spec](images/postman_openapi_spec.png)
+
+### 5.10. Tính Năng Nâng Cao: Visualizer, Conditional Workflow & Multi-status Examples
+
+- **Multi-status Saved Examples:** Bổ sung đầy đủ các cặp response mẫu (happy path `200 OK` + error path `401 Unauthorized`, `400 Bad Request`, `403 Forbidden`) vào [mock-contract.postman_collection.json](../postman/mock-contract.postman_collection.json) cho cả 3 API.
+- **Conditional Workflow (`pm.execution.setNextRequest`) & Postman Visualizer (`pm.visualizer.set`):**
+  - **Collection triển khai:** [advanced-workflow.postman_collection.json](../postman/advanced-workflow.postman_collection.json) (`apply-coupon-env`, `http://localhost:3000`).
+  - **Luồng rẽ nhánh động:** `Step 1` (`POST /api/login`) xác thực thành công `200 OK` $\to$ tự động trích xuất `user_token`/`user_id` và gọi `pm.execution.setNextRequest('Step 2 – Apply Coupon (Visualizer)')`; sau khi `Step 2` hoàn tất, gọi `pm.execution.setNextRequest(null)` để kết thúc, **bỏ qua `Step 3 – Fallback Error Handler`**. Kết quả Runner (`09:15:02 AM`): **1 Iteration, 2 Requests, 6/6 Tests Passed (`407ms`)**.
+  - **Postman Visualizer:** Tại `Step 2` (`VIP100`, `total_amount = 350,000`), script dùng `pm.visualizer.set(...)` render bảng HTML trực quan ngay trong tab **Visualization** (`Discount: 100,000 VND`, `Final Amount: 250,000 VND`, `X-Student-Id: 23120138`).
+  - **Ảnh minh chứng:**
+    - Tab Visualize: ![Postman Visualizer](images/postman_visualizer.png)
+    - Collection Runner (`setNextRequest`): ![Postman Workflow Runner](images/postman_workflow_runner.png)
 
 ---
 

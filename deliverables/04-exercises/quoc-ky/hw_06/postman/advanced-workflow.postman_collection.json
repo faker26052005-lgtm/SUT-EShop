@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "HW06 – Advanced Workflow (Visualizer & setNextRequest)",
+    "_postman_id": "a9c3e2f0-2312-4038-9c03-000000000003",
+    "description": "Collection minh hoa Postman Visualizer (pm.visualizer.set) va Conditional Workflow (pm.execution.setNextRequest) tren EShop SUT.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get('student_id') || '23120138';",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log('X-Student-Id =', pm.request.headers.get('X-Student-Id'));",
+          "console.log('Host =', pm.request.url.getHost());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Step 1 – Login User (Conditional Branch)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[WORKFLOW-01] Login status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('[WORKFLOW-01] Latency < 2000ms', function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "let nextTarget = null;",
+              "try {",
+              "  const json = pm.response.json();",
+              "  if (pm.response.code === 200 && json && json.token) {",
+              "    pm.environment.set('user_token', json.token);",
+              "    if (json.user && json.user.id) pm.environment.set('user_id', String(json.user.id));",
+              "    nextTarget = 'Step 2 – Apply Coupon (Visualizer)';",
+              "  } else {",
+              "    nextTarget = 'Step 3 – Fallback Error Handler';",
+              "  }",
+              "} catch (e) {",
+              "  nextTarget = 'Step 3 – Fallback Error Handler';",
+              "}",
+              "",
+              "console.log('[Workflow] Next request ->', nextTarget);",
+              "pm.execution.setNextRequest(nextTarget);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@eshop.com\",\n  \"password\": \"Test1234!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Step 2 – Apply Coupon (Visualizer)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[WORKFLOW-02] Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('[WORKFLOW-02] Content-Type application/json', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "pm.test('[WORKFLOW-02] Latency < 2000ms', function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "const resJson = pm.response.json();",
+              "pm.test('[WORKFLOW-02] VIP100 giam dung 100000 -> final_amount = 250000', function () {",
+              "  pm.expect(resJson.discount_amount).to.eql(100000);",
+              "  pm.expect(resJson.final_amount).to.eql(250000);",
+              "});",
+              "",
+              "const template = `",
+              "<style>",
+              "  body { font-family: Arial, sans-serif; padding: 16px; background: #0f172a; color: #e2e8f0; }",
+              "  h3 { color: #38bdf8; margin-bottom: 12px; }",
+              "  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }",
+              "  th, td { padding: 10px 14px; border-bottom: 1px solid #334155; text-align: left; }",
+              "  th { background: #334155; color: #f8fafc; }",
+              "  .pass { color: #4ade80; font-weight: bold; }",
+              "</style>",
+              "<h3>HW06 – Postman Visualizer: Apply Coupon Summary</h3>",
+              "<table>",
+              "  <tr><th>Metric</th><th>Value</th></tr>",
+              "  <tr><td>Student ID (X-Student-Id)</td><td>{{studentId}}</td></tr>",
+              "  <tr><td>Endpoint</td><td>POST /api/apply-coupon</td></tr>",
+              "  <tr><td>Coupon Code</td><td>{{code}}</td></tr>",
+              "  <tr><td>Original Total</td><td>{{totalAmount}} VND</td></tr>",
+              "  <tr><td>Discount Amount</td><td>{{discountAmount}} VND</td></tr>",
+              "  <tr><td>Final Amount</td><td><strong>{{finalAmount}} VND</strong></td></tr>",
+              "  <tr><td>HTTP Status / Latency</td><td class=\"pass\">{{status}} ({{latency}} ms)</td></tr>",
+              "</table>",
+              "`;",
+              "",
+              "pm.visualizer.set(template, {",
+              "  studentId: pm.environment.get('student_id') || '23120138',",
+              "  code: 'VIP100',",
+              "  totalAmount: '350,000',",
+              "  discountAmount: Number(resJson.discount_amount || 0).toLocaleString(),",
+              "  finalAmount: Number(resJson.final_amount || 0).toLocaleString(),",
+              "  status: pm.response.code,",
+              "  latency: pm.response.responseTime",
+              "});",
+              "",
+              "// Ket thuc workflow sau Step 2, bo qua Step 3",
+              "pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{user_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"VIP100\",\n  \"total_amount\": 350000,\n  \"user_id\": {{user_id}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/apply-coupon",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "apply-coupon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Step 3 – Fallback Error Handler",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[WORKFLOW-03] Fallback reached when login fails', function () {",
+              "  pm.expect(pm.response.code).to.be.below(500);",
+              "});",
+              "pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
