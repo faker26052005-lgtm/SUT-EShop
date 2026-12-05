@@ -275,6 +275,7 @@ Chi tiết xem tại [bug_report.md](file:///home/quocky05/academy/software-test
 | Data-Driven Testing (CSV/JSON) | Chạy 30 bộ dữ liệu Domain Partitions & BVA qua CSV + Newman `-d` cho cả 3 API | Xem chi tiết Mục 5.3 |
 | Mock Server | Giả lập phản hồi chuẩn theo đặc tả API | Xem chi tiết Mục 5.4 |
 | Monitor | Theo dõi định kỳ health/contract của bộ kiểm thử | Xem chi tiết Mục 5.4 |
+| OpenAPI 3.0 & Specs | Chuyển đổi đặc tả 3 API sang chuẩn OpenAPI 3.0.3 & sinh API Documentation | Xem chi tiết Mục 5.9 |
 
 ### 5.3. Chi Tiết Triển Khai Data-Driven Testing (CSV + Newman `-d`)
 
@@ -389,6 +390,15 @@ Tách biệt các file Environment theo phạm vi thực thi để tránh xung �
   }
 }
 ```
+
+### 5.9. Chuyển Đổi Đặc Tả OpenAPI 3.0 & API Documentation
+
+- **Tệp đặc tả:** [openapi.yaml](../postman/openapi.yaml) (chuẩn **OpenAPI 3.0.3**, version `1.0.0`).
+- **Nội dung bao phủ:**
+  - Khai báo `servers` (`http://localhost:3000` và Mock Server URL `https://cd579a41-3e9b-4780-a8de-3ec0a96e3a2a.mock.pstmn.io`), `securitySchemes` (`bearerAuth` JWT), và header `X-Student-Id` (`23120138`).
+  - Định nghĩa đầy đủ `paths` và `components.schemas` (8 schemas) cho 3 API (`POST /api/login`, `POST /api/apply-coupon`, `PUT /api/admin/orders/{id}/status`), đánh dấu rõ các điểm chưa đặc tả bằng `x-spec-unclear` (không tự suy diễn contract).
+- **Kiểm chứng trên Postman (`Specs` tab):** Import thành công vào Postman App, vượt qua kiểm tra cú pháp OpenAPI 3.0 và tự sinh tài liệu API Documentation cho 3 endpoint.
+- **Ảnh minh chứng:** ![Postman OpenAPI 3.0 Spec](images/postman_openapi_spec.png)
 
 ---
 

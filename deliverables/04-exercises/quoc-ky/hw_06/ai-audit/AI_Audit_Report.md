@@ -82,6 +82,8 @@
 | **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 08:41 05/12/2026 (+0700)<br/>**Prompt:** "Ta chuyển sang feature tiếp theo" | Hướng dẫn chi tiết quy trình tạo Postman Mock Server và Postman Monitor từ [mock-contract.postman_collection.json](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/mock-contract.postman_collection.json). Tuy nhiên collection ban đầu dùng biến `{{mock_base_url}}`, chưa khớp với tên biến `url` mặc định do Postman tự sinh khi tạo Mock Server. | **INCOMPLETE** | ISTQB FL §1.4.2 (Test Environment Setup): Không lường trước quy ước đặt tên biến `url` mặc định của Postman Mock Server Environment, gây lỗi phân giải URL khi chạy lần đầu. | Cấu hình bổ sung biến `mock_base_url` trong environment `HW06-EShop-Mock` trên Postman App và yêu cầu AI đồng bộ `{{mock_base_url}}` $\to$ `{{url}}` trong `mock-contract.postman_collection.json`.<br/>• **Student Follow-up (08:47 05/12/2026):** "sau khi import và create mock, env chỉ có biến url và chạy lỗi." |
 | **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 08:54 05/12/2026 (+0700)<br/>**Prompt:** "@[report/images/postman_mock_server.png] @[report/images/postman_monitor.png] . rà soát 2 bằng chứng này." | Đọc và kiểm chứng trực tiếp 2 ảnh bằng chứng thật từ Postman App: xác nhận Mock URL (`https://cd579a41-3e9b-4780-a8de-3ec0a96e3a2a.mock.pstmn.io`), 12/12 Tests Passed, Console log `X-Student-Id = 23120138`, và Monitor trạng thái `Healthy` (3 runs, 0 failed tests tại region `US (East)`). | **VALID** | ISTQB FL §5.3 (Test Reporting & Evidence Verification): Kiểm chứng chính xác số liệu từ ảnh chụp thực tế mà không suy diễn. | Không cần sửa. |
 | **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 08:55 05/12/2026 (+0700)<br/>**Prompt:** "tiến hành cập nhật main report và đề xuất các artifact audit dựa trên audit report hiện tại, cần break ra tránh gom lại chung chung." | Hoàn thiện Mục 5.2 (bỏ toàn bộ `_TBD_`) và bổ sung Mục 5.4 (`Mock Server` & `Postman Monitor`) vào `report/main_report.md` với đường dẫn tương đối; đồng thời đề xuất danh sách audit artifact tách riêng theo từng turn cụ thể. | **VALID** | ISTQB FL §5.3.2 (Test Report Completeness): Cập nhật đầy đủ số liệu và ảnh minh chứng theo đường dẫn tương đối, đảm bảo tính khả chuyển của báo cáo. | Không cần sửa. |
+| **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 08:58 05/12/2026 (+0700)<br/>**Prompt:** "tiến hành cập nhật main-report" | Bổ sung 4 tiểu mục chi tiết cho các tính năng Postman còn lại trong `report/main_report.md`: Mục `5.5` (Workspaces, Collections & Folders), `5.6` (Environments & Variables), `5.7` (Pre-request & Post-response Scripts), và `5.8` (JSON Schema Validation `tv4`), đồng thời cập nhật lại bảng `5.2`. | **VALID** | ISTQB FL §5.3.2 (Test Report Completeness): Tổng hợp chính xác các biến môi trường, cấu trúc folder và schema thực tế từ các file Postman đã triển khai. | Không cần sửa. |
+| **Tool:** Google Antigravity (Gemini 4 Hydrogen)<br/>**Time:** 09:01 05/12/2026 (+0700)<br/>**Prompt:** "tiến hành bước 1" | Chuyển đổi đặc tả 3 API sang chuẩn **OpenAPI 3.0.3** tại [openapi.yaml](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/postman/openapi.yaml) (`http://localhost:3000` + Mock URL, `bearerAuth`, `X-Student-Id`, 8 schemas), bảo toàn các điểm chưa đặc tả bằng `x-spec-unclear` theo đúng `specs/api_specification.md` và `SRS`. | **VALID** | ISTQB FL §1.4.2 / OpenAPI 3.0.3 Specification: Chuyển đổi chính xác hợp đồng 3 API, không tự suy diễn mã HTTP lỗi hay field ẩn chưa có trong đặc tả gốc. | Import vào tab `Specs` trên Postman App để kiểm chứng cú pháp và sinh API Documentation ([postman_openapi_spec.png](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/04-exercises/quoc-ky/hw_06/report/images/postman_openapi_spec.png)). |
 
 ## **4. Summary of AI Accuracy**
 
@@ -89,10 +91,10 @@ Aggregate the verdicts from Section 3 and complete the table below.
 
 | Metric | Count | Percentage |
 | :---- | :---- | :---- |
-| **Total AI-generated artifacts audited** | 46 | 100% |
-| **VALID (correct, accepted as-is)** | 32 | 69.6% |
+| **Total AI-generated artifacts audited** | 48 | 100% |
+| **VALID (correct, accepted as-is)** | 34 | 70.8% |
 | **INVALID (wrong; rejected)** | 0 | 0.0% |
-| **INCOMPLETE (acceptable after edits)** | 14 | 30.4% |
+| **INCOMPLETE (acceptable after edits)** | 14 | 29.2% |
 
 ## **5. Conclusion — When should AI be used (or not)?**
 

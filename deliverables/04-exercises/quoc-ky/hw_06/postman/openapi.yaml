@@ -1,0 +1,280 @@
+openapi: 3.0.3
+info:
+  title: EShop SUT – HW06 Selected 3 APIs
+  version: 1.0.0
+  description: >
+    Đặc tả OpenAPI 3.0.3 chuyển đổi từ specs/api_specification.md và
+    specs/system_requirements_specification.md cho 3 API đã chọn trong bài tập HW06
+    (Sinh viên: Nguyễn Quốc Kỳ – 23120138). Các phần chưa được đặc tả tường minh trong
+    tài liệu gốc được đánh dấu bằng extension `x-spec-unclear`.
+  contact:
+    name: Nguyễn Quốc Kỳ (23120138)
+
+servers:
+  - url: http://localhost:3000
+    description: Local EShop SUT
+  - url: https://cd579a41-3e9b-4780-a8de-3ec0a96e3a2a.mock.pstmn.io
+    description: Postman Mock Server (HW06-EShop-Mock)
+
+tags:
+  - name: Authentication
+    description: Pool A – Đăng nhập và cơ chế khóa tài khoản (FR-02, SEC-01, SEC-05)
+  - name: Coupons
+    description: Pool B – Áp dụng mã giảm giá (FR-09, SEC-02, SEC-05)
+  - name: Admin Orders
+    description: Pool C – Quản trị trạng thái đơn hàng (FR-18, FR-10, FR-12, SEC-02, SEC-03)
+
+paths:
+  /api/login:
+    post:
+      tags:
+        - Authentication
+      summary: Đăng nhập tài khoản (FR-02)
+      description: >
+        Xác thực email và password, trả về chuỗi JWT `token` và thông tin `user`.
+        Theo FR-02, đăng nhập sai >= 3 lần liên tiếp sẽ tạm khóa tài khoản 30 giây và
+        không tiết lộ nguyên nhân cụ thể (email không tồn tại hay sai mật khẩu).
+      operationId: loginUser
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: test@eshop.com
+              password: Test1234!
+      responses:
+        '200':
+          description: Đăng nhập thành công, trả về JWT token và thông tin user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginSuccessResponse'
+              example:
+                message: Login successful
+                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
+                user:
+                  id: 2
+                  name: Test User
+                  email: test@eshop.com
+                  role: user
+        '4XX':
+          description: >
+            Đăng nhập thất bại, dữ liệu đầu vào không hợp lệ hoặc tài khoản đang bị tạm khóa 30s.
+            (Mã HTTP lỗi cụ thể 400/401/403/423/429 là SPEC-UNCLEAR trong api_specification.md §1.2).
+          x-spec-unclear:
+            - Mã HTTP status cụ thể cho từng trường hợp lỗi và trạng thái khóa tài khoản
+            - Cơ chế reset bộ đếm đăng nhập sai sau khi mở khóa hoặc đăng nhập đúng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/apply-coupon:
+    post:
+      tags:
+        - Coupons
+      summary: Áp dụng mã giảm giá cho đơn hàng (FR-09)
+      description: >
+        Tính toán `discount_amount` và `final_amount` theo 5 điều kiện C1–C5 (tồn tại & active,
+        còn hạn `expired_at`, `total_amount >= min_order_amount`, đã đăng nhập JWT hợp lệ,
+        chưa vượt `max_uses_per_user`).
+      operationId: applyCoupon
+      security:
+        - bearerAuth: []
+      x-spec-unclear:
+        - api_specification.md §5.1 không liệt kê header Authorization nhưng SRS FR-09 C4 và SEC-02 bắt buộc JWT hợp lệ
+        - Mã HTTP thành công (200) và mã HTTP lỗi cụ thể (400/401/403/404) chưa được ghi rõ trong spec gốc
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyCouponRequest'
+            example:
+              code: SAVE10
+              total_amount: 500000
+              user_id: 2
+      responses:
+        '200':
+          description: Áp dụng mã giảm giá thành công (Hypothesis 200 OK per FR-09).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplyCouponSuccessResponse'
+              example:
+                discount_amount: 50000
+                final_amount: 450000
+        '4XX':
+          description: >
+            Không đủ điều kiện áp dụng mã giảm giá (C1–C5), thiếu/sai JWT hoặc dữ liệu đầu vào không hợp lệ.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/orders/{id}/status:
+    put:
+      tags:
+        - Admin Orders
+      summary: Cập nhật trạng thái đơn hàng dành cho Admin (FR-18, FR-10)
+      description: >
+        Yêu cầu JWT Token hợp lệ với quyền Admin (SEC-02, SEC-03). Cho phép chuyển trạng thái
+        đơn hàng theo state machine FR-10 (`pending` -> `confirmed` -> `shipping` -> `delivered`;
+        `pending` -> `canceled`; `confirmed` -> `canceled`; `delivered` và `canceled` là terminal states).
+      operationId: updateOrderStatusAdmin
+      security:
+        - bearerAuth: []
+      x-spec-unclear:
+        - Tính hợp lệ của chuyển trạng thái `shipping -> canceled` giữa FR-10 và quyền Admin
+        - Thứ tự kiểm tra Authentication, Authorization và Resource Existence
+        - Mã HTTP status và schema response chi tiết cho thành công và lỗi
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID đơn hàng cần cập nhật trạng thái.
+          schema:
+            type: integer
+          example: 1
+        - $ref: '#/components/parameters/StudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderStatusRequest'
+            example:
+              status: confirmed
+      responses:
+        '200':
+          description: Cập nhật trạng thái đơn hàng thành công (Hypothesis 200 OK).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateOrderStatusSuccessResponse'
+              example:
+                message: Order status updated
+                order:
+                  id: 1
+                  status: confirmed
+        '4XX':
+          description: >
+            Chưa xác thực, không có quyền Admin, không tìm thấy đơn hàng hoặc chuyển trạng thái
+            vi phạm state machine FR-10.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "JWT Token lấy từ POST /api/login (`Authorization: Bearer <token>`)."
+
+  parameters:
+    StudentIdHeader:
+      name: X-Student-Id
+      in: header
+      required: false
+      description: Header nhận diện thực thi bài tập HW06 (được Collection Pre-request Script tự động gắn).
+      schema:
+        type: string
+        default: '23120138'
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: test@eshop.com
+        password:
+          type: string
+          format: password
+          example: Test1234!
+
+    LoginSuccessResponse:
+      type: object
+      required:
+        - token
+        - user
+      properties:
+        message:
+          type: string
+        token:
+          type: string
+        user:
+          type: object
+          additionalProperties: true
+      x-spec-unclear: Chi tiết các thuộc tính con của object `user` không được liệt kê cứng trong api_specification.md §1.2 (chỉ yêu cầu không rò rỉ password/hash theo SEC-01).
+
+    ApplyCouponRequest:
+      type: object
+      required:
+        - code
+        - total_amount
+        - user_id
+      properties:
+        code:
+          type: string
+          example: SAVE10
+        total_amount:
+          type: number
+          example: 500000
+        user_id:
+          type: integer
+          example: 2
+
+    ApplyCouponSuccessResponse:
+      type: object
+      required:
+        - discount_amount
+        - final_amount
+      properties:
+        discount_amount:
+          type: number
+          example: 50000
+        final_amount:
+          type: number
+          example: 450000
+      additionalProperties: true
+
+    OrderStatusEnum:
+      type: string
+      enum:
+        - pending
+        - confirmed
+        - shipping
+        - delivered
+        - canceled
+
+    UpdateOrderStatusRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+
+    UpdateOrderStatusSuccessResponse:
+      type: object
+      additionalProperties: true
+      x-spec-unclear: Cấu trúc JSON response thành công không được đặc tả chi tiết trong api_specification.md §6.2.
+
+    ErrorResponse:
+      type: object
+      additionalProperties: true
+      x-spec-unclear: Cấu trúc JSON và thông điệp lỗi không được đặc tả cứng trong api_specification.md (nhưng theo SEC-05 không được lộ stack trace).
