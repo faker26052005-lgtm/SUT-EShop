@@ -12,21 +12,7 @@
 
 Pipeline tự động khởi chạy máy chủ EShop SUT (`backend/server.js`) ngay trong môi trường GitHub Actions runner, chờ cổng `3000` sẵn sàng, sau đó thực thi tuần tự các bộ kiểm thử Postman/Newman cho cả 3 API đã chọn và lưu trữ báo cáo HTML dưới dạng Artifacts.
 
-```mermaid
-flowchart LR
-    A["Trigger: push / PR / manual"] --> B["Checkout & Setup Node 20"]
-    B --> C["backend: npm ci"]
-    C --> D["Start server.js & wait-on :3000"]
-    D --> E["Install newman + htmlextra"]
-    E --> F["API 1: login_ddt (40 assertions)"]
-    F --> G["API 2: advanced-workflow (6 assertions)"]
-    G --> H["API 3: order_status_ddt (44 assertions)"]
-    H --> I{"Run 2: Strict Defect Check?"}
-    I -- "Run 1 (Không bật)" --> J["100% PASS (90/90)"]
-    I -- "Run 2 (Bật CI-DEFECT-01)" --> K["1 FAIL (FR-09 Boundary Bug)"]
-    J --> L["Upload HTML Artifacts (if: always)"]
-    K --> L
-```
+![Kiến trúc Pipeline CI/CD Newman trên GitHub Actions](./images/ci-newman-workflow.png)
 
 ---
 
