@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 175" width="1120" height="175" style="font-family: 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <filter id="sh" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Step 1: Inputs -->
+  <g filter="url(#sh)">
+    <rect x="12" y="24" width="150" height="122" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8" />
+    <rect x="12" y="24" width="150" height="28" rx="8" fill="#334155" />
+    <rect x="12" y="42" width="150" height="10" fill="#334155" />
+    <text x="87" y="43" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">inputs/ (Độc lập)</text>
+    <text x="87" y="72" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">srs.md</text>
+    <text x="87" y="92" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">openapi.yaml</text>
+    <text x="87" y="112" font-size="12" fill="#475569" text-anchor="middle">sample-data.md</text>
+    <text x="87" y="134" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">Cấm đọc server.js</text>
+  </g>
+  <line x1="162" y1="85" x2="184" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Step 2: Pha 0 & A -->
+  <g filter="url(#sh)">
+    <rect x="188" y="24" width="166" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+    <rect x="188" y="24" width="166" height="28" rx="8" fill="#2563eb" />
+    <rect x="188" y="42" width="166" height="10" fill="#2563eb" />
+    <text x="271" y="43" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Pha 0 &amp; A</text>
+    <text x="271" y="72" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">doctor.py</text>
+    <text x="271" y="92" font-size="11.5" fill="#1e293b" text-anchor="middle">Bóc tách Atomic Rules</text>
+    <text x="271" y="112" font-size="11.5" fill="#1e293b" text-anchor="middle">Sinh test-matrix.md</text>
+    <text x="271" y="132" font-size="11.5" fill="#1d4ed8" text-anchor="middle">(6 nhóm ca, Trace 1-1)</text>
+  </g>
+  <line x1="354" y1="85" x2="376" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Gate 1 -->
+  <g filter="url(#sh)">
+    <rect x="380" y="24" width="154" height="122" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+    <rect x="380" y="24" width="154" height="28" rx="8" fill="#dc2626" />
+    <rect x="380" y="42" width="154" height="10" fill="#dc2626" />
+    <text x="457" y="43" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">STOP GATE 1</text>
+    <text x="457" y="74" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">QA Duyệt Matrix</text>
+    <text x="457" y="96" font-size="12" fill="#0f172a" text-anchor="middle">Y (Giữ) / S (Sửa)</text>
+    <text x="457" y="116" font-size="12" fill="#0f172a" text-anchor="middle">N (Loại bỏ ca)</text>
+    <text x="457" y="136" font-size="11" fill="#b91c1c" text-anchor="middle">Chặn code rác sớm</text>
+  </g>
+  <line x1="534" y1="85" x2="556" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Step 3: Pha B -->
+  <g filter="url(#sh)">
+    <rect x="560" y="24" width="166" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+    <rect x="560" y="24" width="166" height="28" rx="8" fill="#2563eb" />
+    <rect x="560" y="42" width="166" height="10" fill="#2563eb" />
+    <text x="643" y="43" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Pha B — Sinh Mã</text>
+    <text x="643" y="72" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">features/*.feature</text>
+    <text x="643" y="92" font-size="11.5" fill="#1e293b" text-anchor="middle">check_coverage.py</text>
+    <text x="643" y="112" font-size="11.5" fill="#15803d" text-anchor="middle">(0 Lỗi / 0 Cảnh báo)</text>
+    <text x="643" y="132" font-size="11.5" fill="#1d4ed8" text-anchor="middle">Cô lập dữ liệu động</text>
+  </g>
+  <line x1="726" y1="85" x2="748" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Gate 2 -->
+  <g filter="url(#sh)">
+    <rect x="752" y="24" width="150" height="122" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+    <rect x="752" y="24" width="150" height="28" rx="8" fill="#dc2626" />
+    <rect x="752" y="42" width="150" height="10" fill="#dc2626" />
+    <text x="827" y="43" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">STOP GATE 2</text>
+    <text x="827" y="74" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">Reset SUT Server</text>
+    <text x="827" y="96" font-size="11.5" fill="#0f172a" text-anchor="middle">Khôi phục seed DB</text>
+    <text x="827" y="116" font-size="11.5" fill="#0f172a" text-anchor="middle">QA duyệt lệnh chạy</text>
+    <text x="827" y="136" font-size="11" fill="#b91c1c" text-anchor="middle">Chờ lệnh "Chạy"</text>
+  </g>
+  <line x1="902" y1="85" x2="924" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Step 4: Pha C -->
+  <g filter="url(#sh)">
+    <rect x="928" y="24" width="180" height="122" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" />
+    <rect x="928" y="24" width="180" height="28" rx="8" fill="#16a34a" />
+    <rect x="928" y="42" width="180" height="10" fill="#16a34a" />
+    <text x="1018" y="43" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Pha C — Thực Thi</text>
+    <text x="1018" y="72" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">run_karate.py</text>
+    <text x="1018" y="92" font-size="11.5" fill="#1e293b" text-anchor="middle">summary.md &amp; result.md</text>
+    <text x="1018" y="112" font-size="11.5" fill="#15803d" text-anchor="middle">Phân loại gốc lỗi:</text>
+    <text x="1018" y="132" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">HT? / KY? / MT?</text>
+  </g>
+</svg>
