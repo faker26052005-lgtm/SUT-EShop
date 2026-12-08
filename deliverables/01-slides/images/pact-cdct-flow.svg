@@ -71,10 +71,10 @@
   <!-- Alt PASS -->
   <line x1="550" y1="250" x2="922" y2="250" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)" />
   <rect x="600" y="238" width="280" height="24" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
-  <text x="740" y="254" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">✅ C2 Khớp Hợp Đồng &rarr; PASS (Exit Code 0)</text>
+  <text x="740" y="254" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">✅ C2 Khớp Hợp Đồng &#8594; PASS (Exit Code 0)</text>
 
   <!-- Alt FAIL -->
   <line x1="550" y1="285" x2="922" y2="285" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)" />
   <rect x="585" y="273" width="310" height="24" rx="4" fill="#fee2e2" stroke="#fca5a5" stroke-width="1" />
-  <text x="740" y="289" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">❌ C3 Lệch Trường / Kiểu &rarr; BLOCKED (Exit Code != 0)</text>
+  <text x="740" y="289" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">❌ C3 Lệch Trường / Kiểu &#8594; BLOCKED (Exit Code != 0)</text>
 </svg>
