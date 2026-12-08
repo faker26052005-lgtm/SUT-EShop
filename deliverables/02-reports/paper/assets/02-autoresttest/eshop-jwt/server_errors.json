@@ -1,0 +1,6189 @@
+{
+  "registerUser": [
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": {
+        "yaUipyF::query": 11.70414569743743,
+        "rdbfgPBEG5FZs::header": -274,
+        "F3N5i0dA::cookie": {
+          "h": -4317,
+          "f": -4099,
+          "x": 7303,
+          "t": -66,
+          "L": -7911,
+          "m": -2296,
+          "H": 3003,
+          "n": 6461
+        }
+      },
+      "body": null,
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": {
+        "RwV4gS::header": 459,
+        "zrtlNVHQ9Q0C8qRtQ0gsp6QNmXJ6SUM3::query": 208.8825977840181,
+        "1A::header": false,
+        "CyuE::query": "ZYCRFhLw"
+      },
+      "body": {},
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": {
+        "P9LwCUwiwUIvtXUk::query": "hAqWJGj",
+        "iFxovzJI0yVFHe9nhGQ::header": null
+      },
+      "body": {},
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": {
+        "1Uz83Dg::header": [
+          -1754,
+          -4088,
+          -772,
+          545,
+          6292,
+          -3384,
+          -1362,
+          -3245,
+          3828,
+          8975,
+          4731,
+          -2300,
+          6302,
+          7846,
+          4868,
+          -9739,
+          2473,
+          1596
+        ],
+        "UQV9uiCqTm::header": [
+          -4819,
+          -4796,
+          603,
+          -9599
+        ],
+        "LvObyEZSkGsh8WRa::header": 19,
+        "ZVBs::query": 391.9385727189051,
+        "2Gw::cookie": 16
+      },
+      "body": {},
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": {
+        "pRiHnVL20G::query": true,
+        "uD3QEOlGKGOLZj77::query": 73.70287978134849,
+        "zCxN7x::cookie": 461.73191583207245,
+        "vOWj0lA::header": {
+          "U": -54,
+          "I": 4721,
+          "o": -6352,
+          "H": 6143,
+          "t": 4416,
+          "p": 5453,
+          "i": 3558,
+          "F": 2231
+        },
+        "5aNH::query": 740
+      },
+      "body": {},
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": [
+          -6282,
+          -2193,
+          3164,
+          -9061,
+          -2934,
+          -4923,
+          9469,
+          -4074,
+          4588,
+          -8348,
+          -3553
+        ]
+      },
+      "operation_id": "registerUser"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "multipart/form-data": {}
+      },
+      "operation_id": "registerUser"
+    }
+  ],
+  "put_api_users_me": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "shipping_address": "101 \u0110\u01b0\u1eddng Ho\u00e0ng V\u0103n Th\u1ee5, Qu\u1eadn Ph\u00fa Nhu\u1eadn, TP. H\u1ed3 Ch\u00ed Minh",
+          "phone": "0922222222"
+        }
+      },
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "multipart/form-data": {
+          "name": 229,
+          "shipping_address": null,
+          "phone": 2500000
+        }
+      },
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "hXeN4y::query": 10.437559529621618,
+        "35Dhj::query": false,
+        "vA0::header": {
+          "t": 6849,
+          "p": 5182
+        },
+        "M2hkDr144hVARfOB05Z::query": [
+          -4474,
+          -181,
+          1995,
+          6174
+        ],
+        "eC0a::query": {
+          "G": 6317,
+          "x": -107,
+          "M": -2699,
+          "H": -6847,
+          "P": 5215
+        },
+        "t9Xw::query": 8.526442485150662
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "fcWgLD1Qfx1RQ::cookie": 10,
+        "81c2::query": [
+          2148,
+          -6766,
+          -5796,
+          -3388,
+          -8382
+        ],
+        "najB86Ebpovg::query": 18.855763917310043,
+        "ReDQ::header": [
+          -2906,
+          6661
+        ],
+        "3XjLep8GVKr::cookie": {
+          "k": 2673,
+          "x": 6539,
+          "o": 9865,
+          "C": 3038,
+          "U": 1912,
+          "B": 239,
+          "p": 2096,
+          "c": -2420,
+          "z": 9384,
+          "j": -5316,
+          "Q": -2880,
+          "I": 8850,
+          "w": -5594
+        },
+        "NZP66MY::query": 13.661331869981424
+      },
+      "body": null,
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "uS8YyFnxkTN1S5iey::header": false,
+        "A0mzaIiubyxM::cookie": -145.5444150632104,
+        "Hv::cookie": 836.4810052741789
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "V::query": 7,
+        "fqZ8::header": {
+          "x": -7347,
+          "O": -9611,
+          "v": 9829,
+          "a": -5007,
+          "T": 553,
+          "m": -2383,
+          "q": 2797
+        }
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "multipart/form-data": {
+          "": ""
+        }
+      },
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "Bcf1e::query": 10.337372000626692,
+        "iQ4I9iHj::cookie": 970.0825523365725
+      },
+      "body": null,
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "shipping_address": "default"
+        }
+      },
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "c3G20::header": "6ZnYpHb0E3VntiAB2fR",
+        "6J0K::header": 15.320243022097024,
+        "vOs::cookie": "VNlpYyXZ",
+        "WKIyk4B::query": [
+          -8779,
+          -4814,
+          -3186,
+          1937,
+          -5551,
+          -6819,
+          4539
+        ],
+        "PmxHX83::query": false,
+        "ENMBV::query": -469
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "kTdfgDi::query": "33wL3Bg",
+        "S::query": false
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "0y0Di8hOM::header": false,
+        "3BZZdMSD::query": false,
+        "dZCpBV::query": "IiR5JIOlUmR5z",
+        "gK::query": "CCJHS6F1l2nwHHMytQy"
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    },
+    {
+      "parameters": {
+        "4eLXdsO6::cookie": true,
+        "6LthsAZAj7A::query": {
+          "I": -1188,
+          "y": -6842
+        },
+        "XDn8lRGWAJIhEBtyv9S::header": 8.054420944028537,
+        "B7nDVkHlZw8iJ::header": [
+          7695,
+          -353,
+          9879
+        ]
+      },
+      "body": {},
+      "operation_id": "put_api_users_me"
+    }
+  ],
+  "post_api_admin_import_products": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "post_api_admin_import_products"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "post_api_admin_import_products"
+    },
+    {
+      "parameters": {
+        "oPBfdlkh0j0Iqblh75i::header": null,
+        "JhQTT::header": null,
+        "DNM::query": {
+          "B": 4344,
+          "z": 4440,
+          "p": 1545,
+          "M": -7446,
+          "r": -8790,
+          "h": -280,
+          "t": -2162
+        }
+      },
+      "body": {},
+      "operation_id": "post_api_admin_import_products"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "post_api_admin_import_products"
+    },
+    {
+      "parameters": {
+        "tSCyLtpV::cookie": "FdX",
+        "st2ybJV::header": false,
+        "9EVCoL::cookie": 17,
+        "M7vx::cookie": "f"
+      },
+      "body": {},
+      "operation_id": "post_api_admin_import_products"
+    }
+  ],
+  "createProduct": [
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": {
+        "gZpe::query": 4,
+        "AMOg::query": "ULo7JHc",
+        "vvQnwMPe2ADCvJ1neOwN0bV8jsd0eqTEg7L2uvv5::header": "pgza",
+        "B0BkKm::query": 111.78400641051311,
+        "jLdvwScygjoJ0PFR4FccK0qslQNiHPBQ6Pbx::header": 17.582599299600904
+      },
+      "body": null,
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": {
+        "Zc0::header": null,
+        "Wtrt7::header": 417.740519289861
+      },
+      "body": {},
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": {
+        "OGn7w7W5zcs90PkMMo5CHgCS63Bzt::header": false,
+        "iFE9kAUc::header": [
+          -2769,
+          -9481,
+          8200,
+          2996,
+          -2495,
+          7224,
+          1774,
+          -3397,
+          -1686,
+          6369,
+          -1692,
+          1233,
+          6891,
+          -9530,
+          -5259,
+          -4067,
+          -675,
+          -3286
+        ],
+        "XqQaMvE::query": false
+      },
+      "body": null,
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "A": -3450,
+          "f": 5965,
+          "q": 6678,
+          "R": 6788,
+          "W": -7567,
+          "P": 6177,
+          "N": -6743,
+          "s": -2850,
+          "n": 7618,
+          "F": 7878,
+          "k": -3747,
+          "L": -5346,
+          "v": -5878,
+          "U": -5044,
+          "b": -7901,
+          "c": 4100,
+          "d": -3350,
+          "I": 3261,
+          "i": 6943,
+          "B": 2876,
+          "z": 6246,
+          "O": -513,
+          "a": -3864,
+          "D": 1738,
+          "Z": 8187,
+          "y": 9799,
+          "V": -3477,
+          "j": -9569,
+          "M": -3348,
+          "X": 354,
+          "E": -3283
+        }
+      },
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": {
+        "pCew9Lx::query": {
+          "M": -1823,
+          "d": -4235,
+          "X": -4828,
+          "S": -1158,
+          "C": 1678,
+          "x": 9726,
+          "j": 4465,
+          "n": -9906
+        },
+        "Jm::header": null,
+        "g7ZwJVuICax86ukswiHReuNdU::query": false,
+        "8::query": true,
+        "USlluJel3::query": {
+          "k": 974,
+          "b": 7000,
+          "V": 6346,
+          "D": 5698
+        }
+      },
+      "body": null,
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "multipart/form-data": {
+          "name": "gyOMJ",
+          "category_id": 75,
+          "price": "WELCOME2027",
+          "imageUrl": "q1KdiuS1TfRBkHwv"
+        }
+      },
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "name": "SB1uI7Nn",
+          "price": 17.86780136722551,
+          "category_id": 1
+        }
+      },
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": "Vm2LanbFXq3TH0Uso8JT"
+      },
+      "operation_id": "createProduct"
+    },
+    {
+      "parameters": {
+        "FV8cdIXhJiH9fv8z::cookie": [
+          2014,
+          -9347,
+          986,
+          -3529,
+          -6733,
+          -2565,
+          8223,
+          7200,
+          -7785,
+          -990,
+          637,
+          -5575,
+          -4123,
+          -718,
+          -7985,
+          3154,
+          -5073,
+          7219,
+          3403
+        ],
+        "Phzb::query": {
+          "i": 1920,
+          "x": 4833,
+          "m": 3943,
+          "d": -7581,
+          "q": -8028,
+          "L": 1377,
+          "u": -6053,
+          "c": 9323,
+          "n": 849
+        },
+        "5lCf::header": 342.26726725808885,
+        "kNa9DP::header": false
+      },
+      "body": null,
+      "operation_id": "createProduct"
+    }
+  ],
+  "post_api_login": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "thqwpkBD::header": 7.844347301387016,
+        "C6uEm8j3ZEee::query": true,
+        "5mf33VJdB6sOTrAOO635tK0nlOaGOpjdaJZP::query": {
+          "g": 2798,
+          "j": -796,
+          "e": -8480
+        },
+        "fa::cookie": [
+          -1137,
+          -8370,
+          -5432,
+          -895,
+          -1557,
+          9901,
+          -7460,
+          1838,
+          -7129,
+          6599,
+          -3987
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "R6DoqPTE4Tvh2Hx7XjQcXAWy890SucVC3LymbwAVckRfzDWrke::query": 82.98156201460183,
+        "Bf3ZheH9::cookie": 16,
+        "ae::query": true,
+        "xfJgpWL::query": "Xu8b",
+        "9uC::header": [
+          -1622,
+          -6189,
+          1138,
+          5738,
+          488,
+          5227,
+          -9114,
+          2789,
+          -7200,
+          362,
+          -1049,
+          -749,
+          3035
+        ],
+        "tid::header": 20
+      },
+      "body": null,
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "Zc5JviPs::cookie": true,
+        "D2UHRkL::header": 384.2100676155561,
+        "GDhbZ3i8::query": [
+          -865,
+          -5856,
+          5851,
+          1691,
+          8759,
+          -4405,
+          -8451,
+          6703,
+          -1552,
+          6756,
+          5257,
+          -6399,
+          6043,
+          5737,
+          3640,
+          -6018,
+          7775,
+          3098,
+          1372,
+          -2319,
+          5127
+        ],
+        "dZUXnRj::query": 3,
+        "eiIl86W7jPn8T::query": true
+      },
+      "body": {},
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "HCxKn9U::query": 19.686463411323544,
+        "P::query": true,
+        "AH8YZmYrsuITizbb1::cookie": true,
+        "kf3NPh5a04EV::query": true
+      },
+      "body": {},
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "HMWKHI2V::cookie": 9,
+        "kfFl4C::header": 998.332524086304,
+        "kjFONdt0vhUVBFLqHRh::cookie": null,
+        "6AMQ3::query": 8.543689439196324,
+        "p::header": "ctYgBPBc9",
+        "UdjbJ2Go::header": 13.674415458121471
+      },
+      "body": {
+        "application/x-www-form-urlencoded": 675.1502928529163
+      },
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "s8Hh1Q::header": 7.690917643083804,
+        "HixSRaE::query": [
+          -2968,
+          -7593,
+          5198,
+          584,
+          -3962,
+          -3184,
+          -9279,
+          4827
+        ],
+        "qf9KS::header": 1.3715317499446256,
+        "PN1J8J::query": false,
+        "v91HhFfGbkAiIHZhUD8::query": {
+          "b": 2829,
+          "f": 892,
+          "S": -8620,
+          "W": 3188,
+          "E": -6579,
+          "p": -3995,
+          "w": 6706
+        }
+      },
+      "body": {},
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "PjlY::header": 17,
+        "pseLRJ1::cookie": null,
+        "OA77EAWr::query": "hP1O7GWD"
+      },
+      "body": null,
+      "operation_id": "post_api_login"
+    },
+    {
+      "parameters": {
+        "n62zHJNrvABYcU0HG::query": null,
+        "uY::query": 9,
+        "zryaK::query": null,
+        "YmIqwuSurn6NEtn5y7aCse5H0OC94sGXyj4EYnnliUBU::header": true,
+        "j::header": -65.56366296299484
+      },
+      "body": null,
+      "operation_id": "post_api_login"
+    }
+  ],
+  "post_api_apply_coupon": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "KnDXK9z0BsyFuUfJVusrVJDQU4c6zWGmebtjYfdxM::query": "kdiN",
+        "gNb::query": null,
+        "cNKLhJ::header": 623,
+        "E1A::header": {
+          "l": 9898,
+          "U": -5497,
+          "r": -9715,
+          "X": 7519,
+          "v": 8601,
+          "I": 1100,
+          "V": -2863,
+          "n": 4063
+        },
+        "eK::header": null,
+        "Xu::query": 291
+      },
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "code": "default",
+          "total_amount": 1.0,
+          "user_id": 15
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "gGGGVi9u::header": 0,
+        "TIs3J::cookie": null,
+        "2AJw6::header": 6.489166914402206,
+        "I7M::query": {
+          "U": 3769,
+          "Y": -9169,
+          "Z": -8954,
+          "P": -8374,
+          "E": -2685,
+          "j": 4211,
+          "W": -3882
+        },
+        "y::header": true
+      },
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "code": "DISCOUNT10",
+          "total_amount": 150000,
+          "user_id": 101
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "": ""
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "xxRZkOtROEQ::cookie": 16.507240442456688,
+        "S3WXqQu0s3Q0L::query": 7.032982953805891,
+        "00Uu5FVPcqJMuoOBd::query": [
+          -4341,
+          6071,
+          7658,
+          3744,
+          1404,
+          -8839,
+          -5132,
+          -5091,
+          896,
+          1808,
+          5584,
+          -3368,
+          -8809,
+          -9952
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "CTlscQreTIjtMMUJ::header": false,
+        "BSUMwUg::query": [
+          -7590,
+          1240,
+          7649,
+          7270,
+          414,
+          -5041,
+          9275,
+          976,
+          9304,
+          2959,
+          3945,
+          -7487,
+          -163,
+          7967
+        ],
+        "H4TRu4V::header": null,
+        "P1zaTM::query": {
+          "L": 3798,
+          "G": 4513,
+          "H": -1290,
+          "p": 1823,
+          "v": -7196,
+          "u": 8590,
+          "F": 5919,
+          "D": -689
+        }
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "LNQyzokV::cookie": "rrBkP",
+        "QKUn::query": null,
+        "ThV::header": [
+          -6127,
+          -3581,
+          5799,
+          3785,
+          -9094,
+          2042,
+          -6880
+        ]
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "G4UhW2X::query": {
+          "O": 9793,
+          "b": 4155,
+          "F": -5830,
+          "N": -5485,
+          "q": 5359,
+          "P": -2815,
+          "i": -4644
+        },
+        "Y556GIRGMlE9hG1Oo7jRGKxOEhDLTVfeHTs6PVnkOpf::cookie": {
+          "Q": 6050,
+          "N": 183,
+          "g": -5399,
+          "e": 2467,
+          "k": -6751,
+          "O": 6962,
+          "j": -3944,
+          "q": -7836
+        }
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "gyQOosWo::query": 16.275143112752858,
+        "lUg::header": {
+          "z": -8079,
+          "m": -3869,
+          "c": -7821,
+          "X": -1805,
+          "b": -6937
+        },
+        "JxY9Rjq2::query": "jVIca8",
+        "PF9cw::query": 12.226871468534604,
+        "EUyKs5MSRzbEarC96DR::query": 0
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/x-www-form-urlencoded": [
+          -9745,
+          -8908,
+          2761,
+          -8835,
+          -198,
+          -5524,
+          9156,
+          8091
+        ]
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "cRQj4::query": 8.029342273685398,
+        "7c::header": 9.625875321729872
+      },
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "C4P3::query": 9.51304441667046,
+        "AQhBE7::header": "WUSjv",
+        "dW::cookie": 16.893709541990308
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "Fhbn0hZeEFjIBMPsYuRA::cookie": {
+          "G": 2899,
+          "M": -8390,
+          "T": -6395,
+          "t": 6583,
+          "X": 1620,
+          "O": -6974
+        },
+        "CDo5Tcy7C5oNdOj::query": [
+          -299,
+          3998,
+          -1780,
+          -8623
+        ],
+        "6tQ5shL::query": "Y",
+        "FkS3mGSzFR::query": [
+          -6724,
+          -185,
+          7125,
+          -8610,
+          -118
+        ],
+        "wa3u::query": {
+          "j": 2445,
+          "B": 6743,
+          "I": -8472,
+          "n": -7754,
+          "a": -7290,
+          "V": -3037,
+          "f": -7389
+        },
+        "AKB::header": {
+          "S": 4435,
+          "X": 792,
+          "g": 2625,
+          "E": 7336
+        }
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "m::query": false,
+        "42Tb4l::query": null,
+        "D5AYRXwlonG6IbShq06r0cXbNX::cookie": 8.174397414025727,
+        "UGZURgG::cookie": "HBI0Fw7",
+        "Eg::header": 13,
+        "MKgOvgW053::query": "F"
+      },
+      "body": {
+        "multipart/form-data": {
+          "total_amount": 750000,
+          "code": "35000"
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "code": "default",
+          "total_amount": 28.493859445298252
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "767Nsz7DC::query": {
+          "m": 2358,
+          "C": 277,
+          "K": 6900,
+          "p": -1092,
+          "t": -9379,
+          "i": 2886
+        },
+        "SQq0WTPO::header": [
+          -6589,
+          -5055,
+          -9192,
+          7247,
+          5646,
+          6011,
+          -9017,
+          -8436
+        ],
+        "i::query": true
+      },
+      "body": {},
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "": ""
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "code": "default",
+          "total_amount": 1.0
+        }
+      },
+      "operation_id": "post_api_apply_coupon"
+    },
+    {
+      "parameters": {
+        "9Jtp::query": 979.6948215534708,
+        "O::header": {
+          "d": -3049,
+          "B": -1958,
+          "G": -2170,
+          "O": 4321,
+          "U": 284,
+          "X": 1771,
+          "A": 1134,
+          "K": -3382,
+          "Y": 7524
+        },
+        "pKSsbt9::query": true,
+        "P::header": 1.803317825467028,
+        "Lt088::query": [
+          -6410,
+          -3709,
+          5093
+        ]
+      },
+      "body": null,
+      "operation_id": "post_api_apply_coupon"
+    }
+  ],
+  "checkout": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "checkout"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "checkout"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "checkout"
+    },
+    {
+      "parameters": {
+        "hm::header": false,
+        "7QOgBXpNOTmHChDHxz::query": {
+          "A": 6027,
+          "t": -5610,
+          "P": -5190,
+          "p": -9263,
+          "V": 4488,
+          "M": 6122,
+          "v": 2614,
+          "G": 3958,
+          "C": -188
+        },
+        "QLaz::header": 14.027545106019517,
+        "e6::query": 8
+      },
+      "body": {},
+      "operation_id": "checkout"
+    },
+    {
+      "parameters": {
+        "A13CtkE0pWurZEse8::header": 15.466177374925746,
+        "07HrCQXP8::query": false,
+        "hULfJ::query": 10.487658896458829,
+        "7fzanILA6DzNUq3zPAIuXx2IFy6pA8e::header": "W7ruCIP",
+        "AFewYXx::cookie": "DuymwtEU",
+        "qAD1zf2ZuE6ozZRd4A9TBIuZXTyr::header": 11
+      },
+      "body": {},
+      "operation_id": "checkout"
+    },
+    {
+      "parameters": {
+        "J5y9d::cookie": 9.525520271455656,
+        "qy::query": null,
+        "nv8KWemi::query": "8NYPr5p",
+        "LuVooN2zu2f::header": 16
+      },
+      "body": null,
+      "operation_id": "checkout"
+    },
+    {
+      "parameters": {
+        "5::header": [
+          5594,
+          -476,
+          -3488
+        ],
+        "07r8::query": [
+          -4983,
+          -3179,
+          -8674,
+          -7980,
+          -3742,
+          9213,
+          -269,
+          -3732,
+          1312,
+          7818,
+          7608,
+          7827
+        ],
+        "d3kQNNiWbBlYq9jkop9n::query": "ndyVHWRyCdeia1MAEj"
+      },
+      "body": {},
+      "operation_id": "checkout"
+    }
+  ],
+  "updateCategory": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": "202 \u0110\u01b0\u1eddng C\u1ea7u Gi\u1ea5y, Qu\u1eadn C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i"
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 1
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::query": 16.852570035247997
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 3
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": "https://example.com/images/tui-xach-da.jpg"
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 13
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 110
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": true
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": "iPhone 15 Pro Max"
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 5
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::header": 1
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 1
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 7
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 960
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 3
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 2147483647
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::cookie": {
+          "L": -2014,
+          "h": -1088,
+          "l": -9688,
+          "X": -3660,
+          "s": 1902,
+          "G": 8316,
+          "R": 5508
+        }
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::query": 46
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 32
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 915
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::query": false
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 22
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::header": {
+          "i": 218,
+          "r": -8547,
+          "Y": -340,
+          "d": -7568,
+          "O": -5239,
+          "p": -7562,
+          "Q": -5796,
+          "G": -728,
+          "I": -6737,
+          "k": -675
+        }
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::header": 1
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": "dxp6vG04qAkKFS5nvW"
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 500
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 2
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 4
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 720
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "yAhdR::query": true,
+        "pWUaqdFBa::query": {
+          "s": -8639,
+          "T": -3579,
+          "Y": -7106,
+          "E": -6736
+        },
+        "ubZd::header": 588.3931160864706,
+        "f2KiCLu::cookie": 373
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 8
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 9
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": false
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "EkWlHRU2P2qwdSIt5LkEKjR::query": 3.2467106653373157,
+        "CGu07JHX::query": 373.9314924577037
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 0
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 5
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 6
+      },
+      "body": null,
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 20
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::header": false
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 1
+      },
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "name": "default"
+        }
+      },
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::query": 11
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    },
+    {
+      "parameters": {
+        "id::path": 95
+      },
+      "body": {},
+      "operation_id": "updateCategory"
+    }
+  ],
+  "adminCreateCoupon": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "MpV::cookie": 12,
+        "TxsT7o::query": 16,
+        "k8KdkcFS::query": null,
+        "uvheEeSa92eAtWQt3S::query": true,
+        "cV6y5U::query": null,
+        "2::header": -152
+      },
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 1,
+          "code": "WELCOME2027",
+          "discount_value": 20,
+          "type": "default",
+          "min_order_amount": 300000,
+          "expired_at": null
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "Rvm8KLcLSLD13y4Ks7cFGkNLyMx8JvVbJ::cookie": "rUakRBl",
+        "PWDSTBSE4LePX::header": {
+          "c": -1332,
+          "F": 5796,
+          "N": 991,
+          "a": -3108,
+          "z": -1438,
+          "M": 2309,
+          "j": -1853,
+          "K": -5850,
+          "H": -269,
+          "h": 6106,
+          "Y": -9974,
+          "I": 6906,
+          "q": 7533,
+          "n": 487,
+          "v": 3441,
+          "P": 679,
+          "Z": 3015,
+          "G": -2832,
+          "y": 9225,
+          "p": 9423,
+          "T": 1775
+        }
+      },
+      "body": {},
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 2,
+          "code": "EXPIRED",
+          "discount_value": 10,
+          "type": "percent",
+          "min_order_amount": 300000,
+          "expired_at": "default"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "vUDUebLiXc8y",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "bRj0",
+          "max_uses_per_user": 9
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "bT::query": 11.02396498097117,
+        "wnHxhLUQqRZQ::query": "6otEXWoi"
+      },
+      "body": {},
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "WELCOME2027",
+          "type": "percent",
+          "discount_value": 20,
+          "min_order_amount": 100000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 12
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "SPRINGBREEZE",
+          "type": "percent",
+          "discount_value": 12,
+          "min_order_amount": 250000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 4
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 689.2617914725733,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 15.244616120496568,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "FLASHDEAL",
+          "type": "fixed",
+          "discount_value": 100000,
+          "min_order_amount": 800000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "ih2CmfSFo",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "r7Pod6UWxbTMTJg::cookie": 11.793852693823823,
+        "UoNcUXtw9pvsHuGsDE::header": true,
+        "acaghk9::cookie": "QfQQ",
+        "VFYiyNBYRKQGxWWcOdfLXffe::query": null,
+        "oJcWPJ6XmWJ::query": [
+          3401,
+          -4008,
+          -4271
+        ]
+      },
+      "body": null,
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 33,
+          "code": "7",
+          "discount_value": 10,
+          "type": "20",
+          "min_order_amount": 36,
+          "expired_at": "2020-01-01"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "a": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "S1Tt8Q",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "QgUs",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": {
+            "id": 14,
+            "name": "default",
+            "email": "default",
+            "password": "default",
+            "role": "user",
+            "login_attempts": 2,
+            "locked_until": null,
+            "reset_token": "8946",
+            "shipping_address": null,
+            "phone": null
+          },
+          "code": "F0tMnBN9",
+          "discount_value": 120000,
+          "type": 45,
+          "min_order_amount": 3,
+          "expired_at": "M\u00e1y \u1ea3nh v\u00e0 quay phim"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "BLACKFRIDAY",
+          "type": "percent",
+          "discount_value": 50,
+          "min_order_amount": 2000000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "c8c10",
+          "discount_value": 1.0,
+          "min_order_amount": 360.55315975992164,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "LFcxsn",
+          "discount_value": 1.0,
+          "min_order_amount": 3.3520818769529392,
+          "expired_at": "RGdBk38uI9AxieeNDl",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "lvabTP",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 13.021834344717245,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "UWBZ::cookie": 14.530784004242234,
+        "gfrI7XLDJa::header": true,
+        "ZjnEPpEFsbUZ9::query": "odYRX5",
+        "bxf::header": 10,
+        "dTWfv6::header": 17.309345348738773
+      },
+      "body": {},
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "MEMBERDAY",
+          "type": "fixed",
+          "discount_value": 40000,
+          "min_order_amount": 300000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 3
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "6XjIEK2J6MBgX",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "n",
+          "discount_value": 1.0,
+          "min_order_amount": 18.80121441054317,
+          "expired_at": "default",
+          "max_uses_per_user": 3
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 45,
+          "code": "34",
+          "discount_value": -2850000,
+          "type": "",
+          "min_order_amount": 31,
+          "expired_at": "1"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "kf::query": 814.1580472084177,
+        "LeN::query": "ejXFVuEoB1AWexB"
+      },
+      "body": {},
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 249.77257663973614,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 8
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "WINTERDISCOUNT",
+          "type": "fixed",
+          "discount_value": 50000,
+          "min_order_amount": 500000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 2
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 39.08777370649608,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 385
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "FREESHIPFIX",
+          "type": "fixed",
+          "discount_value": 30000,
+          "min_order_amount": 150000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 3
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "HJtCsu::query": "FRW1N",
+        "g5Vk1::query": true,
+        "fN6wdwD::query": {
+          "M": 9313,
+          "w": -5407,
+          "o": -817,
+          "g": -5259,
+          "Y": -8825,
+          "J": 9287,
+          "l": 353,
+          "V": -4116,
+          "h": -7469,
+          "v": -8403
+        },
+        "ZVX8xHm::query": -658.7938499568043,
+        "9QSOf8roadJSLw4uhH4s::header": [
+          7480,
+          -4144,
+          9274,
+          2288,
+          -7153
+        ]
+      },
+      "body": {
+        "application/json": {
+          "code": "FREESHIPFIX",
+          "type": "fixed",
+          "discount_value": 30000,
+          "min_order_amount": 150000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 3
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "VIPPROMO2027",
+          "type": "percent",
+          "discount_value": 10,
+          "min_order_amount": 1000000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 5
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "code": 187,
+          "type": "Qu\u1ea7n t\u00e2y \u1ed1ng \u0111\u1ee9ng l\u1ecbch l\u00e3m cho nam",
+          "discount_value": 196,
+          "min_order_amount": 103,
+          "expired_at": 267.2141042458496,
+          "max_uses_per_user": "2026-12-05 11:25:05"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.3539861138886389,
+          "min_order_amount": 14.350966439009447,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "Go",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "trdxz",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "H850hAh9",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "jGyNrHW4ZHAn92ABi",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "BOTJ6ocU",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 273,
+          "code": 58,
+          "discount_value": 44,
+          "type": "562.55453363585605",
+          "min_order_amount": 48,
+          "expired_at": 87
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "NEWYEAR2027",
+          "type": "fixed",
+          "discount_value": 25000,
+          "min_order_amount": 100000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 2
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "8Ky9o",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "xiHJ",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "B6IDTIgdmQ::cookie": [
+          -4379,
+          2540,
+          7317,
+          -6997,
+          3888,
+          7102,
+          5077,
+          9729,
+          6426
+        ],
+        "KjDSHHXO::query": false,
+        "u20H0LbsKl::query": null,
+        "mbF1wLUOf7rW2mY2uK91W9ZODWHC::query": 10.62248383280137,
+        "78hGeYTbyAH86Xcso::header": true
+      },
+      "body": {
+        "application/json": {
+          "code": "WINTERDISCOUNT",
+          "type": "fixed",
+          "discount_value": 50000,
+          "min_order_amount": 500000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 2
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "yIc6h",
+          "discount_value": 1.0,
+          "min_order_amount": 5.936849472673476,
+          "expired_at": "HmEnJTi4V9",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 108,
+          "code": 21,
+          "discount_value": -256.85652299677145,
+          "type": "percent",
+          "min_order_amount": 41,
+          "expired_at": 100
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 16
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 45,
+          "code": 8,
+          "discount_value": 1,
+          "type": "320000",
+          "min_order_amount": 120,
+          "expired_at": "NQBK"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 18.53992869774723,
+          "min_order_amount": 2.847803468949992,
+          "expired_at": "default",
+          "max_uses_per_user": 284
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {
+        "yhQdmDcX2VvlSd3::query": null,
+        "W::header": 935,
+        "NzzDhlCCMLZC7tR1UflIgbRtDls5qphA9KWpZsORMZPS8dnx::query": 2.5474205751694234
+      },
+      "body": {
+        "application/json": {
+          "code": "WELCOME2027",
+          "type": "percent",
+          "discount_value": 20,
+          "min_order_amount": 100000,
+          "expired_at": "2027-12-31",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 3
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "aQ0",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "okZ5ktE",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 20
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 97,
+          "code": 113,
+          "discount_value": 17.111798197875924,
+          "type": "128",
+          "min_order_amount": 3,
+          "expired_at": "https://example.com/images/ao-so-mi-nam.jpg"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 845.1927097753604,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 298,
+          "code": 98,
+          "discount_value": 1,
+          "type": "156",
+          "min_order_amount": 26,
+          "expired_at": 150000
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 17.00683840563351,
+          "min_order_amount": 1.0,
+          "expired_at": "zr6D31Aoj22EadE9T7w",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": -809
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "0xKs7NgNoaFplu1c87dP",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "Sy6mAGgaXqKltrGuQw8p",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 4.574258152378081,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "1h1bWcHT7zC",
+          "discount_value": 1.0,
+          "min_order_amount": 5.449764554284398,
+          "expired_at": "C7bI",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "3Kl",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 94,
+          "code": 132,
+          "discount_value": "\u00c1o kho\u00e1c gi\u00f3 th\u1ec3 thao",
+          "type": "[object Object]",
+          "min_order_amount": 131,
+          "expired_at": 87
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "m89o4BPrNZOIukyyIcHbLwCB5KyPSb6ncmUNWrRNoBeU8AcvnI",
+          "discount_value": 5.549893603904421,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 244,
+          "code": 127,
+          "discount_value": -6050000,
+          "type": "0mTrrPcI2AgWVEwCdX",
+          "min_order_amount": 22,
+          "expired_at": 87
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 19.169009370197173,
+          "expired_at": "keFQ",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 2
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 155,
+          "code": "23",
+          "discount_value": {
+            "D": 8166,
+            "h": -3784,
+            "W": 5933,
+            "O": 2510,
+            "v": -766,
+            "F": 8648,
+            "U": 1639,
+            "Q": 152,
+            "a": -7882,
+            "R": -2394
+          },
+          "type": 826.0649990052797,
+          "min_order_amount": 132,
+          "expired_at": 10
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 369.7783413923894,
+          "min_order_amount": 9.66350573926187,
+          "expired_at": "Qj9z",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 62,
+          "code": 32,
+          "discount_value": 191,
+          "type": "Thi\u1ebft b\u1ecb gia d\u1ee5ng",
+          "min_order_amount": 21,
+          "expired_at": "2027-12-31"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 193,
+          "code": 23,
+          "discount_value": 1,
+          "type": "320000",
+          "min_order_amount": 91,
+          "expired_at": "lh2RyaAJ"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "6SHje8X",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "1csPW",
+          "max_uses_per_user": 17
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 107,
+          "code": 74,
+          "discount_value": 191,
+          "type": "35",
+          "min_order_amount": 83,
+          "expired_at": "q1KdiuS1TfRBkHwv"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 529.7667624185203,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 101,
+          "code": 58,
+          "discount_value": -2850000,
+          "type": "33",
+          "min_order_amount": 105,
+          "expired_at": "q1KdiuS1TfRBkHwv"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 19.017048206817023,
+          "expired_at": "axNAo",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 167,
+          "code": 22,
+          "discount_value": -6050000,
+          "type": "20",
+          "min_order_amount": 94,
+          "expired_at": 9
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 7,
+          "code": 76,
+          "discount_value": 191,
+          "type": null,
+          "min_order_amount": 113,
+          "expired_at": 96
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 16.401235304410122,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 6.970008044560223,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "xgAa",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 162,
+          "code": 42,
+          "discount_value": "\u00c1o kho\u00e1c gi\u00f3 th\u1ec3 thao",
+          "type": 19,
+          "min_order_amount": 137,
+          "expired_at": "q1KdiuS1TfRBkHwv"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": [
+            2204,
+            -3475,
+            -8206,
+            5108,
+            -8219,
+            -7848,
+            -4413
+          ],
+          "code": 156,
+          "discount_value": "Ho\u00e0ng V\u0103n E",
+          "type": 19.5738142588463,
+          "min_order_amount": "2026-12-05 11:25:27",
+          "expired_at": "M\u00e3 \u0111\u1eb7t l\u1ea1i m\u1eadt kh\u1ea9u \u0111\u00e3 \u0111\u01b0\u1ee3c t\u1ea1o"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 187,
+          "code": 38,
+          "discount_value": -6050000,
+          "type": 12,
+          "min_order_amount": 119,
+          "expired_at": 175
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 105,
+          "code": 84,
+          "discount_value": 3,
+          "type": 17,
+          "min_order_amount": 157,
+          "expired_at": "EPNF5Rlf7T98wc9N"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 10,
+          "code": 650000,
+          "discount_value": 1,
+          "type": 80,
+          "min_order_amount": 65,
+          "expired_at": "q1KdiuS1TfRBkHwv"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 696.3580183587808,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "DyyrwlUfiLFsz",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 672
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 4
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 135,
+          "code": 126,
+          "discount_value": -2850000,
+          "type": 141,
+          "min_order_amount": 69,
+          "expired_at": 9
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "3lU53egTLhoxrdQ",
+          "discount_value": 8.178241206910092,
+          "min_order_amount": 728.4876780456743,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 8.585700539585819,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "wHehZ",
+          "discount_value": 1.0,
+          "min_order_amount": 932.6365023299392,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "IBSnyqmJPZ5S",
+          "discount_value": 111.83849260150703,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "NiRzDV",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 3.674587101383373,
+          "min_order_amount": 1.0,
+          "expired_at": "49S1uBuZ18LFwTvCD",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.7669647812731815,
+          "expired_at": "HPH",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 9.540427985513931,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 12,
+          "code": 58,
+          "discount_value": 198.95876139292633,
+          "type": 14.396974574547732,
+          "min_order_amount": "2026-12-05 11:25:20",
+          "expired_at": 35
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "1CqcxE02aJ38",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 664.262030360044,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "O",
+          "discount_value": 1.0,
+          "min_order_amount": 18.89286270360516,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 9,
+          "code": 112,
+          "discount_value": 950000,
+          "type": [
+            {
+              "id": 601,
+              "name": "\u00c1o s\u01a1 mi c\u00f4ng s\u1edf",
+              "price": 225000,
+              "quantity": 2
+            }
+          ],
+          "min_order_amount": 39,
+          "expired_at": 25
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 71,
+          "code": 129,
+          "discount_value": 30000000,
+          "type": "10",
+          "min_order_amount": 108,
+          "expired_at": "lh2RyaAJ"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 208,
+          "code": 57,
+          "discount_value": 2500000,
+          "type": [
+            {
+              "id": 801,
+              "name": "\u0110\u1ed3ng h\u1ed3 th\u00f4ng minh",
+              "price": 2500000,
+              "quantity": 1
+            }
+          ],
+          "min_order_amount": 109,
+          "expired_at": 87
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "default",
+          "discount_value": 1.0,
+          "min_order_amount": 1.0,
+          "expired_at": "default",
+          "max_uses_per_user": 591
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 21,
+          "code": 183,
+          "discount_value": 0.6496329123567479,
+          "type": "10",
+          "min_order_amount": 166,
+          "expired_at": "vxOsp"
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/json": {
+          "max_uses_per_user": 253,
+          "code": 64,
+          "discount_value": 14.858169025268204,
+          "type": 5,
+          "min_order_amount": 70,
+          "expired_at": 300000
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/json": {
+          "code": "default",
+          "type": "i571fL1",
+          "discount_value": 16.479806167936722,
+          "min_order_amount": 1.076104358032961,
+          "expired_at": "default",
+          "max_uses_per_user": 1
+        }
+      },
+      "operation_id": "adminCreateCoupon"
+    }
+  ],
+  "post_api_forgot_password": [
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "x::query": "js39z",
+        "f3RiHAf::header": [
+          4462,
+          3324,
+          -1055,
+          7927,
+          2963,
+          -7930,
+          -8498,
+          -959,
+          -373,
+          -4850
+        ],
+        "jlU::query": [
+          2343,
+          979,
+          -8864,
+          -6180,
+          8818,
+          8091,
+          -5407
+        ],
+        "BzrbK00ZfjCOLfCizdVD::query": {
+          "o": 6584,
+          "T": -9095,
+          "i": 7544,
+          "L": 4010,
+          "c": -3538,
+          "f": -2739,
+          "t": 6005,
+          "O": -1900,
+          "I": -2320,
+          "V": 6492,
+          "Y": -1937,
+          "W": -6936,
+          "Z": -7227,
+          "Q": -4106,
+          "z": 5301,
+          "x": 8136,
+          "j": 2624
+        },
+        "sd3::header": {
+          "v": -3321,
+          "u": 4350,
+          "N": -9618,
+          "L": 6335,
+          "D": 5424,
+          "F": 6680,
+          "k": -2180,
+          "X": 1295,
+          "I": 7645
+        }
+      },
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "ogS3XgSsey7BuWkclvV::cookie": [
+          -3590,
+          -8518,
+          3812,
+          -6615
+        ],
+        "YOE::cookie": false,
+        "694FyASIG::query": {
+          "a": -3915,
+          "J": -4504,
+          "r": 4124,
+          "e": 7349,
+          "Y": -8196
+        },
+        "wkcH::header": null,
+        "NzvlV7z::query": {
+          "r": 712,
+          "X": 1600,
+          "q": 4783,
+          "M": 4641,
+          "t": 3994
+        }
+      },
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "9v2Mpt0x::query": 188.71669387313062,
+        "wWucT::header": [
+          7766,
+          8597,
+          -320,
+          5718,
+          -1647,
+          2466,
+          -790
+        ],
+        "lDIQ::query": 15.171303692214838,
+        "EqMycnv::header": 16.561790516981986
+      },
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "78CQpYdhgxlP19ECwm::query": 15.531884089333586,
+        "cucy3EER1DkZbGgJ7cN1nxOZPYI0M5P2::header": 699.9347078780089
+      },
+      "body": null,
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "i::cookie": {
+          "v": -1039,
+          "u": 4333,
+          "z": 5938,
+          "i": -5573,
+          "J": -5293,
+          "y": 7648,
+          "n": 7587,
+          "b": 8240
+        },
+        "CnZsvR4q::query": true,
+        "PzPDbS::cookie": "lGPSn",
+        "Wj::query": "Txu3f",
+        "jxuxqmae::cookie": 759.9674662359703,
+        "K4Yet::query": [
+          5479,
+          -4507
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "6wJ::header": false,
+        "W6Ar::header": true,
+        "VUp0UnPm::cookie": null,
+        "YsbleEopnSJDFyxlNg6N::query": true
+      },
+      "body": null,
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "9n81zqHO::header": {
+          "T": -4690,
+          "S": -6059,
+          "i": 3300,
+          "W": 5474,
+          "P": -789,
+          "r": 5884
+        },
+        "MKm4lrK7::query": "lry",
+        "qnf0::header": null
+      },
+      "body": null,
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "email": "2"
+        }
+      },
+      "operation_id": "post_api_forgot_password"
+    },
+    {
+      "parameters": {
+        "H4muc0qDB::header": "7",
+        "nyJ::query": 8,
+        "yzfipwg::query": false,
+        "3Nf::query": [
+          3746,
+          -5294,
+          -9104,
+          2051
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_forgot_password"
+    }
+  ],
+  "post_api_coupon_usage": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "post_api_coupon_usage"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "post_api_coupon_usage"
+    },
+    {
+      "parameters": {
+        "2VCygjyEfemmvVAY::query": null,
+        "JnkpKL5I::query": "lnk",
+        "MuG::header": 9.377367585744391,
+        "mAze::query": "THudj"
+      },
+      "body": null,
+      "operation_id": "post_api_coupon_usage"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "post_api_coupon_usage"
+    },
+    {
+      "parameters": {
+        "6::header": 8,
+        "6QAw0k::cookie": "LRrPiiKG",
+        "59KRR7P7eAZ2ThY0ZDv6::query": 13,
+        "u::cookie": "gR4NFLyXgvRPDUyKexhJmlr0To6gDUTTAqeMPXMtEBsW3UVv5",
+        "kfyHDfermxuPn::cookie": true,
+        "90hky::query": null
+      },
+      "body": null,
+      "operation_id": "post_api_coupon_usage"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "coupon_id": 305
+        }
+      },
+      "operation_id": "post_api_coupon_usage"
+    },
+    {
+      "parameters": {
+        "eLjwR::cookie": null,
+        "D::header": false,
+        "XgxGOcO::header": "lM90RUlPOPIfKwrxISkz8n"
+      },
+      "body": {},
+      "operation_id": "post_api_coupon_usage"
+    }
+  ],
+  "updateProduct": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 2
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 10
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::cookie": {
+          "r": -915,
+          "L": -8322,
+          "u": -363
+        }
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 42
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 100
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::query": 2
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 3
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 634
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 500
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 1
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 0
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 100
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 11
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 33
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": {}
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 44
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 17
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "lVnxrNMbJgeYias2MFZ::cookie": {
+          "n": -4162,
+          "X": 298,
+          "c": -8060,
+          "S": 407,
+          "u": 4303,
+          "H": 2010
+        },
+        "R::query": [
+          -3257,
+          5400,
+          -7694,
+          -4849,
+          1522,
+          2143,
+          -8878,
+          -560,
+          -6236,
+          3269,
+          -8843,
+          -880
+        ],
+        "RPx::query": "KQQ6K",
+        "BhxZj::header": -411,
+        "a::cookie": 15.137851622539918
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "s": -8160,
+          "h": -220,
+          "J": -7016,
+          "M": 2930,
+          "t": 1466,
+          "x": -3296,
+          "N": -1671,
+          "R": -850
+        }
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 250
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 3
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": -544
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 999
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 18
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 493
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 81
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::query": false
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 55
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 14
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::cookie": 10
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": "0944444444"
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 16.224595202178918
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 20
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "K": -4761,
+          "a": -1418,
+          "S": -7350,
+          "L": 3731,
+          "c": 2256,
+          "o": -5018,
+          "Z": -4285,
+          "R": -9950,
+          "O": 7563,
+          "D": -9072
+        }
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 75
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 116
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": "5695"
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 13
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::cookie": {
+          "D": -8899,
+          "K": 6894,
+          "n": 6541,
+          "a": 2795,
+          "q": -1370
+        }
+      },
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "j": 4886,
+          "T": -4643,
+          "H": -6915,
+          "q": -92
+        }
+      },
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "Z": 4124,
+          "o": 8668,
+          "J": 9519,
+          "u": -6949,
+          "h": -5758,
+          "l": -1724,
+          "U": 1832,
+          "N": 9445,
+          "I": -2321,
+          "H": -7915,
+          "Y": 9018,
+          "W": -6043,
+          "D": 3093,
+          "x": -1451,
+          "p": -9170,
+          "S": -4205,
+          "K": -9711,
+          "q": 294,
+          "j": 4694,
+          "L": -7493,
+          "g": 6325,
+          "t": 8063
+        }
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 496
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "dtPMwpCI::header": false,
+        "V94Zf::query": 8.1876969471261,
+        "RLsn::query": null,
+        "AQMAew::cookie": {
+          "C": -1034,
+          "D": 7979,
+          "Y": -5022,
+          "W": 4955,
+          "G": -7432,
+          "P": 7551,
+          "N": 6458,
+          "o": -4789,
+          "S": -7092,
+          "t": 7974,
+          "q": -9112,
+          "k": -205,
+          "y": 3088,
+          "V": -9369,
+          "w": -3078,
+          "I": 4360,
+          "j": -8549,
+          "u": 7793,
+          "U": -5427,
+          "e": -9681,
+          "x": 6737,
+          "v": 2806,
+          "Q": -1030,
+          "z": -3221,
+          "p": -792
+        },
+        "B0F::header": [
+          9280,
+          -2417,
+          1412,
+          -8071,
+          -2829,
+          -8039,
+          -2089,
+          1212,
+          2898,
+          1497,
+          -860,
+          -9344
+        ],
+        "8hdkJhmQziwi0GIwBK::query": [
+          -980,
+          -7501,
+          2459,
+          1007
+        ]
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::query": "57Y4"
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 6
+      },
+      "body": null,
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": 85
+      },
+      "body": {},
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::query": [
+          -879,
+          4306,
+          -8730
+        ]
+      },
+      "body": {
+        "multipart/form-data": 87
+      },
+      "operation_id": "updateProduct"
+    },
+    {
+      "parameters": {
+        "id::path": true
+      },
+      "body": {
+        "multipart/form-data": {
+          "name": "default",
+          "price": 1.0,
+          "imageUrl": "LHdf2xY6",
+          "category_id": 1
+        }
+      },
+      "operation_id": "updateProduct"
+    }
+  ],
+  "post_api_reset_password": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "nyj::header": "RRSgMj2u",
+        "BgVU::header": 2.515277895084864,
+        "l9FYbcR1hH8ih8Q::query": null,
+        "FaEo6g::query": null,
+        "DcNTPuO::query": 14.663173412650295
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "StDMygRIx7Q::query": 685.645997683224,
+        "HzFNAaeBNHw1LGpRRmdAOio3n0UGwrRqAsa9aSZTwfabnB::header": null,
+        "UTPTZqKmQuwT6YVKUs4fVOCDnGybEuZevvdlMuo8::query": 4.288972288087363
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "WP8U::header": null,
+        "jWr7f2JmM51yXA6R3qv4fghWuve7I0pbJEmZQW::query": 14,
+        "95VQUbGm1s2EunE::query": "Rg",
+        "zmWrODZLqF6qPJc876s::header": [
+          -514
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "Z1zpUi5X7rtw2o6nG40e::header": true,
+        "4::query": false,
+        "mKIT5Sa::query": -970.480427104492
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "email": "default",
+          "resetToken": "default",
+          "newPassword": "default"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "email": "bui.van.g@example.com",
+          "resetToken": "token333jkl",
+          "newPassword": "Password7&"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "ZYGX::query": false,
+        "kqyP22cbusiwGZV::query": [
+          -6600,
+          -5602,
+          -9074,
+          -3860,
+          -1960,
+          -8539,
+          -9458,
+          -5736,
+          3804,
+          6210,
+          4006,
+          -8518,
+          -327
+        ],
+        "XJ0Yu::header": [
+          719,
+          2283,
+          8494,
+          1838
+        ],
+        "7::query": 2.424477510671408,
+        "iJZSSF4zAABSTS9cmirt::query": false,
+        "CWr::cookie": [
+          316,
+          -1441,
+          -7214,
+          -7737,
+          1465,
+          -9730,
+          -4875,
+          4406,
+          391,
+          9992,
+          2704,
+          7775,
+          5231,
+          -8454,
+          -7524,
+          9859,
+          -3418
+        ]
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "email": "nnh5Uf6",
+          "resetToken": "KjJG6B5hN95feCILYspiudUhgf",
+          "newPassword": "default"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "z": -7473,
+          "s": -8681,
+          "n": 7969,
+          "v": -7938,
+          "S": -497
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "tnd9U::header": "Icd7iNrQkjb",
+        "zKMUE46y1F::header": "SfBGO40i",
+        "ZhPQwK::header": null,
+        "GiSPn3PkpDFjRTvolUk::query": [
+          9363,
+          6773,
+          8019,
+          -2649,
+          2927,
+          4065,
+          3363,
+          6767,
+          7911,
+          8073,
+          -9666,
+          2969
+        ],
+        "ce02wKuuWl5wSKEfGgDxJFQSjGVBN::header": 539.8291252860672,
+        "C9B::query": false
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "NqWWjjRdqebUmtBCRPX::header": null,
+        "gf::query": null
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "EBqC::query": {
+          "K": -673,
+          "R": -7718,
+          "U": 4580,
+          "w": 5037,
+          "T": -3956,
+          "Q": 4984,
+          "m": 7196,
+          "i": 3982
+        },
+        "G63vF9FAUE1KdaWrLfMnc::cookie": 731,
+        "h7HFTInIk20BpyeMy4N9qllS50q6y94q4aIl7j::cookie": 3,
+        "JrKRfK::header": true,
+        "9QK6MTZ2::query": [
+          -6287,
+          6042,
+          8185,
+          1211,
+          -2054,
+          -5423,
+          -1587
+        ],
+        "WfgmzFRrJTOY::query": 6
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "Gxt::query": "OD39",
+        "NtYx9wN2Y5diaED6::header": "AcDR4vLXsMuk",
+        "SrQJqgo::query": false,
+        "IFfejoJw::query": 662,
+        "RucH::query": [
+          -4091,
+          5688,
+          -4651,
+          8351,
+          8115,
+          2978,
+          9394,
+          7973,
+          -9247,
+          -7567,
+          -2485,
+          -6981,
+          -7240,
+          -4786,
+          -2462,
+          2646,
+          -7125,
+          4764,
+          -3435,
+          4502,
+          5843,
+          5906,
+          -3602,
+          8521,
+          -6668,
+          4766,
+          -9775,
+          1031,
+          -5180,
+          6014
+        ],
+        "KgtYq::query": null
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "khnwHn::query": null,
+        "xGox::cookie": null,
+        "B6yiaURhZtn::query": true,
+        "9rzu2BBMqgjCCIwP5a72::query": "D0vexNlcwPEuZK4e25cSlZQF5K"
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "NW8jqUd::query": 7.207966670526799,
+        "tETgAE2gSKO47TkHz::query": "9EfBSg",
+        "Tk3C::header": [
+          9155,
+          -5700,
+          9970
+        ],
+        "kWtoDlqrmR1VUJviWRfMC2F2QvcUoc0lLFgPexAuVHV::query": 351.1617379457335
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "QzG8m::query": {
+          "o": -6489,
+          "M": 1187,
+          "D": 9437,
+          "E": -1225,
+          "i": 2867,
+          "t": 2889,
+          "G": 2076,
+          "r": -3739,
+          "I": 9138
+        },
+        "B::query": 14.803044762900209,
+        "1LfN::query": true,
+        "byAW::query": null,
+        "k3ggKcJ4JDUtN9X7lWA::header": "2"
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "9WX::header": "At1wsnEMSc5UF",
+        "NlF::query": "jrqt"
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "email": "default",
+          "resetToken": "default",
+          "newPassword": "default"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "i5Zi42Jtfqi4zpF::query": 9.412499566468504,
+        "66hgMS9::cookie": "8Uyq6l",
+        "A5e63ry::header": 3.2827093320788348,
+        "fEaf::query": 18,
+        "hG3WjagSiFVARFrUXbCRTrdQm::query": false,
+        "tG::cookie": 13.214966936909846
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "BcK::header": [
+          -6799,
+          7161,
+          -8958,
+          248
+        ],
+        "eiDZO::query": false
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "ACBlZTD::header": {
+          "K": 974,
+          "P": -5199,
+          "a": 4655,
+          "R": 2875,
+          "e": 2180,
+          "w": 1482,
+          "I": -4978,
+          "k": 3651,
+          "t": -3083
+        },
+        "Qe::header": 2.556464419555642
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "ARofJjr::header": [
+          -9533,
+          -8506,
+          -7944,
+          -1745,
+          -8372,
+          3194
+        ],
+        "fKRcAZ::query": true,
+        "98VdrMf::query": 0.6522350605481986,
+        "X::query": {
+          "x": 1035,
+          "I": -7529,
+          "d": 6227,
+          "v": 1939,
+          "b": -2560,
+          "X": 7265,
+          "A": -8597,
+          "j": 3331,
+          "L": -554
+        }
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "2922::header": 3.2165191212612942,
+        "teJvAFWz4IQr9DWX0Z::query": null,
+        "S4GUhP2E::header": null,
+        "DSQnT::query": {
+          "H": 2097,
+          "M": 5389,
+          "w": -9836,
+          "g": -3842,
+          "m": -344
+        }
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "haltTmmvPmro51::query": null,
+        "N3IEJDQQ4vdefx::cookie": 17,
+        "Ln3Xcn::query": [
+          5,
+          5877
+        ],
+        "WVt::cookie": 0.25027964110983847
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "zZDPR0phr::query": 0,
+        "LV2bt::header": 4.679886630746419,
+        "1::query": {
+          "J": 2559,
+          "C": 9491,
+          "U": -1546,
+          "Z": 4130
+        },
+        "krSbH::header": null,
+        "pAQ::query": {
+          "w": -6266,
+          "v": 9457,
+          "x": -787,
+          "Z": -8746
+        }
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "f1::cookie": {
+          "Y": 8171,
+          "U": 2124,
+          "v": -2842,
+          "g": 8372,
+          "q": -7599,
+          "L": -454,
+          "O": -12
+        },
+        "s3Zxfoei7PaO0TpOh::cookie": "TvmYzP",
+        "aCBhT9X::query": null,
+        "eNbW6K::query": [
+          -1685,
+          7503,
+          1815,
+          5099,
+          1004,
+          -7798,
+          4904,
+          -3697,
+          -3523,
+          8318,
+          -1143,
+          7587,
+          -5552
+        ],
+        "wiGfW::header": 116,
+        "lCxCNoy4lQBFwipc::query": null
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "xzoZq::header": "Uz",
+        "nCuQqyyjTGuyM::query": null
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "QflzZL3OdDtuFbZi88::cookie": "evF",
+        "nVMqMApUMPwg6hk5dMljVHj1lJymhliGycpZ::cookie": {
+          "s": -1015,
+          "S": -6799,
+          "m": 1990,
+          "E": 8907,
+          "V": -5491
+        },
+        "hhce0s::header": 15.786926039744829,
+        "MFFzF::query": 15.926563929320627,
+        "X::header": [
+          -2396,
+          7292,
+          -645,
+          3684,
+          -6605,
+          -7481,
+          834
+        ],
+        "T2K97fuCNF5Nox8qX::header": 15
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "vch::query": {
+          "g": 1054,
+          "v": 4346,
+          "t": -8615,
+          "m": 3196,
+          "Y": 5056,
+          "P": 4647,
+          "R": -248,
+          "y": -1576,
+          "D": 8483,
+          "s": 8472
+        },
+        "1asNQ::header": false,
+        "ifxIPPqRGw2FWRP1VTZd::header": "8zCT",
+        "SwNOj19KDYGsj37u5tjGqJncZykqSCdAoX352G::header": null,
+        "gYaweOfrGuzax::query": null
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "S8Rk::query": null,
+        "laJTFRLsRX::header": 13.603931830816647,
+        "DOlcwv79VWu::header": 12.373540390649682,
+        "5aRQpLoNo26yRGDl4kbqJKYWxorQfnJoHj5VdBW3y4pbQ::query": 13.02634391418858,
+        "O::header": -327,
+        "0JqrIwr3cdOJj1zO2k4::cookie": 9
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "BF::header": null,
+        "FLLs::query": 10.566860493812168,
+        "RHhHWme::header": 288.7065439970945,
+        "i::query": "Lq9n7",
+        "FM4Fpn2Q1Oh::query": {
+          "u": 7655,
+          "W": 9247,
+          "p": 6364,
+          "L": -2308,
+          "j": -8523,
+          "z": 7205
+        },
+        "PZjJBe4::cookie": null
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "uptcaHFXlChQIOEfqLrM8K::cookie": null,
+        "OCssy::query": 107
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "email": "default",
+          "resetToken": "default",
+          "newPassword": "vpcXdMz"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "5zesUvJg::header": null,
+        "2U::query": {
+          "D": -4288,
+          "x": 9053,
+          "C": 102,
+          "T": -2795
+        }
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "c9aVG45tOYvqaPKfhOOvO5WzOrzC::cookie": {
+          "P": -5253,
+          "W": -3898,
+          "H": -661,
+          "q": 6382,
+          "f": -4710,
+          "X": 3779,
+          "E": 1878,
+          "T": -361,
+          "U": 7406,
+          "o": -8473
+        },
+        "IHX6::query": -146.00664865330577,
+        "2VJr6::header": [
+          -5847,
+          5224,
+          -7138,
+          984,
+          4229
+        ]
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "lxE::query": {
+          "K": 9013,
+          "C": 2144,
+          "Y": 266,
+          "R": 4200,
+          "e": 3214,
+          "k": 2074,
+          "L": 1566,
+          "A": 6913
+        },
+        "orC46huijLFsRI9::query": true,
+        "QgtFH::header": 3.9716299370438324
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "Z": -6455,
+          "g": 1022,
+          "k": -6620,
+          "Y": -2542,
+          "L": 8187,
+          "d": -1281,
+          "R": 2160
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "zjCGDh7X8IKNwpSOpNSwSxnYvdBwwmdwhgFM8zb2u1vugRq::header": {
+          "f": 5585,
+          "k": 8147,
+          "W": 1702,
+          "i": 5748,
+          "o": -6831,
+          "N": 5034,
+          "g": -3686,
+          "q": 8903,
+          "u": 6389,
+          "e": 9977,
+          "T": 4955,
+          "s": 461,
+          "n": -9850
+        },
+        "QtF9Rix::header": 351.47714645593777,
+        "WxA::header": [
+          -1261,
+          3212,
+          -3749,
+          -4437,
+          1989,
+          7257,
+          3278
+        ],
+        "0CSayBKb::query": 1,
+        "MrX9::header": null,
+        "U95B0p::query": 8.598572171718859
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "3ekQkgFL::query": null,
+        "3NuXPNeCP1xgk::cookie": [
+          -906,
+          -2751,
+          2888,
+          5329,
+          -3603
+        ],
+        "Th::query": null,
+        "OAbwR::cookie": "Kc0Fyw0v",
+        "smR8qhXtPVJ7zh7la::header": [
+          -8888,
+          -4409,
+          1333,
+          1647,
+          -9366,
+          8455,
+          -4718,
+          4615
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "QjItKY9qBZtmkKMgz68::cookie": null,
+        "03IrcGsvlXh1HSO::query": "J9E",
+        "E5eAyW::header": "T3zPB",
+        "Neii2s3zQUFKAIruW::query": 483,
+        "CWwxjzv1hg::query": [
+          4662,
+          6604,
+          -6840,
+          -1384,
+          6307
+        ],
+        "HV5MtoUkOxhFsvw2Mh4k::header": [
+          -2977,
+          3234,
+          -2160,
+          5459,
+          -9062,
+          -2652,
+          -8860,
+          5296,
+          -2509,
+          -7088,
+          4645,
+          -252,
+          9986,
+          -6591,
+          3195,
+          9811
+        ]
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "email": "admin@eshop.com",
+          "newPassword": "default",
+          "resetToken": "3358"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "qFHFxC::query": 14.22193152304121,
+        "xqBUYD::cookie": 14.346140984322869,
+        "REIPt5::query": "xHK10J"
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "anLyYaid5NC4HzpW3GPzzyjgj9AhqjJ9t::query": 539.098208475083,
+        "TPqNbqItgpX3Vi2DpqhdgR6pVEkczqQcoL4hd1cUAmv::query": null,
+        "psBB1xwlJcEXqOWqh1Bbpxj5ijtc1Fi7Qz4d::query": 13.872878232445313,
+        "PZS2Pc::header": {
+          "N": 8701,
+          "L": 1807,
+          "Y": -2240,
+          "M": 818,
+          "B": 9176,
+          "A": -3809,
+          "C": 6961
+        },
+        "C47S::query": {
+          "R": 2728,
+          "p": 7449,
+          "k": -824,
+          "v": 7541,
+          "l": 2898,
+          "d": 1617
+        },
+        "7MM::query": 443.80117670187
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "G7::cookie": 8.80092614445408,
+        "iiDtkw::query": {
+          "O": -943,
+          "G": -5811,
+          "F": -3186,
+          "E": -1869,
+          "l": -4772,
+          "r": -1151,
+          "o": 8300,
+          "t": 3272,
+          "C": -8788,
+          "v": -6867,
+          "Q": -3586,
+          "k": 7202,
+          "N": 421,
+          "j": -2004,
+          "b": -8075,
+          "W": -2945,
+          "z": 7910,
+          "c": 8338,
+          "A": -1591,
+          "w": -403,
+          "I": 8666,
+          "K": 7080,
+          "p": 6285,
+          "M": -7635,
+          "S": -4314,
+          "Z": 2333,
+          "T": 5252,
+          "q": -4993,
+          "J": -7172,
+          "i": 8918,
+          "g": -1239
+        },
+        "zzsoLpU8EkrNH943T4mAfDjXqyDpoVhD0::header": 635.1485673739105,
+        "IYYyjv::query": {
+          "p": -1029,
+          "v": 3550,
+          "J": 5058,
+          "r": -9499
+        },
+        "dv5e::query": 8,
+        "bkUI3UZ::query": 353.87361452810694
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "jj6Zw9EAG9mmY::query": "v",
+        "3Ei5fUqnfbKed2diyAx5OZYj8wPfzoXzXDDLZ40osoq9::query": 39.48668948180234,
+        "ULE::query": null,
+        "He8cPDT4Oetqc3HI::header": 11.223262057297028,
+        "H35mZe::header": 10,
+        "P8caU6tK::query": {
+          "n": -9431,
+          "j": 8662,
+          "C": -34,
+          "k": -6930,
+          "A": -134
+        }
+      },
+      "body": {
+        "text/plain": {
+          "email": "wzz1",
+          "newPassword": "Admin123!",
+          "resetToken": "8269"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "email": "pham.thi.d@example.com",
+          "resetToken": "token789ghi",
+          "newPassword": "Password4$"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "eG50JbekCXXX4sjbNR::query": "skJ9bjXicAZh5LHMZ",
+        "obm2Z0p48de0IgVVEp::query": {
+          "O": 6066,
+          "o": 9430,
+          "G": 6779,
+          "D": 3574,
+          "q": -3953
+        },
+        "3yma73sXyAGq2lDLRbdCWMjbouPrYWC95::header": {
+          "X": -3942,
+          "x": -3677,
+          "q": -8900,
+          "r": 9443,
+          "z": -6573,
+          "o": 7956
+        },
+        "rV7qxA::query": 13.455578504599732,
+        "qTQ6pqra::query": 805.9962315193784,
+        "F3lP::header": "OqR"
+      },
+      "body": {
+        "multipart/form-data": {
+          "email": "default",
+          "resetToken": "default",
+          "newPassword": "default"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "zE92EpbmlpJxvn4CF99y::header": null,
+        "dInlfkXyKuXbEqyB9UwpP1sYT::query": "zTF0x9K"
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": "ZleK60H"
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "email": "hoang.van.e@example.com",
+          "resetToken": "reset111abc",
+          "newPassword": "Password5%"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "8hFUIJcZvhql0xYRq8Q7olTy9uu9O1kbOSrUyt5RUjaqKgqLN5::cookie": false,
+        "aBLHOWafiZchxCTXJy::header": 1.1449298061991708,
+        "JejZ2KxS::query": "RiDh",
+        "k7kPvHnxJZpZBaGUu9qs45JHuUqzZDak::query": [
+          7438,
+          2974
+        ]
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "email": "hoang.van.e@example.com",
+          "resetToken": "reset111abc",
+          "newPassword": "Password5%"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "5s::query": 832.9789425267318,
+        "aG4Qf::query": [
+          -385
+        ]
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/x-www-form-urlencoded": 2.0262718918259326
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "email": "default",
+          "resetToken": "xBrXQbdiHn3yYg4dDZeid4at5YawMyiOSqsgvhtw6NjK",
+          "newPassword": "default"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "email": "admin@eshop.com",
+          "newPassword": "Admin123!",
+          "resetToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2NDY5OTk3fQ.F0cb1XyHpqqPf-NWeG3dWfaDpiHALerByNpP9l694iw"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "sQSed::header": 19,
+        "FE2wG::cookie": true,
+        "RwjeMsmvfh::query": [
+          8280
+        ],
+        "G4::query": [
+          1149,
+          -2468,
+          -1946,
+          -8535,
+          -1506,
+          6726,
+          -1665,
+          1625,
+          -3510
+        ],
+        "BgcOfo::header": 12.77200072746293,
+        "EGUc85::query": 449
+      },
+      "body": {
+        "application/x-www-form-urlencoded": {
+          "email": "hoang.van.e@example.com",
+          "resetToken": "reset111abc",
+          "newPassword": "Password5%"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "JFhO::query": [
+          1646
+        ],
+        "Xv::query": null,
+        "dgamVWW3::header": true
+      },
+      "body": null,
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "63QIHPH7::query": true,
+        "DnYO::query": "ZF022umHJTrxpwq18",
+        "SO86BJw::header": false,
+        "Ym::query": 925,
+        "N::query": 734,
+        "AMS7::cookie": 14.912930696249338
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "x": 5596,
+          "r": 3180,
+          "p": -6230,
+          "q": 2777,
+          "i": 8487,
+          "f": -4286,
+          "D": -6743
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "email": "bui.van.g@example.com",
+          "resetToken": "token333jkl",
+          "newPassword": "Password7&"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "email": "b",
+          "resetToken": "default",
+          "newPassword": "default"
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "RDqS7d::cookie": 658.3273995415951,
+        "D::header": {
+          "I": 5070,
+          "x": -6089,
+          "R": 9712,
+          "O": -4870,
+          "q": 1738,
+          "b": 2453,
+          "e": 8733
+        },
+        "Sg::query": null,
+        "Z7M9W67nOLr8lagl5pZaRaeTb1T15JIQZw::query": false,
+        "fvEdYZ::cookie": true,
+        "mNqBuxtoLYin6sezwRaTPr6x5Ih4SJI::query": false
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "email": "ngo.van.i@example.com",
+          "resetToken": "token555pqr",
+          "newPassword": "Password9("
+        }
+      },
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "sTtyrJOv::cookie": 5,
+        "Xw::cookie": 19.768743749140526,
+        "G8w::header": {
+          "b": 7174,
+          "C": 1011,
+          "W": -4496,
+          "r": -8396,
+          "n": -2608,
+          "Y": 384,
+          "f": 3250,
+          "u": 5371
+        },
+        "Tqy95tqpmAUz2IjJKFSCvicruthhnO4BuvwjY7NY8twRxx94M::query": null
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    },
+    {
+      "parameters": {
+        "gBq::query": 8.386419712137451,
+        "UUexooaBwuA70I7::query": true,
+        "FZBoc6AaAf3sV::query": false,
+        "SSJWQU3i3AgL65a::header": 14.041237966313025,
+        "ADkk::cookie": true
+      },
+      "body": {},
+      "operation_id": "post_api_reset_password"
+    }
+  ],
+  "createCategory": [
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {
+        "F0uoI::query": 14.787016062832565,
+        "cXq0Ff::header": {
+          "w": 9938,
+          "T": 8732,
+          "A": -5517,
+          "S": -2953,
+          "c": -374,
+          "u": 5117,
+          "G": 8470,
+          "g": -6149,
+          "v": 5102
+        },
+        "UomKrZQTHxwNYvZP::query": [
+          6166,
+          3951,
+          9210
+        ],
+        "sMI8LU::query": 19.64014220932835
+      },
+      "body": null,
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {
+        "y::cookie": 7.013978914549874,
+        "EkivbcQTVLROEJx::query": "uPEQpA",
+        "qeclYu1YWTUoTP7iH6mfumlEU9IQHAEcy3Q4MlX2N5a8IM4zg::query": 5
+      },
+      "body": null,
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {
+        "Hs::query": 855.5451271896798,
+        "Ceyr::header": null,
+        "27::header": false,
+        "d1TO7dfSDePfTz::query": -424
+      },
+      "body": {},
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {
+        "u4m1tjbaCTSsS::query": 7.348994652140394,
+        "r::query": 117.29884740792806,
+        "7Z0fd9::header": 354.1163507224466,
+        "SBHb::cookie": 8.554640001029643,
+        "qrzQ::header": {
+          "G": 2770,
+          "n": -6593,
+          "u": 1933,
+          "k": 4255,
+          "Y": 9549
+        },
+        "6::query": 6.660528031040274
+      },
+      "body": {},
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {},
+      "body": {
+        "text/plain": {
+          "name": "https://example.com/images/ao-so-mi-nam.jpg"
+        }
+      },
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {
+        "doyg6G06IbKAiOI8D::header": {
+          "S": -3131,
+          "l": -3311,
+          "q": 2929,
+          "a": -6079,
+          "d": 6563,
+          "m": 7006
+        },
+        "FtyXIis::header": null
+      },
+      "body": null,
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "name": "\u0110\u1ed3ng h\u1ed3 th\u00f4ng minh"
+        }
+      },
+      "operation_id": "createCategory"
+    },
+    {
+      "parameters": {
+        "GriyXt::cookie": {
+          "n": -3732,
+          "N": 2032,
+          "k": -790,
+          "K": 764,
+          "A": 9460,
+          "T": -925,
+          "E": 8058,
+          "c": -7260
+        },
+        "EJN::query": true,
+        "oiIMIlB4::query": {
+          "Y": 4495,
+          "W": -1036,
+          "T": 538,
+          "D": 3806,
+          "o": -8138,
+          "c": -2754,
+          "b": -9603,
+          "m": 7558
+        }
+      },
+      "body": {},
+      "operation_id": "createCategory"
+    }
+  ],
+  "adminUpdateOrderStatus": [
+    {
+      "parameters": {
+        "id::path": 1
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 2000
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 4
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "a": 6130,
+          "f": -3035,
+          "x": -7113,
+          "o": 9954,
+          "A": -8016,
+          "y": -5131,
+          "k": 4437
+        }
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 50
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 1
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 250
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "default"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 55
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 5
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 4
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 14
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 100
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 24
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "fVlr"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 2
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 1
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 30
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 10
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 17
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::cookie": {
+          "E": -4479,
+          "n": -3701,
+          "Z": 9192,
+          "C": -7945,
+          "q": -4954
+        }
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "6WhvYbBwUfR73jUc8r"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": -848
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 16
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 50
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 16.707097342525262
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 52
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": "7m"
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 15
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 500
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::header": {
+          "a": -2620,
+          "P": 3727,
+          "l": 3898,
+          "V": -1911,
+          "n": -4727,
+          "I": 4436,
+          "r": -750
+        }
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 27
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "multipart/form-data": {
+          "n": -1974,
+          "M": 9697,
+          "X": -7083,
+          "D": -5176,
+          "e": 989,
+          "H": -5781,
+          "w": 94,
+          "O": -4003,
+          "J": 1275
+        }
+      },
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 1000
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "9nRf::header": false,
+        "Lfzm::header": 19.472868826713267,
+        "xGQW::header": [
+          -7835,
+          6030,
+          4600,
+          3512,
+          -6241,
+          3769
+        ],
+        "zyoq::query": 4,
+        "aGcC::query": null,
+        "7f3c26::query": null
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "ciznBG::query": null,
+        "q::query": [
+          8294,
+          9617,
+          2416,
+          9606,
+          1208,
+          3173,
+          2917,
+          5729,
+          6292,
+          -1662,
+          7529,
+          -1175,
+          9555,
+          -5084,
+          -2090,
+          -1900
+        ],
+        "1::query": 3.844065558271572,
+        "WaBVE::cookie": 33.029164876070354,
+        "9qGUbw::query": false
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 14
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 2147483647
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 3
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "m6PKVBXZ"
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "GyXlju::query": null,
+        "supUugv::query": false,
+        "jDTRiiz7h::cookie": 774.1891827529131,
+        "Mevj::query": 7.7970771386939735
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 41
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 953
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "2027-12-31"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 18
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 82
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 895
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 18.46381506402412
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "G": 9263,
+          "y": 7032,
+          "t": -7642,
+          "Y": 126,
+          "L": 9207,
+          "A": 803,
+          "d": -1778,
+          "Z": 3251,
+          "l": 3179,
+          "E": 8508,
+          "M": -5176,
+          "U": -9558,
+          "x": 7535
+        }
+      },
+      "body": {
+        "text/plain": [
+          -4879,
+          -1700,
+          339,
+          -3325,
+          4839,
+          2293,
+          3304,
+          -6829,
+          -7380,
+          -3441,
+          464,
+          -819,
+          2955,
+          8406
+        ]
+      },
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 112
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "\u0110i\u1ec7n tho\u1ea1i th\u00f4ng minh"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 98
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "T6o2GuW::header": null,
+        "av::query": 299.890287389348,
+        "7eZ7c2::query": "C",
+        "uXSy2zCnPbjljcc::query": 4.130555884265375,
+        "cyNeaFNCvFvlAQiBQu::cookie": 15
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 44
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 121
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 162
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 139
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": null,
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 60
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 49
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "YX6mv::query": [
+          -9569,
+          -6681,
+          -5594,
+          -4015
+        ],
+        "gd::query": -116,
+        "XpVrcj20y::header": "WLw"
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": -1
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": [
+          -8730,
+          -2200,
+          -5591,
+          -2360,
+          4490,
+          5881,
+          -2274,
+          -8217
+        ]
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": -288
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 190
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 119
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 2147483647
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": true
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::header": 492.4328458218772
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "Th\u1eaft l\u01b0ng da nam"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": -9223372036854775808
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 2147483647
+      },
+      "body": {
+        "multipart/form-data": {
+          "status": "default"
+        }
+      },
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::header": {
+          "Q": -5608,
+          "O": -9131,
+          "x": -4236,
+          "H": -149,
+          "F": -773,
+          "D": 405,
+          "o": -8893,
+          "A": -4034,
+          "j": 2659
+        }
+      },
+      "body": {
+        "text/plain": {
+          "H": -3203,
+          "t": 2350,
+          "T": -2080,
+          "C": -8127,
+          "q": -8090,
+          "r": -9166,
+          "y": 8658
+        }
+      },
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::header": "QA9AnEBI"
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 7
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": null,
+      "body": {
+        "text/plain": {
+          "status": "default"
+        }
+      },
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 1
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 23
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "E": -5768,
+          "X": -8962,
+          "C": -9505,
+          "G": -8207,
+          "N": -9475,
+          "s": 789
+        }
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": "qsMTLFkZipnyblck4Kasw"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 180000
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 10
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 51
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": -1
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 211
+      },
+      "body": null,
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": -1
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 625.4521151448658
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 108
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::header": "default"
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 83
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 48
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 140
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 40
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 612.9858050330307
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "T": -3170,
+          "p": 7508,
+          "b": -7300
+        }
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": {
+          "t": -3098,
+          "u": 6880,
+          "J": -5388,
+          "W": 2233,
+          "I": 3109,
+          "D": -5635,
+          "d": 189,
+          "S": 2286,
+          "i": 329,
+          "Y": 442
+        }
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::query": 100
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    },
+    {
+      "parameters": {
+        "id::path": 115
+      },
+      "body": {},
+      "operation_id": "adminUpdateOrderStatus"
+    }
+  ],
+  "get_api_users_me": [
+    {
+      "parameters": {},
+      "body": {},
+      "operation_id": "get_api_users_me"
+    },
+    {
+      "parameters": null,
+      "body": null,
+      "operation_id": "get_api_users_me"
+    }
+  ],
+  "deleteProduct": [
+    {
+      "parameters": {
+        "id::query": 1
+      },
+      "body": null,
+      "operation_id": "deleteProduct"
+    }
+  ],
+  "listCategories": [
+    {
+      "parameters": {
+        "UTrilqnT::cookie": [
+          -5322,
+          -4932,
+          3049,
+          -9505,
+          6449,
+          -8045,
+          -6453,
+          9242,
+          1097,
+          5386,
+          1529,
+          1435,
+          -3035,
+          -6841,
+          1641,
+          -8986,
+          5168,
+          7463,
+          7097,
+          9891,
+          2382,
+          4297,
+          -5231,
+          -5869,
+          3572,
+          -7562,
+          5296,
+          -9077,
+          -8488,
+          -1669,
+          382,
+          -4550,
+          2446,
+          1611,
+          -8446,
+          -8264,
+          4623,
+          -6047,
+          1930,
+          4181,
+          -5625,
+          -8486,
+          -5922,
+          7379,
+          8304,
+          5785,
+          -8302,
+          -811
+        ],
+        "fBm8::header": [
+          -8985,
+          1838,
+          6142,
+          -8730,
+          8229
+        ],
+        "cYVuP::query": {
+          "U": -5261,
+          "N": -8605,
+          "S": -476,
+          "y": -7299,
+          "q": -6761
+        },
+        "0SGVuudSkvM::query": true
+      },
+      "body": null,
+      "operation_id": "listCategories"
+    }
+  ]
+}

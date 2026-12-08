@@ -1,0 +1,38 @@
+{
+  "Title": "AutoRestTest Report for 'EShop API' (eshop)",
+  "Duration": "120 seconds",
+  "Total Requests Sent": 37032,
+  "Status Code Distribution": {
+    "200": 18515,
+    "500": 4654,
+    "404": 3218,
+    "403": 670,
+    "400": 9494,
+    "401": 481
+  },
+  "Number of Total Operations": 31,
+  "Number of Successfully Processed Operations": 31,
+  "Percentage of Successfully Processed Operations": "100.0%",
+  "Number of Unique Server Errors": 493,
+  "Operations with Server Errors": {
+    "registerUser": 162,
+    "put_api_users_me": 172,
+    "post_api_admin_import_products": 179,
+    "createProduct": 148,
+    "post_api_login": 181,
+    "post_api_apply_coupon": 414,
+    "checkout": 131,
+    "updateCategory": 138,
+    "adminCreateCoupon": 372,
+    "post_api_forgot_password": 188,
+    "post_api_coupon_usage": 177,
+    "updateProduct": 169,
+    "post_api_reset_password": 1684,
+    "createCategory": 157,
+    "adminUpdateOrderStatus": 378,
+    "get_api_users_me": 2,
+    "deleteProduct": 1,
+    "listCategories": 1
+  },
+  "Failed LLM Queries": {}
+}

@@ -1,0 +1,121 @@
+{
+  "registerUser": {
+    "200": 13,
+    "400": 1,
+    "500": 13
+  },
+  "post_api_login": {
+    "401": 8,
+    "500": 9
+  },
+  "post_api_forgot_password": {
+    "404": 128,
+    "500": 188,
+    "400": 5,
+    "200": 52
+  },
+  "get_api_admin_users": {
+    "401": 20,
+    "403": 1
+  },
+  "listCategories": {
+    "200": 29
+  },
+  "cancelOrder": {
+    "401": 27
+  },
+  "updateCategory": {
+    "401": 25
+  },
+  "get_api_users_me": {
+    "401": 20,
+    "403": 1
+  },
+  "get_api_admin_orders": {
+    "401": 31,
+    "403": 1
+  },
+  "adminCreateCoupon": {
+    "401": 42,
+    "403": 4
+  },
+  "getProductById": {
+    "200": 25
+  },
+  "post_api_apply_coupon": {
+    "404": 6,
+    "500": 14,
+    "400": 1
+  },
+  "createCategory": {
+    "401": 24,
+    "400": 1,
+    "403": 1
+  },
+  "get_api_cart": {
+    "401": 23
+  },
+  "updateProduct": {
+    "500": 16,
+    "200": 11
+  },
+  "adminDeleteCoupon": {
+    "401": 23
+  },
+  "getOrderById": {
+    "404": 32
+  },
+  "adminDeleteUser": {
+    "401": 23,
+    "403": 1
+  },
+  "post_api_coupon_usage": {
+    "401": 20,
+    "403": 1
+  },
+  "deleteProduct": {
+    "200": 26
+  },
+  "post_api_cart": {
+    "401": 28,
+    "403": 1
+  },
+  "get_api_orders_my_orders": {
+    "401": 14,
+    "403": 3
+  },
+  "checkout": {
+    "401": 22,
+    "403": 1
+  },
+  "get_api_coupons": {
+    "401": 30,
+    "403": 1
+  },
+  "adminUpdateOrderStatus": {
+    "401": 23,
+    "400": 1
+  },
+  "createProduct": {
+    "200": 20,
+    "500": 14
+  },
+  "put_api_users_me": {
+    "401": 24
+  },
+  "listProducts": {
+    "200": 34
+  },
+  "post_api_admin_import_products": {
+    "401": 21,
+    "403": 1
+  },
+  "deleteCategory": {
+    "401": 25
+  },
+  "post_api_reset_password": {
+    "500": 12,
+    "400": 12,
+    "200": 1
+  }
+}

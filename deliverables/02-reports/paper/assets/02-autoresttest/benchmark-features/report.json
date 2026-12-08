@@ -1,0 +1,37 @@
+{
+  "Title": "AutoRestTest Report for 'Features service' (features)",
+  "Duration": "300 seconds",
+  "Total Requests Sent": 91303,
+  "Status Code Distribution": {
+    "500": 58227,
+    "200": 14296,
+    "204": 8847,
+    "201": 7547,
+    "404": 1331,
+    "400": 870,
+    "405": 185
+  },
+  "Number of Total Operations": 18,
+  "Number of Successfully Processed Operations": 18,
+  "Percentage of Successfully Processed Operations": "100.0%",
+  "Number of Unique Server Errors": 27003,
+  "Operations with Server Errors": {
+    "getFeaturesForProduct": 809,
+    "updateFeatureOfProduct": 4893,
+    "getConfigurationActivedFeatures": 2570,
+    "addConfiguration": 1848,
+    "addFeatureToConfiguration": 21585,
+    "getProductByName": 814,
+    "addFeatureToProduct": 2569,
+    "deleteFeatureOfProduct": 3368,
+    "deleteProductByName": 1147,
+    "addProduct": 1142,
+    "deleteConfiguration": 3065,
+    "deleteFeature": 9534,
+    "addExcludesConstraintToProduct": 2375,
+    "addRequiresConstraintToProduct": 2508
+  },
+  "Failed LLM Queries": {
+    "RateLimitError": 3
+  }
+}

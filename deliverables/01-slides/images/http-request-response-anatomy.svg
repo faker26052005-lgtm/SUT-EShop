@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 265" width="1120" height="265" style="font-family: 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <marker id="arrow-req" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-res" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Step 1-2-3 Top Process Pills -->
+  <rect x="20" y="6" width="380" height="26" rx="13" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+  <text x="210" y="23" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Setup &amp; Pre-request (Tạo dữ liệu, gán JWT Token)</text>
+
+  <rect x="445" y="6" width="230" height="26" rx="13" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+  <text x="560" y="23" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">2. Execution (Gửi HTTP Request)</text>
+
+  <rect x="720" y="6" width="380" height="26" rx="13" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+  <text x="910" y="23" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">3. Checkpoints &amp; Assertions (Status, SLA, Schema)</text>
+
+  <!-- LEFT PANEL: HTTP REQUEST -->
+  <g filter="url(#card-shadow)">
+    <rect x="20" y="42" width="405" height="212" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+    <path d="M 20 52 Q 20 42 30 42 L 415 42 Q 425 42 425 52 L 425 76 L 20 76 Z" fill="#2563eb" />
+    <text x="36" y="64" font-size="15" font-weight="bold" fill="#ffffff">HTTP REQUEST</text>
+    <rect x="322" y="49" width="90" height="20" rx="4" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1" />
+    <text x="367" y="63" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Client &#8594; API</text>
+
+    <!-- Method + Endpoint -->
+    <rect x="34" y="86" width="54" height="22" rx="4" fill="#dbeafe" />
+    <text x="61" y="101" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">POST</text>
+    <text x="96" y="101" font-size="13.5" font-weight="bold" fill="#0f172a" font-family="Consolas, monospace">/api/cart HTTP/1.1</text>
+
+    <!-- Headers box -->
+    <rect x="34" y="114" width="377" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+    <text x="44" y="131" font-size="11.5" font-weight="bold" fill="#475569">HEADERS</text>
+    <text x="44" y="148" font-size="12.5" fill="#1e293b" font-family="Consolas, monospace">Host: localhost:3000</text>
+    <text x="44" y="163" font-size="12.5" fill="#1d4ed8" font-family="Consolas, monospace">Authorization: Bearer eyJhbGciOi...</text>
+    <text x="44" y="178" font-size="12.5" fill="#1e293b" font-family="Consolas, monospace">Content-Type: application/json</text>
+
+    <!-- Body box -->
+    <rect x="34" y="191" width="377" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+    <text x="44" y="208" font-size="11.5" font-weight="bold" fill="#1d4ed8">JSON BODY</text>
+    <text x="44" y="229" font-size="13" fill="#0f172a" font-family="Consolas, monospace">{ "productId": 1, "quantity": 2 }</text>
+  </g>
+
+  <!-- CENTER: SUT SERVER HUB & ARROWS -->
+  <!-- Request Arrow -->
+  <line x1="430" y1="112" x2="494" y2="112" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-req)" />
+  <text x="462" y="103" font-size="11.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Request</text>
+
+  <line x1="620" y1="112" x2="686" y2="112" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-res)" />
+  <text x="653" y="103" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle">Response</text>
+
+  <!-- SUT Server Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="498" y="76" width="124" height="142" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+    <rect x="498" y="76" width="124" height="30" rx="10" fill="#334155" />
+    <rect x="498" y="96" width="124" height="10" fill="#334155" />
+    <text x="560" y="96" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">SUT EShop</text>
+    <text x="560" y="128" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Node.js</text>
+    <text x="560" y="145" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Express 5</text>
+    <rect x="514" y="156" width="92" height="22" rx="4" fill="#e2e8f0" />
+    <text x="560" y="171" font-size="11.5" font-weight="bold" fill="#1e293b" text-anchor="middle">:3000 + SQLite</text>
+    <text x="560" y="196" font-size="11" fill="#475569" text-anchor="middle">JWT Auth +</text>
+    <text x="560" y="210" font-size="11" fill="#475569" text-anchor="middle">Business Logic</text>
+  </g>
+
+  <!-- Latency Arrow below -->
+  <line x1="432" y1="202" x2="494" y2="202" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+  <line x1="622" y1="202" x2="688" y2="202" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+  <text x="462" y="195" font-size="10.5" fill="#64748b" text-anchor="middle">TCP/HTTP</text>
+  <text x="655" y="195" font-size="10.5" fill="#15803d" font-weight="bold" text-anchor="middle">SLA &lt; 200ms</text>
+
+  <!-- RIGHT PANEL: HTTP RESPONSE -->
+  <g filter="url(#card-shadow)">
+    <rect x="695" y="42" width="405" height="212" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+    <path d="M 695 52 Q 695 42 705 42 L 1090 42 Q 1100 42 1100 52 L 1100 76 L 695 76 Z" fill="#16a34a" />
+    <text x="711" y="64" font-size="15" font-weight="bold" fill="#ffffff">HTTP RESPONSE</text>
+    <rect x="990" y="49" width="98" height="20" rx="4" fill="#15803d" stroke="#86efac" stroke-width="1" />
+    <text x="1039" y="63" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Assert Target</text>
+
+    <!-- Status Badge -->
+    <rect x="709" y="86" width="76" height="22" rx="4" fill="#dcfce7" />
+    <text x="747" y="101" font-size="12.5" font-weight="bold" fill="#15803d" text-anchor="middle">200 OK</text>
+    <text x="794" y="101" font-size="13" font-weight="bold" fill="#0f172a" font-family="Consolas, monospace">HTTP/1.1 · JSON Payload</text>
+
+    <!-- Response Headers -->
+    <rect x="709" y="114" width="377" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+    <text x="719" y="131" font-size="11.5" font-weight="bold" fill="#475569">RESPONSE HEADERS</text>
+    <text x="719" y="148" font-size="12.5" fill="#1e293b" font-family="Consolas, monospace">Content-Type: application/json; utf-8</text>
+    <text x="719" y="163" font-size="12.5" fill="#15803d" font-family="Consolas, monospace">X-Response-Time: 18ms</text>
+
+    <!-- Response Body -->
+    <rect x="709" y="177" width="377" height="66" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+    <text x="719" y="194" font-size="11.5" font-weight="bold" fill="#15803d">RESPONSE BODY (JSON)</text>
+    <text x="719" y="213" font-size="12.5" fill="#0f172a" font-family="Consolas, monospace">{ "success": true, "cartId": 101,</text>
+    <text x="719" y="231" font-size="12.5" fill="#0f172a" font-family="Consolas, monospace">  "items": [ { "id": 1, "qty": 2 } ] }</text>
+  </g>
+</svg>

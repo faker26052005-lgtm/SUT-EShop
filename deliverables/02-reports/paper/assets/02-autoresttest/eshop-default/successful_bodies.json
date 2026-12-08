@@ -1,0 +1,194 @@
+{
+  "registerUser": {
+    "name": [
+      "Tr\u1ea7n Th\u1ecb B",
+      "default",
+      "\u0110\u1ed7 V\u0103n I",
+      "sAaE7b40",
+      "Laptop",
+      "iPhone 15 Pro Max",
+      "s3c24zdQ6MF6H3r"
+    ],
+    "email": [
+      "tranthib@example.com",
+      "default",
+      "dovani@example.com"
+    ],
+    "password": [
+      "Password123#",
+      "vqYDU",
+      "GoodPassword321$",
+      "default"
+    ]
+  },
+  "post_api_login": {
+    "email": [],
+    "password": []
+  },
+  "post_api_forgot_password": {
+    "email": [
+      "tranthib@example.com",
+      "dovani@example.com",
+      "default"
+    ]
+  },
+  "post_api_reset_password": {
+    "email": [
+      "tranthib@example.com"
+    ],
+    "resetToken": [
+      "8187"
+    ],
+    "newPassword": [
+      "Password123#"
+    ]
+  },
+  "get_api_users_me": {},
+  "put_api_users_me": {
+    "name": [],
+    "shipping_address": [],
+    "phone": []
+  },
+  "listProducts": {},
+  "createProduct": {
+    "name": [
+      "default",
+      "Tr\u1ea7n Th\u1ecb B",
+      "Ch\u1ed1ng \u1ed3n ch\u1ee7 \u0111\u1ed9ng xu\u1ea5t s\u1eafc",
+      "Laptop chuy\u00ean nghi\u1ec7p m\u1ea1nh m\u1ebd",
+      "Th\u1eaft l\u01b0ng da nam",
+      "Qu\u1ea7n t\u00e2y nam thanh l\u1ecbch",
+      6,
+      8,
+      "\u0110\u1ed7 V\u0103n I"
+    ],
+    "price": [
+      1.0,
+      4000000,
+      45000000,
+      "Ch\u1ed1ng \u1ed3n ch\u1ee7 \u0111\u1ed9ng xu\u1ea5t s\u1eafc",
+      168.04160773576848,
+      300000,
+      350000,
+      2,
+      "default",
+      "6"
+    ],
+    "description": [
+      "xus6wD",
+      "5167",
+      "sXPogfSH"
+    ],
+    "imageUrl": [
+      null,
+      "Laptop",
+      "https://example.com/images/quan-tay-nam.jpg",
+      "Tr\u1ea7n Th\u1ecb B",
+      "default"
+    ],
+    "category_id": [
+      18,
+      1,
+      "Product deleted",
+      "tranthib@example.com",
+      3,
+      13,
+      "https://placehold.co/300x300/png?text=Keychron+Q1"
+    ]
+  },
+  "getProductById": {},
+  "updateProduct": {
+    "name": [
+      "default",
+      "8GpNTSBMyNvxyeJWmSx4DwrSxiPZ81IU1ptVRJ",
+      "\u00c1o s\u01a1 mi nam c\u00f4ng s\u1edf",
+      3,
+      "B\u00e0n ph\u00edm c\u01a1 Keychron Q1",
+      null,
+      "Ph\u1ee5 ki\u1ec7n",
+      "M\u0169 l\u01b0\u1ee1i trai th\u1ec3 thao",
+      "Ch\u1ed1ng \u1ed3n ch\u1ee7 \u0111\u1ed9ng xu\u1ea5t s\u1eafc"
+    ],
+    "price": [
+      1.0,
+      4000000,
+      "M\u00e3 \u0111\u1eb7t l\u1ea1i m\u1eadt kh\u1ea9u \u0111\u00e3 \u0111\u01b0\u1ee3c t\u1ea1o",
+      350000,
+      150000
+    ],
+    "description": [
+      "G\u00f5 c\u1ef1c s\u01b0\u1edbng, thi\u1ebft k\u1ebf kim lo\u1ea1i",
+      "xus6wD",
+      "\u00c1o s\u01a1 mi nam ch\u1ea5t li\u1ec7u cotton cao c\u1ea5p, tho\u00e1ng m\u00e1t, thi\u1ebft k\u1ebf l\u1ecbch l\u00e3m.",
+      null,
+      "\u0110i\u1ec7n tho\u1ea1i cao c\u1ea5p c\u1ee7a Apple"
+    ],
+    "imageUrl": [
+      "default",
+      null,
+      "https://placehold.co/300x300/png?text=Keychron+Q1"
+    ],
+    "category_id": [
+      9,
+      1,
+      7,
+      "Ch\u1ed1ng \u1ed3n ch\u1ee7 \u0111\u1ed9ng xu\u1ea5t s\u1eafc",
+      "default",
+      "Laptop chuy\u00ean nghi\u1ec7p m\u1ea1nh m\u1ebd",
+      5,
+      23
+    ]
+  },
+  "deleteProduct": {},
+  "listCategories": {},
+  "createCategory": {
+    "name": []
+  },
+  "updateCategory": {
+    "name": []
+  },
+  "deleteCategory": {},
+  "get_api_cart": {},
+  "post_api_cart": {
+    "id": [],
+    "name": [],
+    "price": [],
+    "quantity": []
+  },
+  "checkout": {
+    "total_amount": [],
+    "shipping_address": [],
+    "items": [],
+    "coupon_id": []
+  },
+  "get_api_orders_my_orders": {},
+  "getOrderById": {},
+  "cancelOrder": {},
+  "post_api_apply_coupon": {
+    "code": [],
+    "total_amount": [],
+    "user_id": []
+  },
+  "post_api_coupon_usage": {
+    "coupon_id": []
+  },
+  "get_api_coupons": {},
+  "get_api_admin_users": {},
+  "adminDeleteUser": {},
+  "get_api_admin_orders": {},
+  "adminUpdateOrderStatus": {
+    "status": []
+  },
+  "post_api_admin_import_products": {
+    "products": []
+  },
+  "adminCreateCoupon": {
+    "code": [],
+    "type": [],
+    "discount_value": [],
+    "min_order_amount": [],
+    "expired_at": [],
+    "max_uses_per_user": []
+  },
+  "adminDeleteCoupon": {}
+}

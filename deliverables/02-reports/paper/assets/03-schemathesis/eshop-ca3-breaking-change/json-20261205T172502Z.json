@@ -1,0 +1,197 @@
+{
+  "schemathesis_version": "4.35.0",
+  "command": "st run specs/eshop.openapi.yaml -u http://localhost:3001 --include-tag Products --checks all --phases examples,coverage,fuzzing --max-examples 20 --seed 42 --no-color -H Authorization: [Filtered] --report json,junit --report-dir deliverables/02-reports/paper/assets/03-schemathesis/eshop-ca3-breaking-change",
+  "seed": 42,
+  "started_at": "2026-12-05T10:25:02.677112+00:00",
+  "running_time": 1.2217880890020751,
+  "stop_reason": "completed",
+  "complete": true,
+  "exit_code": 1,
+  "operations": {
+    "total": 31,
+    "selected": 5,
+    "tested": 5,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+  },
+  "phases": {
+    "examples": {
+      "status": "skip",
+      "skip_reason": null
+    },
+    "coverage": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "fuzzing": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "stateful": {
+      "status": "skip",
+      "skip_reason": "disabled"
+    }
+  },
+  "test_cases": {
+    "generated": 118,
+    "with_failures": 10,
+    "unique_failures": 11,
+    "without_checks": 0,
+    "errored": 0
+  },
+  "failures": [
+    {
+      "type": "IgnoredAuth",
+      "code": "ST401",
+      "title": "API accepts requests without authentication",
+      "severity": "critical",
+      "count": 3,
+      "operations": [
+        "DELETE /api/products/{id}",
+        "POST /api/products",
+        "PUT /api/products/{id}"
+      ]
+    },
+    {
+      "type": "JsonSchemaError",
+      "code": "ST108",
+      "title": "Response violates schema",
+      "severity": "high",
+      "count": 3,
+      "operations": [
+        "GET /api/products",
+        "GET /api/products/{id}"
+      ]
+    },
+    {
+      "type": "AcceptedNegativeData",
+      "code": "ST201",
+      "title": "Schema-violating request accepted",
+      "severity": "medium",
+      "count": 3,
+      "operations": [
+        "DELETE /api/products/{id}",
+        "GET /api/products/{id}",
+        "PUT /api/products/{id}"
+      ]
+    },
+    {
+      "type": "UndefinedStatusCode",
+      "code": "ST103",
+      "title": "Undocumented status code",
+      "severity": "medium",
+      "count": 1,
+      "operations": [
+        "PUT /api/products/{id}"
+      ]
+    },
+    {
+      "type": "UnsupportedMethodResponse",
+      "code": "ST204",
+      "title": "Wrong response to undeclared method",
+      "severity": "medium",
+      "count": 1,
+      "operations": [
+        "QUERY /api/products/{id}"
+      ]
+    }
+  ],
+  "errors": [],
+  "baseline": null,
+  "filtered": 0,
+  "warnings": {
+    "missing_auth": [],
+    "base_url_mismatch": [],
+    "missing_test_data": [],
+    "validation_mismatch": [],
+    "missing_deserializer": [],
+    "unused_openapi_auth": [],
+    "unsupported_regex": [],
+    "method_not_allowed": [],
+    "constants_extraction": [],
+    "unmatched_filter": [],
+    "unresolvable_reference": [],
+    "unsupported_field": [],
+    "low_valid_rate": [],
+    "rate_limited": [],
+    "not_served": [],
+    "dictionary_mismatch": []
+  },
+  "valid_rates": {
+    "GET /api/products": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 6,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /api/products/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 13,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /api/products": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 44,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /api/products/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 36,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /api/products/{id}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 40,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    }
+  },
+  "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+  }
+}

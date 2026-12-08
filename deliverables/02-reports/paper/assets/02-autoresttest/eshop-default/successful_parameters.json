@@ -1,0 +1,85 @@
+{
+  "registerUser": {},
+  "post_api_login": {},
+  "post_api_forgot_password": {},
+  "post_api_reset_password": {},
+  "get_api_users_me": {},
+  "put_api_users_me": {},
+  "listProducts": {
+    "search|query": [
+      "default",
+      "iPhone",
+      "Product deleted",
+      "1Jc2045rwVxo",
+      "tranthib@example.com",
+      "Dell",
+      "iPad"
+    ]
+  },
+  "createProduct": {},
+  "getProductById": {
+    "id|path": [
+      1,
+      5,
+      3,
+      18,
+      541,
+      6,
+      9999,
+      10
+    ]
+  },
+  "updateProduct": {
+    "id|path": [
+      1,
+      6,
+      18,
+      55
+    ]
+  },
+  "deleteProduct": {
+    "id|path": [
+      2048,
+      2,
+      9999,
+      18,
+      1,
+      8.100796912459813,
+      23
+    ]
+  },
+  "listCategories": {},
+  "createCategory": {},
+  "updateCategory": {
+    "id|path": []
+  },
+  "deleteCategory": {
+    "id|path": []
+  },
+  "get_api_cart": {},
+  "post_api_cart": {},
+  "checkout": {},
+  "get_api_orders_my_orders": {},
+  "getOrderById": {
+    "id|path": []
+  },
+  "cancelOrder": {
+    "id|path": []
+  },
+  "post_api_apply_coupon": {},
+  "post_api_coupon_usage": {},
+  "get_api_coupons": {},
+  "get_api_admin_users": {},
+  "adminDeleteUser": {
+    "id|path": []
+  },
+  "get_api_admin_orders": {},
+  "adminUpdateOrderStatus": {
+    "id|path": []
+  },
+  "post_api_admin_import_products": {},
+  "adminCreateCoupon": {},
+  "adminDeleteCoupon": {
+    "id|path": []
+  }
+}

@@ -1,0 +1,740 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="1" skipped="0" tests="1" time="4.464339">
+  <testsuite name="schemathesis" hostname="quocky-linux" errors="0" failures="1" skipped="0" tests="1" time="4.464339">
+    <testcase name="Stateful tests" time="4.464339">
+      <failure type="failure" message="ST201">1. Test Case ID: 1n0aX8
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` (was code, type, discount_value, min_order_amount, expired_at, max_uses_per_user)
+
+[200] OK:
+
+    `{"message":"Coupon created","id":5}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/admin/coupons</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: PrY22j
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` (was name, email, password)
+
+[200] OK:
+
+    `{"message":"User registered successfully","id":3}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/register</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: M7vuFU
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` at /components/schemas/CheckoutRequest (was total_amount)
+
+[200] OK:
+
+    `{"message":"Checkout successful","orderId":1}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/checkout</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: iYgLMY
+
+- ST108 Response violates schema
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Order/properties/total_amount:
+
+        {
+            "type": "number"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":1,"user_id":1,"total_amount":null,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:23:15"}]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/my-orders</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: s3y4Gm
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` (was name)
+
+[200] OK:
+
+    `{"message":"Category created","id":4}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/categories</failure>
+      <failure type="failure" message="ST401">1. Test Case ID: aNRft1
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /api/products`
+
+[200] OK:
+
+    `{"message":"Product created","id":7}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"w\uda74\udc2b\udb9d\udc8e!\u00bb\u00e9R": {"": [null], "\u00dfj\ud945\uddd0\u001a": [-210, {}, []], "\ud83d\udc4d\ud83c\udffb": [1.1754943508222875e-38]}, "": [{"X\u0000\uda77\udd2b\u00cd": true}], "g\udb79\udd8ak": {"": {".(\udb09\udef1": "\u0094\udad0\udc71\u00ca\ud8da\ude69\u0092#M\udbf2\ude02", "0\u00a7": -30973813, "\u00e4\u0094\ud9f7\udccd)\u00a0\u00ce\uda4f\udf27\u009f": -11819017190332862}, "\u00f9\ud952\ude00\u00dc\u00d8\uda62\ude88\u0085\u008b\u00117\u008frM\u00e7O\u001bP\u00ce\u0003\u0096xud\u00cf\udbc5\udfd0y\u00b1\u00a7": {"\uda20\udfcd\r\u0003\u00c5*\ud958\ude79\u00b4\ud86e\udeaf\u00cb\u00ec": 254}, "\ud9c6\ude00": "\u00e6"}, "category_id": 19109608086, "price": 1.9, "name": "\u00d5"}' http://localhost:3000/api/products
+    curl -X POST -H 'Content-Type: application/json' -d '{"w\uda74\udc2b\udb9d\udc8e!\u00bb\u00e9R": {"": [null], "\u00dfj\ud945\uddd0\u001a": [-210, {}, []], "\ud83d\udc4d\ud83c\udffb": [1.1754943508222875e-38]}, "": [{"X\u0000\uda77\udd2b\u00cd": true}], "g\udb79\udd8ak": {"": {".(\udb09\udef1": "\u0094\udad0\udc71\u00ca\ud8da\ude69\u0092#M\udbf2\ude02", "0\u00a7": -30973813, "\u00e4\u0094\ud9f7\udccd)\u00a0\u00ce\uda4f\udf27\u009f": -11819017190332862}, "\u00f9\ud952\ude00\u00dc\u00d8\uda62\ude88\u0085\u008b\u00117\u008frM\u00e7O\u001bP\u00ce\u0003\u0096xud\u00cf\udbc5\udfd0y\u00b1\u00a7": {"\uda20\udfcd\r\u0003\u00c5*\ud958\ude79\u00b4\ud86e\udeaf\u00cb\u00ec": 254}, "\ud9c6\ude00": "\u00e6"}, "category_id": 19109608086, "price": 1.9, "name": "\u00d5"}' http://localhost:3000/api/products</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: yzqecG
+
+- ST108 Response violates schema
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Order/properties/total_amount:
+
+        {
+            "type": "number"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":2,"user_id":1,"total_amount":55998626176016670,"status":"pending","shipping_address":"","created_at":"2026-12-05 10:23:15","user_name":"Admin User"},{"id":1,"user_id":1,"total_amount":null,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:23:15","user_name":"Admin User"}]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/orders</failure>
+      <failure type="failure" message="ST108, ST401">1. Test Case ID: U8UJjR
+
+- ST108 Response violates schema
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Order/properties/total_amount:
+
+        {
+            "type": "number"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"id":1,"user_id":1,"total_amount":null,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:23:15"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/my-orders
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users/1
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users/1
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/1
+
+2. Test Case ID: FXm3o0
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/orders/{id}`
+
+[200] OK:
+
+    `{"id":1,"user_id":1,"total_amount":null,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:23:15"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/my-orders
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users/1
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users/1
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/1
+    curl -X GET http://localhost:3000/api/orders/1</failure>
+      <failure type="failure" message="ST401">1. Test Case ID: 5IhGV9
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `DELETE /api/products/{id}`
+
+[200] OK:
+
+    `{"message":"Product deleted"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category_id": 0, "name": "", "price": 0.0}' http://localhost:3000/api/products
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/products/8
+    curl -X DELETE http://localhost:3000/api/products/8</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: ceeTZm
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"error":"Invalid state transition from pending to pending"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"total_amount": 0.0}' http://localhost:3000/api/checkout
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"status": "pending"}' http://localhost:3000/api/admin/orders/3/status</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: dDNyaE
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Category/properties/name:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":1,"name":"Điện thoại"},{"id":2,"name":"Laptop"},{"id":3,"name":"Phụ kiện"},{"id":4,"name":null}]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/categories</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: mBleqZ
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/AdminOrder/allOf/1/properties/user_name:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":3,"user_id":1,"total_amount":0,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:23:15","user_name":null},{"id":2,"user_id":1,"total_amount":55998626176016670,"status":"pending","shipping_address":"","created_at":"2026-12-05 10:23:15","user_name":null},{"id":1,"user_id":1,"total_amount":null,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:23:15","user_name":null}]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/orders</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: AwordX
+
+- ST108 Response violates schema (2 violations)
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Product/properties/description:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Product/properties/imageUrl:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id":2,"name":"Samsung Galaxy S24 Ultra","price":28000000,"description":"Màn hình hiển thị xuất sắc, camera siêu zoom","imageUrl":"https://placehold.co/300x300/png?text=Samsung+S24","category_id":1},{"id":3,"name":"MacBook Pro M3","price":45000000,"description":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"https://placehold.co/300x300/p // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: t3oFUv
+
+- ST108 Response violates schema (6 violations)
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/discount_value:
+
+        {
+            "type": "number",
+            "description": "V\u1edbi percent, 10 ngh\u0129a l\u00e0 10%. V\u1edbi fix...
+        }
+
+    Value:
+
+        null
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/min_order_amount:
+
+        {
+            "type": "number"
+        }
+
+    Value:
+
+        null
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/code:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/expired_at:
+
+        {
+            "type": "string",
+            "example": "2099-12-31"
+        }
+
+    Value:
+
+        null
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/type:
+
+        {
+            "type": "string",
+            "enum": [
+                "percent",
+                "fixed"
+            ]
+        }
+
+    Value:
+
+        null
+
+    null is not one of "percent" or "fixed"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/type:
+
+        {
+            "enum": [
+                "percent",
+                "fixed"
+            ],
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":1,"code":"SAVE10","type":"percent","discount_value":10,"min_order_amount":300000,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1},{"id":2,"code":"BIGBUY","type":"fixed","discount_value":50000,"min_order_amount":500000,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1},{"id":3,"code":"VIP100","type":"fixed","discount_value":100000,"min_order_amount":300000,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":2},{"id":4,"code":"EXPIRED","type":"percent","discount_value" // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/coupons</failure>
+      <failure type="failure" message="ST108, ST301">1. Test Case ID: qjIZYg
+
+- ST301 Deleted resource still available
+
+    The API did not return a `HTTP 404 Not Found` response (got `HTTP 200 OK`) for a resource that was previously deleted.
+
+    The resource was deleted with `DELETE /api/products/16`
+
+- ST108 Response violates schema
+
+    "id" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "price",
+                "description",
+                "imageUrl",
+                "category_id"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+            // Output truncated...
+        }
+
+    Value:
+
+        {}
+
+[200] OK:
+
+    `{}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category_id": 0, "name": "", "price": 0.0}' http://localhost:3000/api/products
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/products/16
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/products/16
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/16</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: PAWt44
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"error":"Cannot cancel this order."}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"total_amount": 0.0}' http://localhost:3000/api/checkout
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"status": "pending"}' http://localhost:3000/api/admin/orders/4/status
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"status": "pending"}' http://localhost:3000/api/admin/orders/4/status
+    curl -X PUT -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/4/cancel
+    curl -X PUT -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/4/cancel</failure>
+      <failure type="failure" message="ST109">1. Test Case ID: dfw7T6
+
+- ST109 JSON deserialization error
+
+    Response must be valid JSON with 'Content-Type: application/json' header:
+
+      Expecting value: line 1 column 1 (char 0)
+
+[200] OK:
+
+    &lt;EMPTY&gt;
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/users/me</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: 9ZuuN7
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: positive test case
+
+[200] OK:
+
+    `{"message":"Category updated"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/categories
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"X\u00cb\ud974\udda0\u000b": [[null, false, -4.2127524746293306e+58], null], "name": null}' http://localhost:3000/api/categories/4</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: J6Q1Zc
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 401, 403
+
+[500] Internal Server Error:
+
+    `{"error":"SQLITE_CONSTRAINT: UNIQUE constraint failed: coupons.code"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\ud873\udffe\b\ud9e7\uddc4\u00b2^Q\ud887\uddee\u0086\ud996\ude3c": {"\u00ac\\\u00fa": []}, "\u00cf&lt;\u00f9\u0000\u00eel:\ud91a\uddd0\ud890\udf9a": {}, "\u001a": ["D_", [784], {"": null, "\u00c7l\ud9e4\udcc0s": null}], "discount_value": 1.7976931348623157e+308, "expired_at": "\u009b\udbfd\uddf6\u00a9S\u0005", "min_order_amount": -1.4448705843801834e-214, "max_uses_per_user": 4933, "type": "percent", "code": "EXPIRED"}' http://localhost:3000/api/admin/coupons</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: bxmhqf
+
+- ST108 Response violates schema
+
+    -1 is less than the minimum of 0
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/discount_amount:
+
+        {
+            "minimum": 0,
+            "type": "number"
+        }
+
+    Value:
+
+        -1
+
+[200] OK:
+
+    `{"success":true,"coupon_id":7,"discount_amount":-1,"final_amount":1,"message":"Áp dụng thành công! Giảm 3802495727676806%"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/users/me
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\ud9d0\udefb": [], "\u00f1\u00dcl\u00ab\u00f6N\u0007\ud831\ude48\u00b7": [["lorem \u0644\u0627 \u0628\u0633\u0645 \u0627\u0644\u0644\u0647 ipsum \u4f60\u597d1234\u4f60\u597d"], {"\ud8d3\udf88\u00c7l\u0010\u00b5\ud84a\udd77\uda0f\udca8d": {}}, [null, false, -1307674368001]], "user_id": null, "code": "\ud82f\udfcb\u00dd{\u00dd:e\u0090\u00a4", "total_amount": 2.2250738585e-313}' http://localhost:3000/api/apply-coupon</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: zlIvXb
+
+- ST108 Response violates schema
+
+    "45000000" is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/price:
+
+        {
+            "type": "number",
+            "minimum": 0,
+            "description": "\u0110\u01a1n v\u1ecb VND",
+            "example": 30000000
+        }
+
+    Value:
+
+        "45000000"
+
+[200] OK:
+
+    `{"id":34,"name":"Tai nghe AirPods Pro 2","price":"45000000","description":"Gõ cực sướng, thiết kế kim loại","imageUrl":"https://placehold.co/300x300/png?text=Keychron+Q1","category_id":4}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u0082X\u0091\udbce\udc8d\u00d8\u009e\u00cePO\u00c9\u0016u\u00f0S": {"\u0006\udb69\udea6\u00fb\u000e\u00b6": "?QCt\ud912\udc9f\u000e\u00c6", "\uda6a\udc13\u00a8\u0093\u0085": null}, "\udb89\udebc\udbf8\udeda\u00f7": ["\u00ad\u0002W", 3.463262411619619e+16, null], "\u001a\u00d2(\u0004": {"\u0086fa\u00a7": {"\uda6f\udf8f\u001c\u00b7\ud941\uddb3\u00dd}\u00be4}|\u00c0i\u00cd\u0091": null, "\u0000\u008d\ud958\udfa7\uda43\udc29i\u0099": 3.1252060215573094e-157}, "": {}, "R\udbc3\udd7c\ud8fc\udcfaq\u00cd\uda5d\ude7a\ud973\udf43\uda36\ude18\u0081q\u00bbc7": -12864047521981}, "\u00fc\u00d2\udba9\udfbb\u00dcoQj\u0080": {}, "price": 45000000, "name": "Tai nghe AirPods Pro 2", "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "description": "G\u00f5 c\u1ef1c s\u01b0\u1edbng, thi\u1ebft k\u1ebf kim lo\u1ea1i", "category_id": 4}' http://localhost:3000/api/products
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/34</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: Z8qgJE
+
+- ST108 Response violates schema (2 violations)
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/discount_amount:
+
+        {
+            "type": "number",
+            "minimum": 0
+        }
+
+    Value:
+
+        null
+
+    null is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/final_amount:
+
+        {
+            "type": "number",
+            "minimum": 0
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"success":true,"coupon_id":1,"discount_amount":null,"final_amount":null,"message":"Áp dụng thành công! Giảm 10%"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"s\u00f8\udbea\udecb'"'"'~\u00d3X\u00c0O": {"(\u00cd\u00f0\u0090\u009f\u007f\u00b5": null}, "\u00a6\ud989\udee3\ud9de\udc83\t\ud091\u00eb\u0089Ll": [], "\u0090\u00c3\u0095k\u00ce\u00db\u009c\ud988\udd9c\\\uda9d\udd72\u00e6\uda07\ude76\u00f4\u0096": -75838, "": [], "\u00f6{": {"\u0080\u7443&gt;=\u00a1": [], "7": null}, "total_amount": 1.1911285592069594e+308, "code": "SAVE10", "user_id": null}' http://localhost:3000/api/apply-coupon</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: DxtELf
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 5 additional properties not defined in the schema (``, `\x0c    cýãÇ7󐁟;Ñlî򕑳`, `4􇕌򆵘H` and 2 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"error":"Đơn hàng chưa đủ giá trị tối thiểu 500,000 ₫ để áp dụng mã này"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00a7\u0003\u00fe": [[null, null, false]], "": [null, {"\u00d3\udb8c\ude10": 4.163250657948559e-275}, []], "\fc\u00fd\u00e3\u00c77\udb00\udc5f;\u008d\u00d1l\u00ee\uda15\udc73": [], "4\udbdd\udd4c\u0094\ud9db\udd58H": {"\u00c4\u00e5\u00b8": 44143293544050376704, "": "~\u0013\u00b3\udabc\ude53", "\u00eb": null}, "\uf2f0": {"\uda66\udd03\u00931z,@i\u00fa\u00c9\u00bc\ud8a6\udd8b\ud86a\udcc5\ud860\udcd1b\udbc5\udf92": {}, "\ud960\uded5\udb85\udc92EP": [60985271], "z\u00f0G\u00d1c\u00c3,\u00c9\ud97d\udfd4\u0080\u00e7f\u0088\uda4f\udc3e": ["\ud83c\uddfa\ud83c\uddf8"]}, "code": "BIGBUY", "total_amount": 2.2250738585e-313}' http://localhost:3000/api/apply-coupon</failure>
+      <failure type="failure" message="ST401">1. Test Case ID: sZ7VzS
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `PUT /api/products/{id}`
+
+[200] OK:
+
+    `{"message":"Product updated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\uda70\udf66\u0085\u00e8\u00fe\f^": true, "\ud93b\ude85j\u0005\u00b6\uda30\udd00P\u00e1": [{"\ub6c9\ud986\udce1\u008a\u00c6\u008fs": {}, "\ud9ed\uddd9\u00e1": -67108865, "\u00a4\u0099yp7\u00d1\u00c2\u001a": {"": "\udba6\udff3\u009b\u009f\u00d4\u00db"}}, {}], "\u00d2e\udb28\udd57\u785e\u0006\u00eei": [{}, [1537941332993241088], -3427], "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "Tai nghe AirPods Pro 2", "price": 6.103515625e-05, "category_id": 11}' http://localhost:3000/api/products
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/products/44
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "iPhone 15 Pro Max", "imageUrl": "\u00c2\u00d3", "description": "\u00e0W\u00cf\ud9cc\udc16", "category_id": 19109608086, "price": 30000000}' http://localhost:3000/api/products/44
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "iPhone 15 Pro Max", "imageUrl": "\u00c2\u00d3", "description": "\u00e0W\u00cf\ud9cc\udc16", "category_id": 19109608086, "price": 30000000}' http://localhost:3000/api/products/44</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: CbND9l
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `type` at /properties/category_id (was integer, became boolean)
+    Hint: The server accepted `true` where the schema declares `integer`, so it appears to convert types instead of rejecting them. Turn off lax type conversion in the server, or allow it for this operation:
+        [[operations]]
+        include-name = "POST /api/products"
+        checks.negative_data_rejection.enabled = false
+
+[200] OK:
+
+    `{"message":"Product created","id":52}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\ud835\udce3\ud835\udcf1\ud835\udcee \ud835\udcfa\ud835\udcfe\ud835\udcf2\ud835\udcec\ud835\udcf4 \ud835\udceb\ud835\udcfb\ud835\udcf8\ud835\udd00\ud835\udcf7 \ud835\udcef\ud835\udcf8\ud835\udd01 \ud835\udcf3\ud835\udcfe\ud835\udcf6\ud835\udcf9\ud835\udcfc \ud835\udcf8\ud835\udcff\ud835\udcee\ud835\udcfb \ud835\udcfd\ud835\udcf1\ud835\udcee \ud835\udcf5\ud835\udcea\ud835\udd03\ud835\udd02 \ud835\udced\ud835\udcf8\ud835\udcf0": [897883, true], "\u0093\u0094\u0012": {}, "": {"\u00bd\u00f3\u00af\u00b4mr\ud97f\udd23\u00d7r\udadf\uddf0c;": 6.473457866691395e+198, "\udae4\ude68\u00b7\u970e$\u00bc\u0007\u00a4\u00fdG\u0099S": 144885080141}, "name": "\ud88b\udc7c", "imageUrl": "O\ud918\udfc7$\u0085\u008d", "description": "", "category_id": true, "price": 4.8225685141525896e+16}' http://localhost:3000/api/products</failure>
+      <failure type="failure" message="ST105">1. Test Case ID: mvtgye
+
+- ST105 Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;SyntaxError: Unexpected token &amp;#39;\x00&amp;#39;, &amp;quot;\x00&amp;quot; is not valid JSON&lt;br&gt; &amp;nbsp; &amp;nbsp;at JSON.parse (&amp;lt;anonymous&amp;gt;)&lt;br&gt; &amp;nbsp; &amp;nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)&lt;br&gt; &amp;nbsp; &amp;nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/admin/coupons</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: fCphei
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/imageUrl:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"id":33,"name":"1/0","price":2.0924251167093894e+307,"description":"W","imageUrl":null,"category_id":0}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/33</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: bCMVtk
+
+- ST108 Response violates schema
+
+    -1 is less than the minimum of 0
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Product/properties/price:
+
+        {
+            "minimum": 0,
+            "type": "number",
+            "description": "\u0110\u01a1n v\u1ecb VND",
+            "example": 30000000
+        }
+
+    Value:
+
+        -1
+
+[200] OK:
+
+    `[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id":2,"name":"Samsung Galaxy S24 Ultra","price":28000000,"description":"Màn hình hiển thị xuất sắc, camera siêu zoom","imageUrl":"https://placehold.co/300x300/png?text=Samsung+S24","category_id":1},{"id":3,"name":"MacBook Pro M3","price":45000000,"description":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"https://placehold.co/300x300/p // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

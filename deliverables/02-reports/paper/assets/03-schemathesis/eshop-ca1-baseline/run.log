@@ -1,0 +1,1571 @@
+Schemathesis v4.35.0
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from specs/eshop.openapi.yaml (in 0.19s)
+
+     Base URL:         http://localhost:3000
+     Specification:    Open API 3.0.3
+     Operations:       31 selected / 31 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ✅  Examples (in 0.30s)
+
+     ✅  2 passed  ⏭  29 skipped
+
+ ❌  Coverage (in 1.06s)
+
+     ✅  1 passed  ❌ 30 failed
+
+ ❌  Fuzzing (in 11.55s)
+
+     ✅  4 passed  ❌ 27 failed
+
+=================================== FAILURES ===================================
+________________________ DELETE /api/admin/coupons/{id} ________________________
+1. Test Case ID: 3kvXUi
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - violates `minimum` at /properties/id
+
+[200] OK:
+
+    `{"message":"Coupon deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/coupons/-1
+
+    st replay 3kvXUi
+
+_________________________ DELETE /api/admin/users/{id} _________________________
+1. Test Case ID: eIkhdc
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - violates `minimum` at /properties/id (was 916, became 0)
+
+[200] OK:
+
+    `{"message":"User deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users/0
+
+    st replay eIkhdc
+
+_________________________ DELETE /api/categories/{id} __________________________
+1. Test Case ID: 5U6x65
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - value smaller than minimum
+
+[200] OK:
+
+    `{"message":"Category deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/categories/0
+
+    st replay 5U6x65
+
+__________________________ DELETE /api/products/{id} ___________________________
+1. Test Case ID: deKUFm
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `DELETE /api/products/{id}`
+
+[200] OK:
+
+    `{"message":"Product deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3000/api/products/5
+
+    st replay deKUFm
+
+2. Test Case ID: QXAVjl
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - violates `minimum` at /properties/id (was 5743, became 0)
+
+[200] OK:
+
+    `{"message":"Product deleted"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3000/api/products/0
+
+    st replay QXAVjl
+
+____________________________ GET /api/admin/orders _____________________________
+1. Test Case ID: 0Sgdzw
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/AdminOrder/allOf/1/properties/user_name:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":3,"user_id":1,"total_amount":30000000,"status":"pending","shipping_address":"123 Test","created_at":"2026-12-05 10:22:11","user_name":null},{"id":2,"user_id":1,"total_amount":30000000,"status":"canceled","shipping_address":"123 Test","created_at":"2026-12-05 10:22:10","user_name":null},{"id":1,"user_id":1,"total_amount":30000000,"status":"pending","shipping_address":null,"created_at":"2026-12-05 10:22:10","user_name":null}]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/orders
+
+    st replay 0Sgdzw
+
+_____________________________ GET /api/admin/users _____________________________
+1. Test Case ID: GVyjek
+
+- ST108 Response violates schema (3 violations)
+
+    "useratexample.com" is not a "email"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/AdminUser/properties/email:
+
+        {
+            "format": "email",
+            "type": "string"
+        }
+
+    Value:
+
+        "useratexample.com"
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/AdminUser/properties/email:
+
+        {
+            "type": "string",
+            "format": "email"
+        }
+
+    Value:
+
+        null
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/AdminUser/properties/name:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":2,"name":"Test User","email":"test@eshop.com","role":"user","login_attempts":4,"locked_until":"2026-12-05T10:25:13.820Z","shipping_address":null},{"id":3,"name":"","email":"0@0.com","role":"user","login_attempts":4,"locked_until":"2026-12-05T10:25:13.749Z","shipping_address":null},{"id":4,"name":"Admin User","email":"admin@eshop.com","role":"user","login_attempts":0,"locked_until":null,"shipping_address":null},{"id":5,"name":null,"email":null,"role":"user","login_attempts":0,"locked_until":null,"ship // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users
+
+    st replay GVyjek
+
+________________________________ GET /api/cart _________________________________
+1. Test Case ID: nq5bPk
+
+- ST108 Response violates schema
+
+    null is not of type "object"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/CartItem:
+
+        {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "price",
+                "quantity"
+            ],
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "description": "Id c\u1ee7a s\u1ea3n ph\u1ea9m"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                },
+            // Output truncated...
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":0,"name":"","price":0,"quantity":1},null]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/cart
+
+    st replay nq5bPk
+
+2. Test Case ID: F2h1wW
+
+- ST108 Response violates schema (4 violations)
+
+    "id" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/CartItem:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "price",
+                "quantity"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "description": "Id c\u1ee7a s\u1ea3n ph\u1ea9m"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                },
+            // Output truncated...
+        }
+
+    Value:
+
+        {}
+
+    -2795445 is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/CartItem/properties/name:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        -2795445
+
+    527005739720224777983984044238438400.0 is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/CartItem/properties/quantity:
+
+        {
+            "type": "integer",
+            "minimum": 1
+        }
+
+    Value:
+
+        5.270057397202248e+35
+
+    [] is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/CartItem/properties/id:
+
+        {
+            "type": "integer",
+            "description": "Id c\u1ee7a s\u1ea3n ph\u1ea9m"
+        }
+
+    Value:
+
+        []
+
+[200] OK:
+
+    `[{"id":0,"name":"","price":0,"quantity":1},null,{"id":0,"name":"Admin User","price":0,"quantity":1},{"id":0,"name":"","price":0,"quantity":1},{"id":0,"name":"","price":0,"quantity":1},{"\r":{},"KOùl":{"":null,"5©":24780708077640536},"":true,"Eee'\\«񇜥·TÐ":[false,null],"󦙳a\u001b8â\u0003|𫑃􎃴Ü𹤠Íè":{},"name":"èáa􏢁񨾑Q\u0002rç»¡\u0018󐕑l¢","price":14324399222427022,"id":392739483821,"quantity":345349411},{"price":-2.867448779429167e+205,"quantity":1,"id":0,"name":""},{".":[{"𶷳":null,"'":null}],"􊹐s񥹗\u001by\u0004¿" // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/cart
+
+    st replay F2h1wW
+
+_____________________________ GET /api/categories ______________________________
+1. Test Case ID: H65l4B
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Category/properties/name:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `[{"id":1,"name":"Điện thoại"},{"id":2,"name":"Laptop"},{"id":3,"name":"Phụ kiện"},{"id":5,"name":"Admin User"},{"id":6,"name":null},{"id":7,"name":null},{"id":8,"name":null},{"id":9,"name":"Tai nghe AirPods Pro 2"},{"id":10,"name":null},{"id":11,"name":"Ø"},{"id":12,"name":null},{"id":13,"name":"[object Object]"},{"id":14,"name":"[object Object]"},{"id":15,"name":"[object Object]"},{"id":16,"name":"Samsung Galaxy S24 Ultra"},{"id":17,"name":"iPhone 15 Pro Max"},{"id":18,"name":"Samsung Galaxy S24 Ultra"},{" // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/categories
+
+    st replay H65l4B
+
+_______________________________ GET /api/coupons _______________________________
+1. Test Case ID: EZAWI4
+
+- ST108 Response violates schema
+
+    "[object Object]" is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Coupon/properties/min_order_amount:
+
+        {
+            "type": "number"
+        }
+
+    Value:
+
+        "[object Object]"
+
+[200] OK:
+
+    `[{"id":1,"code":"SAVE10","type":"percent","discount_value":10,"min_order_amount":300000,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1},{"id":2,"code":"BIGBUY","type":"fixed","discount_value":50000,"min_order_amount":500000,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1},{"id":4,"code":"EXPIRED","type":"percent","discount_value":20,"min_order_amount":100000,"expired_at":"2020-01-01","is_active":1,"max_uses_per_user":1},{"id":5,"code":"","type":"fixed","discount_value":0,"min_or // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/coupons
+
+    st replay EZAWI4
+
+_____________________________ GET /api/orders/{id} _____________________________
+1. Test Case ID: Ku3ObK
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/orders/{id}`
+
+[200] OK:
+
+    `{"id":2,"user_id":1,"total_amount":30000000,"status":"pending","shipping_address":"123 Test","created_at":"2026-12-05 10:22:10"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3000/api/orders/2
+
+    st replay Ku3ObK
+
+____________________________ GET /api/products/{id} ____________________________
+1. Test Case ID: 4A4w8w
+
+- ST108 Response violates schema
+
+    "6000000" is not of type "number"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/price:
+
+        {
+            "type": "number",
+            "minimum": 0,
+            "description": "\u0110\u01a1n v\u1ecb VND",
+            "example": 30000000
+        }
+
+    Value:
+
+        "6000000"
+
+[200] OK:
+
+    `{"id":2,"name":"MacBook Pro M3","price":"6000000","description":"","imageUrl":"","category_id":3}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/2
+
+    st replay 4A4w8w
+
+2. Test Case ID: qeSThB
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `id` in path - violates `minimum` at /properties/id
+
+[200] OK:
+
+    `{}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/-381
+
+    st replay qeSThB
+
+3. Test Case ID: jiNrRI
+
+- ST108 Response violates schema
+
+    "id" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "price",
+                "description",
+                "imageUrl",
+                "category_id"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+            // Output truncated...
+        }
+
+    Value:
+
+        {}
+
+[200] OK:
+
+    `{}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/167
+
+    st replay jiNrRI
+
+4. Test Case ID: HNJb2j
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/imageUrl:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"id":83,"name":"मनीष منش","price":5.595860227988366e+307,"description":"C","imageUrl":null,"category_id":12}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/products/83
+
+    st replay HNJb2j
+
+______________________________ GET /api/users/me _______________________________
+1. Test Case ID: ilXBkC
+
+- ST109 JSON deserialization error
+
+    Response must be valid JSON with 'Content-Type: application/json' header:
+
+      Expecting value: line 1 column 1 (char 0)
+
+[200] OK:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3000/api/users/me
+
+    st replay ilXBkC
+
+___________________________ POST /api/admin/coupons ____________________________
+1. Test Case ID: 2QkkoB
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 401, 403
+
+[500] Internal Server Error:
+
+    `{"error":"SQLITE_CONSTRAINT: UNIQUE constraint failed: coupons.code"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"code": "", "type": "percent", "discount_value": 0, "min_order_amount": 0, "expired_at": "2027-12-31", "max_uses_per_user": 1}' http://localhost:3000/api/admin/coupons
+
+    st replay 2QkkoB
+
+2. Test Case ID: YGfXtj
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/code (was string, became object)
+      - violates `type` at /properties/max_uses_per_user (was integer, became null)
+
+[200] OK:
+
+    `{"message":"Coupon created","id":9}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"expired_at": "\u0287\u01dd\u026f\u0250 \u0287\u1d09s \u0279olop \u026fnsd\u1d09 \u026f\u01dd\u0279o\u02e5", "code": {"": [[[], {"\u00bb\u00c5": 4.943145683768323e+16}, {"": 10168, "&\ud9ff\udcbf>": true, "\ud998\udf28\u5108\udb8a\udf0a\u00dc": 383}]]}, "type": "percent", "min_order_amount": -1.1125369292536007e-308, "discount_value": -1.5193740168221265e-143, "max_uses_per_user": null}' http://localhost:3000/api/admin/coupons
+
+    st replay YGfXtj
+
+3. Test Case ID: DjaiJc
+
+- ST105 Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39;+&#39;, &quot;+1����?&quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body- // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'+1\x10��\x16��?\x15' http://localhost:3000/api/admin/coupons
+
+    st replay DjaiJc
+
+_______________________ POST /api/admin/import-products ________________________
+1. Test Case ID: SzifaI
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403
+
+[400] Bad Request:
+
+    `{"error":"Không có dữ liệu để import"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"products": []}' http://localhost:3000/api/admin/import-products
+
+    st replay SzifaI
+
+2. Test Case ID: TSs5dH
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `type` at /components/schemas/ProductInput (was object, became array)
+
+[200] OK:
+
+    `{"message":"Import hoàn tất: 0/4 sản phẩm được thêm","inserted":0,"errors":["Hàng 2: Thiếu tên sản phẩm","Hàng 3: Thiếu tên sản phẩm","Hàng 4: Thiếu tên sản phẩm","Hàng 5: Thiếu tên sản phẩm"]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"lb\u00c0\ud9f1\ude88'"'"'\ud91e\udd4e\u0012": [true, ""], "products": [[], [], [], []]}' http://localhost:3000/api/admin/import-products
+
+    st replay TSs5dH
+
+____________________________ POST /api/apply-coupon ____________________________
+1. Test Case ID: EweTVr
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"error":"Vui lòng nhập mã giảm giá"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"code": "", "total_amount": 0.0, "user_id": 1}' http://localhost:3000/api/apply-coupon
+
+    st replay EweTVr
+
+________________________________ POST /api/cart ________________________________
+1. Test Case ID: 0wDCDb
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing request body
+
+[200] OK:
+
+    `{"message":"Added to cart"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/cart
+
+    st replay 0wDCDb
+
+2. Test Case ID: RlozXs
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39;n&#39;, &quot;null&quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d null http://localhost:3000/api/cart
+
+    st replay RlozXs
+
+_____________________________ POST /api/categories _____________________________
+1. Test Case ID: NRnATk
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:256:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/categories
+
+    st replay NRnATk
+
+2. Test Case ID: 5tDPYh
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` (was name)
+
+[200] OK:
+
+    `{"message":"Category created","id":21}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/categories
+
+    st replay 5tDPYh
+
+3. Test Case ID: bCBMnc
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39; &#39;, &quot; &quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/categories
+
+    st replay bCBMnc
+
+______________________________ POST /api/checkout ______________________________
+1. Test Case ID: XN9Vgk
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 401, 403
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;total_amount&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:305:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/soft // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/checkout
+
+    st replay XN9Vgk
+
+2. Test Case ID: TYxriF
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /components/schemas/CartItem/properties/name (was string, became integer)
+      - violates `type` at /components/schemas/CheckoutRequest/properties/shipping_address (was string, became number)
+      - violates `type` at /components/schemas/CheckoutRequest/properties/coupon_id/anyOf/0 (was integer, became object)
+
+[200] OK:
+
+    `{"message":"Checkout successful","orderId":37}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u023e": [], "items": [{"9": [-2764, -244, -5.355580554631045e+16], "id": 7225, "price": 3.927831605822747e+85, "quantity": 19828, "name": -6804872}, {"\ud8d0\udf0c\u0096\u00fe\f\u00ac\udbb5\udd3b\u0094\uda08\udc03": {}, "\u0002\u0094(\u0089\u0006\u00d2\udbb1\udd73\u00a1\u00cd": {"y\u008b\t\u00baI\u00e0\u0002\ud809\udd0b\u0086\u0081\u0019\u00c4": "\uda50\udda5", "\u00d8": 23203}, "\u0088": {")\ud80b\udc13\u0019j": [], "d": "\ueb08\u00db"}, "\udbd3\udd69\b\u00a5\u00d8": {"\u000f\ud971\udc29\udb9b\udcae\u00a1\ud90b\uddc23\u0014": [], "\u00e3\u0092\u00ca\ud97b\udc60\u00d4\u0091\u00a2\u00bf\u00b6": [], "\"": {}}, "\u008ev\u00f5": [[], {"V:\u0086U[\ud93f\udf0f\u00ad\u00e7\u0014\u00c6\u001b\u008a": true}, -5.816729239352874e+193], "quantity": 1038988, "name": 8931, "id": -293, "price": 5.733397615195883e+16}, {"\u0e01\u0e32": [-1657693880385870233600], "\u00b5\u0086\ud97f\udc97\u0088\u0001K": {"\u5ed4": "~<\u0018[8\uda63\udf42\u0019\u00d7\u00e3\u00ff\udb70\udd5d\u00fd\u0007\u00b2\u0000\u00e2", "\u00c4": "", "": false}, "\u00c7\ud8bb\ude15\ud8d8\udc75)\u00c1\u0001\u0090\u0085\u0000": [], "-oD\u00ac\u00a9": ["\u00e4\ud96a\udd6c\u0014", null, null], "name": -586304, "price": 2.225073858507203e-309, "quantity": 815816501, "id": -1000046588}, {"\udaf4\uddb5\u00a3\u00b4*\udb15\udd84\ud8d4\udf91\u00c7wv\u00d0=\u0019\u0007": [], "id": 38024646, "quantity": 1051, "price": -1.0734248718658888e+16, "name": 19023391}], "coupon_id": {"\u001a\u0097\u00d4C\u0002\u0081i\udadb\ude5f\u00a8\ud92e\udf1a1": null}, "shipping_address": -1.3270711426176966e+167, "total_amount": 1.0578904397901373e+308}' http://localhost:3000/api/checkout
+
+    st replay TYxriF
+
+3. Test Case ID: Wb7v3S
+
+- ST105 Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39; &#39;, &quot; &quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/checkout
+
+    st replay Wb7v3S
+
+____________________________ POST /api/coupon-usage ____________________________
+1. Test Case ID: cI3ij6
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;coupon_id&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:451:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/softwar // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/coupon-usage
+
+    st replay cI3ij6
+
+2. Test Case ID: x8kbiM
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39; &#39;, &quot; &quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/coupon-usage
+
+    st replay x8kbiM
+
+3. Test Case ID: eDeaG8
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `type` at /properties/coupon_id (was integer, became null)
+
+[200] OK:
+
+    `{"message":"Usage recorded"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"!\u0080\u00e8\u00d0;\u00c7\ud8c0\udf57\u00da": {"None": 1.1754943508222875e-38, "\ud9c1\udf96}\u007f\u0014X\u00a2\u00ca": "\u0004", "\u0002": true}, "coupon_id": null}' http://localhost:3000/api/coupon-usage
+
+    st replay eDeaG8
+
+__________________________ POST /api/forgot-password ___________________________
+1. Test Case ID: t4wqiI
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;email&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:75:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/forgot-password
+
+    st replay t4wqiI
+
+2. Test Case ID: FOq5FQ
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 404
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39; &#39;, &quot; &quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/forgot-password
+
+    st replay FOq5FQ
+
+_______________________________ POST /api/login ________________________________
+1. Test Case ID: ktdWni
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400, 401, 403
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;email&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:39:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/login
+
+    st replay ktdWni
+
+2. Test Case ID: sEKcl4
+
+- ST105 Undocumented Content-Type
+
+    Received: text/html; charset=utf-8
+    Documented: application/json
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39; &#39;, &quot; &quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/login
+
+    st replay sEKcl4
+
+______________________________ POST /api/products ______________________________
+1. Test Case ID: W95bYc
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /api/products`
+
+[200] OK:
+
+    `{"message":"Product created","id":7}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "", "price": 0.0, "description": "", "imageUrl": "", "category_id": 2}' http://localhost:3000/api/products
+
+    st replay W95bYc
+
+______________________________ POST /api/register ______________________________
+1. Test Case ID: n3LENn
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:27:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-test // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3000/api/register
+
+    st replay n3LENn
+
+2. Test Case ID: lUa34o
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - violates `required` (was name, email, password)
+
+[200] OK:
+
+    `{"message":"User registered successfully","id":14}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/register
+
+    st replay lUa34o
+
+___________________________ POST /api/reset-password ___________________________
+1. Test Case ID: XEWTSz
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"error":"Invalid token or email"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "0@0.com", "resetToken": "[Filtered]", "newPassword": "[Filtered]"}' http://localhost:3000/api/reset-password
+
+    st replay XEWTSz
+
+______________________ PUT /api/admin/orders/{id}/status _______________________
+1. Test Case ID: yMSznK
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"error":"Invalid state transition from pending to pending"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"status": "pending"}' http://localhost:3000/api/admin/orders/1/status
+
+    st replay yMSznK
+
+___________________________ PUT /api/categories/{id} ___________________________
+1. Test Case ID: RKNXEJ
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403, 404
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:264:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' http://localhost:3000/api/categories/3
+
+    st replay RKNXEJ
+
+_________________________ PUT /api/orders/{id}/cancel __________________________
+1. Test Case ID: wogTFi
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"error":"Cannot cancel this order."}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/1/cancel
+
+    st replay wogTFi
+
+____________________________ PUT /api/products/{id} ____________________________
+1. Test Case ID: lWSvZC
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `PUT /api/products/{id}`
+
+[200] OK:
+
+    `{"message":"Product updated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "MacBook Pro M3", "price": 6000000, "description": "", "imageUrl": "", "category_id": 3}' http://localhost:3000/api/products/2
+
+    st replay lWSvZC
+
+2. Test Case ID: VTykp6
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403, 404
+
+[400] Bad Request:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>SyntaxError: Unexpected token &#39; &#39;, &quot; &quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/lib/types/json.js:109:10)<br> &nbsp; &nbsp;at parse (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/body-parser/li // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3000/api/products/1
+
+    st replay VTykp6
+
+3. Test Case ID: oToPsY
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/price (was number, became string)
+      - violates `type` at /properties/imageUrl (was string, became object)
+
+[200] OK:
+
+    `{"message":"Product updated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u00ac": [], "\udbe7\udcd2\ud86c\ude5fw\u0083\u007f\u0090\u00d4\uda9d\udd41": [false, "\uda10\ude43^3", -642], "category_id": -1903002, "price": "\u008c\u0083\u00b0\u0080^\u00001\u00a3\ud821\udc2c\u00d6O\u00ab\u00c9'"'"'\u00ab\u00f1\u00b8\u00b4", "name": "\ud95c\uddcc\u0088\u00b2\u008f\udb90\udc35\u00df>\u0014\u00df\u00b3\u00edD\u001a\u0089b\u00b1\u00ed,\u00a2c\u008bN,\u00fcPF2", "description": "\u0015", "imageUrl": {"\u00b6": {"\u00f1\u00b8\u00a8\u00a3": {"5": [], "\udada\udd15$\udae2\udd55N@\u00dce\t\udbea\udfd1\u00d6>I\u001a4\u001a\ud838\uded8A\u0098\u00ba": 2.225073858507203e-309, "\udbdb\uded2\b\ud92c\udc3b\udad5\udf91\u00a6\u00f0\udb90\udc09|": "Gp"}, ";\udbfe\udf85\u00bf\u00f5\uda0d\ude1f\u0099\uda94\udc75F\ud8f9\udfb1j[\u0085\uda78\udfc6\uda36\ude42\uda31\udf0eYI\u00b8\u00a2 ": {}, "l\u7a6b": {}}, "y\u0019\u001b\ud8cc\udf91": {"z\u00ee\udbd0\udddc\u00f1\u00ffS": {"\ub0c2\n\u0091\u00a2\u00b8{": false, "j\ud9c5\udc01\u00f6\ud975\udfbe\u008c\u00ca\u00c4\u00b1": 37910}, "\udad4\uddcd\u0013\ud949\udd61\u0016\u00eb": null, "\ud8d5\udf87": -3.432513417086768e-08}, "\u0084\u00f4\u00c6\ud8a3\udc3d'"'"'\udb81\ude96\ud919\udfaa\u0012\udb4b\udd84\u00d0f\u0091\uda75\ude53\u0083\u009c\uda09\udd59\ud961\udf72\u0094\u00a0y\u001e\ud9f1\ude51\u0012\u0013\u00eb#Y\u00f5T\u00cf": [{"X\udac0\udca4\uda3a\udf57'"'"'\u00ac": -683, "\u00c2\u00df\ud9f7\uddb1\u0098\u00c7\ud9ef\udc63\u0083\ud879\udfbb\u0092`\ud865\uddda": "@m]'"'"'{v\u00eaH\u00e3\u00e2\ud847\ude7b\u0018~d", "\u00aa\u00f3(\u00d8": " \u00e4\u0018\udbc4\ude70"}], "INF": [], "": [78, -37648603382758669358538860527616, false]}}' http://localhost:3000/api/products/1
+
+    st replay oToPsY
+
+______________________________ PUT /api/users/me _______________________________
+1. Test Case ID: f70glr
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403
+
+[500] Internal Server Error:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/server.js:125:11<br> &nbsp; &nbsp;at Layer.handleRequest (/home/quocky05/academy/software-testing/seminar/SUT-EShop/backend/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/home/quocky05/academy/software-tes // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' http://localhost:3000/api/users/me
+
+    st replay f70glr
+
+2. Test Case ID: l8DdjH
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body
+      - violates `type` at /properties/phone (was string, became null)
+      - violates `type` at /properties/name (was string, became array)
+      - violates `type` at /properties/shipping_address (was string, became object)
+
+[200] OK:
+
+    `{"message":"Profile updated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u0099j\u00ea0\u009eJ\ud94f\udd71\uda92\ude3a": [], "phone": null, "name": [-7.335139911803326e+16, {"\u00d4": -3.825304103950631e+16, "\u00e4\"\u001e": 6.876243255378021e+16, "g\u00c0\udb59\udd60n": true}, [null], [null, true, 1.192092896e-07], {}, true, [null, false, -4774257156022286]], "shipping_address": {"\u001a": [null], "": {"": {}}, "\u0098\ud9ab\ude8d\u0081\u0013\u008c": [true, {"\u00bf": 205, " ^": 7.325321213921043e+90, "\u008f\u00c3w": null}, 6.124914488554463e+16], "\udac2\udde5\ud9c6\udf27\u00de": [null, "\u0004%>u\u0017", -6.776405797895235e+83], "\ud9f7\udc71": []}}' http://localhost:3000/api/users/me
+
+    st replay l8DdjH
+
+________________________ QUERY /api/admin/coupons/{id} _________________________
+1. Test Case ID: 0GTNas
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/coupons/3
+
+    st replay 0GTNas
+
+_________________________ QUERY /api/admin/users/{id} __________________________
+1. Test Case ID: zqhlm7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users/1
+
+    st replay zqhlm7
+
+________________________ QUERY /api/orders/{id}/cancel _________________________
+1. Test Case ID: 2LFK9a
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/2/cancel
+
+    st replay 2LFK9a
+
+___________________________ QUERY /api/products/{id} ___________________________
+1. Test Case ID: ZQ2hja
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://localhost:3000/api/products/1
+
+    st replay ZQ2hja
+
+___________________________ TRACE /api/admin/orders ____________________________
+1. Test Case ID: msJhgK
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Cannot TRACE /api/admin/orders</pre>
+    </body>
+    </html>`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/orders
+
+    st replay msJhgK
+
+____________________________ TRACE /api/admin/users ____________________________
+1. Test Case ID: glKl8A
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Cannot TRACE /api/admin/users</pre>
+    </body>
+    </html>`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://localhost:3000/api/admin/users
+
+    st replay glKl8A
+
+______________________________ TRACE /api/coupons ______________________________
+1. Test Case ID: u8kvpp
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Cannot TRACE /api/coupons</pre>
+    </body>
+    </html>`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://localhost:3000/api/coupons
+
+    st replay u8kvpp
+
+_________________________ TRACE /api/orders/my-orders __________________________
+1. Test Case ID: DGtDv7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Cannot TRACE /api/orders/my-orders</pre>
+    </body>
+    </html>`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://localhost:3000/api/orders/my-orders
+
+    st replay DGtDv7
+
+_____________________________ TRACE /api/products ______________________________
+1. Test Case ID: EcjfQP
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Cannot TRACE /api/products</pre>
+    </body>
+    </html>`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' 'http://localhost:3000/api/products?search='
+
+    st replay EcjfQP
+
+_____________________________ TRACE /api/users/me ______________________________
+1. Test Case ID: fQOaU5
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <title>Error</title>
+    </head>
+    <body>
+    <pre>Cannot TRACE /api/users/me</pre>
+    </body>
+    </html>`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://localhost:3000/api/users/me
+
+    st replay fQOaU5
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 31/31
+  Tested: 31
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (disabled)
+
+Failures:
+  ❌ ST401 API accepts requests without authentication: 4
+  ❌ ST101 Server error: 9
+  ❌ ST108 Response violates schema: 14
+  ❌ ST109 JSON deserialization error: 1
+  ❌ ST202 Schema-valid request rejected: 5
+  ❌ ST201 Schema-violating request accepted: 14
+  ❌ ST105 Undocumented Content-Type: 3
+  ❌ ST103 Undocumented status code: 15
+  ❌ ST204 Wrong response to undeclared method: 10
+
+For more information, run `st explain <code>` for ST101, ST103, ST105, ST108, ST109, ST201, ST202, ST204, ST401.
+
+Test cases:
+  692 generated, 60 found 75 unique failures
+
+Reports:
+  - JUnit: deliverables/02-reports/paper/assets/03-schemathesis/eshop-ca1-baseline/junit-20261205T172210Z.xml
+  - JSON: deliverables/02-reports/paper/assets/03-schemathesis/eshop-ca1-baseline/json-20261205T172210Z.json
+
+Seed: 42
+
+============================ 75 failures in 12.96s =============================

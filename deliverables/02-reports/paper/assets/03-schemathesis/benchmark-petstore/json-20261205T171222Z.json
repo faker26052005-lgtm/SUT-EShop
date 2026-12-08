@@ -1,0 +1,430 @@
+{
+  "schemathesis_version": "4.35.0",
+  "command": "st run http://localhost:8080/api/v3/openapi.json --checks all --phases examples,coverage,fuzzing,stateful --max-examples 50 --seed 42 --no-color --report json,junit --report-dir deliverables/02-reports/paper/assets/03-schemathesis/benchmark-petstore",
+  "seed": 42,
+  "started_at": "2026-12-05T10:12:22.855146+00:00",
+  "running_time": 9.60690458099998,
+  "stop_reason": "completed",
+  "complete": true,
+  "exit_code": 1,
+  "operations": {
+    "total": 19,
+    "selected": 19,
+    "tested": 19,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+  },
+  "phases": {
+    "examples": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "coverage": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "fuzzing": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "stateful": {
+      "status": "failure",
+      "skip_reason": null
+    }
+  },
+  "test_cases": {
+    "generated": 892,
+    "with_failures": 43,
+    "unique_failures": 60,
+    "without_checks": 0,
+    "errored": 0
+  },
+  "failures": [
+    {
+      "type": "IgnoredAuth",
+      "code": "ST401",
+      "title": "API accepts invalid authentication",
+      "severity": "critical",
+      "count": 1,
+      "operations": [
+        "GET /pet/{petId}"
+      ]
+    },
+    {
+      "type": "IgnoredAuth",
+      "code": "ST401",
+      "title": "API accepts requests without authentication",
+      "severity": "critical",
+      "count": 7,
+      "operations": [
+        "DELETE /pet/{petId}",
+        "GET /pet/findByStatus",
+        "POST /pet",
+        "POST /pet/{petId}",
+        "POST /pet/{petId}/uploadImage",
+        "PUT /pet",
+        "Stateful tests"
+      ]
+    },
+    {
+      "type": "ServerError",
+      "code": "ST101",
+      "title": "Server error",
+      "severity": "critical",
+      "count": 11,
+      "operations": [
+        "DELETE /user/{username}",
+        "GET /pet/findByTags",
+        "GET /store/inventory",
+        "GET /user/{username}",
+        "POST /pet",
+        "POST /pet/{petId}/uploadImage",
+        "POST /store/order",
+        "POST /user",
+        "POST /user/createWithList",
+        "PUT /pet",
+        "PUT /user/{username}"
+      ]
+    },
+    {
+      "type": "JsonSchemaError",
+      "code": "ST108",
+      "title": "Response header does not conform to the schema",
+      "severity": "high",
+      "count": 1,
+      "operations": [
+        "GET /user/login"
+      ]
+    },
+    {
+      "type": "JsonSchemaError",
+      "code": "ST108",
+      "title": "Response violates schema",
+      "severity": "high",
+      "count": 9,
+      "operations": [
+        "GET /pet/findByStatus",
+        "GET /pet/{petId}",
+        "POST /pet",
+        "PUT /pet"
+      ]
+    },
+    {
+      "type": "MalformedJson",
+      "code": "ST109",
+      "title": "JSON deserialization error",
+      "severity": "medium",
+      "count": 1,
+      "operations": [
+        "GET /user/login"
+      ]
+    },
+    {
+      "type": "RejectedPositiveData",
+      "code": "ST202",
+      "title": "Schema-valid request rejected",
+      "severity": "medium",
+      "count": 9,
+      "operations": [
+        "GET /pet/findByStatus",
+        "GET /pet/findByTags",
+        "POST /pet",
+        "POST /pet/{petId}",
+        "POST /user",
+        "POST /user/createWithList",
+        "PUT /pet",
+        "PUT /user/{username}",
+        "Stateful tests"
+      ]
+    },
+    {
+      "type": "AcceptedNegativeData",
+      "code": "ST201",
+      "title": "Schema-violating request accepted",
+      "severity": "medium",
+      "count": 1,
+      "operations": [
+        "POST /pet"
+      ]
+    },
+    {
+      "type": "UndefinedStatusCode",
+      "code": "ST103",
+      "title": "Undocumented status code",
+      "severity": "medium",
+      "count": 17,
+      "operations": [
+        "DELETE /pet/{petId}",
+        "DELETE /store/order/{orderId}",
+        "DELETE /user/{username}",
+        "GET /pet/findByTags",
+        "GET /store/inventory",
+        "GET /user/{username}",
+        "POST /pet",
+        "POST /pet/{petId}",
+        "POST /pet/{petId}/uploadImage",
+        "POST /store/order",
+        "PUT /pet",
+        "Stateful tests"
+      ]
+    },
+    {
+      "type": "UnsupportedMethodResponse",
+      "code": "ST204",
+      "title": "Wrong response to undeclared method",
+      "severity": "medium",
+      "count": 3,
+      "operations": [
+        "TRACE /store/order",
+        "TRACE /store/order/{orderId}",
+        "TRACE /user/logout"
+      ]
+    }
+  ],
+  "errors": [],
+  "baseline": null,
+  "filtered": 0,
+  "warnings": {
+    "missing_auth": [],
+    "base_url_mismatch": [],
+    "missing_test_data": [],
+    "validation_mismatch": [],
+    "missing_deserializer": [],
+    "unused_openapi_auth": [],
+    "unsupported_regex": [],
+    "method_not_allowed": [],
+    "constants_extraction": [],
+    "unmatched_filter": [],
+    "unresolvable_reference": [],
+    "unsupported_field": [],
+    "low_valid_rate": [],
+    "rate_limited": [],
+    "not_served": [],
+    "dictionary_mismatch": []
+  },
+  "valid_rates": {
+    "POST /pet": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 19,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 6
+      }
+    },
+    "POST /store/order": {
+      "examples": {
+        "accepted": 6,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 9,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /pet": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 28,
+        "unreachable": 1,
+        "conflicts": 0,
+        "rejected": 6
+      }
+    },
+    "GET /pet/findByStatus": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 7,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 3
+      }
+    },
+    "GET /pet/findByTags": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 5
+      }
+    },
+    "GET /user/login": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 4,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /user/logout": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /pet/{petId}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 6,
+        "unreachable": 7,
+        "conflicts": 0,
+        "rejected": 21
+      }
+    },
+    "GET /pet/{petId}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 16,
+        "unreachable": 7,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /store/order/{orderId}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 6,
+        "unreachable": 24,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /pet/{petId}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /store/order/{orderId}": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 14,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /pet/{petId}/uploadImage": {
+      "fuzzing": {
+        "accepted": 17,
+        "unreachable": 7,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "POST /user": {
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 15
+      }
+    },
+    "POST /user/createWithList": {
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 7
+      }
+    },
+    "PUT /user/{username}": {
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 11
+      }
+    }
+  },
+  "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+  }
+}

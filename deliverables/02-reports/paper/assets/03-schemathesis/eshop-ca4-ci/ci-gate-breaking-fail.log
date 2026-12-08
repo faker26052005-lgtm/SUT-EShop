@@ -1,0 +1,104 @@
+Schemathesis v4.35.0
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from specs/eshop.openapi.yaml (in 0.18s)
+
+     Base URL:         http://localhost:3001
+     Specification:    Open API 3.0.3
+     Operations:       1 selected / 31 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ⏭   Examples (in 0.00s)
+
+     ⏭  1 skipped
+
+ ❌  Coverage (in 0.04s)
+
+     ❌ 1 failed
+
+ ❌  Fuzzing (in 0.13s)
+
+     ❌ 1 failed
+
+=================================== FAILURES ===================================
+______________________________ GET /api/products _______________________________
+1. Test Case ID: zFbkos
+
+- ST108 Response violates schema
+
+    "price" is a required property
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/Product:
+
+        {
+            "required": [
+                "id",
+                "name",
+                "price",
+                "description",
+                "imageUrl",
+                "category_id"
+            ],
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "id": 1,
+            "name": "iPhone 15 Pro Max",
+            "description": "\u0110i\u1ec7n tho\u1ea1i cao c\u1ea5p c\u1ee7a Apple",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+            "category_id": 1,
+            "unitPrice": 30000000
+        }
+
+[200] OK:
+
+    `[{"id":1,"name":"iPhone 15 Pro Max","description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1,"unitPrice":30000000},{"id":2,"name":"Samsung Galaxy S24 Ultra","description":"Màn hình hiển thị xuất sắc, camera siêu zoom","imageUrl":"https://placehold.co/300x300/png?text=Samsung+S24","category_id":1,"unitPrice":28000000},{"id":3,"name":"MacBook Pro M3","description":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"https://placehold.co/300x300/png?text=M // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:3001/api/products?search='
+
+    st replay zFbkos
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 1/31
+  Tested: 1
+
+Test Phases:
+  ⏭  Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ⏭  Stateful (disabled)
+
+Failures:
+  ❌ ST108 Response violates schema: 1
+
+For more information, run `st explain ST108`.
+
+Test cases:
+  13 generated, 1 found 1 unique failure
+
+Seed: 42
+
+============================== 1 failure in 0.21s ==============================

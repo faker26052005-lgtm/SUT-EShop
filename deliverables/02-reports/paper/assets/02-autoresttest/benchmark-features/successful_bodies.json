@@ -1,0 +1,4145 @@
+{
+  "getFeaturesForProduct": {},
+  "updateFeatureOfProduct": {
+    "description": [
+      "default",
+      "New feature description",
+      "Revised feature summary",
+      "Pu",
+      "x7ybLBTzDc1nqdY4",
+      "Additional notes and description",
+      "QHezq",
+      "buiZ9v",
+      6,
+      "KveSysZYXMn",
+      "Updated description for feature",
+      "E",
+      "z",
+      "fHPl",
+      [
+        {
+          "id": 43,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 42,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "LYgwr",
+      "ROTsI",
+      [
+        {
+          "id": 1567,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "W6t",
+      "dQJsZSLvW1L",
+      "4",
+      "{\"id\":44,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}"
+    ]
+  },
+  "addFeatureToProduct": {
+    "description": [
+      "default",
+      [
+        {
+          "id": 43,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 42,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 53,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "KveSysZYXMn",
+      "New feature description",
+      "sUUZ1",
+      "Revised feature summary",
+      "OG",
+      "x7ybLBTzDc1nqdY4",
+      null,
+      [
+        {
+          "id": 111,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 113,
+          "sourceFeatureName": "Printer",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 116,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 117,
+          "sourceFeatureName": "login",
+          "excludedFeatureName": "logout",
+          "type": "excludes"
+        },
+        {
+          "id": 114,
+          "sourceFeatureName": "admin",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 112,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "Pu",
+      "3gTgxfxNeyGTs7WHpvc",
+      "U3",
+      6,
+      "FUITco",
+      "uuU1uTLAdelZnMKRSxmj",
+      "Tdu1qa",
+      "jiMhB",
+      "uSL",
+      "BEjO",
+      "Additional notes and description",
+      "0Qu1",
+      "lqT41N3K15uaky4QijZ3ttuTGzsPL3E93oHW01srplk98Rm3",
+      "1zBIS1CE",
+      "E",
+      "QHezq",
+      "BQ8yE490qXUpwjYDhK",
+      "oezWql",
+      "JVMHwAX",
+      "6",
+      1119,
+      "Updated description for feature",
+      "E0G",
+      [
+        {
+          "id": 1567,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      621,
+      "buiZ9v",
+      "dZWW",
+      873,
+      "Detailed description of capability",
+      "dfhoJa",
+      "w2r",
+      "0l2Rc0samMpX8KNM43X",
+      "egRJEujKGuq3RMkb5x",
+      "{\"id\":43,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "z",
+      "ROTsI",
+      "LYgwr",
+      "Bq",
+      "fHPl",
+      80,
+      "ZnInWl",
+      "gHvG4nLEN1WqJ026G",
+      "ioTgb4",
+      "{\"id\":1567,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "5kLFuVBSAk",
+      "Odnum6WSm5wLMvL9",
+      "QV3WvGt",
+      "PSvLfX5cwFPkTjM4zEuIn6SDlh2U9",
+      "1ZlNYFN9T7zjnpP",
+      "y",
+      "dQJsZSLvW1L",
+      "9KuMV",
+      "qYAbt2tJi",
+      "ksZPV",
+      "VDnF1EPYRo26c",
+      "yc7lbLM",
+      "OhGbw5Z5nJCm5OYyGA8HwiGEZoX1TOsxuTKaRuOt",
+      "qNQT",
+      "oyMDlbGVAYYp6nl8MIX",
+      "Product feature details",
+      "GHfHEoEL",
+      "tSCRWpjN",
+      "zOUVFHkhIWAHJGCEsoNJ",
+      "Xr",
+      "6HA8",
+      "{\"id\":44,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "M1",
+      "W6t",
+      "X"
+    ]
+  },
+  "deleteFeatureOfProduct": {},
+  "getAllProducts": {},
+  "getProductByName": {},
+  "addProduct": {},
+  "deleteProductByName": {},
+  "getConfigurationWithNameForProduct": {},
+  "addConfiguration": {},
+  "deleteConfiguration": {},
+  "getConfigurationsForProduct": {},
+  "addFeatureToConfiguration": {},
+  "deleteFeature": {},
+  "getConfigurationActivedFeatures": {},
+  "deleteConstraint": {},
+  "addRequiresConstraintToProduct": {
+    "sourceFeature": [
+      null,
+      "default",
+      "LIc",
+      "Ergonomic-Chair",
+      "zDoT9VU",
+      "NeEU1em96funZ2s",
+      "nIHWo",
+      "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "Camera",
+      "Iq",
+      "AoEe2",
+      "USB-C-Hub",
+      "1570,-2721,2194,-1152,-6631,-2354,-9193,7473,8685,4932,6571",
+      "817os0T86g",
+      "Wireless-Mouse",
+      54,
+      "Lx4y3zLXwC2OebWmGV",
+      "requires",
+      "Gamepad",
+      "Smart-Speaker",
+      "T",
+      "234",
+      "LVm1Kpl",
+      "{\"id\":168,\"sourceFeatureName\":null,\"requiredFeatureName\":\"nIHWo\",\"type\":\"requires\"}",
+      "elxNlQ",
+      "108.2030662993868",
+      "Osv8JyTxUDwFAIX",
+      "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "P0M2",
+      "{\"id\":251,\"sourceFeatureName\":\"Printer\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "excludes",
+      "78",
+      "A",
+      "46eVDm7uWj7kL3JVfuM",
+      "MMZbi1MDtBkoHG",
+      "38",
+      "4I1H4",
+      "Printer",
+      728,
+      "vfqlyPS4",
+      "psWTd8PX",
+      974,
+      "BKrWhujq4TjE",
+      "9MRbMaz",
+      "WiFi6",
+      "NoiseCancellation",
+      921,
+      "Smartwatch",
+      [
+        {
+          "id": 503,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 598,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 597,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 466,
+          "sourceFeatureName": "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "excludedFeatureName": "guest",
+          "type": "excludes"
+        },
+        {
+          "id": 534,
+          "sourceFeatureName": "21",
+          "excludedFeatureName": "AI2269xY82rr",
+          "type": "excludes"
+        }
+      ],
+      "3xJpfpUO5Yefw",
+      "aJsbqWalXCVT",
+      "{\"id\":221,\"sourceFeatureName\":\"w1qek\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "{\"id\":368,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "{\"id\":77,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "sIOE5Cgfcv",
+      "da9",
+      "{\"id\":134,\"sourceFeatureName\":\"gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa\",\"excludedFeatureName\":\"{\\\"id\\\":32,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"excludes\"}",
+      "QXHQy",
+      [
+        {
+          "id": 291,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+      "Keyboard",
+      "81",
+      "iDZA8qtN",
+      "Flash",
+      "upj1sT6OhO",
+      "c2gS",
+      "CkwhS",
+      "Console",
+      "t9hU3Y",
+      173,
+      "1j",
+      "4u",
+      "Tablet",
+      1331,
+      "7Z",
+      "Stylus",
+      "6LEOwEC2",
+      "x4lr",
+      "{\"id\":458,\"sourceFeatureName\":\"profile\",\"excludedFeatureName\":\"settings\",\"type\":\"excludes\"}",
+      "MJiOSbHfnlQuM2JYVnhXwpsQxFEBwChUSN9",
+      "21",
+      "HDMI",
+      "{\"id\":280,\"name\":\"{featureName}\",\"description\":null}",
+      "IOvyuCO",
+      "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+      "Eu8b",
+      "x8nh4",
+      "Television",
+      "47G86TQ6F9",
+      "yGCsPRyNS",
+      "wXSx2bvz",
+      "Md5TWYL9jQszNYX",
+      "klHlL9",
+      "VO",
+      "bZ1Fd3VoIBOvE6wQ1UcurxulrXMXRDCwC7T",
+      "2NqmEqtf",
+      "{\"id\":451,\"name\":\"1227\",\"description\":null}",
+      "uHS",
+      "XR1IuXj",
+      "2Y9AXFfUd9wXHzT1CQklF85DYVofHmvyZkootXN1",
+      "{\"id\":111,\"name\":\"e3kqKyE\",\"description\":\"Revised feature summary\"}",
+      "{\"id\":511,\"name\":\"default\",\"description\":null}",
+      "{\"id\":248,\"name\":\"default\",\"description\":null}",
+      "Ja",
+      "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+      "{\"id\":359,\"name\":\"y4rYVF\",\"description\":\"default\"}",
+      "{\"id\":80,\"name\":\"{featureName}\",\"description\":null}",
+      "e",
+      "x7ybLBTzDc1nqdY4",
+      "2rSF",
+      "1VEjw2",
+      "qKA6q",
+      "dw4pdVSSye",
+      "Me",
+      "vGByFXxMWY6RG5uCWYL6nSbuZnM0kuPAATCHQn9inZtOl",
+      "VmKn",
+      "TPjrGddIP",
+      "f9H0TyGZ55Ax5Htq95",
+      "hn9",
+      "wwe1dydt5VjNnN0E4uZcu7CYoRkctukzDUn9Y",
+      "bePJ",
+      "{\"id\":257,\"name\":\"{featureName}\",\"description\":\"cyJvj\"}",
+      "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+      "NeDFLMQp2gOf",
+      "uS",
+      "wA5G2Jd4LlWQ5kT6",
+      "mHOhwJWN",
+      "mNaygVDOReDiU",
+      [
+        {
+          "id": 1147,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "W0eeLCUFWSYX1A8713c63O8I13Gv",
+      "{\"id\":488,\"name\":\"{featureName}\",\"description\":null}",
+      "-528,-9966,-1490,-6950,-9358,6669,8449,2723,958,-4395,169,5330,6322",
+      "w",
+      "1h0PKRUs2sPQu",
+      108
+    ],
+    "requiredFeature": [
+      "default",
+      "excludes",
+      [
+        {
+          "id": 32,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      21,
+      "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+      [
+        {
+          "id": 162,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 168,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "nIHWo",
+          "type": "requires"
+        }
+      ],
+      "T",
+      [
+        {
+          "id": 120,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 118,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+          "type": "requires"
+        },
+        {
+          "id": 119,
+          "sourceFeatureName": "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 115,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 140,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 93,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      null,
+      "requires",
+      "nIHWo",
+      "{\"id\":162,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "MXMIeAyZHmHw3tIzcUphcGy5qFzmwxmAnM6rwbzw8",
+      46,
+      "Camera",
+      92,
+      "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      "Printer",
+      "AI2269xY82rr",
+      [
+        {
+          "id": 95,
+          "name": "Laptop-Stand",
+          "description": null
+        }
+      ],
+      "A",
+      "xfZkVwpDo8WksUo",
+      "Scanner",
+      "psWTd8PX",
+      [
+        {
+          "id": 221,
+          "sourceFeatureName": "w1qek",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 222,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 220,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "{\"id\":134,\"sourceFeatureName\":\"gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa\",\"excludedFeatureName\":\"{\\\"id\\\":32,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"excludes\"}",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 251,
+          "sourceFeatureName": "Printer",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "Osv8JyTxUDwFAIX",
+      [
+        {
+          "id": 52,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "wcMJc",
+      [
+        {
+          "id": 458,
+          "sourceFeatureName": "profile",
+          "excludedFeatureName": "settings",
+          "type": "excludes"
+        },
+        {
+          "id": 457,
+          "sourceFeatureName": "profile",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      178,
+      [
+        {
+          "id": 21,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      54,
+      209,
+      [
+        {
+          "id": 65,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "{\"id\":92,\"sourceFeatureName\":null,\"requiredFeatureName\":\"{\\\"id\\\":42,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"requires\"}",
+      "58KAynaoef7692fgYq",
+      [
+        {
+          "id": 252,
+          "name": "pJoK1KDhLCTtwPcHMxIn",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 721,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      245,
+      "2UBjttD",
+      [
+        {
+          "id": 92,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "requires"
+        },
+        {
+          "id": 89,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+      "x4lr",
+      "email",
+      "FhtE5mf0qGOcBW",
+      "VmKn",
+      "rB72LQ",
+      "M",
+      "o39Jz",
+      "13ZZBY",
+      "nn2Yt",
+      "k4T44mLd",
+      [
+        {
+          "id": 328,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "Ja",
+      [
+        {
+          "id": 280,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 238,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      377,
+      "phrKlyrFrJKG",
+      [
+        {
+          "id": 439,
+          "name": "{featureName}",
+          "description": "XtWtCx"
+        }
+      ],
+      "LH",
+      [
+        {
+          "id": 35,
+          "name": "Ergonomic-Chair",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 152,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "2NqmEqtf",
+      "iDwfW",
+      [
+        {
+          "id": 424,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 298,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 54,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 488,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 69,
+          "name": "default",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 198,
+          "name": "3b9Itx2",
+          "description": null
+        },
+        {
+          "id": 206,
+          "name": "68",
+          "description": "6"
+        }
+      ],
+      "G5Y68HBZ",
+      [
+        {
+          "id": 465,
+          "name": "T",
+          "description": null
+        },
+        {
+          "id": 466,
+          "name": "16",
+          "description": null
+        },
+        {
+          "id": 470,
+          "name": "Wireless-Mouse",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 496,
+          "name": "A",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 330,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "udCL3KxIyqgXxwpqL7dlvUgxjx",
+      [
+        {
+          "id": 111,
+          "name": "e3kqKyE",
+          "description": "Revised feature summary"
+        },
+        {
+          "id": 166,
+          "name": "1570,-2721,2194,-1152,-6631,-2354,-9193,7473,8685,4932,6571",
+          "description": "x7ybLBTzDc1nqdY4"
+        }
+      ],
+      "Nnm",
+      [
+        {
+          "id": 568,
+          "name": "speaker",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 511,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 176,
+          "name": "default",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 359,
+          "name": "y4rYVF",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 249,
+          "name": "enterprise-router",
+          "description": null
+        },
+        {
+          "id": 216,
+          "name": "198",
+          "description": null
+        }
+      ],
+      "yZ7npcLe",
+      [
+        {
+          "id": 574,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 290,
+          "name": "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+          "description": null
+        },
+        {
+          "id": 360,
+          "name": "false",
+          "description": "x7ybLBTzDc1nqdY4"
+        },
+        {
+          "id": 292,
+          "name": "GLdDLg",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 287,
+          "name": "Osv8JyTxUDwFAIX",
+          "description": "default"
+        },
+        {
+          "id": 318,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 316,
+          "name": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 78,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "wUb37McS",
+      "wA5G2Jd4LlWQ5kT6",
+      [
+        {
+          "id": 309,
+          "name": "{featureName}",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 490,
+          "name": "BrkAvc",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 384,
+          "name": "{featureName}",
+          "description": "lb"
+        }
+      ],
+      "Stylus",
+      "i",
+      [
+        {
+          "id": 136,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 312,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 456,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 314,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 205,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 275,
+          "name": "{featureName}",
+          "description": "Pu"
+        }
+      ],
+      [
+        {
+          "id": 678,
+          "name": "Smart-Speaker",
+          "description": "QHezq"
+        }
+      ],
+      [
+        {
+          "id": 757,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 849,
+          "name": "Lx4y3zLXwC2OebWmGV",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 171,
+          "name": "{featureName}",
+          "description": "default"
+        }
+      ],
+      "EgHm",
+      "TPjrGddIP",
+      "csGc49",
+      [
+        {
+          "id": 451,
+          "name": "1227",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 707,
+          "name": "true",
+          "description": "Updated description for feature"
+        },
+        {
+          "id": 706,
+          "name": "default",
+          "description": "default"
+        },
+        {
+          "id": 705,
+          "name": "enterprise-router",
+          "description": null
+        },
+        {
+          "id": 704,
+          "name": "20",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 257,
+          "name": "{featureName}",
+          "description": "cyJvj"
+        }
+      ],
+      "kS8wQnH",
+      "SjuQ9GA",
+      [
+        {
+          "id": 316,
+          "name": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "description": null
+        },
+        {
+          "id": 596,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 426,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "HDMI",
+      [
+        {
+          "id": 408,
+          "name": "false",
+          "description": null
+        },
+        {
+          "id": 120,
+          "name": "{featureName}",
+          "description": "x7ybLBTzDc1nqdY4"
+        }
+      ],
+      [
+        {
+          "id": 80,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 649,
+          "name": "mic",
+          "description": "6"
+        }
+      ],
+      "qX9",
+      [
+        {
+          "id": 369,
+          "name": "{featureName}",
+          "description": "Revised feature summary"
+        }
+      ],
+      [
+        {
+          "id": 681,
+          "name": "{featureName}",
+          "description": "Revised feature summary"
+        }
+      ],
+      "hlBQk",
+      [
+        {
+          "id": 503,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 438,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "21",
+          "type": "requires"
+        },
+        {
+          "id": 440,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 325,
+          "name": "USB-C-Hub",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 828,
+          "name": "BrkAvc",
+          "description": null
+        },
+        {
+          "id": 829,
+          "name": "N61zI3",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 587,
+          "name": "p1Ou",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 486,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 36,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 466,
+          "name": "16",
+          "description": null
+        },
+        {
+          "id": 465,
+          "name": "T",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 170,
+          "name": "default",
+          "description": "default"
+        }
+      ],
+      "mNaygVDOReDiU",
+      "ag2",
+      [
+        {
+          "id": 1139,
+          "name": "SiNlRc5xF",
+          "description": "Updated description for feature"
+        },
+        {
+          "id": 1140,
+          "name": "dneupEqLKDycdaO",
+          "description": "Additional notes and description"
+        }
+      ],
+      [
+        {
+          "id": 827,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 818,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "9h",
+      [
+        {
+          "id": 526,
+          "name": "Smartwatch",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 255,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 156,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "Brw",
+      [
+        {
+          "id": 292,
+          "name": "GLdDLg",
+          "description": null
+        },
+        {
+          "id": 290,
+          "name": "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+          "description": null
+        },
+        {
+          "id": 360,
+          "name": "false",
+          "description": "x7ybLBTzDc1nqdY4"
+        },
+        {
+          "id": 946,
+          "name": "1090",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 166,
+          "name": "1570,-2721,2194,-1152,-6631,-2354,-9193,7473,8685,4932,6571",
+          "description": "x7ybLBTzDc1nqdY4"
+        },
+        {
+          "id": 111,
+          "name": "e3kqKyE",
+          "description": "Revised feature summary"
+        }
+      ],
+      [
+        {
+          "id": 650,
+          "name": "1247",
+          "description": "621"
+        }
+      ],
+      [
+        {
+          "id": 204,
+          "name": "Camera",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 1167,
+          "name": "p",
+          "description": null
+        }
+      ],
+      "jbtYITr",
+      [
+        {
+          "id": 798,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 266,
+          "name": "default",
+          "description": null
+        }
+      ]
+    ]
+  },
+  "addExcludesConstraintToProduct": {
+    "sourceFeature": [
+      "default",
+      "Ergonomic-Chair",
+      [
+        {
+          "id": 32,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "nIHWo",
+      "excludes",
+      "Printer",
+      null,
+      "e3kqKyE",
+      "AoEe2",
+      "ntQDA",
+      "URWdIrG2s9KZY8EmRyx0HRbvCKx",
+      "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+      "r6KaV0",
+      78,
+      198,
+      "K",
+      "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "T",
+      "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      [
+        {
+          "id": 140,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      "export",
+      "requires",
+      "21",
+      "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+      "AI2269xY82rr",
+      [
+        {
+          "id": 166,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 167,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "laptop-stand",
+      21,
+      "QIKXtwRO",
+      "wcMJc",
+      "yhM",
+      28,
+      "Osv8JyTxUDwFAIX",
+      [
+        {
+          "id": 221,
+          "sourceFeatureName": "w1qek",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 222,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 220,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "{\"id\":134,\"sourceFeatureName\":\"gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa\",\"excludedFeatureName\":\"{\\\"id\\\":32,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"excludes\"}",
+          "type": "requires"
+        }
+      ],
+      "Q4HfgsNa",
+      322,
+      54,
+      "notification",
+      [
+        {
+          "id": 168,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "nIHWo",
+          "type": "requires"
+        }
+      ],
+      712,
+      109,
+      "bbBom",
+      "TS28NpHjQHFZD6LiE",
+      1012,
+      "email",
+      "hCbL6cYJ8bOoQXd65D6nsPq8Ii7WTrYrIj0Iy81SJh9s",
+      "gBr",
+      "eeltOyIO",
+      18.80819097755981,
+      "Ui5s",
+      "f1qg9zw",
+      "GsyD7IOc",
+      "x4lr",
+      "meQIRKG",
+      "NCYS2Q",
+      "o",
+      "VdwgEHhuD4d2AXEO",
+      "p7m1GNe",
+      [
+        {
+          "id": 35,
+          "name": "Ergonomic-Chair",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 93,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "5WH41xLy",
+      [
+        {
+          "id": 162,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "FhtE5mf0qGOcBW",
+      [
+        {
+          "id": 21,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "xfZkVwpDo8WksUo",
+      "ZpobKbT",
+      "8KKThlWz0",
+      245,
+      "dGx",
+      459,
+      [
+        {
+          "id": 251,
+          "sourceFeatureName": "Printer",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "2NqmEqtf",
+      "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+      "GZVB",
+      "ADuq",
+      "3hWyFbKh5RxoxVTn8fiXXfaWnFiDBv1YWSGRbjMSAJn823Fcs1",
+      "ZXAYBr",
+      "{\"id\":555,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "mkn",
+      "MZFWnS4o9siIpTGqlg",
+      "Ci3CC8K",
+      "0k",
+      "58KAynaoef7692fgYq",
+      "Qlw",
+      [
+        {
+          "id": 111,
+          "name": "e3kqKyE",
+          "description": "Revised feature summary"
+        },
+        {
+          "id": 166,
+          "name": "1570,-2721,2194,-1152,-6631,-2354,-9193,7473,8685,4932,6571",
+          "description": "x7ybLBTzDc1nqdY4"
+        }
+      ],
+      "MXMIeAyZHmHw3tIzcUphcGy5qFzmwxmAnM6rwbzw8",
+      "o39Jz",
+      [
+        {
+          "id": 328,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 721,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "wUb37McS",
+      [
+        {
+          "id": 252,
+          "name": "pJoK1KDhLCTtwPcHMxIn",
+          "description": "default"
+        }
+      ],
+      "k4T44mLd",
+      [
+        {
+          "id": 488,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 439,
+          "name": "{featureName}",
+          "description": "XtWtCx"
+        }
+      ],
+      "M",
+      "Ja",
+      [
+        {
+          "id": 92,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "requires"
+        },
+        {
+          "id": 89,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      "qR3ZG7y",
+      "NrU4FEd",
+      "WVjLoK",
+      "VL",
+      "Ffeel7JPfPOYMxvg",
+      "Nnm",
+      "bBgDZu",
+      "rB72LQ",
+      [
+        {
+          "id": 458,
+          "sourceFeatureName": "profile",
+          "excludedFeatureName": "settings",
+          "type": "excludes"
+        },
+        {
+          "id": 457,
+          "sourceFeatureName": "profile",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "abgr4",
+      [
+        {
+          "id": 330,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "GF5j6aJ",
+      "LH",
+      "09hvnV",
+      "3UdFFtYpkCyD",
+      [
+        {
+          "id": 298,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "M52ORL5q00I8OjD",
+      "dashboard",
+      "A",
+      "7wJfNpBm",
+      "CSyrkwc",
+      "pV8XTg",
+      [
+        {
+          "id": 257,
+          "name": "{featureName}",
+          "description": "cyJvj"
+        }
+      ],
+      "EgHm",
+      "iDwfW",
+      "p4",
+      [
+        {
+          "id": 649,
+          "name": "mic",
+          "description": "6"
+        }
+      ],
+      "u",
+      "fV",
+      "xp017P",
+      "nPFSrcd0",
+      "s",
+      "1NG",
+      "n8",
+      "rwdXEQyHCsOvmJl",
+      "1CRedqT",
+      "qX9",
+      "mBKrUziIN",
+      "oO6h",
+      [
+        {
+          "id": 681,
+          "name": "{featureName}",
+          "description": "Revised feature summary"
+        }
+      ],
+      [
+        {
+          "id": 408,
+          "name": "false",
+          "description": null
+        },
+        {
+          "id": 120,
+          "name": "{featureName}",
+          "description": "x7ybLBTzDc1nqdY4"
+        }
+      ],
+      "13ZZBY",
+      [
+        {
+          "id": 511,
+          "name": "default",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 205,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "PiAPJHBSzg",
+      "yZ7npcLe",
+      "psWTd8PX",
+      [
+        {
+          "id": 451,
+          "name": "1227",
+          "description": null
+        }
+      ],
+      "EQCg",
+      [
+        {
+          "id": 316,
+          "name": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "description": null
+        },
+        {
+          "id": 596,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "kS8wQnH",
+      "{\"id\":92,\"sourceFeatureName\":null,\"requiredFeatureName\":\"{\\\"id\\\":42,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"requires\"}",
+      [
+        {
+          "id": 568,
+          "name": "speaker",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 312,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 36,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "7r8DaiHSsCBRo",
+      "wA5G2Jd4LlWQ5kT6",
+      "l1Ft0ZIKIzy9WRFWnOzuEk6rg",
+      "c45gSQ2E",
+      "OYg7",
+      [
+        {
+          "id": 280,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "xERoMaL",
+      "jTg9Gj",
+      "Cmy6Y4I54",
+      [
+        {
+          "id": 574,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "5xFLP7tb",
+      377,
+      [
+        {
+          "id": 309,
+          "name": "{featureName}",
+          "description": "default"
+        }
+      ],
+      "gDhCo3",
+      "yMZRF",
+      [
+        {
+          "id": 316,
+          "name": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "description": null
+        }
+      ],
+      "m7m",
+      "9PSxiaV5Qa",
+      "QMFt",
+      "Mb",
+      [
+        {
+          "id": 171,
+          "name": "{featureName}",
+          "description": "default"
+        }
+      ],
+      "RPIlAjh",
+      "qenFri4",
+      "anIGY3N",
+      "TzutboC8",
+      "phrKlyrFrJKG",
+      [
+        {
+          "id": 678,
+          "name": "Smart-Speaker",
+          "description": "QHezq"
+        }
+      ],
+      "Camera",
+      "UYP",
+      "Ajmqy"
+    ],
+    "excludedFeature": [
+      "default",
+      [
+        {
+          "id": 32,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "excludes",
+      null,
+      70,
+      "wjl",
+      "A",
+      "NhZNA0",
+      "xfZkVwpDo8WksUo",
+      "MkL5",
+      "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+      "JZkfpAng",
+      "Smart-Speaker",
+      "Osv8JyTxUDwFAIX",
+      [
+        {
+          "id": 455,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "guest",
+      [
+        {
+          "id": 120,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 118,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+          "type": "requires"
+        },
+        {
+          "id": 119,
+          "sourceFeatureName": "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 115,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      "58KAynaoef7692fgYq",
+      "1dvSbglTN",
+      "AI2269xY82rr",
+      "{configurationName}",
+      "tkzRYjlZ",
+      [
+        {
+          "id": 52,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      215,
+      "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      [
+        {
+          "id": 92,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "requires"
+        },
+        {
+          "id": 89,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 162,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "analytics",
+      "wcMJc",
+      "{\"id\":92,\"sourceFeatureName\":null,\"requiredFeatureName\":\"{\\\"id\\\":42,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"requires\"}",
+      "settings",
+      [
+        {
+          "id": 721,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "download",
+      [
+        {
+          "id": 128,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 133,
+          "sourceFeatureName": "zDoT9VU",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 131,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      209,
+      "Printer",
+      166,
+      268,
+      465,
+      "email",
+      "{\"id\":340,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      19,
+      648,
+      [
+        {
+          "id": 799,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 798,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "{\"id\":455,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+      "228",
+      "PsOjecBff",
+      "117",
+      "Bqo1dJ",
+      "I",
+      "Camera",
+      "JlueQMwyOIfg",
+      21,
+      "qHHlcZm",
+      "Ws",
+      "9e5TUTB",
+      "Ja",
+      "ftMyRnj",
+      "LH",
+      "jpQbc",
+      [
+        {
+          "id": 168,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "nIHWo",
+          "type": "requires"
+        }
+      ],
+      [
+        6788,
+        -6958,
+        8936,
+        -501,
+        2725,
+        -8796,
+        -1521,
+        -4731,
+        7402,
+        -5956,
+        -7878,
+        5225,
+        -7524,
+        6279,
+        4447,
+        -2175,
+        6603,
+        9822,
+        1984,
+        -715,
+        7723,
+        -2358,
+        6515,
+        6376,
+        1987,
+        -238,
+        -9493,
+        708,
+        3349,
+        5621,
+        -5034,
+        6684,
+        -6268,
+        -2810,
+        3710,
+        -9605,
+        -4612,
+        8560,
+        3290,
+        -6238,
+        9061,
+        -190,
+        520,
+        9553,
+        -3025,
+        -8585
+      ],
+      "import",
+      "krgPww",
+      "5Uad",
+      "qrkO",
+      "6788",
+      "25V4Q3KutXqNiU3",
+      "i",
+      "huuqZ",
+      "IHUlV5LlRL3",
+      [
+        {
+          "id": 1537,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 1545,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1541,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 538,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "{\"id\":221,\"sourceFeatureName\":\"w1qek\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "type": "requires"
+        },
+        {
+          "id": 645,
+          "sourceFeatureName": "21",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 488,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+      "Scanner",
+      [
+        {
+          "id": 290,
+          "name": "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+          "description": null
+        },
+        {
+          "id": 360,
+          "name": "false",
+          "description": "x7ybLBTzDc1nqdY4"
+        },
+        {
+          "id": 292,
+          "name": "GLdDLg",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 1049,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1047,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1046,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "yZ7npcLe",
+      245,
+      [
+        {
+          "id": 574,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 424,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "requires",
+      849,
+      46,
+      "MXMIeAyZHmHw3tIzcUphcGy5qFzmwxmAnM6rwbzw8",
+      [
+        {
+          "id": 140,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      "T",
+      [
+        {
+          "id": 65,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "sFnk4DQ",
+      "sYA",
+      "x5anslie",
+      "zZ",
+      "nn2Yt",
+      [
+        {
+          "id": 176,
+          "name": "default",
+          "description": "default"
+        }
+      ],
+      736,
+      377,
+      "FhtE5mf0qGOcBW",
+      "LbcEh8t",
+      "mvAE1KV",
+      "null",
+      [
+        {
+          "id": 111,
+          "name": "e3kqKyE",
+          "description": "Revised feature summary"
+        },
+        {
+          "id": 166,
+          "name": "1570,-2721,2194,-1152,-6631,-2354,-9193,7473,8685,4932,6571",
+          "description": "x7ybLBTzDc1nqdY4"
+        }
+      ],
+      [
+        {
+          "id": 93,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "IvCgo",
+      "d75mYM",
+      "Nnm",
+      [
+        {
+          "id": 147,
+          "sourceFeatureName": "profile",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 149,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 298,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      [
+        {
+          "id": 238,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "VmKn",
+      [
+        {
+          "id": 287,
+          "name": "Osv8JyTxUDwFAIX",
+          "description": "default"
+        },
+        {
+          "id": 318,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "phrKlyrFrJKG",
+      54,
+      "wA5G2Jd4LlWQ5kT6",
+      "nIHWo",
+      [
+        {
+          "id": 308,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 306,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 305,
+          "sourceFeatureName": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "w",
+      "q0ND0e8ha7O8SEHX",
+      [
+        {
+          "id": 1698,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 391,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "2rSF",
+          "type": "requires"
+        },
+        {
+          "id": 701,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 549,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+      [
+        {
+          "id": 330,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      178,
+      "veB7IN44",
+      "b",
+      "tWZ",
+      [
+        {
+          "id": 359,
+          "name": "y4rYVF",
+          "description": "default"
+        }
+      ],
+      [
+        {
+          "id": 511,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "PEPn1T",
+      "T3Lzii4dYdYlQf7",
+      "2",
+      "6",
+      [
+        {
+          "id": 1005,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        },
+        {
+          "id": 1143,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1734,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "requires",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 309,
+          "name": "{featureName}",
+          "description": "default"
+        }
+      ],
+      "QSKqq",
+      [
+        {
+          "id": 257,
+          "name": "{featureName}",
+          "description": "cyJvj"
+        }
+      ],
+      "Js7VkZz7",
+      "f7lQbDo",
+      "klQ6fP8w",
+      "1L96CU",
+      "kFSLLMi",
+      "2G",
+      "X",
+      [
+        {
+          "id": 678,
+          "name": "Smart-Speaker",
+          "description": "QHezq"
+        }
+      ],
+      [
+        {
+          "id": 35,
+          "name": "Ergonomic-Chair",
+          "description": "default"
+        }
+      ],
+      "SjuQ9GA",
+      "y4eDUmXqy3qEN5Mn0XQveeGImc3gOFPz6RrrkZ3bjFS",
+      "yYVIh2SWMqoOkig",
+      "UZOffugXO",
+      [
+        {
+          "id": 314,
+          "name": "default",
+          "description": null
+        }
+      ],
+      "jY",
+      "4rvsc",
+      [
+        {
+          "id": 152,
+          "name": "{featureName}",
+          "description": null
+        }
+      ],
+      "9TFCvIiOTia8tiudZ7i",
+      "j",
+      [
+        {
+          "id": 2094,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      "RHqb",
+      [
+        {
+          "id": 1045,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 503,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 598,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 597,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 466,
+          "sourceFeatureName": "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "excludedFeatureName": "guest",
+          "type": "excludes"
+        },
+        {
+          "id": 534,
+          "sourceFeatureName": "21",
+          "excludedFeatureName": "AI2269xY82rr",
+          "type": "excludes"
+        }
+      ],
+      "eMl3",
+      [
+        {
+          "id": 253,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "requires",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 549,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 391,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "2rSF",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1228,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1231,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1908,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "GNBl",
+      "PxKK0kHefQYvUU3aL7IycFFUGlZdiqhf6kCgBfXpRP7bb",
+      [
+        {
+          "id": 796,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 797,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 801,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 800,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 795,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 789,
+          "sourceFeatureName": "108",
+          "requiredFeatureName": "234",
+          "type": "requires"
+        }
+      ],
+      "7lC8ULn",
+      [
+        {
+          "id": 185,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "T",
+          "type": "requires"
+        },
+        {
+          "id": 180,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 183,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1059,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 1062,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 850,
+          "sourceFeatureName": "T",
+          "excludedFeatureName": "117",
+          "type": "excludes"
+        },
+        {
+          "id": 842,
+          "sourceFeatureName": "{\"id\":42,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "requiredFeatureName": "requires",
+          "type": "requires"
+        }
+      ],
+      "pvth",
+      [
+        {
+          "id": 305,
+          "sourceFeatureName": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 306,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "a3aCGX",
+      [
+        {
+          "id": 135,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 250,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 249,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "XFnwVjiXwVmIhv",
+      [
+        {
+          "id": 2345,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "IhZhGj7d",
+      "e",
+      [
+        {
+          "id": 564,
+          "sourceFeatureName": "uRrlyrDa5iAjqqYl6BipaLXYbG3to0qkMovM3efii",
+          "excludedFeatureName": "{\"id\":340,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      "dbhwa",
+      "YNlv6S",
+      [
+        {
+          "id": 2274,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2276,
+          "sourceFeatureName": "nPFSrcd0",
+          "excludedFeatureName": "UZOffugXO",
+          "type": "excludes"
+        },
+        {
+          "id": 2280,
+          "sourceFeatureName": "s",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2277,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      "CIjMc",
+      "9j",
+      [
+        {
+          "id": 963,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1071,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1072,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 57,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 56,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 172,
+          "sourceFeatureName": "Ergonomic-Chair",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 173,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 174,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "{\"id\":129,\"sourceFeatureName\":null,\"excludedFeatureName\":\"{configurationName}\",\"type\":\"excludes\"}",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 316,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 833,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 804,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "{\"id\":721,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 942,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "Smart-Speaker",
+          "type": "excludes"
+        },
+        {
+          "id": 753,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 845,
+          "sourceFeatureName": "{\"id\":251,\"sourceFeatureName\":\"Printer\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 885,
+          "sourceFeatureName": "54",
+          "excludedFeatureName": "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 858,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 961,
+          "sourceFeatureName": "38",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 929,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "cuR",
+      "h1zQ6YKiizwQX",
+      [
+        {
+          "id": 1154,
+          "sourceFeatureName": "Printer",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 480,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 477,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 483,
+          "sourceFeatureName": "Flash",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 481,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 482,
+          "sourceFeatureName": "Printer",
+          "requiredFeatureName": "Scanner",
+          "type": "requires"
+        }
+      ],
+      "AhCz1ebwkXCW3yHm5hxD1JiPKXVgvAe8z2qHEXiLl1Y6s",
+      "PNTfbVTQMTb",
+      [
+        {
+          "id": 1034,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "ySUQbW",
+      [
+        {
+          "id": 349,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 350,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "Printer",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 2001,
+          "sourceFeatureName": "Ja",
+          "excludedFeatureName": "xfZkVwpDo8WksUo",
+          "type": "excludes"
+        }
+      ],
+      "eRLVK1vA",
+      [
+        {
+          "id": 1059,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 470,
+          "sourceFeatureName": "Television",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1321,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "81",
+          "type": "requires"
+        },
+        {
+          "id": 1327,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "dPHdRakWqLXWq1X",
+      "r6x",
+      [
+        {
+          "id": 2710,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1708,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":424,\"name\":\"{featureName}\",\"description\":null}",
+          "type": "excludes"
+        },
+        {
+          "id": 2549,
+          "sourceFeatureName": "kS8wQnH",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1629,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":340,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2484,
+          "sourceFeatureName": "yZ7npcLe",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 2580,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 2443,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2098,
+          "sourceFeatureName": "{\"id\":35,\"name\":\"Ergonomic-Chair\",\"description\":\"default\"}",
+          "excludedFeatureName": "{\"id\":359,\"name\":\"y4rYVF\",\"description\":\"default\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2502,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":172,\"sourceFeatureName\":\"Ergonomic-Chair\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2367,
+          "sourceFeatureName": "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+          "excludedFeatureName": "{\"id\":796,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2542,
+          "sourceFeatureName": "{\"id\":451,\"name\":\"1227\",\"description\":null}",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 2056,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2460,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":564,\"sourceFeatureName\":\"uRrlyrDa5iAjqqYl6BipaLXYbG3to0qkMovM3efii\",\"excludedFeatureName\":\"{\\\"id\\\":340,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2001,
+          "sourceFeatureName": "Ja",
+          "excludedFeatureName": "xfZkVwpDo8WksUo",
+          "type": "excludes"
+        },
+        {
+          "id": 2243,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":678,\"name\":\"Smart-Speaker\",\"description\":\"QHezq\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2351,
+          "sourceFeatureName": "{\"id\":511,\"name\":\"default\",\"description\":null}",
+          "excludedFeatureName": "{\"id\":1228,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 119,
+          "sourceFeatureName": "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 120,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 115,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 118,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "gle8dEvl4z57hHFs2RSg7DzX7xOwJ6sig6vfwTAa",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1359,
+          "sourceFeatureName": "notification",
+          "excludedFeatureName": "email",
+          "type": "excludes"
+        },
+        {
+          "id": 1360,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1347,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1351,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1358,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1363,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 1357,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 581,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 583,
+          "sourceFeatureName": "U3Qk7yWn80sbLfb",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 580,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 576,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "70",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1128,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 929,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 961,
+          "sourceFeatureName": "38",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 354,
+          "sourceFeatureName": "149",
+          "requiredFeatureName": "234",
+          "type": "requires"
+        },
+        {
+          "id": 353,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 698,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "guest",
+          "type": "excludes"
+        },
+        {
+          "id": 520,
+          "sourceFeatureName": "requires",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 605,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 437,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "A",
+          "type": "requires"
+        },
+        {
+          "id": 770,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 933,
+          "sourceFeatureName": "21",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1860,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "{\"id\":147,\"sourceFeatureName\":\"profile\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 1945,
+          "sourceFeatureName": "c2gS",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1224,
+          "sourceFeatureName": "921",
+          "requiredFeatureName": "{\"id\":280,\"name\":\"{featureName}\",\"description\":null}",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 438,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "21",
+          "type": "requires"
+        },
+        {
+          "id": 440,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 365,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "c",
+      "yMDFOv",
+      "qxyCvDI9",
+      "OffClaLjzl",
+      "XMQ1fLY",
+      [
+        {
+          "id": 638,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 636,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 635,
+          "sourceFeatureName": "Headphones",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 634,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 601,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 602,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 600,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 603,
+          "sourceFeatureName": "New feature description",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2268,
+          "sourceFeatureName": "xp017P",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2739,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2736,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2743,
+          "sourceFeatureName": "7r8DaiHSsCBRo",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2741,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2744,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "ElWu4i47nkva9",
+      [
+        {
+          "id": 443,
+          "sourceFeatureName": "T",
+          "excludedFeatureName": "Smart-Speaker",
+          "type": "excludes"
+        },
+        {
+          "id": 811,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 539,
+          "sourceFeatureName": "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+          "excludedFeatureName": "{configurationName}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 936,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "refund",
+      "j2iw",
+      [
+        {
+          "id": 2130,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "TPjrGddIP",
+          "type": "requires"
+        },
+        {
+          "id": 2131,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "2",
+          "type": "excludes"
+        }
+      ],
+      "qwWfbdzeM64zH1bQ8",
+      "D7UdNA6S",
+      [
+        {
+          "id": 2785,
+          "sourceFeatureName": "wcMJc",
+          "excludedFeatureName": "{\"id\":1485,\"sourceFeatureName\":\"459\",\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 624,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 595,
+          "sourceFeatureName": "AI2269xY82rr",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 478,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 479,
+          "sourceFeatureName": "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+          "excludedFeatureName": "Smart-Speaker",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2433,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1778,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "FhtE5mf0qGOcBW",
+          "type": "excludes"
+        },
+        {
+          "id": 1715,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "xfZkVwpDo8WksUo",
+          "type": "excludes"
+        },
+        {
+          "id": 2193,
+          "sourceFeatureName": "21",
+          "excludedFeatureName": "{\"id\":511,\"name\":\"default\",\"description\":null}",
+          "type": "excludes"
+        },
+        {
+          "id": 2218,
+          "sourceFeatureName": "{\"id\":257,\"name\":\"{featureName}\",\"description\":\"cyJvj\"}",
+          "excludedFeatureName": "{\"id\":93,\"sourceFeatureName\":null,\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 884,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "268",
+          "type": "excludes"
+        },
+        {
+          "id": 1678,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "LH",
+          "type": "excludes"
+        },
+        {
+          "id": 2455,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":2345,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      "cyIf",
+      [
+        {
+          "id": 1078,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 348,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1604,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1605,
+          "sourceFeatureName": "ZXAYBr",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 1608,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1607,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 1610,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 294,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 293,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 295,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "{\"id\":120,\"sourceFeatureName\":\"default\",\"excludedFeatureName\":\"default\",\"type\":\"excludes\"}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2905,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2906,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1629,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":340,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 1708,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":424,\"name\":\"{featureName}\",\"description\":null}",
+          "type": "excludes"
+        },
+        {
+          "id": 2549,
+          "sourceFeatureName": "kS8wQnH",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "eR6NPq9O9ehP",
+      [
+        {
+          "id": 1009,
+          "sourceFeatureName": "Smartwatch",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1008,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1918,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1663,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1664,
+          "sourceFeatureName": "da9",
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1234,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 1228,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1231,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1241,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1525,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "JbAir1M",
+      [
+        {
+          "id": 2144,
+          "sourceFeatureName": "D0BlBW8cZT",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        },
+        {
+          "id": 2155,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2159,
+          "sourceFeatureName": "dashboard",
+          "excludedFeatureName": "analytics",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1746,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 947,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "228",
+          "type": "excludes"
+        },
+        {
+          "id": 1942,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1272,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "2NqmEqtf",
+          "type": "requires"
+        },
+        {
+          "id": 1634,
+          "sourceFeatureName": "Osv8JyTxUDwFAIX",
+          "excludedFeatureName": "117",
+          "type": "excludes"
+        }
+      ],
+      "my86",
+      [
+        {
+          "id": 905,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1143,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1734,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "requires",
+          "type": "excludes"
+        },
+        {
+          "id": 1005,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 376,
+          "sourceFeatureName": "198",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "YlQaUbMN",
+      "YXbSBDm4",
+      [
+        {
+          "id": 1057,
+          "sourceFeatureName": "234",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 769,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      163,
+      [
+        {
+          "id": 986,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2755,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2756,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 194,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 197,
+          "sourceFeatureName": "Camera",
+          "requiredFeatureName": "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+          "type": "requires"
+        },
+        {
+          "id": 199,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 193,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 190,
+          "sourceFeatureName": "Printer",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1343,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1032,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1031,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1030,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "Msm32NyZ",
+      [
+        {
+          "id": 1196,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        },
+        {
+          "id": 1242,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1831,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 811,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 539,
+          "sourceFeatureName": "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+          "excludedFeatureName": "{configurationName}",
+          "type": "excludes"
+        },
+        {
+          "id": 1635,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 443,
+          "sourceFeatureName": "T",
+          "excludedFeatureName": "Smart-Speaker",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 151,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 152,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "35PagY",
+      [
+        {
+          "id": 1539,
+          "sourceFeatureName": "2NqmEqtf",
+          "excludedFeatureName": "I",
+          "type": "excludes"
+        },
+        {
+          "id": 950,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 1582,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1082,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        }
+      ],
+      "YK49l3LJ8LLDv",
+      "dNo6sL9YDqtJmefr9B2NcHkXI89C85A3owqTbtSZUnJJY",
+      [
+        {
+          "id": 501,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "nwe6zmrX9XtY",
+      [
+        {
+          "id": 1204,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      "v0M",
+      [
+        {
+          "id": 704,
+          "sourceFeatureName": "T",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 777,
+          "sourceFeatureName": "requires",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 742,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 482,
+          "sourceFeatureName": "Printer",
+          "requiredFeatureName": "Scanner",
+          "type": "requires"
+        },
+        {
+          "id": 481,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 477,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 480,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1265,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 1266,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1413,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 455,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 460,
+          "sourceFeatureName": "default",
+          "requiredFeatureName": "default",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 449,
+          "sourceFeatureName": "default",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 445,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 2766,
+          "sourceFeatureName": "OYg7",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2765,
+          "sourceFeatureName": "c45gSQ2E",
+          "excludedFeatureName": "default",
+          "type": "excludes"
+        },
+        {
+          "id": 2763,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2762,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      "nT",
+      366,
+      [
+        {
+          "id": 1178,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "WiFi6",
+          "type": "requires"
+        },
+        {
+          "id": 1174,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "c2gS",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 2873,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "refund",
+          "type": "excludes"
+        },
+        {
+          "id": 2803,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2899,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "settings",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 947,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "228",
+          "type": "excludes"
+        },
+        {
+          "id": 1634,
+          "sourceFeatureName": "Osv8JyTxUDwFAIX",
+          "excludedFeatureName": "117",
+          "type": "excludes"
+        },
+        {
+          "id": 1272,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "2NqmEqtf",
+          "type": "requires"
+        },
+        {
+          "id": 3089,
+          "sourceFeatureName": "Camera",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 2536,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 2716,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":470,\"sourceFeatureName\":\"Television\",\"requiredFeatureName\":null,\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2919,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":348,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 1746,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":140,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"default\",\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2911,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":624,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2413,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "{\"id\":185,\"sourceFeatureName\":\"default\",\"requiredFeatureName\":\"T\",\"type\":\"requires\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2769,
+          "sourceFeatureName": "{\"id\":280,\"name\":\"{featureName}\",\"description\":null}",
+          "excludedFeatureName": "{\"id\":119,\"sourceFeatureName\":\"{\\\"id\\\":32,\\\"sourceFeatureName\\\":null,\\\"excludedFeatureName\\\":null,\\\"type\\\":\\\"excludes\\\"}\",\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "excludes"
+        },
+        {
+          "id": 2344,
+          "sourceFeatureName": "13ZZBY",
+          "excludedFeatureName": "{\"id\":253,\"sourceFeatureName\":null,\"requiredFeatureName\":\"requires\",\"type\":\"requires\"}",
+          "type": "excludes"
+        }
+      ],
+      [
+        {
+          "id": 1929,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1628,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "wjl",
+          "type": "excludes"
+        },
+        {
+          "id": 2560,
+          "sourceFeatureName": "iDwfW",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 611,
+          "sourceFeatureName": "Ergonomic-Chair",
+          "requiredFeatureName": "{\"id\":32,\"sourceFeatureName\":null,\"excludedFeatureName\":null,\"type\":\"excludes\"}",
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 1649,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1020,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "excludes",
+          "type": "requires"
+        },
+        {
+          "id": 1979,
+          "sourceFeatureName": "t9hU3Y",
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 616,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 1773,
+          "sourceFeatureName": null,
+          "excludedFeatureName": "736",
+          "type": "excludes"
+        },
+        {
+          "id": 2375,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 2864,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        }
+      ],
+      [
+        {
+          "id": 922,
+          "sourceFeatureName": "RvCAqBnl",
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ],
+      "wM1P73",
+      [
+        {
+          "id": 357,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        },
+        {
+          "id": 361,
+          "sourceFeatureName": null,
+          "requiredFeatureName": null,
+          "type": "requires"
+        },
+        {
+          "id": 363,
+          "sourceFeatureName": null,
+          "requiredFeatureName": "Flash",
+          "type": "requires"
+        },
+        {
+          "id": 360,
+          "sourceFeatureName": null,
+          "excludedFeatureName": null,
+          "type": "excludes"
+        }
+      ]
+    ]
+  }
+}
