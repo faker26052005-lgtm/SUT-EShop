@@ -30,10 +30,12 @@
    - [2.4. Consumer-Driven Contract Testing (CDCT) với Pact](#24-consumer-driven-contract-testing-cdct-với-pact)
    - [2.5. Phân biệt Schema Testing vs Contract Testing](#25-phân-biệt-schema-testing-vs-contract-testing)
    - [2.6. 5 Dạng phá vỡ hợp đồng (Breaking Changes) phổ biến](#26-5-dạng-phá-vỡ-hợp-đồng-breaking-changes-phổ-biến)
-3. [Phần II — Khảo Sát & So Sánh Các Công Cụ Chủ Đạo](#3-phần-ii--khảo-sát--so-sánh-các-công-cụ-chủ-đạo)
-   - [3.1. Tổng quan các công cụ khảo sát](#31-tổng-quan-các-công-cụ-khảo-sát)
-   - [3.2. Ma trận so sánh toàn diện 8 tiêu chí kỹ thuật](#32-ma-trận-so-sánh-toàn-diện-8-tiêu-chí-kỹ-thuật)
-   - [3.3. Cây quyết định lựa chọn công cụ (Decision Tree)](#33-cây-quyết-định-lựa-chọn-công-cụ-decision-tree)
+3. [Phần II — Khảo Sát, Sàng Lọc & Lựa Chọn Công Cụ](#3-phần-ii--khảo-sát-sàng-lọc--lựa-chọn-công-cụ)
+   - [3.1. Bối cảnh hệ thống SUT EShop & Bộ tiêu chí đánh giá công cụ](#31-bối-cảnh-hệ-thống-sut-eshop--bộ-tiêu-chí-đánh-giá-công-cụ)
+   - [3.2. Khảo sát toàn cảnh các công cụ theo 2 nhóm](#32-khảo-sát-toàn-cảnh-các-công-cụ-theo-2-nhóm)
+   - [3.3. Sàng lọc ứng viên & Biện minh lý do lựa chọn cụ thể](#33-sàng-lọc-ứng-viên--biện-minh-lý-do-lựa-chọn-cụ-thể)
+   - [3.4. Khi nào Contract Testing bổ trợ vs thay thế API Testing truyền thống?](#34-khi-nào-contract-testing-bổ-trợ-vs-thay-thế-api-testing-truyền-thống)
+   - [3.5. Cây quyết định lựa chọn công cụ (Decision Tree)](#35-cây-quyết-định-lựa-chọn-công-cụ-decision-tree)
 4. [Phần III — Triển Khai Thực Hành Trên Hệ Thống SUT EShop](#4-phần-iii--triển-khai-thực-hành-trên-hệ-thống-sut-eshop)
    - [4.1. Giới thiệu hệ thống kiểm thử SUT EShop](#41-giới-thiệu-hệ-thống-kiểm-thử-sut-eshop)
    - [4.2. Công cụ 1 — Postman & Newman (Kịch bản P1, P2, P3)](#42-công-cụ-1--postman--newman-kịch-bản-p1-p2-p3)
@@ -203,40 +205,117 @@ Contract Testing là phương pháp kiểm thử xác minh thỏa thuận giao t
 
 ---
 
-## 3. Phần II — Khảo Sát & So Sánh Các Công Cụ Chủ Đạo
+## 3. Phần II — Khảo Sát, Sàng Lọc & Lựa Chọn Công Cụ
 
-### 3.1. Tổng quan các công cụ khảo sát
+> **Tư liệu nghiên cứu nền:** Phần khảo sát và biện minh lựa chọn công cụ được tổng hợp từ hồ sơ nghiên cứu tiền kỳ của nhóm tại [`tools-comparison-matrix.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/02-reports/research/tools-comparison-matrix.md), [`api-contract-testing-tools-research.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/02-reports/research/api-contract-testing-tools-research.md), [`tool-research-overview.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/02-reports/research/tool-research-overview.md) và [`theory-api-contract-testing.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/02-reports/research/theory-api-contract-testing.md), đối chiếu trực tiếp với đề bài [`T06_Topic_Specification.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/deliverables/00-requirements/T06_Topic_Specification.md).
 
-1. **Postman & Newman CLI:** Nền tảng kiểm thử API phổ biến nhất toàn cầu. Cung cấp môi trường đồ họa trực quan (GUI), hỗ trợ viết script kiểm thử bằng JavaScript (Chai.js BDD), quản lý biến đa tầng và chạy tự động không cần giao diện qua Newman CLI.
-2. **Karate Framework:** Công cụ kiểm thử tự động mã nguồn mở độc đáo dựa trên cú pháp Gherkin BDD. Điểm đột phá là không cần viết code Java phức tạp ("No-code / Low-code"), tích hợp sẵn native fuzzy matchers và xử lý JSON mạnh mẽ.
-3. **Pact JS:** Framework kiểm thử hợp đồng chuẩn công nghiệp hàng đầu cho hệ sinh thái JavaScript/Node.js, hỗ trợ triển khai hoàn hảo mô hình CDCT và cổng kiểm soát release CI/CD.
+### 3.1. Bối cảnh hệ thống SUT EShop & Bộ tiêu chí đánh giá công cụ
 
-### 3.2. Ma trận so sánh toàn diện 8 tiêu chí kỹ thuật
+#### 1.1. Đặc thù kiến trúc đa kênh (`1 Provider – 3 Consumers`) của EShop
+Khác với một ứng dụng đơn khối nội bộ, hệ thống thương mại điện tử **EShop** được tổ chức theo mô hình **một nhà cung cấp API phục vụ đồng thời nhiều khách hàng tiêu thụ có vòng đời phát hành khác nhau**:
+
+| Thành phần hệ thống | Công nghệ thực tế | Vai trò kiến trúc | Đặc thù vòng đời phát hành |
+|---|---|---|---|
+| **Backend API (`backend/`)** | Node.js + Express + SQLite | **Provider** duy nhất | Triển khai tập trung tại cổng `3000`, thay đổi nhanh theo từng sprint |
+| **Web Storefront (`frontend-web/`)** | React + Vite + Tailwind CSS | **Consumer 1** | Cập nhật tức thời qua máy chủ web/CDN khi phát hành bản mới |
+| **Admin Portal (`frontend-admin/`)** | React + Vite + Tailwind CSS | **Consumer 2** | Gọi các endpoint quản trị đặc quyền (`/api/admin/*`) |
+| **Mobile App (`frontend-mobile/`)** | React Native + Expo | **Consumer 3 (Nhạy cảm nhất)** | Chịu kiểm duyệt App Store/Google Play; người dùng giữ bản cũ ngoài thị trường nhiều tháng nên rất dễ crash khi xảy ra *API Drift* |
+
+Bên cạnh đó, ở thời điểm khởi đầu đồ án, tài liệu giao tiếp đi kèm SUT chỉ là tệp Markdown mô tả ngắn gọn ([`specs/api_specification.md`](file:///home/quocky05/academy/software-testing/seminar/SUT-EShop/specs/api_specification.md)) — nêu danh sách 30 endpoint và request cơ bản nhưng hầu như chưa đặc tả chi tiết cấu trúc JSON phản hồi hay toàn bộ mã lỗi thực tế.
+
+#### 1.2. Năm tiêu chí sàng lọc công cụ theo bối cảnh EShop & Yêu cầu T06
+Để lựa chọn công cụ đúng trọng tâm thay vì chọn theo cảm tính, nhóm thiết lập **5 tiêu chí đánh giá**:
+1. **Tương thích Tech Stack (`JS/Node.js`):** Ưu tiên công cụ hòa nhập tự nhiên với hệ sinh thái Node.js/React/React Native của EShop, hạn chế khóa chặt (*technology lock-in*) vào hệ sinh thái khác nếu không cần thiết.
+2. **Phủ trọn hai trường phái cốt lõi của đề tài T06:** Đề tài yêu cầu thực hành song song **API Functional/E2E Testing** (Postman, Karate hoặc REST Assured) và **Contract Testing** (Pact hoặc giải pháp tương đương), đồng thời trả lời câu hỏi khi nào hai hướng này bổ trợ hay thay thế nhau.
+3. **Chi phí hạ tầng & Đường cong học tập:** Dễ triển khai cục bộ trong phạm vi 4–6 tuần của môn học mà không phải dựng cụm dịch vụ quá nặng nề.
+4. **Năng lực tự động hóa CI/CD & Quản lý phiên bản (Git):** Chạy được ở chế độ không giao diện (*headless*), trả `exit code` rõ ràng cho GitHub Actions và xuất báo cáo làm minh chứng.
+5. **Khả năng kết hợp với AI-Augmented Testing:** Thuận lợi tiếp nhận đầu vào từ tệp `OpenAPI 3.0` do AI chuyển đổi và hỗ trợ sinh khung kịch bản cho giai đoạn *Human-in-the-Loop* (Phần IV).
+
+---
+
+### 3.2. Khảo sát toàn cảnh các công cụ theo 2 nhóm
+
+Trước khi chốt bộ công cụ triển khai thực hành, nhóm tiến hành khảo sát diện rộng các công cụ chủ đạo trên thị trường theo **2 nhóm bài toán** riêng biệt:
+
+#### 2.1. Nhóm công cụ Kiểm thử API Chức năng, Lược đồ & Tự động hóa E2E
+
+| Công cụ | Mô hình & Ngôn ngữ | Đặc điểm kỹ thuật chính | Vị thế trong khảo sát T06 |
+|---|---|---|---|
+| **Postman & Newman CLI** | GUI kết hợp JS Sandbox (`pm.*`, Chai.js BDD, `ajv` JSON Schema); Newman chạy trên Node.js | Thăm dò trực quan cực nhanh, lưu *Saved Examples*, hỗ trợ Chained Token, Data-driven CSV và `pm.sendRequest`. | Đề xuất chính trong T06 cho bước khảo sát & collection nền tảng. |
+| **Karate Framework** | Gherkin BDD DSL (`.feature`) chạy trên JVM (Maven/Gradle + JUnit 5) | Kiến trúc 2 tầng **loại bỏ 100% Java Glue Code & POJO**; tích hợp sẵn HTTP Client, `match each`, Fuzzy Matchers (`#number`), `callonce` và HTML report kèm HTTP Wire Logs. | Một trong hai lựa chọn chuyển đổi kịch bản trọng yếu của T06. |
+| **REST Assured** | Java Fluent API DSL tích hợp JUnit/TestNG (nhánh `5.5.x` / `6.0.x` Java 17+) | Mạnh về kiểm soát OOP, tái sử dụng class `BaseTest` và debug sâu trong IDE Java; đòi hỏi viết mã Java, POJO/Jackson và nạp file JSON Schema ngoài. | Đối thủ trực tiếp với Karate trong cặp lựa chọn *"REST Assured hoặc Karate"* của T06. |
+| **Nhóm bổ trợ (`Schemathesis`, `Portman`, `Bruno`)** | CLI / Property-based Fuzzing (Python), OpenAPI-to-Postman (`npm`), Git-native API Client | *Schemathesis* tự sinh test ngẫu nhiên từ OpenAPI để tìm lỗi `500` và lệch schema; *Portman* tự bơm test schema vào Postman collection; *Bruno* lưu collection thành tệp `.bru` thân thiện Git. | Công cụ bổ trợ / hướng mở rộng (riêng Schemathesis được nhóm tách thành nhánh nghiên cứu chuyên sâu riêng). |
+
+#### 2.2. Nhóm công cụ Kiểm thử Hợp đồng (Contract Testing)
+
+| Công cụ | Trường phái hợp đồng | Nguồn chân lý (Source of Truth) | Hạ tầng & Hỗ trợ đa nền tảng | Rào cản chính với EShop |
+|---|---|---|---|---|
+| **Pact (`pact-js`) + Pact Broker / PactFlow** | **CDCT** (Consumer-Driven) & hỗ trợ **BDCT** | Tệp Pact JSON sinh trực tiếp từ code test phía Consumer (`EShopMobile`) | Đa ngôn ngữ (JS/TS, Swift, Kotlin, Java, Go, Python); chạy local bằng `Verifier` hoặc mở rộng qua Pact Broker (`can-i-deploy`). | Cần nắm vững tư duy Consumer-Driven và viết `stateHandlers` phía Backend. |
+| **Spring Cloud Contract** | Thiên về **Provider-Driven** (Producer-led) | Groovy DSL hoặc YAML đặt tại repo Provider | **Khóa chặt hệ sinh thái JVM / Spring Boot**; phát sinh JUnit test và WireMock JAR stubs. | Không tương thích backend Node.js và client React Native của EShop. |
+| **Specmatic** | **Contract-Driven (Spec-First)** | Tệp đặc tả chuẩn **OpenAPI 3.0**, AsyncAPI hoặc GraphQL | Độc lập ngôn ngữ (chạy qua CLI/Docker); kiểm tra tương thích ngược giữa 2 phiên bản spec. | Phụ thuộc tuyệt đối vào tệp OpenAPI YAML đầy đủ từ đầu; ít thể hiện rõ tư duy *Consumer-Driven* riêng từng client. |
+| **Microcks** | **Mock-First & Specification Conformance** | OpenAPI, AsyncAPI, GraphQL, Protobuf, Postman Collections | Nền tảng CNCF hỗ trợ cả REST và Event-driven (Kafka), có Web Dashboard trực quan. | Yêu cầu dựng Docker Compose nặng (Microcks + MongoDB + Keycloak); thiên về API Mocking tổng quát hơn CDCT per-consumer. |
+| **Postman + JSON Schema** | **Schema Conformance Testing** | JSON Schema Draft-07 viết tay (hoặc qua Portman) trong `Tests` script | Cực nhẹ (Postman Desktop + Newman CLI), chạy thuần Node.js. | **Không phải CDCT thực thụ:** thiếu khái niệm hợp đồng theo từng Consumer, không có Broker và dễ mất đồng bộ khi không bảo trì schema tay. |
+
+---
+
+### 3.3. Sàng lọc ứng viên & Biện minh lý do lựa chọn cụ thể
+
+#### 3.1. Bảng sàng lọc ứng viên: Quyết định Chọn / Loại trên bối cảnh EShop
+Áp dụng 5 tiêu chí ở Mục `3.1.2` lên toàn bộ danh sách công cụ khảo sát, nhóm đưa ra quyết định sàng lọc tường minh như sau:
+
+| Công cụ | Nhóm bài toán | Quyết định | Lý do cụ thể (Chọn / Loại / Tham chiếu) |
+|---|---|:---:|---|
+| **Postman & Newman** | Functional, Schema & Security API | **✅ Chọn (Công cụ 1)** | Ngưỡng tiếp cận bằng `0`; giải quyết nhanh việc khảo sát 30+1 endpoint chưa rõ schema thật của `api_specification.md`, lưu *Saved Examples*, chạy `00 RUN ALL` và tích hợp CI thuần Node.js (`postman-ci.yml`). |
+| **Karate Framework** | Automated E2E & Regression API | **✅ Chọn (Công cụ 2)** | Vượt qua REST Assured nhờ loại bỏ 100% mã Java boilerplate/POJO, diễn đạt luồng stateful 7 bước và kiểm tra mảng (`match each` + `#number`) cực gọn bằng Gherkin DSL, sẵn báo cáo HTTP Wire Logs. |
+| **REST Assured** | Automated API (Java DSL) | **❌ Loại khỏi bộ chính** | Cân nhắc cùng cặp với Karate; bị loại vì dự án EShop không sử dụng Java trong tầng ứng dụng (Backend là Node.js, Frontend là React), việc ép đội ngũ viết POJO & Step Definitions bằng Java làm tăng chi phí bảo trì không cần thiết. |
+| **Pact JS (`pact-js`)** | Consumer-Driven Contract Testing | **✅ Chọn (Công cụ 3)** | Khớp 100% stack JavaScript/Node.js của cả `EShopBackend` và `EShopMobile` (React Native); giải quyết đúng điểm đau Mobile kẹt phiên bản cũ và chứng minh trọn vẹn luồng 3 pha chặn Breaking Change. |
+| **Spring Cloud Contract** | Contract Testing (JVM) | **❌ Loại** | **Technology lock-in vào Spring Boot/JVM**; không có thành phần Java nào trong SUT EShop và việc tích hợp WireMock JAR stubs cho React Native Mobile gây phức tạp dư thừa. |
+| **Specmatic** | Contract-Driven (OpenAPI-first) | **❌ Loại khỏi vai chính** | Đòi hỏi tệp OpenAPI YAML chuẩn chỉnh ngay từ đầu (trong khi EShop khởi đầu từ Markdown thiếu response schema) và không minh họa trực quan cơ chế từng Consumer tự ký hợp đồng (`providerStates`) như Pact. |
+| **Microcks** | API Mocking & Conformance | **❌ Loại** | Hạ tầng Docker Compose (MongoDB + Keycloak) quá nặng so với quy mô đồ án 4–6 tuần; thiên về giả lập tập trung hơn là cô lập hợp đồng theo từng Consumer (`Mobile` vs `Web`). |
+| **Schemathesis / Portman / Bruno** | Bổ trợ OpenAPI & Git-native | **🔄 Tham chiếu mở rộng** | Đóng vai trò bổ trợ/nghiên cứu chuyên biệt (không đưa vào 3 công cụ triển khai chính ở Phần III để giữ độ sâu đồng đều; riêng phần AI sinh test từ OpenAPI được trình bày ở Phần IV). |
+
+#### 3.2. Lý giải chi tiết kiến trúc phối hợp của bộ 3 công cụ được chọn
+Nhóm không chọn 3 công cụ một cách rời rạc mà ghép thành **3 lớp bảo vệ nối tiếp nhau** cho hệ thống EShop:
+1. **Công cụ 1 — Postman & Newman (Lớp Khảo sát & Quét lỗi diện rộng — P1, P2, P3):** Khởi đầu từ `api_specification.md`, gửi request thật tới toàn bộ 30 endpoint + 1 endpoint Mobile phát hiện ngoài spec (`POST /api/coupon-usage`), ghi nhận mẫu response làm cơ sở cho OpenAPI/Pact, đồng thời viết bộ test tổng hợp theo SRS để quét sâu lỗi nghiệp vụ và bảo mật.
+2. **Công cụ 2 — Karate Framework (Lớp Tự động hóa E2E & Kiểm thử Đặc tả trên Git — K1, K2, K3):** Chuyển hóa các kịch bản trọng tâm (danh mục sản phẩm, truy vấn theo phân vùng ID, chuỗi mua hàng xác thực 7 bước và bảo mật `401`) sang mã kịch bản `.feature` sạch sẽ, dễ review Pull Request, có sẵn HTTP Wire Logs cho CI/CD (`karate-ci.yml`).
+3. **Công cụ 3 — Pact JS (Lớp Chốt chặn Hợp đồng Consumer–Provider — C1, C2, C3):** Đứng tại ranh giới giữa `EShopMobile` và `EShopBackend`, tách hẳn việc kiểm chứng tương thích khỏi E2E để chặn ngay Breaking Change (`price` $\rightarrow$ `unit_price`, hoặc đổi kiểu chuỗi) trước khi phát hành, không phụ thuộc môi trường toàn hệ thống. *(Về hạ tầng lưu trữ hợp đồng, nhóm triển khai Local Verification bằng `Verifier` và bộ điều phối `pact-c3-runner.js` để đảm bảo tính tự chủ 100% khi chạy local/CI, đồng thời thiết kế sẵn lộ trình kết nối PactFlow/Pact Broker với `can-i-deploy` ở quy mô doanh nghiệp).*
+
+#### 3.3. Ma trận so sánh kỹ thuật 8 tiêu chí cho bộ 3 công cụ được chọn
 
 | # | Tiêu chí đánh giá | Postman & Newman | Karate Framework | Pact JS (CDCT) |
 |:---:|---|---|---|---|
-| **1** | **Mục tiêu cốt lõi** | Kiểm thử chức năng, thăm dò, tài liệu hóa | Tự động hóa E2E API & Luồng nghiệp vụ | Kiểm thử hợp đồng giao tiếp giữa các bên |
-| **2** | **Cú pháp / Format** | JavaScript (GUI + Script Sandbox) | Gherkin BDD DSL (Cucumber-like) | JavaScript / TypeScript (Code-first) |
-| **3** | **Cơ chế Assertions** | Chai.js BDD (`pm.test()`, `pm.expect()`) | Native Fuzzy Matchers (`#number`, `#string`) | Contract Value & Type Matchers |
-| **4** | **Data-Driven Testing** | File CSV/JSON qua Collection Runner | Bảng `Examples` trực tiếp trong Feature | Khởi tạo qua Provider States |
-| **5** | **Khả năng bắt API Drift** | Kém (chỉ kiểm tra tại thời điểm SUT online) | Kém (phụ thuộc SUT thật đang chạy) | **Tuyệt vời** (Bắt lỗi từ file hợp đồng độc lập) |
-| **6** | **Tích hợp CI/CD** | Newman CLI + Báo cáo HTML Extra (đã tích hợp workflow GitHub Actions tại `.github/workflows/postman-ci.yml`) | GitHub Actions workflow (`karate-ci.yml`) tự động hóa: Quản lý vòng đời Backend SUT (Healthcheck polling), Maven Surefire Runner, xuất HTML Artifacts & Job Summary | Exit Code Deployment Gate (`verify.js`, `pact-c3-runner.js`); mở rộng chuẩn công nghiệp qua Pact CLI + Pact Broker (`can-i-deploy`) |
-| **7** | **Độ phức tạp cài đặt** | Cực thấp (giao diện kéo thả + npm) | Trung bình (cần Java 17 + Maven) | Trung bình đến cao (cần tư duy Consumer/Provider) |
-| **8** | **Tài nguyên tiêu tốn** | Thấp khi chạy Newman, nặng khi mở GUI | Rất nhẹ, chạy headless tối ưu | Rất nhẹ, mock server cục bộ |
+| **1** | **Mục tiêu cốt lõi** | Khảo sát API, kiểm thử chức năng, schema & bảo mật diện rộng | Tự động hóa hồi quy, kiểm chứng đặc tả & luồng E2E stateful | Kiểm thử hợp đồng giao tiếp độc lập giữa Consumer & Provider |
+| **2** | **Cú pháp / Format** | JavaScript (GUI + Script Sandbox) | Gherkin BDD DSL (Cucumber-like, `.feature`) | JavaScript / TypeScript (Code-first + Mocha/Chai) |
+| **3** | **Cơ chế Assertions** | Chai.js BDD (`pm.test()`, `pm.expect()`) + JSON Schema | Native Fuzzy Matchers (`match each`, `#number`, `#string`) | Pact Matchers (`integer()`, `string()`, `like()`) |
+| **4** | **Data-Driven / State** | File CSV/JSON qua Runner & Newman (`-d`) | Bảng `Examples` trực tiếp hoặc `read('*.csv')` | Khởi tạo tiền điều kiện qua `providerStates` & `stateHandlers` |
+| **5** | **Khả năng bắt API Drift** | Kém (chỉ phát hiện khi SUT online & bảo trì schema tay) | Trung bình–Khá nếu viết schema chặt, nhưng vẫn cần SUT thật | **Tuyệt vời** (Bắt lỗi trực tiếp từ hợp đồng do Consumer ký) |
+| **6** | **Tích hợp CI/CD** | Newman CLI + `htmlextra` trên `.github/workflows/postman-ci.yml` | Maven Surefire + Healthcheck Polling trên `karate-ci.yml` | Exit Code Deployment Gate (`verify.js`, `pact-c3-runner.js`); mở rộng Pact Broker (`can-i-deploy`) |
+| **7** | **Độ phức tạp cài đặt** | Cực thấp (Postman Desktop / npm `newman`) | Trung bình (cần cài thêm JDK 17 + Maven trên dự án JS) | Trung bình đến cao (cần tư duy CDCT & đồng bộ `stateHandlers`) |
+| **8** | **Tài nguyên tiêu tốn** | Thấp khi chạy Newman, nặng khi mở GUI | Rất nhẹ khi chạy headless, có overhead khởi động JVM (~2–3s) | Cực nhẹ (Mock Server cục bộ & lõi Rust FFI) |
 
-### 3.3. Cây quyết định lựa chọn công cụ (Decision Tree)
+---
 
-```mermaid
-flowchart TD
-    Start["Bắt đầu lựa chọn công cụ kiểm thử"] --> Q1{"Mục tiêu kiểm thử là gì?"}
-    
-    Q1 -- "Thăm dò API, làm tài liệu, test thủ công" --> Postman["POSTMAN & NEWMAN\n(Nhanh, trực quan, dễ chia sẻ)"]
-    Q1 -- "Tự động hóa luồng E2E tích hợp phức tạp" --> Karate["KARATE FRAMEWORK\n(Gherkin DSL, không cần code Java)"]
-    Q1 -- "Đảm bảo tương thích Microservices nhiều team" --> Q2{"Có nhiều Consumer phát triển độc lập?"}
-    
-    Q2 -- "Có (Web, Mobile, External API)" --> Pact["PACT JS (CDCT)\n(Bắt API Drift, chặn Breaking Change)"]
-    Q2 -- "Không (Monolith nội bộ)" --> Karate
-```
+### 3.4. Khi nào Contract Testing bổ trợ vs thay thế API Testing truyền thống?
+
+Đây là câu hỏi trọng tâm của đề tài T06. Từ lý thuyết nền tảng ([Phần I](#25-phân-biệt-schema-testing-vs-contract-testing)) và kết quả đối chiếu các công cụ, nhóm rút ra ranh giới rõ ràng: **Contract Testing (Pact JS) bổ trợ chiến lược cho API Testing truyền thống (Postman, Karate), KHÔNG thay thế hoàn toàn.**
+
+| Khía cạnh kiểm chứng | Postman & Karate (API Functional & E2E) | Pact JS (CDCT) | Vai trò kết hợp |
+|---|---|---|---|
+| **Công thức & Luật nghiệp vụ** (VD: tính giảm giá `B4`, giỏ hàng `B19–B20`) | **Bắt buộc phải có** (kiểm tra logic xử lý bên trong Backend trên dữ liệu thật) | Không kiểm tra (chỉ kiểm tra cấu trúc & kiểu dữ liệu trả về) | API Functional Test giữ vai trò kiểm chứng đúng nghiệp vụ SRS |
+| **An toàn & Phân quyền** (VD: SQLi `B17`, leo quyền RBAC `B5`, JWT `O3`) | **Bắt buộc phải có** (gửi payload độc hại & token sai quyền tới SUT thật) | Không bao phủ kiểm thử tấn công hay phân quyền diện rộng | Postman/Karate đảm nhận toàn bộ Security Negative Testing |
+| **Luồng nhiều bước có trạng thái** (VD: K3 Register $\rightarrow$ Checkout $\rightarrow$ Orders) | **Sở trường của Karate** (truyền token động & đối chiếu DB qua 7 bước) | Mỗi interaction độc lập; giả lập tiền điều kiện bằng `providerStates` | Karate kiểm chứng tính thông suốt của luồng nghiệp vụ E2E |
+| **Tương thích nhiều phiên bản Consumer & Chống Breaking Change** | Dễ *PASS giả* khi chỉ check HTTP `200` hoặc quên cập nhật schema tay | **Bắt buộc phải có** (chỉ rõ chính xác Consumer nào gãy, trường nào thiếu) | Pact JS thay thế phần E2E kiểm tra tương thích nặng nề ở tầng tích hợp |
+| **Khả năng xóa bỏ trường cũ an toàn** (*Safe Dead Code Removal*) | Không trả lời được trường nào đang bị client cũ phụ thuộc | **Giải quyết triệt để** thông qua tập hợp đồng của các Consumer | Pact cho phép Backend dọn mã thừa với độ tin cậy cao |
+
+**Kết luận nguyên tắc phối hợp:**
+- Dùng **Schema/Functional Testing (Postman, Karate)** ngay từ đầu để khám phá API, kiểm chứng toàn bộ quy tắc nghiệp vụ, bảo mật và luồng dữ liệu E2E trên SUT thật.
+- Dùng **CDCT (Pact JS)** tại ranh giới giao tiếp khi hệ thống có nhiều Consumer độc lập (đặc biệt là Mobile App khó ép cập nhật) để thay thế các bài test E2E chậm chạp chỉ nhằm kiểm tra tương thích payload, tạo **Deployment Gate** nhanh và ổn định trước khi phát hành.
+
+---
+
+### 3.5. Cây quyết định lựa chọn công cụ (Decision Tree)
+
+![Cây quyết định lựa chọn công cụ Kiểm thử API & Contract](images/01-tool-decision-tree.svg)
 
 ---
 
@@ -437,38 +516,7 @@ Khi chạy qua `newman run` kèm `--reporters cli,htmlextra`:
 - **`htmlextra` reporter:** Tạo một trang web tĩnh độc lập (`dashboard-report.html` / `main-collection.html` / `all-tests-suite.html`) gồm tổng quan pass/fail, bộ lọc Request/Failed Tests, toàn bộ Request/Response Headers, Request/Response Body và Console Logs để đính kèm làm bằng chứng kiểm thử.
 
 ##### 3.5. Sơ đồ luồng hoạt động minh họa
-```mermaid
-flowchart TD
-    subgraph Trigger [" 1. Kích hoạt thực thi (GUI hoặc CLI / CI) "]
-        A1["Postman Desktop\n(Collection Runner / Bấm Send 00 RUN ALL)"] --> B["Postman Runtime Engine"]
-        A2["Newman CLI\n(newman run ... -r cli,htmlextra)"] --> B
-    end
-
-    subgraph Runtime [" 2. Thực thi Script & Điều phối Request "]
-        B --> C["Nạp Collection Variables (baseUrl)\n& CSV Data (nếu chạy Data-Driven -d)"]
-        C --> D{"Chọn mô hình Collection"}
-        D -- "Collection v3.1 (68 requests)" --> E1["Chạy tuần tự từng Request:\nPre-request -> Auth Inherit -> HTTP"]
-        D -- "Bộ all_tests (00 RUN ALL)" --> E2["Chạy 1 request GET /api/categories\n-> Script gọi 201 pm.sendRequest()"]
-    end
-
-    subgraph SUT [" 3. Hệ thống SUT EShop "]
-        E1 -- "HTTP Request (:3000)" --> F["Node.js / Express Server\n(backend/server.js)"]
-        E2 -- "HTTP Request (:3000)" --> F
-        F <--> G[("SQLite DB & RAM userCarts\n(Reset mỗi lần restart server)")]
-        F -- "HTTP Response (Status, JSON/HTML)" --> H["Nhận phản hồi trong Tests Script"]
-    end
-
-    subgraph Assert_Report [" 4. Kiểm chứng 4 Tầng & Xuất Báo Cáo "]
-        H --> I{"Chai.js & JSON Schema\n(Status, Schema, Business, Security)"}
-        I -- "Khớp kỳ vọng SRS" --> J["✅ Assertion PASSED\n(Lưu userToken/orderId vào biến chuỗi)"]
-        I -- "Lệch đặc tả SRS (42 Bug SUT)" --> K["❌ Assertion FAILED\n(Ghi nhận Expected vs Actual)"]
-        J --> L["Xuất kết quả: CLI Summary +\nNewman HTML Extra Dashboard"]
-        K --> L
-    end
-
-    style J fill:#ddffdd,stroke:#00aa00,stroke-width:2px
-    style K fill:#ffdddd,stroke:#ff0000,stroke-width:2px
-```
+![Sơ đồ luồng hoạt động Postman & Newman trên SUT EShop](images/02-postman-execution-flow.svg)
 
 ---
 
@@ -674,20 +722,7 @@ Phát hiện quan trọng nhất của đợt thực nghiệm là **toàn bộ 3
 
 ##### 8.2. Cây quyết định lựa chọn Postman & Newman trong chiến lược kiểm thử API (Decision Tree)
 
-```mermaid
-flowchart TD
-    Start(["Nhu cầu Kiểm thử API trên Dự án"]) --> Q1{"1. Mục tiêu chính là chặn Breaking Change\ngiữa Consumer & Provider độc lập (CDCT)?"}
-    Q1 -- "Có" --> Pact["Chọn PACT JS\n(Hợp đồng Consumer-Provider)"]
-    Q1 -- "Không" --> Q2{"2. Cần bắn tải lớn (Thousands VUs)\nhay kiểm thử Chức năng / Bảo mật?"}
-    Q2 -- "Chịu tải lớn (Performance)" --> JMeter["Chọn JMETER / k6"]
-    Q2 -- "Chức năng / Schema / Bảo mật" --> Q3{"3. Ưu tiên Thăm dò trực quan, Saved Examples,\nData-Driven CSV & Pipeline thuần Node.js\nhay Gherkin DSL review Git & Parallel?"}
-    Q3 -- "Ưu tiên Thăm dò GUI, Examples,\nCSV & CI thuần Node.js" --> Postman["✅ CHỌN POSTMAN & NEWMAN\n(Khảo sát nhanh + Chained Token + HTML Extra CI)"]
-    Q3 -- "Ưu tiên Code DSL gọn trên Git,\nFuzzy Matchers & Chạy song song" --> Karate["Chọn KARATE FRAMEWORK\n(E2E Regression & BDD DSL)"]
-
-    style Postman fill:#fef3c7,stroke:#d97706,stroke-width:3px
-    style Karate fill:#ddffdd,stroke:#00aa00,stroke-width:2px
-    style Pact fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
-```
+![Cây quyết định lựa chọn Postman & Newman](images/03-postman-decision-tree.svg)
 
 ---
 
@@ -974,38 +1009,7 @@ Việc hiểu rõ **phạm vi biến (Variable Scope)** là chìa khóa để th
 ##### 3.5. Sơ đồ luồng hoạt động minh họa
 Sơ đồ dưới đây minh họa toàn bộ kiến trúc và luồng thực thi một ca kiểm thử của Karate Framework khi tương tác với hệ thống SUT EShop:
 
-```mermaid
-flowchart TD
-    subgraph Build_Trigger [" 1. Khởi tạo & Cấu hình (Maven / JUnit 5) "]
-        A["Lệnh CLI: mvn clean test\n(hoặc GitHub Actions CI)"] --> B["JUnit 5 Runner: EshopTest.java\n(@Karate.Test relativeTo)"]
-        B --> C["Nạp karate-config.js\n(env='dev', baseUrl='http://localhost:3000', timeout=5000ms)"]
-    end
-
-    subgraph Karate_Engine [" 2. Karate Execution Engine (JVM) "]
-        C --> D["Gherkin Parser đọc *.feature\n(products.feature, auth-cart-checkout.feature)"]
-        D --> E["Khởi tạo Scenario Context cô lập\n& Thực thi khối Background (* url baseUrl)"]
-        E --> F["Dựng HTTP Request\n(path, param, header Authorization, JSON request body)"]
-        F --> G["Native Apache HttpClient"]
-    end
-
-    subgraph SUT_Backend [" 3. Hệ thống SUT EShop "]
-        G -- "HTTP Request (GET/POST :3000)" --> H["Node.js / Express Server\n(backend/server.js)"]
-        H <--> I[("SQLite Database\n(eshop.db)")]
-        H -- "HTTP Response (Status, Headers, JSON Body)" --> G
-    end
-
-    subgraph Assertion_Report [" 4. Kiểm chứng & Kết xuất Báo cáo "]
-        G --> J["Auto-Parse vào biến ngầm định:\nresponseStatus, responseHeaders, response (JSON)"]
-        J --> K{"Assertion & Schema Engine\n(status, match, match each, #number, #string)"}
-        K -- "Khớp 100% đặc tả" --> L["✅ Step PASSED\n(Lưu biến * def token để truyền sang Step sau)"]
-        K -- "Lệch kiểu / Sai Status (VD: K2 Bug 1 & 2)" --> M["❌ Step FAILED\n(Ghi nhận Expected vs Actual & HTTP Wire Log)"]
-        L --> N["Tổng hợp kết quả: target/karate-reports/\n(karate-summary.html, timeline, JUnit XML)"]
-        M --> N
-    end
-
-    style L fill:#ddffdd,stroke:#00aa00,stroke-width:2px
-    style M fill:#ffdddd,stroke:#ff0000,stroke-width:2px
-```
+![Sơ đồ luồng hoạt động Karate Framework trên SUT EShop](images/04-karate-execution-flow.svg)
 
 ---
 
@@ -1423,26 +1427,7 @@ Những lợi thế và đánh đổi trên không chỉ là lý thuyết mà đ
 
 ##### 8.2. Cây quyết định lựa chọn Karate trong chiến lược kiểm thử API (Decision Tree)
 
-```mermaid
-flowchart TD
-    Start(["Bài toán Kiểm thử API trong Dự án"]) --> Q1{"1. Mục tiêu chính là kiểm chứng\nHợp đồng Consumer-Provider độc lập\n(chống API Drift không cần chạy E2E)?"}
-    
-    Q1 -- "Có" --> UsePact["Chọn PACT (CDCT)\n(Sinh file hợp đồng từ Consumer,\nchặn Breaking Change tại CI)"]
-    Q1 -- "Không (Kiểm thử trên SUT đang chạy)" --> Q2{"2. Nhu cầu là thăm dò thủ công,\nsoạn tài liệu API trực quan qua GUI\nhay Kiểm thử Tự động bằng Mã nguồn?"}
-    
-    Q2 -- "Thăm dò thủ công / GUI" --> UsePostman["Chọn POSTMAN & NEWMAN\n(Giao diện trực quan, dễ khởi đầu)"]
-    Q2 -- "Tự động hóa bằng Mã nguồn (Git / CI)" --> Q3{"3. Trọng tâm là Kiểm thử Chức năng/E2E\nhay Kiểm thử Chịu tải lớn (Stress Load)?"}
-    
-    Q3 -- "Chịu tải quy mô lớn (Thousands VUs)" --> UseJMeter["Chọn JMETER / k6\n(Chuyên dụng cho Load & Stress Testing)"]
-    Q3 -- "Chức năng, Schema & Stateful E2E Workflow" --> Q4{"4. Đội ngũ ưu tiên viết kịch bản DSL ngắn gọn\n(không Glue Code/POJO) hay viết\nmã OOP thuần cùng ngôn ngữ dự án?"}
-    
-    Q4 -- "Muốn OOP thuần (Java / TS)\n& IDE Debugger sâu" --> UseRestAssured["Chọn REST ASSURED (Java)\nhoặc SUPERTEST / PLAYWRIGHT (TS)"]
-    Q4 -- "Ưu tiên BDD DSL tinh gọn, Native Schema Match,\nData-Driven & Báo cáo HTML sẵn có" --> UseKarate["✅ CHỌN KARATE FRAMEWORK\n(Tối ưu cho Automated API Regression & E2E Workflow)"]
-
-    style UseKarate fill:#ddffdd,stroke:#00aa00,stroke-width:3px
-    style UsePact fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
-    style UsePostman fill:#fef3c7,stroke:#d97706,stroke-width:2px
-```
+![Cây quyết định lựa chọn Karate Framework](images/05-karate-decision-tree.svg)
 
 ---
 
@@ -1677,28 +1662,7 @@ Khi nhận phản hồi từ Provider, lõi **Pact Rust FFI** kiểm tra theo 3 
 - **Chuẩn công nghiệp mở rộng (Pact Broker / PactFlow & `can-i-deploy`):** Khi hệ thống có nhiều nhóm Consumer/Provider phát triển trên các repository độc lập, file hợp đồng `.json` không gửi tay qua Git mà được Consumer đẩy (*publish*) lên **Pact Broker** gắn theo Git SHA/tag phiên bản. Provider kéo hợp đồng từ Broker về để verify và gửi lại kết quả xác minh. Trước khi phát hành lên bất kỳ môi trường nào (*Dev $\rightarrow$ Staging $\rightarrow$ Production*), pipeline chạy lệnh CLI **`pact-broker can-i-deploy`** để truy vấn ma trận tương thích toàn bộ Consumer–Provider.
 
 ##### 3.5. Sơ đồ luồng hoạt động minh họa
-```mermaid
-flowchart TD
-    subgraph Consumer_Side [" 1. Phía Consumer — Kịch bản C1 (Độc lập Backend) "]
-        A["EShopMobile Service Client\n(tests/pact/consumer/product-client.js)"] -->|Gọi GET /api/products/1| B["Pact V3 Mock Server\n(product.consumer.test.js)"]
-        B -->|Chai assertions PASS| C["Sinh tệp Hợp đồng JSON\n(EShopMobile-EShopBackend.json)"]
-    end
-
-    subgraph Provider_Side [" 2. Phía Provider — Kịch bản C2 & C3 (Độc lập Mobile) "]
-        C -->|Nạp pactUrls + stateHandlers| D["Pact Rust Core Verifier\n(ffi 0.4.22 / models 1.2.3)"]
-        E1["SUT EShop Backend Thật (Port 3000)\n(verify.js / live-demo-c3.js)"] -->|Replay HTTP Request| D
-        E2["Stub Provider 4 Modes (Port 3005)\n(pact-c3-runner.js)"] -->|Replay HTTP Request| D
-    end
-
-    subgraph Gate [" 3. Deployment Gate & Quyết định Phát hành "]
-        D --> F{"Kiểm tra Status, Headers\n& matchingRules (Postel Law)"}
-        F -- "Khớp 100% hoặc chỉ thêm trường mới\n(Pha 1, Pha 2C, Pha 3)" --> G["✅ Exit Code 0: PASS\nCho phép Deploy an toàn"]
-        F -- "Thiếu trường price (Pha 2A)\nhoặc Sai kiểu String (Pha 2B)" --> H["❌ Exit Code != 0: BLOCKED\nChặn Deploy — Breaking Change Detected"]
-    end
-
-    style G fill:#ddffdd,stroke:#00aa00,stroke-width:2px
-    style H fill:#ffdddd,stroke:#ff0000,stroke-width:2px
-```
+![Sơ đồ luồng hoạt động Pact JS Consumer-Provider Deployment Gate](images/06-pact-cdct-flow.svg)
 
 ---
 
@@ -1950,19 +1914,7 @@ Trong quá trình thực nghiệm Kịch bản C3, nhóm phát hiện một đ�
 
 ##### 8.2. Cây quyết định lựa chọn Pact JS trong chiến lược kiểm thử API (Decision Tree)
 
-```mermaid
-flowchart TD
-    Start(["Bài toán Kiểm thử Tích hợp API"]) --> Q1{"1. Có nhiều Consumer & Provider\nphát triển/deploy độc lập và dễ gặp API Drift?"}
-    Q1 -- "Không (1 team kiểm soát toàn bộ\nhoặc chỉ cần test nghiệp vụ SUT)" --> Functional["Ưu tiên KARATE / POSTMAN\n(Functional, Security & E2E API)"]
-    Q1 -- "Có" --> Q2{"2. Có kiểm soát được mã nguồn Consumer\nđể viết Consumer Contract Test không?"}
-    Q2 -- "Không (Public API cho bên thứ 3)" --> OpenAPI["Chọn SCHEMATHESIS / POSTMAN SCHEMA\n(Provider-driven OpenAPI Conformance)"]
-    Q2 -- "Có (EShopMobile / EShopWeb nội bộ)" --> Q3{"3. Hệ sinh thái JS/TS/Node.js\nvà muốn chặn Breaking Change trước khi deploy?"}
-    Q3 -- "Có" --> Pact["✅ CHỌN PACT JS (CDCT)\n(Sinh contract từ Client thật + Deployment Gate CI)"]
-    Q3 -- "Thuần Java Spring nội bộ" --> SCC["Cân nhắc Spring Cloud Contract"]
-
-    style Pact fill:#e0f2fe,stroke:#0284c7,stroke-width:3px
-    style Functional fill:#ddffdd,stroke:#00aa00,stroke-width:2px
-```
+![Cây quyết định lựa chọn Pact JS](images/07-pact-decision-tree.svg)
 
 ---
 
