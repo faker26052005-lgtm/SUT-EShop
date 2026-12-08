@@ -2,47 +2,38 @@
 
 > **Môn học:** CS423 / CSC15003 — Kiểm thử Phần mềm (Software Testing) · FIT@HCMUS  
 > **Nhóm thực hiện:** Nhóm 11 (Nguyễn Hoàng Anh Tú - Nguyễn Quốc Kỳ - Hà Quốc Kiên)  
-> **Thời lượng trình bày:** **30 phút** (Tập trung lý thuyết API & Contract Testing, Demo 3 công cụ & So sánh tổng hợp)
+> **Giảng viên hướng dẫn:** M.Sc Hồ Tuấn Thanh  
+> **Vai trò tài liệu:** `presentation.md` là **Single Source of Truth** tổng hợp đầy đủ lý thuyết, khảo sát công cụ, thực nghiệm Postman/Karate/Pact, AI Agent, nghiên cứu 2 Paper khoa học và 9 Video Demo kèm thời lượng/mốc thời gian.
 
 ---
 
-## 📌 Tập Tin Slide Trong Thư Mục
+## Tập Tin Slide Trong Thư Mục
 
-| Tên tập tin | Định dạng | Mô tả & Cách sử dụng |
+| Tập tin / Thư mục | Định dạng | Vai trò & Mô tả |
 |---|---|---|
-| [`presentation.md`](presentation.md) | **Markdown (Marp format)** | Nội dung chi tiết 15 slide chuẩn bị cho buổi seminar chung 30 phút của Nhóm 11. Định dạng chuẩn widescreen 16:9, nền trắng chữ đen, font to rõ. |
-| [`presentation-karate.md`](presentation-karate.md) | **Markdown (Marp format)** | Bộ 12 slide chuyên sâu về **Karate Framework** (Bộ kịch bản K1, K2 & K3) do **Nguyễn Quốc Kỳ** đảm nhận. Đầy đủ các nguyên lý kỹ thuật, ma trận đối soát K2, số liệu thực nghiệm và bằng chứng khiếm khuyết SUT. |
-| [`presentation-pact.md`](presentation-pact.md) | **Markdown (Marp format)** | Bộ 11 slide chuyên sâu về **Pact JS & CDCT** (Kịch bản C3: Breaking Change & Deployment Gate) do **Nguyễn Quốc Kỳ** đảm nhận. Phân tích nguyên lý CDCT, giải phẫu JSON hợp đồng, ma trận kết quả tiêm đột biến và kiến trúc CI/CD Runner. |
+| [`presentation.md`](presentation.md) | **Markdown (Marp — 54 slides)** | **Bản slide chính thức duy nhất** được ghép đồng bộ từ 7 module trong `parts/`. Chuẩn 16:9, nền trắng chữ đen, không icon/emoji, đầy đủ số liệu và sơ đồ SVG. |
+| [`parts/`](parts/) | **7 file Markdown thành phần** | Nguồn chỉnh sửa theo từng phần (`01-overview-theory-tools.md` $\rightarrow$ `07-demo-ops-governance.md`). |
+| [`images/`](images/) | **Sơ đồ SVG / PNG** | Chứa 10 sơ đồ kiến trúc và luồng thực thi được nhúng trực tiếp trong `presentation.md`. |
+| `presentation-{postman,karate,pact,agent}.md` | **Markdown (Legacy)** | Các bộ slide chuyên sâu từng mảng được xây dựng ở giai đoạn trước, giữ lại để tham khảo lịch sử. |
 
-### 🛠️ Cách Xem Trước & Xuất Sang PowerPoint (.pptx) / PDF
-1. **Xem trước (Preview):** Cài extension **Marp for VS Code**, mở file `presentation.md` và nhấn tổ hợp phím `Ctrl + K, V` (hoặc nhấn nút icon preview của Marp ở góc trên bên phải).
-2. **Xuất sang PowerPoint (`.pptx`):**
-   - Trên VS Code: Nhấn biểu tượng Marp trên thanh công cụ $\rightarrow$ Chọn **Export Slide Deck...** $\rightarrow$ Chọn **PowerPoint document (.pptx)**.
-   - Hoặc qua terminal (nếu có Node.js):
-     ```bash
-     npx @marp-team/marp-cli presentation.md --pptx -o final-presentation-slide.pptx
-     ```
+### Cách Xem Trước & Xuất Sang PowerPoint (`.pptx`) / PDF
+1. **Xem trước (Preview):** Cài extension **Marp for VS Code**, mở `presentation.md` và nhấn `Ctrl + K, V`.
+2. **Xuất PowerPoint / PDF:**
+   ```bash
+   npx @marp-team/marp-cli presentation.md --pptx -o presentation.pptx --allow-local-files
+   npx @marp-team/marp-cli presentation.md --pdf -o presentation.pdf --allow-local-files
+   ```
 
 ---
 
-## ⏱️ Cấu Trúc 15 Slide Hoàn Chỉnh (30 Phút)
+## Cấu Trúc 54 Slides Trong `presentation.md` (7 Thành Phần / 6 Khối Nội Dung)
 
-Đã bổ sung **Slide 10: Lý thuyết Contract Testing & Vì sao nó cần thiết trong Microservices**; đồng thời dời **Slide 13: Ma trận so sánh 3 công cụ** về phía sau sau khi đã trình bày xong cả 3 công cụ (Postman, Karate, Pact):
-
-| Slide # | Thời lượng | Tiêu đề & Nội dung trọng tâm |
-|:---:|:---:|---|
-| **1** | 1 phút | **Trang Tiêu Đề:** T06 — API & Contract Testing · Nhóm 11 · GVHD |
-| **2** | 1 phút | **Mục Tiêu & Khung Trình Bày (Agenda):** 5 khối nội dung cô đọng trong 30 phút |
-| **3** | 2.5 phút | **Tổng Quan API Testing:** Bản chất tầng Business Logic, Shift-Left Testing, 4 trọng tâm kiểm thử (Functional, Schema, Boundary, Auth) |
-| **4** | 2 phút | **Giải Phẫu HTTP:** Request/Response anatomy & 3 thành phần ca kiểm thử (Pre-request, Execution, Checkpoints) |
-| **5** | 2.5 phút | **Công Cụ 1 — Chuyên Sâu Postman:** Kiến trúc phân cấp Collection, Variable Scopes, JavaScript Scripting Sandbox |
-| **6** | 2.5 phút | **Kỹ Thuật Postman Nâng Cao:** **Token Chaining** tự động nối chuỗi JWT và **Data-Driven Testing** với CSV |
-| **7** | 2 phút | **Demo Postman & Newman (P1, P2, P3):** Basic requests, Runner SLA $< 200\text{ms}$, và Newman CLI CI/CD HTML Dashboard |
-| **8** | 2 phút | **Công Cụ 2 — Karate Framework (K1 & K2):** K1 Fuzzy Matchers (`#number`, `#string`) & K2 Data-driven bắt 2 lỗi thực tế của SUT |
-| **9** | 2 phút | **Karate Framework (K3):** Stateful Shopping Workflow có xác thực (Login $\rightarrow$ Token $\rightarrow$ Cart $\rightarrow$ Checkout) |
-| 🆕 **10** | 3 phút | **Công Cụ 3 — Lý Thuyết Contract Testing & Vì Sao Nó Cần Thiết:** Vấn nạn **API Drift** trong Microservices, hạn chế của E2E & Mock tĩnh, nguyên lý Decoupled Testing |
-| **11** | 2 phút | **Consumer-Driven Contract Testing (Pact C1 & C2):** Quy trình 2 pha: Demo C1 (Consumer tạo contract) & C2 (Provider đối soát trên SUT :3000) |
-| **12** | 2 phút | **Demo Pact C3 (Breaking Change):** Mô phỏng backend đổi `price` $\rightarrow$ `unit_price`, Pact phát hiện và chặn lỗi tức thì trong 1 giây |
-| 🔄 **13** | 2.5 phút | **Ma Trận So Sánh Tổng Hợp 3 Công Cụ:** Đặt sau khi đã trình bày xong cả 3 công cụ; phân tích 8 tiêu chí so sánh và định vị tình huống sử dụng phù hợp cho từng công cụ |
-| **14** | 2 phút | **Ứng Dụng AI Agent Trong Testing:** Sinh test từ OpenAPI 3.0, quy trình Human-in-the-loop, phân tích ưu điểm và giới hạn (Failure Modes) của AI |
-| **15** | 1 phút | **Kết Luận & Phiên Hỏi - Đáp (Q&A):** 3 bài học thực tiễn & Phiên hỏi đáp cùng Thầy Cô và cả lớp |
+| Thành phần nguồn (`parts/`) | Phạm vi Slide | Nội dung trọng tâm |
+|---|:---:|---|
+| [`01-overview-theory-tools.md`](parts/01-overview-theory-tools.md) | **Slide 01–12** | Trang bìa, Bản đồ tài liệu, **Phần I** (Lý thuyết API Testing, HTTP Anatomy SVG, API Drift & CDCT, Breaking Changes) & **Phần II** (SUT EShop `1 Provider–3 Consumers`, Khảo sát 8 công cụ, Chọn/Loại, Bổ trợ vs Thay thế & Decision Tree SVG). |
+| [`02-postman-newman.md`](parts/02-postman-newman.md) | **Slide 13–19** | **Phần III-1 — Postman & Newman CLI:** Kiểm thử 4 tầng, Vòng đời SVG, `v3.1` (`68 req / 130 assert`) vs `all_tests` (`229 req / 131 assert`), **42 bugs (`B1–B42`) + `O2–O4`**, 4 bug `server.js`, CI `postman-ci.yml`, 3 Failure Modes & Video `P1` (`04:40`), `P2` (`02:51`). |
+| [`03-karate-framework.md`](parts/03-karate-framework.md) | **Slide 20–27** | **Phần III-2 — Karate Framework:** Kiến trúc 2 tầng, Bao phủ EShop 3 cấp độ SVG, Fuzzy Matchers, K1–K3 (`k3-stateful-workflow.svg`), kết quả `mvn clean test` (`4P/2F`, `0.86s` / `1.52s`), `karate-ci.yml`, 3 Failure Modes & Video `K1–K3` (`27:11`). |
+| [`04-pact-contract.md`](parts/04-pact-contract.md) | **Slide 28–35** | **Phần III-3 — Pact JS (`@pact-foundation/pact` `13.2.0`):** C1 (`ProductClient` + `EShopMobile-EShopBackend.json`), C2 (`verify.js` `:3000`, Postel), C3 Deployment Gate (`live-demo-c3.js` `:3000` & `pact-c3-runner.js` `:3005`), ma trận 5 pha, 3 Failure Modes (Rust FFI Coercion Trap) & Video `C1–C2` (`03:37–09:00`), `C3` (`26:43`). |
+| [`05-comparison-ai-agent.md`](parts/05-comparison-ai-agent.md) | **Slide 36–42** | Ma trận so sánh 8 tiêu chí 3 công cụ & **Phần IV — AI Agent (`api-test-design`)**: `ai-agent-workflow.svg` 3 pha + 2 Stop Gates, Run 01 (`27 ca: 17P/10F` trong `3.24s`, lỗ hổng RBAC), 3 Failure Modes AI, *Test Architect* & Video `AI1` (`14:55`). |
+| [`06-academic-papers.md`](parts/06-academic-papers.md) | **Slide 43–50** | **Phần V — Nghiên cứu 2 Paper:** Chuẩn hóa `eshop.openapi.yaml` (`24` paths / `31` ops), **AutoRestTest (ICSE 2025)** (`features-service` `91,303` reqs; EShop Default `29.03%` vs JWT `100%`, Fatal Crash `#L168`), **Schemathesis `v4.35.0` (ICSE 2022)** (PetStore `60` failures; EShop Ca 1–4 & `schemathesis-ci.yml`), Đối chứng & CI 3 lớp. |
+| [`07-demo-ops-governance.md`](parts/07-demo-ops-governance.md) | **Slide 51–54** | **Phần VI — Quản trị & Tổng kết:** Bảng tổng hợp 9 Video Demo kèm thời lượng/mốc, Troubleshooting vận hành, Quản lý dự án & Minh chứng Git + AI Use Category 5, Tài liệu Tham khảo khoa học & kỹ thuật. |
