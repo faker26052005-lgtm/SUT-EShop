@@ -1,0 +1,741 @@
+================================================================================
+GIT COMMIT LOG - BRANCH: KIEN-HW06
+================================================================================
+Repository: faker26052005-lgtm/SUT-EShop
+Repository URL: https://github.com/faker26052005-lgtm/SUT-EShop
+Branch: KIEN-HW06
+Base Branch (Inherited): KIEN-HW05
+Total Commits in this Branch: 5
+Generated At: 2026-12-09T05:42:02.591Z
+================================================================================
+
+--- SUMMARY (COMMIT LIST) ---
+52d37b6 Finalize HW06 report, README, screenshots, and cleanup
+2637550 test: re-enable TC-PC-002 in regression suite (BUG-PC-01)
+2635441 ci: add Newman pipeline for HW06 API regression suite
+b01ef06 Add HW06 reports, test cases, bugs, postman collections, and scripts
+40887c7 Add HW06 conversation files
+
+================================================================================
+--- DETAILED COMMIT LOG ---
+================================================================================
+
+commit 52d37b6546c2f622f29c623c7bb054db362fd1e4
+Author: kienha5 <kienquocha5@gmail.com>
+Date:   2026-12-09 12:41:55 +0700
+
+    Finalize HW06 report, README, screenshots, and cleanup
+
+ HW05/Demo-links.txt                                |    3 -
+ HW05/DxDiag.txt                                    | 1921 ------------
+ HW05/Main-report.md                                |  360 ---
+ HW05/README.md                                     |  105 -
+ HW05/Spec-screenshots.png                          |  Bin 419798 -> 0 bytes
+ HW05/bugs/API-BUG-01.md                            |   42 -
+ HW05/bugs/API-BUG-02.md                            |   36 -
+ HW05/bugs/BUG_LIST.md                              |    8 -
+ HW05/bugs/PERF-BUG-01.md                           |   38 -
+ HW05/bugs/PERF-BUG-02.md                           |   48 -
+ HW05/data/coupons.csv                              |    4 -
+ HW05/data/products.csv                             |    6 -
+ HW05/data/users.csv                                |  101 -
+ HW05/docs/AI_Audit_Report.md                       |   73 -
+ HW05/docs/Task 2/Task-2_ai_output.md               |   92 -
+ HW05/docs/Task 2/Task-2_ai_output_2.md             |  118 -
+ HW05/docs/Task 2/Task-2_ai_review.md               |  165 -
+ HW05/docs/Task 2/Task-2_prompt.md                  |  369 ---
+ HW05/docs/Task-3_report.md                         |   75 -
+ HW05/evidence/Endurance-11m.png                    |  Bin 393425 -> 0 bytes
+ HW05/evidence/Endurance-2m.png                     |  Bin 390254 -> 0 bytes
+ HW05/evidence/Endurance-7m.png                     |  Bin 377165 -> 0 bytes
+ HW05/evidence/Load.png                             |  Bin 534489 -> 0 bytes
+ HW05/evidence/Spike-Begin.png                      |  Bin 345631 -> 0 bytes
+ HW05/evidence/Spike-Early.png                      |  Bin 367124 -> 0 bytes
+ HW05/evidence/Spike-Mid.png                        |  Bin 373768 -> 0 bytes
+ HW05/evidence/Spike-Peak.png                       |  Bin 380631 -> 0 bytes
+ HW05/evidence/Stress-1000-begin.png                |  Bin 372390 -> 0 bytes
+ HW05/evidence/Stress-1000-mid.png                  |  Bin 428114 -> 0 bytes
+ HW05/evidence/Stress-1000-peak.png                 |  Bin 426226 -> 0 bytes
+ HW05/evidence/Stress-1500-begin.png                |  Bin 347325 -> 0 bytes
+ HW05/evidence/Stress-1500-mid.png                  |  Bin 373109 -> 0 bytes
+ HW05/evidence/Stress-1500-peak.png                 |  Bin 383108 -> 0 bytes
+ HW05/plans/23120056_Load_20261122.jmx              |  302 --
+ HW05/plans/23120056_Spike_20261122.jmx             |  626 ----
+ HW05/plans/23120056_Stress_20261122.jmx            |  347 ---
+ .../23120056_Load_20261122_endpoints.csv           |    6 -
+ .../content/css/dashboard.css                      |   48 -
+ .../content/css/jquery-ui.min.css                  |    7 -
+ .../content/css/jquery-ui.structure.min.css        |    5 -
+ .../content/css/jquery-ui.theme.min.css            |    5 -
+ .../content/css/legends.css                        |   61 -
+ .../content/css/theme.blue.css                     |  233 --
+ .../content/js/curvedLines.js                      |  483 ---
+ .../content/js/customGraph.js                      |   50 -
+ .../content/js/dashboard-commons.js                |  462 ---
+ .../content/js/dashboard.js                        |  235 --
+ .../content/js/graph.js                            | 1416 ---------
+ .../content/js/hashtable.js                        |  402 ---
+ .../content/js/jquery-ui.min.js                    |   13 -
+ .../content/js/jquery.cookie.js                    |  117 -
+ .../content/js/jquery.flot.stack.js                |   83 -
+ .../content/js/jquery.numberformatter-1.2.3.min.js |    1 -
+ .../content/js/jquery.tablesorter.min.js           |    2 -
+ .../content/pages/CustomsGraphs.html               |  176 --
+ .../content/pages/OverTime.html                    |  512 ----
+ .../content/pages/ResponseTimes.html               |  373 ---
+ .../content/pages/Throughput.html                  |  463 ---
+ .../content/pages/icon-apache.png                  |  Bin 4944 -> 0 bytes
+ .../23120056_Load_20261122_report/index.html       |  203 --
+ .../sbadmin2-1.0.7/README.md                       |   27 -
+ .../sbadmin2-1.0.7/bower.json                      |   39 -
+ .../bower_components/bootstrap/.bower.json         |   48 -
+ .../bower_components/bootstrap/README.md           |  134 -
+ .../bower_components/flot-axislabels/.bower.json   |   14 -
+ .../bower_components/flot-axislabels/README.md     |  101 -
+ .../flot-axislabels/jquery.flot.axislabels.js      |  466 ---
+ .../bower_components/flot.tooltip/.bower.json      |   24 -
+ .../bower_components/flot.tooltip/bower.json       |   13 -
+ .../flot.tooltip/js/excanvas.min.js                |    1 -
+ .../flot.tooltip/js/jquery.flot.js                 | 3168 --------------------
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |  490 ---
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |   12 -
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |  479 ---
+ .../bower_components/flot/.bower.json              |   19 -
+ .../bower_components/flot/.travis.yml              |    3 -
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    | 1498 ---------
+ .../bower_components/flot/CONTRIBUTING.md          |   98 -
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |   75 -
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |   12 -
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   | 1026 -------
+ .../bower_components/flot/PLUGINS.md               |  143 -
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |  110 -
+ .../bower_components/flot/component.json           |    8 -
+ .../bower_components/flot/excanvas.js              | 1428 ---------
+ .../bower_components/flot/excanvas.min.js          |    1 -
+ .../bower_components/flot/flot.jquery.json         |   27 -
+ .../bower_components/flot/jquery.colorhelpers.js   |  180 --
+ .../bower_components/flot/jquery.flot.canvas.js    |  345 ---
+ .../flot/jquery.flot.categories.js                 |  190 --
+ .../bower_components/flot/jquery.flot.crosshair.js |  176 --
+ .../bower_components/flot/jquery.flot.errorbars.js |  353 ---
+ .../flot/jquery.flot.fillbetween.js                |  226 --
+ .../bower_components/flot/jquery.flot.image.js     |  241 --
+ .../bower_components/flot/jquery.flot.js           | 3168 --------------------
+ .../bower_components/flot/jquery.flot.navigate.js  |  346 ---
+ .../bower_components/flot/jquery.flot.pie.js       |  820 -----
+ .../bower_components/flot/jquery.flot.resize.js    |   59 -
+ .../bower_components/flot/jquery.flot.selection.js |  360 ---
+ .../bower_components/flot/jquery.flot.stack.js     |  188 --
+ .../bower_components/flot/jquery.flot.symbol.js    |   71 -
+ .../bower_components/flot/jquery.flot.threshold.js |  142 -
+ .../bower_components/flot/jquery.flot.time.js      |  432 ---
+ .../bower_components/flot/package.json             |   11 -
+ .../bower_components/font-awesome/.bower.json      |   36 -
+ .../bower_components/font-awesome/.npmignore       |   42 -
+ .../bower_components/font-awesome/bower.json       |   23 -
+ .../font-awesome/css/font-awesome.css              | 1672 -----------
+ .../font-awesome/css/font-awesome.min.css          |    4 -
+ .../font-awesome/fonts/FontAwesome.otf             |  Bin 85908 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |  Bin 56006 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |  520 ----
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |  Bin 112160 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |  Bin 65452 -> 0 bytes
+ .../font-awesome/less/bordered-pulled.less         |   16 -
+ .../bower_components/font-awesome/less/core.less   |   11 -
+ .../bower_components/font-awesome/less/extras.less |    2 -
+ .../font-awesome/less/fixed-width.less             |    6 -
+ .../font-awesome/less/font-awesome.less            |   17 -
+ .../bower_components/font-awesome/less/icons.less  |  552 ----
+ .../bower_components/font-awesome/less/larger.less |   13 -
+ .../bower_components/font-awesome/less/list.less   |   19 -
+ .../bower_components/font-awesome/less/mixins.less |   25 -
+ .../bower_components/font-awesome/less/path.less   |   14 -
+ .../font-awesome/less/rotated-flipped.less         |   20 -
+ .../font-awesome/less/spinning.less                |   29 -
+ .../font-awesome/less/stacked.less                 |   20 -
+ .../font-awesome/less/variables.less               |  561 ----
+ .../font-awesome/scss/_bordered-pulled.scss        |   16 -
+ .../bower_components/font-awesome/scss/_core.scss  |   11 -
+ .../font-awesome/scss/_extras.scss                 |   44 -
+ .../font-awesome/scss/_fixed-width.scss            |    6 -
+ .../bower_components/font-awesome/scss/_icons.scss |  552 ----
+ .../font-awesome/scss/_larger.scss                 |   13 -
+ .../bower_components/font-awesome/scss/_list.scss  |   19 -
+ .../font-awesome/scss/_mixins.scss                 |   25 -
+ .../bower_components/font-awesome/scss/_path.scss  |   14 -
+ .../font-awesome/scss/_rotated-flipped.scss        |   20 -
+ .../font-awesome/scss/_spinning.scss               |   29 -
+ .../font-awesome/scss/_stacked.scss                |   20 -
+ .../font-awesome/scss/_variables.scss              |  561 ----
+ .../font-awesome/scss/font-awesome.scss            |   17 -
+ .../bower_components/jquery/.bower.json            |   37 -
+ .../bower_components/jquery/bower.json             |   27 -
+ .../bower_components/metisMenu/.bower.json         |   45 -
+ .../bower_components/metisMenu/README.md           |  113 -
+ .../sbadmin2-1.0.7/less/mixins.less                |    1 -
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |  366 ---
+ .../sbadmin2-1.0.7/less/variables.less             |   14 -
+ .../23120056_Load_20261122_report/statistics.json  |   98 -
+ .../23120056_Load_20261122_timeline.csv            |   34 -
+ .../spike_run1_report/content/css/dashboard.css    |   48 -
+ .../content/css/jquery-ui.min.css                  |    7 -
+ .../content/css/jquery-ui.structure.min.css        |    5 -
+ .../content/css/jquery-ui.theme.min.css            |    5 -
+ .../spike_run1_report/content/css/legends.css      |   61 -
+ .../spike_run1_report/content/css/theme.blue.css   |  233 --
+ .../spike_run1_report/content/js/curvedLines.js    |  483 ---
+ .../spike_run1_report/content/js/customGraph.js    |   50 -
+ .../content/js/dashboard-commons.js                |  462 ---
+ .../spike_run1_report/content/js/dashboard.js      |  235 --
+ .../spike_run1_report/content/js/graph.js          | 1416 ---------
+ .../spike_run1_report/content/js/hashtable.js      |  402 ---
+ .../spike_run1_report/content/js/jquery-ui.min.js  |   13 -
+ .../spike_run1_report/content/js/jquery.cookie.js  |  117 -
+ .../content/js/jquery.flot.stack.js                |   83 -
+ .../content/js/jquery.numberformatter-1.2.3.min.js |    1 -
+ .../content/js/jquery.tablesorter.min.js           |    2 -
+ .../content/pages/CustomsGraphs.html               |  176 --
+ .../spike_run1_report/content/pages/OverTime.html  |  512 ----
+ .../content/pages/ResponseTimes.html               |  373 ---
+ .../content/pages/Throughput.html                  |  463 ---
+ .../content/pages/icon-apache.png                  |  Bin 4944 -> 0 bytes
+ HW05/results - spike/spike_run1_report/index.html  |  203 --
+ .../spike_run1_report/sbadmin2-1.0.7/README.md     |   27 -
+ .../spike_run1_report/sbadmin2-1.0.7/bower.json    |   39 -
+ .../bower_components/bootstrap/.bower.json         |   48 -
+ .../bower_components/bootstrap/README.md           |  134 -
+ .../bower_components/flot-axislabels/.bower.json   |   14 -
+ .../bower_components/flot-axislabels/README.md     |  101 -
+ .../flot-axislabels/jquery.flot.axislabels.js      |  466 ---
+ .../bower_components/flot.tooltip/.bower.json      |   24 -
+ .../bower_components/flot.tooltip/bower.json       |   13 -
+ .../flot.tooltip/js/excanvas.min.js                |    1 -
+ .../flot.tooltip/js/jquery.flot.js                 | 3168 --------------------
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |  490 ---
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |   12 -
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |  479 ---
+ .../bower_components/flot/.bower.json              |   19 -
+ .../bower_components/flot/.travis.yml              |    3 -
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    | 1498 ---------
+ .../bower_components/flot/CONTRIBUTING.md          |   98 -
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |   75 -
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |   12 -
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   | 1026 -------
+ .../bower_components/flot/PLUGINS.md               |  143 -
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |  110 -
+ .../bower_components/flot/component.json           |    8 -
+ .../bower_components/flot/excanvas.js              | 1428 ---------
+ .../bower_components/flot/excanvas.min.js          |    1 -
+ .../bower_components/flot/flot.jquery.json         |   27 -
+ .../bower_components/flot/jquery.colorhelpers.js   |  180 --
+ .../bower_components/flot/jquery.flot.canvas.js    |  345 ---
+ .../flot/jquery.flot.categories.js                 |  190 --
+ .../bower_components/flot/jquery.flot.crosshair.js |  176 --
+ .../bower_components/flot/jquery.flot.errorbars.js |  353 ---
+ .../flot/jquery.flot.fillbetween.js                |  226 --
+ .../bower_components/flot/jquery.flot.image.js     |  241 --
+ .../bower_components/flot/jquery.flot.js           | 3168 --------------------
+ .../bower_components/flot/jquery.flot.navigate.js  |  346 ---
+ .../bower_components/flot/jquery.flot.pie.js       |  820 -----
+ .../bower_components/flot/jquery.flot.resize.js    |   59 -
+ .../bower_components/flot/jquery.flot.selection.js |  360 ---
+ .../bower_components/flot/jquery.flot.stack.js     |  188 --
+ .../bower_components/flot/jquery.flot.symbol.js    |   71 -
+ .../bower_components/flot/jquery.flot.threshold.js |  142 -
+ .../bower_components/flot/jquery.flot.time.js      |  432 ---
+ .../bower_components/flot/package.json             |   11 -
+ .../bower_components/font-awesome/.bower.json      |   36 -
+ .../bower_components/font-awesome/.npmignore       |   42 -
+ .../bower_components/font-awesome/bower.json       |   23 -
+ .../font-awesome/css/font-awesome.css              | 1672 -----------
+ .../font-awesome/css/font-awesome.min.css          |    4 -
+ .../font-awesome/fonts/FontAwesome.otf             |  Bin 85908 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |  Bin 56006 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |  520 ----
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |  Bin 112160 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |  Bin 65452 -> 0 bytes
+ .../font-awesome/less/bordered-pulled.less         |   16 -
+ .../bower_components/font-awesome/less/core.less   |   11 -
+ .../bower_components/font-awesome/less/extras.less |    2 -
+ .../font-awesome/less/fixed-width.less             |    6 -
+ .../font-awesome/less/font-awesome.less            |   17 -
+ .../bower_components/font-awesome/less/icons.less  |  552 ----
+ .../bower_components/font-awesome/less/larger.less |   13 -
+ .../bower_components/font-awesome/less/list.less   |   19 -
+ .../bower_components/font-awesome/less/mixins.less |   25 -
+ .../bower_components/font-awesome/less/path.less   |   14 -
+ .../font-awesome/less/rotated-flipped.less         |   20 -
+ .../font-awesome/less/spinning.less                |   29 -
+ .../font-awesome/less/stacked.less                 |   20 -
+ .../font-awesome/less/variables.less               |  561 ----
+ .../font-awesome/scss/_bordered-pulled.scss        |   16 -
+ .../bower_components/font-awesome/scss/_core.scss  |   11 -
+ .../font-awesome/scss/_extras.scss                 |   44 -
+ .../font-awesome/scss/_fixed-width.scss            |    6 -
+ .../bower_components/font-awesome/scss/_icons.scss |  552 ----
+ .../font-awesome/scss/_larger.scss                 |   13 -
+ .../bower_components/font-awesome/scss/_list.scss  |   19 -
+ .../font-awesome/scss/_mixins.scss                 |   25 -
+ .../bower_components/font-awesome/scss/_path.scss  |   14 -
+ .../font-awesome/scss/_rotated-flipped.scss        |   20 -
+ .../font-awesome/scss/_spinning.scss               |   29 -
+ .../font-awesome/scss/_stacked.scss                |   20 -
+ .../font-awesome/scss/_variables.scss              |  561 ----
+ .../font-awesome/scss/font-awesome.scss            |   17 -
+ .../bower_components/jquery/.bower.json            |   37 -
+ .../bower_components/jquery/bower.json             |   27 -
+ .../bower_components/metisMenu/.bower.json         |   45 -
+ .../bower_components/metisMenu/README.md           |  113 -
+ .../sbadmin2-1.0.7/less/mixins.less                |    1 -
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |  366 ---
+ .../sbadmin2-1.0.7/less/variables.less             |   14 -
+ .../spike_run1_report/statistics.json              |   98 -
+ HW05/results - spike/spike_run1_timeline.csv       |   68 -
+ .../content/css/dashboard.css                      |   48 -
+ .../content/css/jquery-ui.min.css                  |    7 -
+ .../content/css/jquery-ui.structure.min.css        |    5 -
+ .../content/css/jquery-ui.theme.min.css            |    5 -
+ .../content/css/legends.css                        |   61 -
+ .../content/css/theme.blue.css                     |  233 --
+ .../content/js/curvedLines.js                      |  483 ---
+ .../content/js/customGraph.js                      |   50 -
+ .../content/js/dashboard-commons.js                |  462 ---
+ .../content/js/dashboard.js                        |  235 --
+ .../content/js/graph.js                            | 1416 ---------
+ .../content/js/hashtable.js                        |  402 ---
+ .../content/js/jquery-ui.min.js                    |   13 -
+ .../content/js/jquery.cookie.js                    |  117 -
+ .../content/js/jquery.flot.stack.js                |   83 -
+ .../content/js/jquery.numberformatter-1.2.3.min.js |    1 -
+ .../content/js/jquery.tablesorter.min.js           |    2 -
+ .../content/pages/CustomsGraphs.html               |  176 --
+ .../content/pages/OverTime.html                    |  512 ----
+ .../content/pages/ResponseTimes.html               |  373 ---
+ .../content/pages/Throughput.html                  |  463 ---
+ .../content/pages/icon-apache.png                  |  Bin 4944 -> 0 bytes
+ .../23120056_Stress_20261122_report/index.html     |  203 --
+ .../sbadmin2-1.0.7/README.md                       |   27 -
+ .../sbadmin2-1.0.7/bower.json                      |   39 -
+ .../bower_components/bootstrap/.bower.json         |   48 -
+ .../bower_components/bootstrap/README.md           |  134 -
+ .../bower_components/flot-axislabels/.bower.json   |   14 -
+ .../bower_components/flot-axislabels/README.md     |  101 -
+ .../flot-axislabels/jquery.flot.axislabels.js      |  466 ---
+ .../bower_components/flot.tooltip/.bower.json      |   24 -
+ .../bower_components/flot.tooltip/bower.json       |   13 -
+ .../flot.tooltip/js/excanvas.min.js                |    1 -
+ .../flot.tooltip/js/jquery.flot.js                 | 3168 --------------------
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |  490 ---
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |   12 -
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |  479 ---
+ .../bower_components/flot/.bower.json              |   19 -
+ .../bower_components/flot/.travis.yml              |    3 -
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    | 1498 ---------
+ .../bower_components/flot/CONTRIBUTING.md          |   98 -
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |   75 -
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |   12 -
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   | 1026 -------
+ .../bower_components/flot/PLUGINS.md               |  143 -
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |  110 -
+ .../bower_components/flot/component.json           |    8 -
+ .../bower_components/flot/excanvas.js              | 1428 ---------
+ .../bower_components/flot/excanvas.min.js          |    1 -
+ .../bower_components/flot/flot.jquery.json         |   27 -
+ .../bower_components/flot/jquery.colorhelpers.js   |  180 --
+ .../bower_components/flot/jquery.flot.canvas.js    |  345 ---
+ .../flot/jquery.flot.categories.js                 |  190 --
+ .../bower_components/flot/jquery.flot.crosshair.js |  176 --
+ .../bower_components/flot/jquery.flot.errorbars.js |  353 ---
+ .../flot/jquery.flot.fillbetween.js                |  226 --
+ .../bower_components/flot/jquery.flot.image.js     |  241 --
+ .../bower_components/flot/jquery.flot.js           | 3168 --------------------
+ .../bower_components/flot/jquery.flot.navigate.js  |  346 ---
+ .../bower_components/flot/jquery.flot.pie.js       |  820 -----
+ .../bower_components/flot/jquery.flot.resize.js    |   59 -
+ .../bower_components/flot/jquery.flot.selection.js |  360 ---
+ .../bower_components/flot/jquery.flot.stack.js     |  188 --
+ .../bower_components/flot/jquery.flot.symbol.js    |   71 -
+ .../bower_components/flot/jquery.flot.threshold.js |  142 -
+ .../bower_components/flot/jquery.flot.time.js      |  432 ---
+ .../bower_components/flot/package.json             |   11 -
+ .../bower_components/font-awesome/.bower.json      |   36 -
+ .../bower_components/font-awesome/.npmignore       |   42 -
+ .../bower_components/font-awesome/bower.json       |   23 -
+ .../font-awesome/css/font-awesome.css              | 1672 -----------
+ .../font-awesome/css/font-awesome.min.css          |    4 -
+ .../font-awesome/fonts/FontAwesome.otf             |  Bin 85908 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |  Bin 56006 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |  520 ----
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |  Bin 112160 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |  Bin 65452 -> 0 bytes
+ .../font-awesome/less/bordered-pulled.less         |   16 -
+ .../bower_components/font-awesome/less/core.less   |   11 -
+ .../bower_components/font-awesome/less/extras.less |    2 -
+ .../font-awesome/less/fixed-width.less             |    6 -
+ .../font-awesome/less/font-awesome.less            |   17 -
+ .../bower_components/font-awesome/less/icons.less  |  552 ----
+ .../bower_components/font-awesome/less/larger.less |   13 -
+ .../bower_components/font-awesome/less/list.less   |   19 -
+ .../bower_components/font-awesome/less/mixins.less |   25 -
+ .../bower_components/font-awesome/less/path.less   |   14 -
+ .../font-awesome/less/rotated-flipped.less         |   20 -
+ .../font-awesome/less/spinning.less                |   29 -
+ .../font-awesome/less/stacked.less                 |   20 -
+ .../font-awesome/less/variables.less               |  561 ----
+ .../font-awesome/scss/_bordered-pulled.scss        |   16 -
+ .../bower_components/font-awesome/scss/_core.scss  |   11 -
+ .../font-awesome/scss/_extras.scss                 |   44 -
+ .../font-awesome/scss/_fixed-width.scss            |    6 -
+ .../bower_components/font-awesome/scss/_icons.scss |  552 ----
+ .../font-awesome/scss/_larger.scss                 |   13 -
+ .../bower_components/font-awesome/scss/_list.scss  |   19 -
+ .../font-awesome/scss/_mixins.scss                 |   25 -
+ .../bower_components/font-awesome/scss/_path.scss  |   14 -
+ .../font-awesome/scss/_rotated-flipped.scss        |   20 -
+ .../font-awesome/scss/_spinning.scss               |   29 -
+ .../font-awesome/scss/_stacked.scss                |   20 -
+ .../font-awesome/scss/_variables.scss              |  561 ----
+ .../font-awesome/scss/font-awesome.scss            |   17 -
+ .../bower_components/jquery/.bower.json            |   37 -
+ .../bower_components/jquery/bower.json             |   27 -
+ .../bower_components/metisMenu/.bower.json         |   45 -
+ .../bower_components/metisMenu/README.md           |  113 -
+ .../sbadmin2-1.0.7/less/mixins.less                |    1 -
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |  366 ---
+ .../sbadmin2-1.0.7/less/variables.less             |   14 -
+ .../statistics.json                                |   98 -
+ .../content/css/dashboard.css                      |   48 -
+ .../content/css/jquery-ui.min.css                  |    7 -
+ .../content/css/jquery-ui.structure.min.css        |    5 -
+ .../content/css/jquery-ui.theme.min.css            |    5 -
+ .../content/css/legends.css                        |   61 -
+ .../content/css/theme.blue.css                     |  233 --
+ .../content/js/curvedLines.js                      |  483 ---
+ .../content/js/customGraph.js                      |   50 -
+ .../content/js/dashboard-commons.js                |  462 ---
+ .../content/js/dashboard.js                        |  235 --
+ .../content/js/graph.js                            | 1416 ---------
+ .../content/js/hashtable.js                        |  402 ---
+ .../content/js/jquery-ui.min.js                    |   13 -
+ .../content/js/jquery.cookie.js                    |  117 -
+ .../content/js/jquery.flot.stack.js                |   83 -
+ .../content/js/jquery.numberformatter-1.2.3.min.js |    1 -
+ .../content/js/jquery.tablesorter.min.js           |    2 -
+ .../content/pages/CustomsGraphs.html               |  176 --
+ .../content/pages/OverTime.html                    |  512 ----
+ .../content/pages/ResponseTimes.html               |  373 ---
+ .../content/pages/Throughput.html                  |  463 ---
+ .../content/pages/icon-apache.png                  |  Bin 4944 -> 0 bytes
+ .../23120056_Stress_20261122_report/index.html     |  203 --
+ .../sbadmin2-1.0.7/README.md                       |   27 -
+ .../sbadmin2-1.0.7/bower.json                      |   39 -
+ .../bower_components/bootstrap/.bower.json         |   48 -
+ .../bower_components/bootstrap/README.md           |  134 -
+ .../bower_components/flot-axislabels/.bower.json   |   14 -
+ .../bower_components/flot-axislabels/README.md     |  101 -
+ .../flot-axislabels/jquery.flot.axislabels.js      |  466 ---
+ .../bower_components/flot.tooltip/.bower.json      |   24 -
+ .../bower_components/flot.tooltip/bower.json       |   13 -
+ .../flot.tooltip/js/excanvas.min.js                |    1 -
+ .../flot.tooltip/js/jquery.flot.js                 | 3168 --------------------
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |  490 ---
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |   12 -
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |  479 ---
+ .../bower_components/flot/.bower.json              |   19 -
+ .../bower_components/flot/.travis.yml              |    3 -
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    | 1498 ---------
+ .../bower_components/flot/CONTRIBUTING.md          |   98 -
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |   75 -
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |   12 -
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   | 1026 -------
+ .../bower_components/flot/PLUGINS.md               |  143 -
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |  110 -
+ .../bower_components/flot/component.json           |    8 -
+ .../bower_components/flot/excanvas.js              | 1428 ---------
+ .../bower_components/flot/excanvas.min.js          |    1 -
+ .../bower_components/flot/flot.jquery.json         |   27 -
+ .../bower_components/flot/jquery.colorhelpers.js   |  180 --
+ .../bower_components/flot/jquery.flot.canvas.js    |  345 ---
+ .../flot/jquery.flot.categories.js                 |  190 --
+ .../bower_components/flot/jquery.flot.crosshair.js |  176 --
+ .../bower_components/flot/jquery.flot.errorbars.js |  353 ---
+ .../flot/jquery.flot.fillbetween.js                |  226 --
+ .../bower_components/flot/jquery.flot.image.js     |  241 --
+ .../bower_components/flot/jquery.flot.js           | 3168 --------------------
+ .../bower_components/flot/jquery.flot.navigate.js  |  346 ---
+ .../bower_components/flot/jquery.flot.pie.js       |  820 -----
+ .../bower_components/flot/jquery.flot.resize.js    |   59 -
+ .../bower_components/flot/jquery.flot.selection.js |  360 ---
+ .../bower_components/flot/jquery.flot.stack.js     |  188 --
+ .../bower_components/flot/jquery.flot.symbol.js    |   71 -
+ .../bower_components/flot/jquery.flot.threshold.js |  142 -
+ .../bower_components/flot/jquery.flot.time.js      |  432 ---
+ .../bower_components/flot/package.json             |   11 -
+ .../bower_components/font-awesome/.bower.json      |   36 -
+ .../bower_components/font-awesome/.npmignore       |   42 -
+ .../bower_components/font-awesome/bower.json       |   23 -
+ .../font-awesome/css/font-awesome.css              | 1672 -----------
+ .../font-awesome/css/font-awesome.min.css          |    4 -
+ .../font-awesome/fonts/FontAwesome.otf             |  Bin 85908 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |  Bin 56006 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |  520 ----
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |  Bin 112160 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |  Bin 65452 -> 0 bytes
+ .../font-awesome/less/bordered-pulled.less         |   16 -
+ .../bower_components/font-awesome/less/core.less   |   11 -
+ .../bower_components/font-awesome/less/extras.less |    2 -
+ .../font-awesome/less/fixed-width.less             |    6 -
+ .../font-awesome/less/font-awesome.less            |   17 -
+ .../bower_components/font-awesome/less/icons.less  |  552 ----
+ .../bower_components/font-awesome/less/larger.less |   13 -
+ .../bower_components/font-awesome/less/list.less   |   19 -
+ .../bower_components/font-awesome/less/mixins.less |   25 -
+ .../bower_components/font-awesome/less/path.less   |   14 -
+ .../font-awesome/less/rotated-flipped.less         |   20 -
+ .../font-awesome/less/spinning.less                |   29 -
+ .../font-awesome/less/stacked.less                 |   20 -
+ .../font-awesome/less/variables.less               |  561 ----
+ .../font-awesome/scss/_bordered-pulled.scss        |   16 -
+ .../bower_components/font-awesome/scss/_core.scss  |   11 -
+ .../font-awesome/scss/_extras.scss                 |   44 -
+ .../font-awesome/scss/_fixed-width.scss            |    6 -
+ .../bower_components/font-awesome/scss/_icons.scss |  552 ----
+ .../font-awesome/scss/_larger.scss                 |   13 -
+ .../bower_components/font-awesome/scss/_list.scss  |   19 -
+ .../font-awesome/scss/_mixins.scss                 |   25 -
+ .../bower_components/font-awesome/scss/_path.scss  |   14 -
+ .../font-awesome/scss/_rotated-flipped.scss        |   20 -
+ .../font-awesome/scss/_spinning.scss               |   29 -
+ .../font-awesome/scss/_stacked.scss                |   20 -
+ .../font-awesome/scss/_variables.scss              |  561 ----
+ .../font-awesome/scss/font-awesome.scss            |   17 -
+ .../bower_components/jquery/.bower.json            |   37 -
+ .../bower_components/jquery/bower.json             |   27 -
+ .../bower_components/metisMenu/.bower.json         |   45 -
+ .../bower_components/metisMenu/README.md           |  113 -
+ .../sbadmin2-1.0.7/less/mixins.less                |    1 -
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |  366 ---
+ .../sbadmin2-1.0.7/less/variables.less             |   14 -
+ .../statistics.json                                |   98 -
+ .../stress_run2_timeline.csv                       |   45 -
+ HW05/results-endurance/endurance_resources.csv     |   90 -
+ .../content/css/dashboard.css                      |   48 -
+ .../content/css/jquery-ui.min.css                  |    7 -
+ .../content/css/jquery-ui.structure.min.css        |    5 -
+ .../content/css/jquery-ui.theme.min.css            |    5 -
+ .../endurance_run1_report/content/css/legends.css  |   61 -
+ .../content/css/theme.blue.css                     |  233 --
+ .../content/js/curvedLines.js                      |  483 ---
+ .../content/js/customGraph.js                      |   50 -
+ .../content/js/dashboard-commons.js                |  462 ---
+ .../endurance_run1_report/content/js/dashboard.js  |  235 --
+ .../endurance_run1_report/content/js/graph.js      | 1416 ---------
+ .../endurance_run1_report/content/js/hashtable.js  |  402 ---
+ .../content/js/jquery-ui.min.js                    |   13 -
+ .../content/js/jquery.cookie.js                    |  117 -
+ .../content/js/jquery.flot.stack.js                |   83 -
+ .../content/js/jquery.numberformatter-1.2.3.min.js |    1 -
+ .../content/js/jquery.tablesorter.min.js           |    2 -
+ .../content/pages/CustomsGraphs.html               |  176 --
+ .../content/pages/OverTime.html                    |  512 ----
+ .../content/pages/ResponseTimes.html               |  373 ---
+ .../content/pages/Throughput.html                  |  463 ---
+ .../content/pages/icon-apache.png                  |  Bin 4944 -> 0 bytes
+ .../endurance_run1_report/index.html               |  203 --
+ .../endurance_run1_report/sbadmin2-1.0.7/README.md |   27 -
+ .../sbadmin2-1.0.7/bower.json                      |   39 -
+ .../bower_components/bootstrap/.bower.json         |   48 -
+ .../bower_components/bootstrap/README.md           |  134 -
+ .../bower_components/flot-axislabels/.bower.json   |   14 -
+ .../bower_components/flot-axislabels/README.md     |  101 -
+ .../flot-axislabels/jquery.flot.axislabels.js      |  466 ---
+ .../bower_components/flot.tooltip/.bower.json      |   24 -
+ .../bower_components/flot.tooltip/bower.json       |   13 -
+ .../flot.tooltip/js/excanvas.min.js                |    1 -
+ .../flot.tooltip/js/jquery.flot.js                 | 3168 --------------------
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |  490 ---
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |   12 -
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |  479 ---
+ .../bower_components/flot/.bower.json              |   19 -
+ .../bower_components/flot/.travis.yml              |    3 -
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    | 1498 ---------
+ .../bower_components/flot/CONTRIBUTING.md          |   98 -
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |   75 -
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |   12 -
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   | 1026 -------
+ .../bower_components/flot/PLUGINS.md               |  143 -
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |  110 -
+ .../bower_components/flot/component.json           |    8 -
+ .../bower_components/flot/excanvas.js              | 1428 ---------
+ .../bower_components/flot/excanvas.min.js          |    1 -
+ .../bower_components/flot/flot.jquery.json         |   27 -
+ .../bower_components/flot/jquery.colorhelpers.js   |  180 --
+ .../bower_components/flot/jquery.flot.canvas.js    |  345 ---
+ .../flot/jquery.flot.categories.js                 |  190 --
+ .../bower_components/flot/jquery.flot.crosshair.js |  176 --
+ .../bower_components/flot/jquery.flot.errorbars.js |  353 ---
+ .../flot/jquery.flot.fillbetween.js                |  226 --
+ .../bower_components/flot/jquery.flot.image.js     |  241 --
+ .../bower_components/flot/jquery.flot.js           | 3168 --------------------
+ .../bower_components/flot/jquery.flot.navigate.js  |  346 ---
+ .../bower_components/flot/jquery.flot.pie.js       |  820 -----
+ .../bower_components/flot/jquery.flot.resize.js    |   59 -
+ .../bower_components/flot/jquery.flot.selection.js |  360 ---
+ .../bower_components/flot/jquery.flot.stack.js     |  188 --
+ .../bower_components/flot/jquery.flot.symbol.js    |   71 -
+ .../bower_components/flot/jquery.flot.threshold.js |  142 -
+ .../bower_components/flot/jquery.flot.time.js      |  432 ---
+ .../bower_components/flot/package.json             |   11 -
+ .../bower_components/font-awesome/.bower.json      |   36 -
+ .../bower_components/font-awesome/.npmignore       |   42 -
+ .../bower_components/font-awesome/bower.json       |   23 -
+ .../font-awesome/css/font-awesome.css              | 1672 -----------
+ .../font-awesome/css/font-awesome.min.css          |    4 -
+ .../font-awesome/fonts/FontAwesome.otf             |  Bin 85908 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |  Bin 56006 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |  520 ----
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |  Bin 112160 -> 0 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |  Bin 65452 -> 0 bytes
+ .../font-awesome/less/bordered-pulled.less         |   16 -
+ .../bower_components/font-awesome/less/core.less   |   11 -
+ .../bower_components/font-awesome/less/extras.less |    2 -
+ .../font-awesome/less/fixed-width.less             |    6 -
+ .../font-awesome/less/font-awesome.less            |   17 -
+ .../bower_components/font-awesome/less/icons.less  |  552 ----
+ .../bower_components/font-awesome/less/larger.less |   13 -
+ .../bower_components/font-awesome/less/list.less   |   19 -
+ .../bower_components/font-awesome/less/mixins.less |   25 -
+ .../bower_components/font-awesome/less/path.less   |   14 -
+ .../font-awesome/less/rotated-flipped.less         |   20 -
+ .../font-awesome/less/spinning.less                |   29 -
+ .../font-awesome/less/stacked.less                 |   20 -
+ .../font-awesome/less/variables.less               |  561 ----
+ .../font-awesome/scss/_bordered-pulled.scss        |   16 -
+ .../bower_components/font-awesome/scss/_core.scss  |   11 -
+ .../font-awesome/scss/_extras.scss                 |   44 -
+ .../font-awesome/scss/_fixed-width.scss            |    6 -
+ .../bower_components/font-awesome/scss/_icons.scss |  552 ----
+ .../font-awesome/scss/_larger.scss                 |   13 -
+ .../bower_components/font-awesome/scss/_list.scss  |   19 -
+ .../font-awesome/scss/_mixins.scss                 |   25 -
+ .../bower_components/font-awesome/scss/_path.scss  |   14 -
+ .../font-awesome/scss/_rotated-flipped.scss        |   20 -
+ .../font-awesome/scss/_spinning.scss               |   29 -
+ .../font-awesome/scss/_stacked.scss                |   20 -
+ .../font-awesome/scss/_variables.scss              |  561 ----
+ .../font-awesome/scss/font-awesome.scss            |   17 -
+ .../bower_components/jquery/.bower.json            |   37 -
+ .../bower_components/jquery/bower.json             |   27 -
+ .../bower_components/metisMenu/.bower.json         |   45 -
+ .../bower_components/metisMenu/README.md           |  113 -
+ .../sbadmin2-1.0.7/less/mixins.less                |    1 -
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |  366 ---
+ .../sbadmin2-1.0.7/less/variables.less             |   14 -
+ .../endurance_run1_report/statistics.json          |   98 -
+ HW05/results-endurance/endurance_run1_timeline.csv |   30 -
+ HW05/scripts/hw.py                                 |  400 ---
+ HW05/scripts/monitor_resources.ps1                 |   37 -
+ HW05/scripts/repro_B4_apply_coupon.ps1             |   14 -
+ HW05/scripts/seed_users.ps1                        |    9 -
+ HW05/scripts/summarize_jtl.ps1                     |   56 -
+ HW05/skills/jmeter-perf-workflow/SKILL.md          |   59 -
+ .../reference/lessons_learned.md                   |   16 -
+ .../reference/plan_checklist.md                    |   29 -
+ .../jmeter-perf-workflow/scripts/analyze_jtl.py    |  134 -
+ .../scripts/monitor_resources.ps1                  |   37 -
+ .../jmeter-perf-workflow/scripts/summarize_jtl.ps1 |   56 -
+ HW06/CI_CD_Report.md                               |   14 +-
+ HW06/README.md                                     |   37 +
+ HW06/ci/known_bug_cases.txt                        |    4 -
+ HW06/{ => data}/HW06_TC_API1.csv                   |    0
+ HW06/{ => data}/HW06_TC_API2.csv                   |    0
+ HW06/{ => data}/HW06_TC_API3.csv                   |    0
+ HW06/images/ci-commit-1-1.png                      |  Bin 0 -> 109453 bytes
+ HW06/images/ci-commit-1-2.png                      |  Bin 0 -> 136537 bytes
+ HW06/images/ci-commit-2-1.png                      |  Bin 0 -> 136977 bytes
+ HW06/images/ci-commit-2-2.png                      |  Bin 0 -> 119077 bytes
+ backend/database.sqlite                            |  Bin 73728 -> 73728 bytes
+ commit_log.txt                                     | 1237 --------
+ 630 files changed, 44 insertions(+), 146067 deletions(-)
+
+commit 26375509180ddaf1fa8335dd7c574d63efd3b8bf
+Author: kienha5 <kienquocha5@gmail.com>
+Date:   2026-12-09 12:36:58 +0700
+
+    test: re-enable TC-PC-002 in regression suite (BUG-PC-01)
+
+ HW06/ci/known_bug_cases.txt | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 2635441951e3fe331da708b527f1170261fc1bd7
+Author: kienha5 <kienquocha5@gmail.com>
+Date:   2026-12-09 12:34:28 +0700
+
+    ci: add Newman pipeline for HW06 API regression suite
+
+ .github/workflows/api-tests.yml   |  65 +++++++++++++++++++
+ HW06/scripts/filter_collection.py | 127 +++++++++++++++++++++++++++++++-------
+ 2 files changed, 170 insertions(+), 22 deletions(-)
+
+commit b01ef06dc23358ed10bb418738c7676ef2d788a6
+Author: kienha5 <kienquocha5@gmail.com>
+Date:   2026-12-09 12:25:50 +0700
+
+    Add HW06 reports, test cases, bugs, postman collections, and scripts
+
+ HW06/AI_Audit_Report_HW06.md                       |  413 +
+ HW06/CI_CD_Report.md                               |   73 +
+ HW06/HW06_AI_Test_Generator_Design.md              |  350 +
+ HW06/HW06_Report.md                                |  108 +
+ HW06/HW06_TC_API1.csv                              |   88 +
+ HW06/HW06_TC_API2.csv                              |   59 +
+ HW06/HW06_TC_API3.csv                              |   97 +
+ HW06/bugs/BUG-OC-01.md                             |   37 +
+ HW06/bugs/BUG-OC-02.md                             |   36 +
+ HW06/bugs/BUG-OC-03.md                             |   36 +
+ HW06/bugs/BUG-OC-04.md                             |   34 +
+ HW06/bugs/BUG-OC-05.md                             |   36 +
+ HW06/bugs/BUG-OC-06.md                             |   37 +
+ HW06/bugs/BUG-UM-01.md                             |   35 +
+ HW06/bugs/BUG-UM-02.md                             |   35 +
+ HW06/bugs/BUG-UM-03.md                             |   36 +
+ HW06/bugs/BUG-UM-04.md                             |   36 +
+ HW06/bugs/BUG-UM-05.md                             |   35 +
+ HW06/bugs/BUG-UM-06.md                             |   34 +
+ HW06/bugs/BUG-UM-07.md                             |   34 +
+ HW06/bugs/BUG-UM-08.md                             |   33 +
+ HW06/bugs/BUG_LIST.md                              |   23 +
+ HW06/bugs/BUG_PC_01.md                             |   41 +
+ HW06/bugs/BUG_PC_02.md                             |   38 +
+ HW06/bugs/BUG_PC_03.md                             |   38 +
+ HW06/bugs/BUG_PC_04.md                             |   35 +
+ HW06/bugs/BUG_PC_05.md                             |   43 +
+ HW06/ci/known_bug_cases.txt                        |  118 +
+ HW06/{Conversation => conversations}/api-1.md      |    0
+ HW06/{Conversation => conversations}/api-2.md      |    0
+ HW06/{Conversation => conversations}/api-3.md      |    0
+ HW06/data/API-1/HW06_Audit_API1_Cases.csv          |   75 +
+ HW06/data/API-2/HW06_Audit_API2_Cases.csv          |   57 +
+ HW06/data/API-3/HW06_Audit_API3_Cases.csv          |   84 +
+ HW06/data/HW06_Audit_Artifacts.csv                 |   33 +
+ HW06/data/HW06_Test_Summary.csv                    |    4 +
+ HW06/postman/API-1/reports/api1.html               | 7926 ++++++++++++++++++++
+ HW06/postman/API-2/reports/api2.html               | 2437 ++++++
+ HW06/postman/API-3/reports/api3.html               | 6806 +++++++++++++++++
+ .../HW06_API1_run_all.postman_collection.json      | 1732 +++++
+ .../HW06_API2_run_all.postman_collection.json      | 1114 +++
+ .../HW06_API3_run_all.postman_collection.json      | 1711 +++++
+ HW06/scripts/filter_collection.py                  |   66 +
+ HW06/scripts/hw.py                                 |  496 ++
+ 44 files changed, 24559 insertions(+)
+
+commit 40887c7040b0ed5b5b148a1b1873fd1c3c09b4c0
+Author: kienha5 <kienquocha5@gmail.com>
+Date:   2026-12-08 20:41:31 +0700
+
+    Add HW06 conversation files
+
+ HW06/Conversation/api-1.md | 1081 ++++++++++++++++++++++++++++++++++++++++++++
+ HW06/Conversation/api-2.md |  595 ++++++++++++++++++++++++
+ HW06/Conversation/api-3.md |  753 ++++++++++++++++++++++++++++++
+ 3 files changed, 2429 insertions(+)
