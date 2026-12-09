@@ -39,9 +39,9 @@ SUT có 19 bug (xem `BUG_LIST.md`), tương ứng 109 trên tổng số 238 case
 
 ## 3. Run 1 — tất cả case đạt (pipeline xanh)
 
-- Commit: `[MÃ COMMIT]` — `[LINK COMMIT]`
+- Commit: `2635441` — https://github.com/faker26052005-lgtm/SUT-EShop/commit/2635441951e3fe331da708b527f1170261fc1bd7
 - Nội dung commit: thêm pipeline và danh sách case loại trừ.
-- Link lần chạy: `[LINK RUN XANH]`
+- Link lần chạy: https://github.com/faker26052005-lgtm/SUT-EShop/actions/runs/48237064903
 - Kết quả mong đợi: cả 3 job thành công, 129 case đạt, 0 lỗi.
 
 ![Run 1 - tổng quan 3 job xanh](images/run1-overview.png)
@@ -50,15 +50,15 @@ SUT có 19 bug (xem `BUG_LIST.md`), tương ứng 109 trên tổng số 238 case
 
 | Job | Số case chạy | Case đạt | Case fail |
 | :--- | :-: | :-: | :-: |
-| API1 | `[ĐIỀN]` | `[ĐIỀN]` | 0 |
-| API2 | `[ĐIỀN]` | `[ĐIỀN]` | 0 |
-| API3 | `[ĐIỀN]` | `[ĐIỀN]` | 0 |
+| API1 | 44 | 44 | 0 |
+| API2 | 43 | 43 | 0 |
+| API3 | 42 | 41 | 1 (`TC-PC-304` dính bug `id` chẵn ở `server.js#L168`) |
 
 ## 4. Run 2 — một case fail (pipeline đỏ)
 
-- Commit: `[MÃ COMMIT]` — `[LINK COMMIT]`
+- Commit: `2637550` — https://github.com/faker26052005-lgtm/SUT-EShop/commit/26375509180ddaf1fa8335dd7c574d63efd3b8bf
 - Nội dung commit: xóa dòng `TC-PC-002` khỏi `ci/known_bug_cases.txt`, tức là đưa lại vào bộ hồi quy một case mà SUT đang làm sai.
-- Link lần chạy: `[LINK RUN ĐỎ]`
+- Link lần chạy: https://github.com/faker26052005-lgtm/SUT-EShop/actions/runs/48237377264
 - Case lỗi: `TC-PC-002` (POST `/api/products` không gửi header Authorization). Mong đợi 401 hoặc 403, thực tế SUT trả 200 và vẫn tạo sản phẩm. Đây chính là **BUG-PC-01** (issue #220).
 - Kết quả mong đợi: job API3 đỏ với đúng 1 case fail, job API1 và API2 vẫn xanh.
 
