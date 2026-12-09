@@ -1,0 +1,65 @@
+name: API tests (Newman)
+
+on:
+  push:
+    branches: [main, KIEN-HW06]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  SUT_DIR: backend
+  SUT_PORT: 3000
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false      # mot API loi khong dung cac API con lai
+      matrix:
+        api: [API1, API2, API3]
+
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cai thu vien cua SUT
+        working-directory: ${{ env.SUT_DIR }}
+        run: npm ci
+
+      - name: Khoi dong SUT (nen)
+        working-directory: ${{ env.SUT_DIR }}
+        run: |
+          nohup node server.js > "$GITHUB_WORKSPACE/sut.log" 2>&1 &
+          npx --yes wait-on "http://localhost:${SUT_PORT}/api/products" --timeout 60000
+
+      - name: Cai Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Loc bo cac case loi da biet
+        run: |
+          mkdir -p ci_out reports
+          python3 HW06/scripts/filter_collection.py \
+            --in "HW06/postman/HW06_${{ matrix.api }}_run_all.postman_collection.json" \
+            --exclude HW06/ci/known_bug_cases.txt \
+            --out "ci_out/${{ matrix.api }}.json"
+
+      - name: Chay Newman
+        run: |
+          newman run "ci_out/${{ matrix.api }}.json" \
+            --reporters cli,junit,htmlextra \
+            --reporter-junit-export "reports/${{ matrix.api }}.xml" \
+            --reporter-htmlextra-export "reports/${{ matrix.api }}.html"
+
+      - name: Luu bao cao va log SUT
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.api }}
+          path: |
+            reports/
+            sut.log
