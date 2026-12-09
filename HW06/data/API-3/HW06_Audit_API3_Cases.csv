@@ -1,0 +1,84 @@
+﻿Step,Orig_ID,Tool,Verdict,Reason,Fix,Disposition
+3,TC-PC-001,Gemini Hydrogen - High,VALID,AU-I1: token user thường; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-002,Gemini Hydrogen - High,VALID,AU-I2: thiếu Authorization; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-003,Gemini Hydrogen - High,VALID,AU-I3: thiếu Bearer; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-004,Gemini Hydrogen - High,VALID,AU-I4: token rác; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-005,Gemini Hydrogen - High,INCOMPLETE,"Token hết hạn chưa có cách sinh chạy được: phải ký bằng secret thật của SUT, ký secret khác chỉ là sai chữ ký (trùng AU-I4)","Pre-request script ký JWT bằng secret SUT, exp quá khứ",Sửa
+3,TC-PC-006,Gemini Hydrogen - High,INCOMPLETE,"S1: chỉ nhận 201/200, không cho phép 400 khi server từ chối trường lạ","Tập chấp nhận 201, 200 hoặc 400",Sửa
+3,TC-PC-007,Gemini Hydrogen - High,VALID,BD-I1: body rỗng; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-008,Gemini Hydrogen - High,VALID,BD-I2: JSON sai cú pháp; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-009,Gemini Hydrogen - High,VALID,BD-I3: mảng; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-010,Gemini Hydrogen - High,VALID,BD-I4: raw string; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-011,Gemini Hydrogen - High,VALID,Happy path gộp lớp hợp lệ; GET id + đếm +1; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-012,Gemini Hydrogen - High,VALID,NM-V2 biên dưới; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-013,Gemini Hydrogen - High,VALID,NM-V3 biên trên 255 (SRS FR-15); oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-014,Gemini Hydrogen - High,VALID,NM-V4 Unicode; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-015,Gemini Hydrogen - High,VALID,NM-V5 HTML thuần; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-016,Gemini Hydrogen - High,INCOMPLETE,"Lỗi chép: effect đòi chuỗi kết thúc bằng dấu nháy thừa ('1'='1'), sẽ báo fail oan",Sửa effect: name đúng bằng payload gửi,Sửa
+3,TC-PC-017,Gemini Hydrogen - High,VALID,NM-I1 biên 256; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-018,Gemini Hydrogen - High,VALID,NM-I2 rỗng; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-019,Gemini Hydrogen - High,VALID,NM-I3 chỉ khoảng trắng (ASSUMPTION); oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-020,Gemini Hydrogen - High,VALID,NM-I4 thiếu name; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-021,Gemini Hydrogen - High,VALID,NM-I5 null; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-022,Gemini Hydrogen - High,INCOMPLETE,"NM-I6 gồm number, boolean, array, object nhưng chỉ có number (S2); ma trận độ phủ vẫn ghi Đã phủ","Giữ case, thêm các kiểu còn thiếu (case b, c, d)",Giữ + thêm case
+3,TC-PC-023,Gemini Hydrogen - High,VALID,PR-V2 biên dưới; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-024,Gemini Hydrogen - High,VALID,PR-V3 thập phân; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-025,Gemini Hydrogen - High,VALID,PR-V4 số lớn; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-026,Gemini Hydrogen - High,VALID,PR-I1 bằng 0; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-027,Gemini Hydrogen - High,VALID,PR-I2 âm; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-028,Gemini Hydrogen - High,VALID,PR-I3 chuỗi số; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-029,Gemini Hydrogen - High,VALID,PR-I4 chuỗi chữ; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-030,Gemini Hydrogen - High,VALID,PR-I5 null; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-031,Gemini Hydrogen - High,VALID,PR-I6 thiếu price; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-032,Gemini Hydrogen - High,INCOMPLETE,"PR-I7 gồm boolean, array, object nhưng chỉ có boolean; ma trận độ phủ vẫn ghi Đã phủ","Giữ case, thêm các kiểu còn thiếu (case b, c, d)",Giữ + thêm case
+3,TC-PC-033,Gemini Hydrogen - High,VALID,DS-V2 rỗng; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-034,Gemini Hydrogen - High,VALID,DS-V3 thiếu; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-035,Gemini Hydrogen - High,VALID,DS-V4 null; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-036,Gemini Hydrogen - High,VALID,DS-V5 Unicode; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-037,Gemini Hydrogen - High,VALID,DS-V6 rất dài (exploratory); oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-038,Gemini Hydrogen - High,INCOMPLETE,"DS-I1 gồm number, boolean, array, object nhưng chỉ có number; ma trận độ phủ vẫn ghi Đã phủ","Giữ case, thêm các kiểu còn thiếu (case b, c, d)",Giữ + thêm case
+3,TC-PC-039,Gemini Hydrogen - High,VALID,IM-V2 rỗng; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-040,Gemini Hydrogen - High,VALID,IM-V3 thiếu; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-041,Gemini Hydrogen - High,VALID,IM-V4 null; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-042,Gemini Hydrogen - High,VALID,IM-I1 URL sai định dạng; tập chấp nhận rộng vì spec không nêu; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-043,Gemini Hydrogen - High,VALID,IM-I2 scheme javascript; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-044,Gemini Hydrogen - High,VALID,IM-I3 URL 2000 ký tự; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-045,Gemini Hydrogen - High,INCOMPLETE,"IM-I4 gồm number, boolean, array, object nhưng chỉ có number; ma trận độ phủ vẫn ghi Đã phủ","Giữ case, thêm các kiểu còn thiếu (case b, c, d)",Giữ + thêm case
+3,TC-PC-046,Gemini Hydrogen - High,INCOMPLETE,Id cứng 999999 có thể trùng danh mục thật,Dùng {{nonexistent_cat_id}} = id lớn nhất + 1000,Sửa
+3,TC-PC-047,Gemini Hydrogen - High,VALID,CT-I2 bằng 0; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-048,Gemini Hydrogen - High,VALID,CT-I3 âm; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-049,Gemini Hydrogen - High,VALID,CT-I4 thập phân; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-050,Gemini Hydrogen - High,VALID,CT-I5 chuỗi số; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-051,Gemini Hydrogen - High,VALID,CT-I6 chuỗi chữ; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-052,Gemini Hydrogen - High,VALID,CT-I7 null; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-053,Gemini Hydrogen - High,VALID,CT-I8 thiếu category_id; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+3,TC-PC-054,Gemini Hydrogen - High,INCOMPLETE,"CT-I9 gồm boolean, array, object nhưng chỉ có boolean; ma trận độ phủ vẫn ghi Đã phủ","Giữ case, thêm các kiểu còn thiếu (case b, c, d)",Giữ + thêm case
+3,TC-PC-055,Gemini Hydrogen - High,VALID,Trùng lặp dữ liệu (hai request trong một case); ASSUMPTION nêu rõ hai nhánh; oracle đếm số sản phẩm và GET theo id,,Giữ nguyên
+4,TC-PC-201,Gemini Hydrogen - High,INVALID,Trùng TC-PC-002 (thiếu Authorization). Prompt bước 3 và bước 4 chồng lấn (S5),,Loại bỏ (trùng)
+4,TC-PC-202,Gemini Hydrogen - High,INVALID,Trùng TC-PC-001 (token user thường),,Loại bỏ (trùng)
+4,TC-PC-203,Gemini Hydrogen - High,VALID,"Token chữ ký giả mạo, mô tả cấu trúc đủ; tập 401 hoặc 403",,Giữ nguyên
+4,TC-PC-204,Gemini Hydrogen - High,INCOMPLETE,Token hết hạn chưa có cách sinh chạy được (như TC-PC-005); trùng ý TC-PC-005,Gộp ý vào TC-PC-005 hoặc dùng cùng script sinh token,Sửa
+4,TC-PC-205,Gemini Hydrogen - High,VALID,JWT alg none; tập 401 hoặc 403,,Giữ nguyên
+4,TC-PC-206,Gemini Hydrogen - High,INCOMPLETE,"Dòng bị cắt cụt vì ký tự || thành dấu phân cột (mất effect, FAIL_if, Nguồn, Loại)","Claude hoàn thiện: effect so name với payload, FAIL_if name = SP Sec SQLI_NAME hoặc 500",Sửa
+4,TC-PC-207,Gemini Hydrogen - High,VALID,"SQLi description phá câu INSERT; exploratory, FAIL_if đủ",,Giữ nguyên
+4,TC-PC-208,Gemini Hydrogen - High,INCOMPLETE,Payload bị chèn markdown link ([url](url)) khiến body gửi đi sai,Khôi phục URL thuần trong body,Sửa
+4,TC-PC-209,Gemini Hydrogen - High,VALID,SQLi category_id dạng chuỗi; khác TC-PC-051 ở payload,,Giữ nguyên
+4,TC-PC-210,Gemini Hydrogen - High,VALID,"Stored XSS name (script), phần hiển thị thuộc UI theo SEC-04",,Giữ nguyên
+4,TC-PC-211,Gemini Hydrogen - High,VALID,Stored XSS description (onerror),,Giữ nguyên
+4,TC-PC-212,Gemini Hydrogen - High,INVALID,"Trùng TC-PC-043 (imageUrl javascript:, cùng lớp IM-I2, cùng oracle)",,Loại bỏ (trùng)
+4,TC-PC-213,Gemini Hydrogen - High,INVALID,Trùng TC-PC-006 (trường id thừa); chỉ khác giá trị id,,Loại bỏ (trùng)
+4,TC-PC-214,Gemini Hydrogen - High,VALID,Mass assignment created_at; ASSUMPTION ghi rõ,,Giữ nguyên
+4,TC-PC-215,Gemini Hydrogen - High,VALID,"Mass assignment role, is_admin trong body sản phẩm",,Giữ nguyên
+4,TC-PC-216,Gemini Hydrogen - High,INVALID,Trùng TC-PC-026 (price bằng 0),,Loại bỏ (trùng)
+4,TC-PC-217,Gemini Hydrogen - High,INCOMPLETE,Giữ làm đại diện thứ hai của PR-I2 (-50000); prompt yêu cầu ảnh hưởng đến giỏ hàng nhưng case chỉ kiểm số lượng sản phẩm,Nếu SUT nhận giá âm thì thêm bước thêm vào giỏ và checkout,Sửa
+4,TC-PC-218,Gemini Hydrogen - High,INCOMPLETE,"Payload bị chèn markdown link; tiêu đề SSRF nhưng chỉ kiểm tra chuỗi được lưu, không có cách xác minh server không fetch URL",Khôi phục URL thuần; đổi tên thành lưu URL nội bộ dạng chuỗi (không gọi là SSRF),Sửa
+4,TC-PC-219,Gemini Hydrogen - High,VALID,Đại diện file:// của IM-I2,,Giữ nguyên
+4,TC-PC-220,Gemini Hydrogen - High,VALID,Payload 1 MB; có 413 trong tập chấp nhận,,Giữ nguyên
+5,TC-PC-301,Gemini Hydrogen - High,VALID,Content-Type JSON khi tạo thành công,,Giữ nguyên
+5,TC-PC-302,Gemini Hydrogen - High,VALID,id là integer dương; phụ thuộc ASSUMPTION response POST có id,,Giữ nguyên
+5,TC-PC-303,Gemini Hydrogen - High,INCOMPLETE,Mô tả là GET /api/products/:id nhưng script dùng pm.response của POST (không có price); phải đặt ở request GET,"Script ở request GET, id lưu từ POST",Sửa
+5,TC-PC-304,Gemini Hydrogen - High,INCOMPLETE,"Payload bị chèn markdown link; script chứa {{valid_cat_id}} (Postman không thay biến trong script, gây lỗi cú pháp); script chạy trên response POST",URL thuần; dùng pm.environment.get; script ở request GET,Sửa
+5,TC-PC-305,Gemini Hydrogen - High,INCOMPLETE,"Dòng bị vỡ do ký tự || (mất Nguồn, Loại); category_id cứng 1",Dùng {{valid_cat_id}}; khôi phục script,Sửa
+5,TC-PC-306,Gemini Hydrogen - High,INCOMPLETE,Dòng bị vỡ do ký tự ||; category_id cứng 1,Dùng {{valid_cat_id}}; khôi phục script,Sửa
+5,TC-PC-307,Gemini Hydrogen - High,INCOMPLETE,"Điều kiện not.include('at ') sai dương tính (chuỗi at có trong từ format, chat...)",Regex bắt dòng stack trace thay cho at ,Sửa
+5,TC-PC-308,Gemini Hydrogen - High,INCOMPLETE,Dòng bị cắt cụt giữa script (||); script chạy trên response POST thay vì GET,Khôi phục; script ở request GET,Sửa

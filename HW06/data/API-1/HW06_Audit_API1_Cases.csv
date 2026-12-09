@@ -1,0 +1,75 @@
+﻿Step,Orig_ID,Tool,Verdict,Reason,Fix,Disposition
+3,TC-UM-001,Gemini Hydrogen - High,VALID,"Baseline, gộp lớp hợp lệ (cho phép theo EP), có GET xác minh",Sửa cột bị lệch do xuống dòng,Giữ nguyên
+3,TC-UM-002,Gemini Hydrogen - High,VALID,BVA biên trên 11 số (SRS FR-04),,Giữ nguyên
+3,TC-UM-003,Gemini Hydrogen - High,VALID,"Thiếu token, 401/403 (RFC 9110 §15.5.2, §15.5.4; SEC-02)",,Giữ nguyên
+3,TC-UM-004,Gemini Hydrogen - High,VALID,"Thiếu tiền tố Bearer, 401/403",,Giữ nguyên
+3,TC-UM-005,Gemini Hydrogen - High,VALID,Token sai chữ ký (SEC-02),,Giữ nguyên
+3,TC-UM-006,Gemini Hydrogen - High,INCOMPLETE,"Không nói cách ký token (thuật toán, khóa, payload id/role); exp theo RFC 7519 §4.1.4",Script Postman tạo JWT HS256 có exp quá khứ; thêm case đối chứng exp tương lai,Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-007,Gemini Hydrogen - High,VALID,BVA 9 số (biên dưới trừ 1),,Giữ nguyên
+3,TC-UM-008,Gemini Hydrogen - High,VALID,BVA 12 số (biên trên cộng 1),,Giữ nguyên
+3,TC-UM-009,Gemini Hydrogen - High,VALID,"EP: 10 số, đầu khác 0 (Gemini bỏ giá trị thứ hai của PH-I3, chấp nhận được)",,Giữ nguyên
+3,TC-UM-010,Gemini Hydrogen - High,VALID,+84 trái FR-04 (phải bắt đầu bằng 0),,Giữ nguyên
+3,TC-UM-011,Gemini Hydrogen - High,INCOMPLETE,"S2: 091-234-abcd trộn gạch nối, chữ cái và sai độ dài trong một giá trị",Tách: 0912345abc và 091-234-5678,Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-012,Gemini Hydrogen - High,INCOMPLETE,S1 + S2: khoảng trắng giữa và hai đầu gộp một giá trị,Tách hai giá trị; tập chấp nhận {400} hoặc {200 + phone đã trim},Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-013,Gemini Hydrogen - High,INCOMPLETE,"S1 + S2: PH-I7 và PH-I8 gộp nhưng chỉ có chuỗi rỗng, thiếu chuỗi khoảng trắng","Tách hai case, tập chấp nhận {400, 200 không đổi}",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-014,Gemini Hydrogen - High,INCOMPLETE,S1; ASSUMPTION,"Tập chấp nhận {400, 200 giữ nguyên}; 200 mà phone thành null là FAIL",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-015,Gemini Hydrogen - High,INCOMPLETE,S2: PH-I10 và PH-I11 gộp nhưng chỉ có Number; 912345678 vừa sai kiểu vừa sai độ dài,"Tách: Number, true, array, object",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-016,Gemini Hydrogen - High,VALID,Unicode tiếng Việt; nguồn FR-21 chỉ nói UI tiếng Việt nên coi là thăm dò,Đổi nguồn thành ASSUMPTION,Giữ nguyên
+3,TC-UM-017,Gemini Hydrogen - High,VALID,Tên ngắn An; spec không nêu độ dài tối thiểu,Tùy chọn thêm A,Giữ nguyên
+3,TC-UM-018,Gemini Hydrogen - High,INCOMPLETE,S1 + S2: gộp 255 và 1000 ký tự; body là placeholder không chạy được,"Tách; sinh chuỗi bằng pre-request; expected: không 500, không timeout",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-019,Gemini Hydrogen - High,INCOMPLETE,S1 + S2: NM-I1 đến I3 gộp nhưng chỉ có chuỗi rỗng,"Tách thành rỗng, khoảng trắng, null",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-020,Gemini Hydrogen - High,VALID,"XSS lưu nguyên, ghi chú đúng SEC-04 thuộc UI",,Giữ nguyên
+3,TC-UM-021,Gemini Hydrogen - High,VALID,"Địa chỉ Unicode, có số nhà và dấu /",,Giữ nguyên
+3,TC-UM-022,Gemini Hydrogen - High,INCOMPLETE,"Như 018, áp cho shipping_address (500 và 1000)",Như 018,Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-023,Gemini Hydrogen - High,INCOMPLETE,S1 + S2: AD-I1 đến I3 gộp nhưng chỉ có chuỗi khoảng trắng,"Tách thành rỗng, khoảng trắng, null",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-024,Gemini Hydrogen - High,VALID,"XSS địa chỉ, liên quan FR-18 (hiển thị an toàn)",,Giữ nguyên
+3,TC-UM-025,Gemini Hydrogen - High,VALID,"Cập nhật từng phần, kiểm tra trường còn lại giữ nguyên",,Giữ nguyên
+3,TC-UM-026,Gemini Hydrogen - High,INCOMPLETE,S1: body {} ghi 400 nhưng cho phép 200 không đổi,"Tập chấp nhận {400, 200 không đổi}",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-027,Gemini Hydrogen - High,VALID,"JSON sai cú pháp, 400 (RFC 8259)",Chỉ so status; định dạng body lỗi ghi nhận là quan sát,Giữ nguyên
+3,TC-UM-028,Gemini Hydrogen - High,INCOMPLETE,"S1: SEC-06, assertion chính phải là GET trả role = user","Tập chấp nhận {200, 400, 403}; assertion chính: role không đổi",Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-029,Gemini Hydrogen - High,INCOMPLETE,S1: tương tự 028 cho email,Assertion chính: GET trả email cũ,Sửa hoặc tách (xem HW06_TC_API1.csv)
+3,TC-UM-030,Gemini Hydrogen - High,INCOMPLETE,S1; id cứng (2 và 1) không kiểm chứng được với tài khoản probe,Dùng biến userAId/userBId; kiểm tra bằng GET của user B; gộp AU-I5,Sửa hoặc tách (xem HW06_TC_API1.csv)
+3b,TC-UM-101,Gemini Hydrogen - High,VALID,Admin cập nhật hồ sơ của chính mình; assertion giữ role admin đúng SEC-06,,Giữ nguyên; sửa hồ sơ admin seed nên khởi động lại server sau khi chạy
+3b,TC-UM-102,Gemini Hydrogen - High,INCOMPLETE,"Cho phép ép kiểu sang chuỗi, mâu thuẫn với 103 đến 105 cùng lớp NM-I4 (chính sách không nhất quán)",Thống nhất: 400 hoặc 200 giữ nguyên; ép kiểu là FAIL mức Low,Sửa
+3b,TC-UM-103,Gemini Hydrogen - High,INCOMPLETE,S3: Expected effect cấm lưu chuỗi true nhưng FAIL_if chỉ nêu 500,Thêm điều kiện ghi giá trị ép kiểu vào FAIL_if,Sửa
+3b,TC-UM-104,Gemini Hydrogen - High,INCOMPLETE,S3: Expected effect cấm đổi name nhưng FAIL_if chỉ nêu 500 và lỗi parse JSON,Thêm điều kiện ghi giá trị ép kiểu vào FAIL_if,Sửa
+3b,TC-UM-105,Gemini Hydrogen - High,INCOMPLETE,S3: Expected effect cấm lưu [object Object] nhưng FAIL_if chỉ nêu 500,Thêm điều kiện ghi giá trị ép kiểu vào FAIL_if,Sửa
+3b,TC-UM-106,Gemini Hydrogen - High,INCOMPLETE,"Cho phép ép kiểu sang chuỗi, mâu thuẫn với 107 đến 109 cùng lớp AD-I4",Thống nhất chính sách như 102,Sửa
+3b,TC-UM-107,Gemini Hydrogen - High,INCOMPLETE,S3: Expected effect đòi địa chỉ giữ nguyên nhưng FAIL_if chỉ nêu 500,Thêm điều kiện ghi giá trị ép kiểu vào FAIL_if,Sửa
+3b,TC-UM-108,Gemini Hydrogen - High,INCOMPLETE,S3: tương tự 107 cho mảng,Thêm điều kiện ghi giá trị ép kiểu vào FAIL_if,Sửa
+3b,TC-UM-109,Gemini Hydrogen - High,INCOMPLETE,S3: Expected effect cấm [object Object] nhưng FAIL_if chỉ nêu 500,Thêm điều kiện ghi giá trị ép kiểu vào FAIL_if,Sửa
+3b,TC-UM-110,Gemini Hydrogen - High,INVALID,Trùng TC-UM-015b (PH-I11 Boolean). Nguyên nhân: prompt bước 3b do Claude soạn có dòng 'PH-I11 phần còn thiếu nếu có' (S5),,Loại bỏ (trùng 015b)
+3b,TC-UM-111,Gemini Hydrogen - High,INVALID,Trùng TC-UM-015c (PH-I11 Array); cùng nguyên nhân với 110 (S5),,Loại bỏ (trùng 015c)
+3b,TC-UM-112,Gemini Hydrogen - High,INVALID,Trùng TC-UM-015d (PH-I11 Object); cùng nguyên nhân với 110 (S5),,Loại bỏ (trùng 015d)
+3b,TC-UM-113,Gemini Hydrogen - High,VALID,Mass assignment is_admin = true kèm trường hợp lệ; FAIL_if đủ điều kiện,,Giữ nguyên
+3b,TC-UM-114,Gemini Hydrogen - High,INCOMPLETE,Yêu cầu kiểm tra DB nằm ngoài phạm vi API; trường balance không có trong schema,Kiểm tra qua GET: không có trường balance,Sửa
+3b,TC-UM-115,Gemini Hydrogen - High,INVALID,Trùng TC-UM-209 (gửi password). Nguyên nhân: prompt bước 3b và bước 4 chồng lấn (S5),,Loại bỏ (trùng 209)
+3b,TC-UM-116,Gemini Hydrogen - High,INVALID,Trùng TC-UM-210 (reset_token); 210 có thêm bước xác minh qua reset-password (S5),,Loại bỏ (trùng 210)
+4,TC-UM-201,Gemini Hydrogen - High,VALID,Bearer với token rỗng; Postman và Node cắt khoảng trắng cuối nên thực chất là Bearer không token,,Giữ nguyên
+4,TC-UM-202,Gemini Hydrogen - High,VALID,JWT alg none; nêu rõ định dạng token header.payload.,,Giữ nguyên
+4,TC-UM-203,Gemini Hydrogen - High,INCOMPLETE,Nguồn SRS SEC-02 và FR-19 không nêu token của user đã xóa; thiếu bước xác minh,Đổi nguồn thành ASSUMPTION; xác minh bằng GET /api/admin/users,Sửa
+4,TC-UM-204,Gemini Hydrogen - High,VALID,role viết hoa ADMIN; FAIL_if đủ,,Giữ nguyên
+4,TC-UM-205,Gemini Hydrogen - High,VALID,Tên trường Role (hoa thường),,Giữ nguyên
+4,TC-UM-206,Gemini Hydrogen - High,VALID,Object lồng nhau chứa role,,Giữ nguyên
+4,TC-UM-207,Gemini Hydrogen - High,VALID,role dạng mảng: case hay vì mảng một phần tử có thể bị ép thành admin,,Giữ nguyên
+4,TC-UM-208,Gemini Hydrogen - High,VALID,is_admin = 1 (biến thể số của TC-UM-113),,Giữ nguyên
+4,TC-UM-209,Gemini Hydrogen - High,VALID,Gửi password; có bước xác minh bằng đăng nhập,,Giữ nguyên
+4,TC-UM-210,Gemini Hydrogen - High,VALID,Gửi reset_token; có bước xác minh qua reset-password,,Giữ nguyên
+4,TC-UM-211,Gemini Hydrogen - High,INCOMPLETE,"Payload WHERE id>0 sẽ đổi toàn bộ bảng users nếu dính lỗi (phá dữ liệu, trái tinh thần Quy tắc 9 của Prompt 0)",Thay bằng WHERE id của user probe; chạy trên server mới,Sửa
+4,TC-UM-212,Gemini Hydrogen - High,VALID,Phép thử dấu nháy đơn trong UPDATE; vế 'đè địa chỉ toàn bộ user' của FAIL_if không khả thi với payload này,,Giữ nguyên (ghi chú)
+4,TC-UM-213,Gemini Hydrogen - High,VALID,SQLi qua phone; kỳ vọng 400 vì validation chặn trước DB,,Giữ nguyên
+4,TC-UM-214,Gemini Hydrogen - High,INCOMPLETE,"Hàng bị cắt cụt: ký tự hai gạch đứng trong payload bị hiểu là dấu phân cột markdown nên thiếu Expected effect, FAIL_if, Nguồn, Loại (S4 về định dạng)",Hoàn thiện hàng; thêm oracle (name lưu literal hay giá trị tính toán) và ngưỡng thời gian,Sửa
+4,TC-UM-215,Gemini Hydrogen - High,VALID,Stored XSS SVG; ghi đúng SEC-04 thuộc UI,,Giữ nguyên
+4,TC-UM-216,Gemini Hydrogen - High,VALID,HTML injection trong địa chỉ,,Giữ nguyên
+4,TC-UM-217,Gemini Hydrogen - High,INVALID,Trùng TC-UM-302 (PUT không rò rỉ trường nhạy cảm). Nguyên nhân: prompt bước 4 mục e và bước 5 chồng lấn (S5),,Loại bỏ (trùng 302)
+4,TC-UM-218,Gemini Hydrogen - High,INVALID,Trùng TC-UM-304 (GET không rò rỉ); 304 đầy đủ hơn (S5),,Loại bỏ (trùng 304)
+4,TC-UM-219,Gemini Hydrogen - High,INCOMPLETE,"Id cứng (id=2, id=1) và trùng ý TC-UM-030","Gộp vào 030 (dùng biến userAId, userBId)",Gộp vào 030
+4,TC-UM-220,Gemini Hydrogen - High,VALID,Cô lập hai user; case đối chứng dương cho BOLA,,Giữ nguyên
+5,TC-UM-301,Gemini Hydrogen - High,VALID,Kiểm tra Content-Type JSON; script đúng,,Giữ nguyên
+5,TC-UM-302,Gemini Hydrogen - High,VALID,Schema PUT 200 và không rò rỉ trường nhạy cảm; script đúng,,Giữ nguyên
+5,TC-UM-303,Gemini Hydrogen - High,INCOMPLETE,"Gemini ghi căn cứ chắc chắn (SRS FR-01, FR-04, API Spec 1.1) cho schema GET nhưng spec không định nghĩa schema GET /api/users/me",Đổi nguồn sang ASSUMPTION,Sửa
+5,TC-UM-304,Gemini Hydrogen - High,INCOMPLETE,"Gộp trường nhạy cảm theo spec (password, reset_token: SEC-01, SEC-07) với trường chỉ là giả định cấm (login_attempts, locked_until, salt)","Tách 304a (theo spec) và 304b (giả định, mức Low)","Tách thành 304a, 304b"
+5,TC-UM-305,Gemini Hydrogen - High,VALID,Schema lỗi 400 và không lộ SQLite,,Giữ nguyên
+5,TC-UM-306,Gemini Hydrogen - High,VALID,Schema lỗi 401/403 và cấm trang HTML mặc định,,Giữ nguyên
+5,TC-UM-307,Gemini Hydrogen - High,INCOMPLETE,"Script chỉ kiểm tra từng response riêng lẻ, không so sánh lần 1 với lần 2 như mô tả",Lưu response lần 1 vào biến collection rồi so ở lần 2,Sửa
+5,TC-UM-308,Gemini Hydrogen - High,INCOMPLETE,"Oracle yếu: chỉ nhìn response PUT, không GET xác minh; chồng ý với 113, 114, 208",Thêm GET xác minh,Sửa

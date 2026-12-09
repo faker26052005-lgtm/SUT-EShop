@@ -1,0 +1,4 @@
+﻿API,Pool,Endpoint,AI_generated_raw,After_audit,Added_by_student,Total_cases,Executed,Passed,Failed,Bugs,Note
+API 1,A (FR-04),PUT /api/users/me,74,80,7,87,87,44,43,8,AI_generated_raw = 30 (bước 3) + 16 (3b) + 20 (4) + 8 (5). After_audit gồm case giữ nguyên/sửa/tách + 1 case đối chứng Claude (C). Added_by_student = 5 case Extend (E: TC-UM-036..040) + 2 case đề xuất đã chốt (E-prop: TC-UM-041/042); kết quả chốt bằng collection v2 (104 assert fail).
+API 2,B (FR-10),PUT /api/orders/:id/cancel,56,50,5,55,55,43,12,6,AI_generated_raw 56 (VALID/INCOMPLETE/INVALID = 18/32/6); loại 6 case trùng; After_audit gồm case tách thêm; Added_by_student 5 case Extend (E)
+API 3,C (FR-15),POST /api/products,83,91,5,96,96,42,54,5,"AI_generated_raw 83 (VALID/INCOMPLETE/INVALID = 58/20/5); loại 5 case trùng; After_audit gồm case tách thêm; Added_by_student 5 case Extend (E: TC-PC-056..060); chốt 96 case (42 PASS / 54 FAIL / 5 Bugs, gồm lỗi crash server tại TC-PC-007/009)."

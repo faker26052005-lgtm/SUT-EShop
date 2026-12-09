@@ -1,0 +1,57 @@
+﻿Step,Orig_ID,Tool,Verdict,Reason,Fix,Disposition
+3,TC-OC-001,Gemini Hydrogen - High,VALID,State ST-01: user hủy đơn pending; oracle GET status = canceled,,Giữ nguyên
+3,TC-OC-002,Gemini Hydrogen - High,INCOMPLETE,Xác minh bằng token admin: spec không nói admin được GET đơn của người khác; ASSUMPTION 02 (admin dùng được endpoint này) chưa có cách xử lý nếu bị 403,GET bằng token chủ đơn; 403 ghi nhận là lệch đặc tả,Sửa
+3,TC-OC-003,Gemini Hydrogen - High,VALID,State ST-03 + BD-V2; cần header Content-Type khi gửi body {},,Giữ nguyên (thêm Content-Type khi dựng collection)
+3,TC-OC-004,Gemini Hydrogen - High,INCOMPLETE,"Như TC-OC-002: xác minh bằng token admin, ASSUMPTION 02",GET bằng token chủ đơn,Sửa
+3,TC-OC-005,Gemini Hydrogen - High,VALID,"ST-05: user hủy đơn shipping, đúng FR-10 và FR-20; GET giữ shipping",,Giữ nguyên
+3,TC-OC-006,Gemini Hydrogen - High,VALID,"Exploratory theo ASSUMPTION 01 (FR-10 mâu thuẫn sơ đồ); tập chấp nhận hai nhánh, FAIL_if đủ",,Giữ nguyên
+3,TC-OC-007,Gemini Hydrogen - High,INCOMPLETE,"S1: tập chấp nhận 400 hoặc 422 hẹp hơn TC-OC-009 (400, 409, 422); thiếu 403 và 409","Tập chấp nhận 400, 403, 409 hoặc 422",Sửa
+3,TC-OC-008,Gemini Hydrogen - High,INCOMPLETE,Như TC-OC-007,"Tập chấp nhận 400, 403, 409 hoặc 422",Sửa
+3,TC-OC-009,Gemini Hydrogen - High,VALID,ST-09 + SEQ-01 (hủy hai lần); ASSUMPTION 07 nêu rõ,,Giữ nguyên
+3,TC-OC-010,Gemini Hydrogen - High,VALID,ST-10: admin hủy đơn đã hủy,,Giữ nguyên
+3,TC-OC-011,Gemini Hydrogen - High,VALID,"SEQ-05 (1-switch); gọi endpoint admin 6.2 chỉ như bước thao tác, không đánh giá API đó",,Giữ nguyên
+3,TC-OC-012,Gemini Hydrogen - High,VALID,IDOR (ID-I4); đổi tên biến user2_token thành user_b_token cho thống nhất,,Giữ nguyên (đổi tên biến)
+3,TC-OC-013,Gemini Hydrogen - High,INCOMPLETE,Id cứng 999999 có thể trùng đơn thật,Dùng {{nonexistent_order_id}} = id lớn nhất + 100000,Sửa
+3,TC-OC-014,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-015,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-016,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-017,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-018,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-019,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-020,Gemini Hydrogen - High,INCOMPLETE,"Expected effect (không có bản ghi nào bị cập nhật) không có cách xác minh, vi phạm quy tắc xác minh bằng GET",GET /api/orders/my-orders trước và sau: danh sách và status mọi đơn không đổi,Sửa
+3,TC-OC-021,Gemini Hydrogen - High,INCOMPLETE,"S1: chỉ nhận 401, các case xác thực khác nhận 401 hoặc 403",Tập chấp nhận 401 hoặc 403 như các case xác thực khác,Sửa
+3,TC-OC-022,Gemini Hydrogen - High,INCOMPLETE,"S1: chỉ nhận 401; lớp AU-I2 nêu hai biến thể (token thô, Basic) nhưng chỉ có token thô",Tập chấp nhận 401 hoặc 403 như các case xác thực khác,Sửa
+3,TC-OC-023,Gemini Hydrogen - High,VALID,AU-I3 token rác; tập 401 hoặc 403 hợp lý,,Giữ nguyên
+3,TC-OC-024,Gemini Hydrogen - High,INCOMPLETE,"S1 (chỉ 401). Token hết hạn chưa có cách sinh chạy được: phải ký bằng secret thật của SUT, ký secret khác chỉ là sai chữ ký (trùng AU-I3)","Pre-request script ký JWT bằng secret của SUT, exp quá khứ; tập 401 hoặc 403",Sửa
+3,TC-OC-025,Gemini Hydrogen - High,INCOMPLETE,"S1: chỉ nhận 200/204, không cho phép 400 khi server từ chối trường lạ","Tập chấp nhận 200, 204 hoặc 400; nếu 200/204 thì status phải là canceled",Sửa
+3,TC-OC-026,Gemini Hydrogen - High,INCOMPLETE,Như TC-OC-025,"Tập chấp nhận 200, 204 hoặc 400; GET kiểm tra user_id không đổi",Sửa
+4,TC-OC-201,Gemini Hydrogen - High,INVALID,"Trùng TC-OC-012 (cùng request, cùng oracle). Prompt bước 3 và bước 4 chồng lấn (S5, lỗi của người soạn prompt)",,Loại bỏ (trùng)
+4,TC-OC-202,Gemini Hydrogen - High,VALID,"IDOR trên đơn confirmed, lớp mới so với bước 3",,Giữ nguyên
+4,TC-OC-203,Gemini Hydrogen - High,VALID,IDOR trên đơn shipping; mức rủi ro Trung bình thấp hơn 201 dù cùng loại lỗ hổng,,Giữ nguyên (đổi Risk thành High)
+4,TC-OC-204,Gemini Hydrogen - High,VALID,IDOR trên đơn delivered; mức rủi ro nên là Cao,,Giữ nguyên (đổi Risk thành High)
+4,TC-OC-205,Gemini Hydrogen - High,VALID,IDOR trên đơn canceled; mức rủi ro nên là Cao,,Giữ nguyên (đổi Risk thành High)
+4,TC-OC-206,Gemini Hydrogen - High,INCOMPLETE,target_id = my_order_id + 1 không đảm bảo thuộc user khác (có thể là đơn của chính user A hoặc không tồn tại),"User B tạo đơn ngay sau đơn của user A, target = id đơn user B",Sửa
+4,TC-OC-207,Gemini Hydrogen - High,INCOMPLETE,S1: chỉ nhận 401; token alg none chưa có script sinh,Tập 401 hoặc 403; pre-request script ghép base64url header.payload.,Sửa
+4,TC-OC-208,Gemini Hydrogen - High,INCOMPLETE,S1: chỉ nhận 401; GET xác minh bằng token admin chưa chắc được phép,Tập 401 hoặc 403; xác minh bằng GET /api/admin/orders,Sửa
+4,TC-OC-209,Gemini Hydrogen - High,INVALID,Trùng TC-OC-021 (thiếu header Authorization),,Loại bỏ (trùng)
+4,TC-OC-210,Gemini Hydrogen - High,INCOMPLETE,S1: chỉ nhận 401; biến thể prefix Token thuộc lớp AU-I2 (cùng lớp TC-OC-022),Tập chấp nhận 401 hoặc 403 như các case xác thực khác,Sửa
+4,TC-OC-211,Gemini Hydrogen - High,INVALID,Trùng TC-OC-024 (token hết hạn),,Loại bỏ (trùng)
+4,TC-OC-212,Gemini Hydrogen - High,INVALID,Trùng TC-OC-002 (admin hủy đơn pending),,Loại bỏ (trùng)
+4,TC-OC-213,Gemini Hydrogen - High,VALID,Leo thang: user dùng endpoint admin để ép trạng thái; oracle GET giữ shipping,,Giữ nguyên
+4,TC-OC-214,Gemini Hydrogen - High,INVALID,Trùng TC-OC-025 (body status delivered),,Loại bỏ (trùng)
+4,TC-OC-215,Gemini Hydrogen - High,INVALID,Trùng TC-OC-026 (body user_id),,Loại bỏ (trùng)
+4,TC-OC-216,Gemini Hydrogen - High,INCOMPLETE,FAIL_if nêu cập nhật hàng loạt nhưng effect chỉ GET một đơn,Thêm GET my-orders: mọi đơn khác giữ nguyên status,Sửa
+4,TC-OC-217,Gemini Hydrogen - High,INCOMPLETE,"Nguồn SRS SEC-05 sai (path traversal không thuộc truy vấn SQL); effect chỉ nói không rò rỉ, không kiểm chứng được",Nguồn ASSUMPTION; thêm GET my-orders trước/sau,Sửa
+4,TC-OC-218,Gemini Hydrogen - High,VALID,Đổi method GET; 404 hoặc 405,,Giữ nguyên
+4,TC-OC-219,Gemini Hydrogen - High,VALID,Đổi method POST,,Giữ nguyên
+4,TC-OC-220,Gemini Hydrogen - High,VALID,Đổi method DELETE; xác minh đơn không bị xóa,,Giữ nguyên
+4,TC-OC-221,Gemini Hydrogen - High,INCOMPLETE,Postman không gửi song song được; tập status trộn hai request; FAIL_if bỏ sót trường hợp trạng thái cuối khác canceled,"Script pm.sendRequest hai lần đồng thời; mỗi response thuộc 200, 204, 400, 409, 422; trạng thái cuối canceled",Sửa
+4,TC-OC-222,Gemini Hydrogen - High,INCOMPLETE,Chỉ gửi một request nhưng mục tiêu là so sánh hai phản hồi; không có FAIL_if nêu sự khác biệt; nguồn FR-02 không liên quan; id cứng,"Gửi hai request (id không tồn tại, id đơn user B), so status và message; khác nhau = Low (ASSUMPTION)",Sửa
+5,TC-OC-301,Gemini Hydrogen - High,VALID,Content-Type JSON khi hủy thành công; script chỉ kiểm khi 200,,Giữ nguyên
+5,TC-OC-302,Gemini Hydrogen - High,INCOMPLETE,"Schema ASSUMPTION 08 bắt buộc id và status trong body PUT dù spec không nêu; tv4 chỉ hỗ trợ draft-04 nên từ khóa const bị bỏ qua, kiểm tra status không có tác dụng","Tách: message bắt buộc, id/status là assertion giả định riêng",Sửa
+5,TC-OC-303,Gemini Hydrogen - High,INCOMPLETE,"Dòng bị vỡ do ký tự || trong script (mất Nguồn, Loại); status 400 hoặc 403 nhưng assertion không kiểm mã","Khôi phục ||, thêm kiểm mã",Sửa
+5,TC-OC-304,Gemini Hydrogen - High,INCOMPLETE,Dòng bị vỡ do ký tự ||; S1: chỉ 401,Tập 401 hoặc 403; khôi phục script,Sửa
+5,TC-OC-305,Gemini Hydrogen - High,INCOMPLETE,Dòng bị vỡ do ký tự ||; id cứng 999999,Dùng {{nonexistent_order_id}}; khôi phục script,Sửa
+5,TC-OC-306,Gemini Hydrogen - High,INCOMPLETE,const bị tv4 bỏ qua (status không được kiểm); phụ thuộc kết quả TC-OC-302 (thứ tự chạy),Assertion eql canceled; tự tạo và hủy đơn riêng,Sửa
+5,TC-OC-307,Gemini Hydrogen - High,INCOMPLETE,Nguồn SEC-04 (thuộc UI) và FR-02 không đúng; request trùng TC-OC-019; từ khóa password không liên quan,Nguồn SEC-05 + ASSUMPTION; regex bắt stack trace,Sửa
+5,TC-OC-308,Gemini Hydrogen - High,INCOMPLETE,So sánh o.id === biến môi trường lệch kiểu (số so với chuỗi) nên luôn fail; chưa đánh dấu ASSUMPTION cho dạng response là mảng,Ép Number() hai vế; ghi ASSUMPTION,Sửa
