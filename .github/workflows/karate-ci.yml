@@ -21,6 +21,10 @@ on:
         description: 'Custom Karate options or tags (e.g. --tags @k1, classpath:eshop/products.feature)'
         required: false
         default: ''
+      fail_on_red:
+        description: 'Fail the job when a Karate test fails (true) or only keep the report (false)'
+        required: false
+        default: 'false'
 
 jobs:
   karate-tests:
@@ -75,12 +79,16 @@ jobs:
       - name: Execute Karate Tests
         working-directory: tests/karate
         run: |
+          IGNORE_FLAG=""
+          if [ "${{ inputs.fail_on_red }}" != "true" ]; then
+            IGNORE_FLAG="-Dmaven.test.failure.ignore=true"
+          fi
           if [ -n "${{ inputs.karate_options }}" ]; then
             echo "Running with options: ${{ inputs.karate_options }}"
-            mvn clean test -Dkarate.options="${{ inputs.karate_options }}"
+            mvn clean test -Dkarate.options="${{ inputs.karate_options }}" $IGNORE_FLAG
           else
             echo "Running all Karate tests..."
-            mvn clean test
+            mvn clean test $IGNORE_FLAG
           fi
 
       - name: Generate Job Summary
