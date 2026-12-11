@@ -1,0 +1,137 @@
+[
+  {
+    "id": "TC-FR03-01",
+    "category": "Positive",
+    "title": "Valid customer credentials log in successfully and redirect to Home",
+    "username": "test@eshop.com",
+    "password": "Test1234!",
+    "expected": {
+      "outcome": "success",
+      "redirectPath": "/",
+      "headerIndicator": "Thoát"
+    }
+  },
+  {
+    "id": "TC-FR03-02",
+    "category": "Positive",
+    "title": "Valid admin credentials log in successfully from client login form",
+    "username": "admin@eshop.com",
+    "password": "Admin123!",
+    "expected": {
+      "outcome": "success",
+      "redirectPath": "/",
+      "headerIndicator": "Thoát"
+    }
+  },
+  {
+    "id": "TC-FR03-03",
+    "category": "Negative",
+    "title": "Non-existent user email displays error message",
+    "username": "nonexistent_user@eshop.com",
+    "password": "Password123!",
+    "expected": {
+      "outcome": "error",
+      "errorText": "Đăng nhập thất bại. Vui lòng kiểm tra lại."
+    }
+  },
+  {
+    "id": "TC-FR03-04",
+    "category": "Negative",
+    "title": "Valid email with incorrect password displays error message",
+    "username": "test@eshop.com",
+    "password": "WrongPassword123!",
+    "expected": {
+      "outcome": "error",
+      "errorText": "Đăng nhập thất bại. Vui lòng kiểm tra lại."
+    }
+  },
+  {
+    "id": "TC-FR03-05",
+    "category": "Negative",
+    "title": "Empty Username triggers HTML5 required validation",
+    "username": "",
+    "password": "Test1234!",
+    "expected": {
+      "outcome": "html5_invalid",
+      "invalidField": "username"
+    }
+  },
+  {
+    "id": "TC-FR03-06",
+    "category": "Negative",
+    "title": "Empty Password triggers HTML5 required validation",
+    "username": "test@eshop.com",
+    "password": "",
+    "expected": {
+      "outcome": "html5_invalid",
+      "invalidField": "password"
+    }
+  },
+  {
+    "id": "TC-FR03-07",
+    "category": "Negative",
+    "title": "Both fields empty trigger HTML5 required validation",
+    "username": "",
+    "password": "",
+    "expected": {
+      "outcome": "html5_invalid",
+      "invalidField": "username"
+    }
+  },
+  {
+    "id": "TC-FR03-08",
+    "category": "Negative",
+    "title": "Whitespace-only username fails authentication",
+    "username": "   ",
+    "password": "Test1234!",
+    "expected": {
+      "outcome": "error",
+      "errorText": "Đăng nhập thất bại. Vui lòng kiểm tra lại."
+    }
+  },
+  {
+    "id": "TC-FR03-09",
+    "category": "Edge",
+    "title": "SQL Injection payload in username is safely handled without bypass",
+    "username": "' OR '1'='1' --",
+    "password": "randompassword",
+    "expected": {
+      "outcome": "error",
+      "errorText": "Đăng nhập thất bại. Vui lòng kiểm tra lại."
+    }
+  },
+  {
+    "id": "TC-FR03-10",
+    "category": "Edge",
+    "title": "Stored XSS payload in username fails authentication safely",
+    "username": "<script>alert('xss')</script>@eshop.com",
+    "password": "Test1234!",
+    "expected": {
+      "outcome": "error",
+      "errorText": "Đăng nhập thất bại. Vui lòng kiểm tra lại."
+    }
+  },
+  {
+    "id": "TC-FR03-11",
+    "category": "Edge",
+    "title": "Username with uppercase letters verifies email case normalization",
+    "username": "TEST@ESHOP.COM",
+    "password": "Test1234!",
+    "expected": {
+      "outcome": "success",
+      "redirectPath": "/",
+      "headerIndicator": "Thoát"
+    }
+  },
+  {
+    "id": "TC-FR03-12",
+    "category": "Edge",
+    "title": "Password input field should mask characters using type='password'",
+    "username": "test@eshop.com",
+    "password": "Test1234!",
+    "expected": {
+      "outcome": "masking_check",
+      "expectedInputType": "password"
+    }
+  }
+]

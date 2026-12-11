@@ -1,0 +1,14 @@
+# 1. Load Test (80 users, 120s)
+.\run_test.ps1 -Scenario Load -JMeterBin "C:\Tools\apache-jmeter-5.6.3\bin\jmeter.bat"
+
+
+# (Ctrl+C và chạy lại node server.js) -> 2. Stress Test (100 -> 200 -> 400 -> 600 users, 120s)
+.\run_test.ps1 -Scenario Stress -JMeterBin "C:\Tools\apache-jmeter-5.6.3\bin\jmeter.bat"
+
+
+# (Ctrl+C và chạy lại node server.js) -> 3. Spike Test (40 nền + 560 spike = 600 đỉnh, 120s)
+.\run_test.ps1 -Scenario Spike -JMeterBin "C:\Tools\apache-jmeter-5.6.3\bin\jmeter.bat"
+
+
+# (Ctrl+C và chạy lại node server.js) -> 4. Endurance Test (320 users, 10 phút)
+.\run_test.ps1 -Scenario Endurance -JMeterBin "C:\Tools\apache-jmeter-5.6.3\bin\jmeter.bat"

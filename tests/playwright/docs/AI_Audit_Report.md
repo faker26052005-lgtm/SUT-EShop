@@ -1,81 +1,92 @@
-# AI Audit Report (HW04-AI — Automation Testing)
+# Khoa Công nghệ Thông tin (FIT) – Trường Đại học Khoa học Tự nhiên (HCMUS)
+## CS423 / CSC13003 – Kiểm chứng Phần mềm (AI-augmented · 2026)
+### CHÍNH SÁCH AI · BIỂU MẪU — 2026 v1.0
+# AI Audit Report — Mẫu 5 mục cho mỗi Artifact
 
-**Student ID:** `23120183`  
-**Student Name:** Nguyễn Hoàng Anh Tú  
-**Declaration:** *I use AI tools for the following tasks (environment configuration, DOM survey, data-driven test data generation, Page Object design, step-by-step script generation, and debugging review), with full human review and verification.*
-
----
-
-## Interaction Log
-
-### Entry 1 — Stage 0 & Stage 1: Playwright Project Setup, Anti-Cheat Config & DOM Survey
-- **AI Tool:** Antigravity (Gemini 3.8 Flash)
-- **Date & Time:** `2026-11-12 11:23 +07:00`
-- **Prompt:**
-  > Khởi tạo dự án Playwright TypeScript trên branch mới `hw04/23120183` tại `tests/playwright/`, cấu hình chạy 3 trình duyệt (Chromium, Firefox, WebKit), HTML Reporter có metadata `"Run by: 23120183"` kèm ISO timestamp. Khảo sát DOM thực tế của `Register.jsx` (FR-01), `Checkout.jsx` (FR-09) và `frontend-admin/src/App.jsx` (FR-15) để thiết kế Page Objects và tách 15 test cases mỗi chức năng từ HW02 sang file JSON data-driven.
-- **AI Output Summary:**
-  - Created `tests/playwright/package.json`, `tsconfig.json`, `playwright.config.ts` (multi-browser projects + HTML reporter + `webServer` configuration).
-  - Created `utils/dataLoader.ts` to load external JSON/CSV files cleanly.
-  - Surveyed SUT JSX source and produced `docs/DOM_Survey.md` plus Page Objects (`pages/RegisterPage.ts`, `pages/CheckoutCouponPage.ts`, `pages/AdminProductPage.ts`).
-  - Exported 45 parameterized test cases (15 per feature) into `test-data/fr01-register.json`, `test-data/fr09-coupons.json`, and `test-data/fr15-products.json`.
-- **Human Review Notes:**
-  - Verified that `Register.jsx` `<label>` elements lack `htmlFor`, so `getByLabel()` cannot be used; confirmed `form div:has(> label:text-is(...)) input` matches exact DOM elements.
-  - Verified `frontend-admin/src/App.jsx` has a secondary CSV preview `<table>`, so `AdminProductPage` explicitly scopes to `table:has(th:text-is("Tên SP"))`.
+> **Phụ lục bắt buộc đính kèm cho bài tập HW#04.**  
+> *Tài liệu được biên soạn lại từ Med Kharbach, PhD (2026) — Mẫu Chính sách Sử dụng AI cho Giáo dục Đại học. Giấy phép CC BY-NC-SA 4.0. Phiên bản này được FIT@HCMUS điều chỉnh cho môn CS423 / CSC13003 Kiểm chứng Phần mềm.*
 
 ---
 
-### Entry 2 — Stage 2: Feature A (`FR-01` Account Registration) Script Generation & Human Review
-- **AI Tool:** Antigravity (Gemini 3.8 Flash)
-- **Date & Time:** `2026-11-12 13:09 +07:00`
-- **Prompt:**
-  > Dựa trên `test-data/fr01-register.json` và `pages/RegisterPage.ts`, viết kịch bản `tests/fr01-register.spec.ts` chạy Data-Driven trên cả 3 trình duyệt (Chromium, Firefox, WebKit) với tối thiểu 3 assertion patterns (URL, Visibility/State, Text/Attribute/DOM validity). Sau đó chạy thử trên SUT thật, rà soát và sửa các điểm yếu của script.
-- **AI Output Summary:**
-  - Generated `tests/fr01-register.spec.ts` executing 15 test cases across 3 browsers (45 total runs).
-  - Observed consistent results across all 3 browsers: **21 passed, 24 failed** (8 real SUT defects per browser: flawed password regex requiring whitespace instead of special characters, missing Confirm Password field, missing email format validation, missing duplicate email check, accepting whitespace/numeric/XSS names).
-- **Human Review & Fixes Applied:**
-  1. **Anti-Cheat Report Visibility Gap:** Discovered Playwright's built-in HTML reporter did not render `config.metadata.runBy` visibly in `playwright-report/index.html`. Added `reporters/antiCheatReporter.ts` to inject a visible header banner (`Run by: 23120183` + ISO timestamp) and update `<title>`.
-  2. **Weak HTML5 Validation Assertions:** Initial AI script only checked `el.checkValidity() === false`. Strengthened `html5_invalid` assertions to also verify `el.validationMessage.length > 0` and assert zero `POST /api/register` network requests were sent.
-  3. **Cross-Browser Email Isolation & Timeout Tuning:** Included `browserName` in `uniqueSuffix` to prevent cross-browser email collisions and tuned failure timeouts (`2000ms–2500ms`) with descriptive bug notes in assertion messages (reducing total run time from 4.5m to 3.9m).
+## 1. Thông tin Sinh viên
+
+| Mục | Giá trị |
+| :--- | :--- |
+| **Họ tên sinh viên (in hoa):** | NGUYỄN HOÀNG ANH TÚ |
+| **MSSV:** | 23120183 |
+| **Lớp / Khoá:** | 23CLC02 / K2023 |
+| **Mã bài tập:** | HW#04 (AI-Augmented Automation Testing) |
+| **Ngày làm bài:** | 12/11/2026 |
+| **Công cụ AI đã dùng:** | Antigravity IDE (Agentic AI - Google Gemini 3.8 Flash) |
+| **Có dùng AI:** | [x] Có &nbsp;&nbsp;&nbsp; [ ] Không |
 
 ---
 
-### Entry 3 — Stage 3: Feature B (`FR-09` Discount Coupons) Script Generation & Human Review
-- **AI Tool:** Antigravity (Gemini 3.8 Flash)
-- **Date & Time:** `2026-11-12 16:01 +07:00`
-- **Prompt:**
-  > Dựa trên `test-data/fr09-coupons.json` và `pages/CheckoutCouponPage.ts`, tạo kịch bản `tests/fr09-coupons.spec.ts` kiểm thử Data-Driven chức năng áp dụng mã giảm giá tại `/checkout` trên 3 trình duyệt (Chromium, Firefox, WebKit) với tối thiểu 3 assertion patterns. Sau đó chạy thử trên SUT thật, rà soát và xử lý các lỗi đồng bộ giữa các trình duyệt.
-- **AI Output Summary:**
-  - Generated `tests/fr09-coupons.spec.ts` (45 runs across 3 browsers).
-  - First run yielded **35 passed, 10 failed** (4.5m): Chromium and Firefox failed only on the 2 real SUT bugs (`TC-FR09-02` `SAVE10` formula bug, `TC-FR09-11` `>` vs `>=` boundary bug), whereas **WebKit failed 4 extra tests** (`TC-FR09-06`, `07`, `09`, `10`) with 30s timeout at `waitForURL('**/checkout')`.
-- **Human Review & Fixes Applied:**
-  1. **WebKit Auth Hydration Race Condition (`pages/CheckoutCouponPage.ts`):** Diagnosed via `error-context.md` that calling `page.goto('/')` after `loginAsCustomer()` reloaded React and reset `AuthContext` `user` back to `null` until `GET /api/users/me` resolved. On WebKit, clicking through to `Tiến hành thanh toán` raced ahead of `/api/users/me`, causing `Cart.jsx` to alert and redirect back to `/login`. Fixed by waiting for the authenticated `Thoát` button in Header after login and removing the redundant `page.goto('/')` reload.
-  2. **API Synchronization & Stronger Assertions (`tests/fr09-coupons.spec.ts`):** Added explicit `page.waitForResponse` for `POST /api/apply-coupon`, verified `type="number"` attribute on total input, asserted mutual exclusivity of `couponSuccessBox` vs `couponErrorMessage`, and verified `finalTotalLabel` (`Tổng thanh toán`) in addition to `couponSuccessBox`.
-  3. **Verified Result:** Re-run across all 3 browsers completed in **2.4m** with **39 passed, 6 failed** (0 flaky WebKit errors; 100% consistent across Chromium, Firefox, WebKit).
+## 2. Hướng dẫn (Đã tuân thủ)
+- Mỗi artifact AI sinh tương ứng với 1 hàng trong bảng Audit (gồm cấu hình Playwright, Page Objects, Test Data JSON, và các kịch bản Spec đa trình duyệt).
+- Giữ nguyên văn prompt và tóm lược chính xác output do AI tạo ra.
+- Đánh giá Verdict theo 3 mức: `VALID` / `INVALID` / `INCOMPLETE`.
+- Dẫn chiếu tiêu chuẩn kỹ thuật ISTQB FL §4.3 (Boundary Value Analysis), §4.4 (State Transition / Async Timing), RFC, và slide môn học CSC13003 (`S12_Automation testing.pdf`).
+- Trình bày rõ các điểm sửa đổi của sinh viên qua quá trình Human Review.
 
 ---
 
-### Entry 4 — Stage 4: Feature C (`FR-15` Admin Product Management CRUD) Script Generation & Human Review
-- **AI Tool:** Antigravity (Gemini 3.8 Flash)
-- **Date & Time:** `2026-11-12 16:33 +07:00`
-- **Prompt:**
-  > Dựa trên `test-data/fr15-products.json` và `pages/AdminProductPage.ts`, tạo kịch bản `tests/fr15-products.spec.ts` kiểm thử Data-Driven chức năng Admin Product Management CRUD (`http://localhost:5174`) trên 3 trình duyệt (Chromium, Firefox, WebKit) với tối thiểu 3 assertion patterns. Sau đó chạy thử trên SUT thật, rà soát các false positives và race condition.
-- **AI Output Summary:**
-  - Generated `tests/fr15-products.spec.ts` (45 runs across 3 browsers).
-  - First run yielded **36 passed, 9 failed** (2.5m), missing real SUT defects due to async timing false positives (`TC-FR15-04`, `08`, `09`, `12` passed falsely because assertions ran before `POST`/`PUT` or React state update completed, and `TC-FR15-06` matched substring `'   '` instead of exact whitespace/row-count delta).
-- **Human Review & Fixes Applied:**
-  1. **Async CRUD False Positives (`tests/fr15-products.spec.ts`):** Added explicit `page.waitForResponse` on `POST /api/products` and `PUT /api/products/` to assert HTTP status `>= 400` and product row count unchanged for invalid inputs (`TC-FR15-04`, `06`, `08`, `09`).
-  2. **Update Isolation Race Condition (`TC-FR15-12`):** Synchronized on both `PUT /api/products/` response and the `"Cập nhật thành công!"` `dialog` event before asserting that other product rows remained unchanged — accurately exposing `BUG-FR15-02` (`fakeMassUpdatedProducts`) across all 3 browsers.
-  3. **WebKit Admin Login Race & DB Cleanup (`pages/AdminProductPage.ts`, `tests/fr15-products.spec.ts`):** Updated `gotoAndLogin()` to wait for `domcontentloaded` and `Promise.race([loginButton, productsNavItem])` for reliable WebKit navigation, and added `DELETE /api/products/${createdId}` cleanup after positive create tests.
-  4. **Verified Result:** Re-run across all 3 browsers completed in **3.1m** with **27 passed, 18 failed** (identical 6 real SUT defects $\times$ 3 browsers: `TC-FR15-04`, `06`, `08`, `09`, `12`, `15`; 0 flaky browser errors).
+## 3. Bảng Audit Artifacts
+
+| STT | (1) Prompt + Công cụ | (2) Output AI | (3) Verdict | (4) Lý do (ISTQB / S12 / W3C) | (5) Bản SV sửa (Human Fix) |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **#1** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 11:23 12/11/2026<br>**Prompt:** "Khởi tạo Playwright TypeScript, cấu hình multi-browser (Chromium, Firefox, WebKit), webServer (:3000, :5173, :5174), HTML reporter có metadata 'Run by: 23120183' và ISO timestamp." | `playwright.config.ts` với `workers: 1`, 3 projects, và `metadata: { runBy: '23120183' }`. | **INCOMPLETE** | Playwright HTML Reporter mặc định không render custom metadata key lên giao diện UI (vi phạm Anti-Cheat của HW04). | Viết thêm `reporters/antiCheatReporter.ts` để can thiệp inject banner HTML `#hw04-anticheat-banner` và cập nhật thẻ `<title>` của `playwright-report/index.html`. |
+| **#2** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 11:45 12/11/2026<br>**Prompt:** "Khảo sát DOM `Register.jsx`, `Checkout.jsx`, `frontend-admin/src/App.jsx` và thiết kế 3 Page Object classes tương ứng." | Tạo `RegisterPage.ts`, `CheckoutCouponPage.ts`, `AdminProductPage.ts` với các locator cơ bản. | **INCOMPLETE** | AI dùng `getByLabel()` trong khi `<label>` của SUT thiếu `htmlFor`; bảng sản phẩm Admin bị nhầm với bảng CSV preview (ISTQB FL §5.2 Object Identification). | Sửa selector sang CSS có cấu trúc: `form div:has(> label:text-is(...)) input` và giới hạn bảng Admin `table:has(th:text-is("Tên SP"))`. |
+| **#3** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 12:15 12/11/2026<br>**Prompt:** "Tách 15 test cases mỗi chức năng (FR-01, FR-09, FR-15) từ HW02 sang file JSON data-driven độc lập, zero hardcode." | Sinh `fr01-register.json`, `fr09-coupons.json`, `fr15-products.json` kèm `utils/dataLoader.ts`. | **VALID** | Đáp ứng đúng ISTQB FL §4.2 Equivalence Partitioning & §4.3 Boundary Value Analysis (mỗi feature đủ 15 TCs: Positive, Negative, Boundary, Security). | Giữ nguyên và dùng chung qua `loadJsonData()`. |
+| **#4** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 13:09 12/11/2026<br>**Prompt:** "Sinh `tests/fr01-register.spec.ts` chạy data-driven trên 3 trình duyệt với $\ge 3$ assertion patterns cho FR-01 Account Registration." | Sinh spec chạy 45 test runs (15 TCs × 3 browsers), dùng `checkValidity() === false` cho ca âm tính. | **INCOMPLETE** | Chỉ kiểm tra `checkValidity()` là chưa đủ chứng minh form đã chặn submit request (thiếu network verification theo Slide S12). Email động thiếu browser prefix gây xung đột dữ liệu. | Bổ sung kiểm tra `validationMessage.length > 0` và `registerApiCalled === false`; thêm `browserName` vào email đăng ký động để cô lập dữ liệu giữa các trình duyệt. |
+| **#5** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 15:40 12/11/2026<br>**Prompt:** "Sinh `tests/fr09-coupons.spec.ts` chạy data-driven trên 3 trình duyệt cho FR-09 Discount Coupons." | Sinh spec và cập nhật `CheckoutCouponPage.ts` (gọi `page.goto('/')` sau khi đăng nhập khách hàng). | **INVALID** | **WebKit Auth Hydration Race:** `page.goto('/')` reload làm reset React `AuthContext` `user` về `null`; WebKit click nhanh hơn API `/api/users/me` nên văng về `/login` gây 4 timeout (30s). Thiếu response sync khi áp mã. | Xóa lệnh `page.goto('/')` thừa; chờ nút `Thoát` xuất hiện sau login; dùng `Promise.all([page.waitForResponse('/api/apply-coupon'), applyCoupon()])` đồng bộ (thời gian chạy giảm từ 4.5m xuống 2.4m, 0 flaky). |
+| **#6** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 16:15 12/11/2026<br>**Prompt:** "Sinh `tests/fr15-products.spec.ts` cho FR-15 Admin Product Management CRUD trên 3 trình duyệt." | Sinh spec CRUD; kiểm tra negative name bằng `hasText: '   '`; assert kết quả ngay sau khi click Save. | **INVALID** | **Async False Positives & Matching:** Assertions chạy trước khi API `POST`/`PUT` hoàn tất nên pass giả; bộ lọc `hasText: '   '` bị khớp chuỗi con; WebKit bị race ở Admin login; thiếu cleanup DB. | Chờ `POST`/`PUT /api/products` trả response, assert HTTP `>= 400` & row count delta; thêm `Promise.race` cho WebKit login; thêm `DELETE` cleanup sau mỗi positive create test. |
+| **#7** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 16:53 12/11/2026<br>**Prompt:** "Chạy toàn bộ 135 runs (`npm test`). Khắc phục lỗi WebKit DOM race ở `TC-FR15-12`." | Chạy suite gộp; phát hiện `TC-FR15-12` trên WebKit pass giả do `alert()` chạy trước khi React commit DOM. | **INCOMPLETE** | Vi phạm nguyên tắc kiểm thử bất đồng bộ UI React (DOM state commit timing). | Sửa `TC-FR15-12` chờ dòng 0 hiển thị tên mới trước khi kiểm tra dòng 1 giữ nguyên tên cũ; chuẩn hóa helper `annotateTestRun()` trong `utils/testHelpers.ts`. |
+| **#8** | **Tool:** Antigravity (Gemini)<br>**Thời gian:** 22:11 12/11/2026<br>**Prompt:** "Xây dựng Agent Skill `web-automation-testing` đóng gói quy trình kiểm thử tự động, hỗ trợ tự sinh test data (Domain Testing) và chạy độc lập." | Tạo `SKILL.md`, `references/`, `examples/` với quy trình 6 bước và đường dẫn lưu trữ `./skill-demo/`. | **VALID** | Đóng gói đầy đủ lý thuyết bài giảng `S12_Automation testing.pdf` và các bài học Human Review (hỗ trợ cả Branch A có sẵn data và Branch B tự sinh data). | Thử nghiệm thành công E2E trên chức năng mới `FR-03` Login (30 passed / 6 failed, phát hiện 2 bug thật). |
 
 ---
 
-### Entry 5 — Stage 5: Consolidated Multi-Browser Execution & Final Stabilization
-- **AI Tool:** Antigravity (Gemini 3.8 Flash)
-- **Date & Time:** `2026-11-12 17:08 +07:00`
-- **Prompt:**
-  > Chạy toàn bộ 3 bộ test (`FR-01` + `FR-09` + `FR-15`) liên tiếp trên cả 3 trình duyệt (`npm test`, 135 runs) để kiểm tra tính ổn định cross-browser và xuất HTML Report tổng hợp.
-- **Findings & Human Review Fixes Applied:**
-  1. **WebKit DOM Commit Race in `TC-FR15-12` (`43ec92f`):** First consolidated run returned `88 passed, 47 failed` because `TC-FR15-12` passed falsely on WebKit (`alert()` fired before React committed `setProducts(fakeMassUpdatedProducts)` to DOM). Fixed by asserting row 0 commits `resolvedName` before checking row 1 isolation.
-  2. **Standardized Traceability Annotations (`64e888e`):** Extracted `annotateTestRun()` into `utils/testHelpers.ts` and applied it across all 3 `.spec.ts` files (`Feature`, `Run by: 23120183`, and `SUT Defect Note`).
-  3. **Final Verified Multi-Browser Run:** `npm test` completed in **8.1m** with **87 passed, 48 failed** across **135 total runs** (Chromium: `29 passed, 16 failed`; Firefox: `29 passed, 16 failed`; WebKit: `29 passed, 16 failed` — 100% deterministic across all 3 engines). HTML report visibly displays `Run by: 23120183` and ISO timestamp `2026-11-12T10:06:01.914Z`.
+## 4. Tổng kết Độ chính xác AI
+
+| Chỉ số | Số lượng | Tỉ lệ (%) |
+| :--- | :---: | :---: |
+| **Tổng artifact AI sinh đã audit** | **8** | **100%** |
+| **VALID (đúng, dùng nguyên)** | **2** | **25.0%** |
+| **INVALID (sai nghiêm trọng; phải viết lại luồng)** | **2** | **25.0%** |
+| **INCOMPLETE (chấp nhận sau khi con người tinh chỉnh/bổ sung)** | **4** | **50.0%** |
+
+---
+
+## 5. Kết luận — Khi nào nên / không nên dùng AI?
+
+Qua quá trình thực hiện bài tập HW#04, AI thể hiện thế mạnh vượt trội ở tốc độ khởi tạo khung Page Object Model, ánh xạ và chuẩn hóa hàng chục test cases từ HW02 sang JSON Data-Driven, và dựng nhanh cú pháp Playwright đa trình duyệt. Tuy nhiên, AI bộc lộ điểm yếu lớn ở việc **giả định lạc quan về tính bất đồng bộ**: AI không lường trước được sự khác biệt về tốc độ hydration state giữa các browser engine (gây race condition trên WebKit), dễ viết các assertion âm tính hời hợt dẫn đến pass giả (false positive), và không tự nhận biết giới hạn hiển thị của công cụ báo cáo. 
+
+Khuyến nghị: **Nên** dùng AI để tăng tốc công việc lặp đi lặp lại (boilerplate code, test data synthesis, locator scaffolding); **Tuyệt đối không** phó mặc cho AI chạy và kết luận mà không có sự kiểm chứng thực nghiệm của con người (Human Review). Kỹ sư kiểm thử bắt buộc phải đọc trace, log mạng và trực tiếp siết chặt các điều kiện assertion theo hành vi thực tế của hệ thống.
+
+---
+
+## 6. Mandatory Disclosure (Cam đoan chính sách AI)
+
+> *"Bộ kịch bản kiểm thử, dữ liệu Data-Driven và cấu hình Playwright này được sinh phiên bản đầu bởi mô hình Antigravity (Google Gemini 3.8 Flash); tôi đã rà soát và chỉnh sửa toàn diện các assertion âm tính, khắc phục lỗi WebKit Auth Hydration race condition, bổ sung cơ chế đồng bộ network API và giải quyết DOM commit race; toàn bộ custom HTML Anti-Cheat banner và các kịch bản kiểm thử cô lập dữ liệu do tôi trực tiếp nghiên cứu và hoàn thiện. AI Audit Report chi tiết đính kèm ở đây. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."*
+
+---
+
+## Chữ ký Xác thực
+
+| Thông tin | Chi tiết |
+| :--- | :--- |
+| **Họ tên sinh viên (in hoa):** | **NGUYỄN HOÀNG ANH TÚ** |
+| **MSSV:** | **23120183** |
+| **Lớp / Khoá:** | 23CLC02 / K2023 |
+| **Môn học:** | CS423 / CSC13003 – Kiểm chứng Phần mềm |
+| **Giảng viên:** | ThS. Huỳnh Phước Thuận |
+| **Ngày:** | 12/11/2026 |
+| **Chữ ký:** | *Nguyễn Hoàng Anh Tú* |
+
+---
+
+## Tham khảo
+1. Kharbach, M. (2026). *AI Use Policy Templates for Higher Education*. CC BY-NC-SA 4.0.
+2. FIT@HCMUS (2026). *CS423 / CSC13003 Software Testing — Lecture S12: Automation Testing*.
+3. ISTQB Foundation Level Syllabus v4.0 (2023) — §4.2 Equivalence Partitioning, §4.3 Boundary Value Analysis.
+4. Playwright Documentation (2026). *Best Practices, Network Synchronization and Multi-Browser Testing*.
